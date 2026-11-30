@@ -3,8 +3,6 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'r
 import Layout from './components/Layout';
 import Hero from './components/Hero';
 import ConsumerHomeSections from './components/ConsumerHomeSections';
-import BlogJournal from './components/BlogJournal';
-import TeamSection from './components/TeamSection';
 import Footer from './components/Footer';
 import MarketplacePage from './pages/MarketplacePage';
 import PartnerPage from './pages/PartnerPage';
@@ -221,8 +219,6 @@ const ConsumerHome = () => {
     <Layout>
       <Hero />
       <ConsumerHomeSections />
-      <BlogJournal />
-      <TeamSection />
       <Footer />
     </Layout>
   );

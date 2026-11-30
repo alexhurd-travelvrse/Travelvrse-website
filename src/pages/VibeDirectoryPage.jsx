@@ -342,7 +342,7 @@ const VibeDirectoryPage = ({ isPrivateDemo = false }) => {
                   Compare All 4 South Bank Hotels Side-by-Side
                 </h2>
               </div>
-              {isPrivateDemo && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                 <Link
                   to="/compare/sea-containers-vs-bankside-hotel"
                   onClick={(e) => e.stopPropagation()}
@@ -359,7 +359,10 @@ const VibeDirectoryPage = ({ isPrivateDemo = false }) => {
                 >
                   Sea Containers vs. Bankside →
                 </Link>
-              )}
+                <span style={{ fontSize: '12.5px', fontWeight: 700, color: '#94a3b8', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', padding: '5px 10px', borderRadius: '8px' }}>
+                  Expand ▾
+                </span>
+              </div>
             </summary>
 
             <div style={{ overflowX: 'auto', marginTop: '16px' }}>
@@ -424,13 +427,18 @@ const VibeDirectoryPage = ({ isPrivateDemo = false }) => {
               marginBottom: '20px'
             }}
           >
-            <summary style={{ cursor: 'pointer', listStyle: 'none' }}>
-              <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#34d399', fontWeight: 800, marginBottom: '2px' }}>
-                Verified SE1 Local Gems · Tap to Expand
+            <summary style={{ cursor: 'pointer', listStyle: 'none', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
+              <div>
+                <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#34d399', fontWeight: 800, marginBottom: '2px' }}>
+                  Verified SE1 Local Gems · Tap to Expand
+                </div>
+                <h2 id="southbank-gems-heading" style={{ fontSize: '18px', fontWeight: 800, margin: 0, color: '#ffffff' }}>
+                  All 4 Verified SE1 Hidden Gems — Postcodes &amp; Timed Walks
+                </h2>
               </div>
-              <h2 id="southbank-gems-heading" style={{ fontSize: '18px', fontWeight: 800, margin: 0, color: '#ffffff' }}>
-                All 4 Verified SE1 Hidden Gems — Postcodes &amp; Timed Walks
-              </h2>
+              <span style={{ fontSize: '12.5px', fontWeight: 700, color: '#94a3b8', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', padding: '5px 10px', borderRadius: '8px' }}>
+                Expand ▾
+              </span>
             </summary>
 
             <div style={{ overflowX: 'auto', marginTop: '16px' }}>

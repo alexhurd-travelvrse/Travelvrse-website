@@ -56,19 +56,6 @@ const Hero = () => {
                     <div className="hero-executive-badge">
                         <span className="badge-status-dot" />
                         <span className="badge-text">THE VIBE-FIRST TRAVEL GUIDE · 6 LONDON NEIGHBOURHOODS</span>
-                        <span style={{
-                            fontSize: '0.62rem',
-                            fontWeight: 800,
-                            letterSpacing: '0.06em',
-                            color: '#ffd700',
-                            background: 'rgba(255, 215, 0, 0.12)',
-                            border: '1px solid rgba(255, 215, 0, 0.32)',
-                            borderRadius: '999px',
-                            padding: '1px 7px',
-                            textTransform: 'uppercase'
-                        }}>
-                            BETA
-                        </span>
                     </div>
 
                     <h1 className="hero-headline">

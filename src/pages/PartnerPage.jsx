@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import Layout from '../components/Layout';
+import BlogJournal from '../components/BlogJournal';
+import TeamSection from '../components/TeamSection';
 import Footer from '../components/Footer';
 import { Helmet } from 'react-helmet-async';
 import { ShieldCheck, TrendingUp, Users, ArrowRight } from 'lucide-react';
@@ -141,6 +143,8 @@ const PartnerPage = () => {
                     </div>
                 </div>
             </section>
+            <BlogJournal />
+            <TeamSection />
             <Footer />
         </Layout>
     );

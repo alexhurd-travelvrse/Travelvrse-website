@@ -61,22 +61,9 @@ body::before {
   pointer-events: none;
 }
 
-/* Subtle grid texture */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
-  background-size: 50px 50px;
-  z-index: -1;
-  pointer-events: none;
-}
-
 /* Utilities */
 .container {
-  max-width: 1200px;
+  max-width: 1160px;
   margin: 0 auto;
   padding: 0 var(--site-padding-x);
   width: 100%;
@@ -172,8 +159,58 @@ a.glass-card:hover,
 button.glass-card:hover,
 .glass-card-interactive:hover {
   transform: translateY(-4px);
-  border-color: rgba(255, 215, 0, 0.35);
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 25px rgba(255, 215, 0, 0.1);
+  border-color: rgba(56, 189, 248, 0.38);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 24px rgba(56, 189, 248, 0.14);
+}
+
+/* Unified Badge Utilities (shared across Partner, Creator & Marketplace) */
+.badge-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+  text-transform: uppercase;
+}
+
+.badge-divider {
+  width: 1px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.badge-beta-pill {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ffd700;
+  background: rgba(255, 215, 0, 0.12);
+  border: 1px solid rgba(255, 215, 0, 0.32);
+  border-radius: 999px;
+  padding: 1px 7px;
+  text-transform: uppercase;
+}
+
+/* B2C Editorial Portrait Card & Vibe Walk Stop Hover States */
+.london-drop-card {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.london-drop-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 22px 48px rgba(14, 165, 233, 0.18), 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+.vibe-stop-card {
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.vibe-stop-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.6);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
 }
 
 .section-header {

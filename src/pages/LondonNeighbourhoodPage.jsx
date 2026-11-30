@@ -122,8 +122,8 @@ export default function LondonNeighbourhoodPage() {
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
-      <div style={{ background: '#050b14', color: '#f8fafc', minHeight: '100vh', padding: '92px 18px 80px 18px', fontFamily: 'Inter, system-ui, sans-serif' }}>
-        <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
+      <div style={{ background: '#050b14', color: '#f8fafc', minHeight: '100vh', padding: '28px 20px 80px 20px', fontFamily: 'Inter, system-ui, sans-serif' }}>
+        <div style={{ maxWidth: '1160px', margin: '0 auto' }}>
           {/* BREADCRUMB + CLEAN SINGLE-LINE TITLE (MATCHES SOUTH BANK) */}
           <div style={{ marginBottom: '18px' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', marginBottom: '8px', fontSize: '11.5px', color: '#94a3b8' }}>
@@ -551,9 +551,9 @@ export default function LondonNeighbourhoodPage() {
                               <Box size={14} /> <span>Start Vibe Walk</span>
                             </a>
                           )}
-                          <Link to="/partner" style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.16)', color: '#e2e8f0', padding: '9px 14px', borderRadius: '10px', fontSize: '12px', fontWeight: 700, textDecoration: 'none' }}>
-                            Hotel Owner? Claim Verified Signature →
-                          </Link>
+                          <a href="#hotel-compare-table" style={{ background: 'rgba(56, 189, 248, 0.12)', border: '1px solid rgba(56, 189, 248, 0.35)', color: '#7dd3fc', padding: '9px 14px', borderRadius: '10px', fontSize: '12px', fontWeight: 800, textDecoration: 'none' }}>
+                            Compare Stays Side-by-Side ↓
+                          </a>
                         </div>
                       </div>
                     </div>
@@ -636,7 +636,7 @@ export default function LondonNeighbourhoodPage() {
           />
 
           {/* 7. GEO SECTION 1: COLLAPSIBLE SIDE-BY-SIDE HOTEL COMPARISON TABLE (100% IN DOM) */}
-          <details style={{ background: 'rgba(15, 23, 42, 0.72)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '18px', padding: '18px 20px', marginBottom: '16px' }}>
+          <details id="hotel-compare-table" style={{ scrollMarginTop: '96px', background: 'rgba(15, 23, 42, 0.72)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '18px', padding: '18px 20px', marginBottom: '16px' }}>
             <summary style={{ cursor: 'pointer', listStyle: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '16px', fontWeight: 800, color: '#ffffff' }}>
               <span>Compare All {hood.stays.length} {hood.cityName} Hotels Side-by-Side</span>
               <span style={{ color: '#7dd3fc', fontSize: '13px' }}>Expand table ▾</span>
@@ -704,7 +704,10 @@ export default function LondonNeighbourhoodPage() {
             <strong style={{ color: '#e2e8f0' }}>Field Verification &amp; Editorial Independence ({hood.postcode}):</strong>{' '}
             Curated by TravelVRSE using the{' '}
             <a href="https://atmosvibe.io" target="_blank" rel="noopener noreferrer" style={{ color: '#7dd3fc', textDecoration: 'underline' }}>Atmosvibe</a>{' '}
-            canonical neighbourhood registry (last audited {hood.lastFieldAudit}). Walk times, quiet windows and honest “Love this if / Good to know” trade-offs are editorially independent of booking commissions.
+            canonical neighbourhood registry (last audited {hood.lastFieldAudit}). Walk times, quiet windows and honest “Love this if / Good to know” trade-offs are editorially independent of booking commissions.{' '}
+            <Link to="/partner" style={{ color: '#cbd5e1', textDecoration: 'underline', textUnderlineOffset: '2px' }}>
+              Represent a property here? Claim your Verified Vibe Signature →
+            </Link>
           </section>
         </div>
       </div>

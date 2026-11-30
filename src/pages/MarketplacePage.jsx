@@ -177,7 +177,7 @@ const MarketplacePage = () => {
             <div className="marketplace-page" style={{ 
                 background: 'var(--color-navy-deep, #050B14)', 
                 minHeight: '100vh',
-                paddingTop: '140px',
+                paddingTop: '48px',
                 paddingBottom: '100px',
                 position: 'relative'
             }}>
@@ -245,6 +245,62 @@ const MarketplacePage = () => {
                         }}>
                             Explore neighbourhoods, stays, cruises and local walks paired with Atmosvibe-verified local trends
                         </p>
+                    </div>
+
+                    {/* SYNCED 6 LIVE LONDON NEIGHBOURHOODS (MATCHES HOMEPAGE) */}
+                    <div style={{ marginBottom: '52px' }}>
+                        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '16px' }}>
+                            <div>
+                                <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#34d399' }}>
+                                    Live Now · Atmosvibe Verified
+                                </span>
+                                <h2 style={{ fontSize: '24px', fontWeight: 900, margin: '4px 0 0 0', color: '#ffffff' }}>
+                                    6 London Neighbourhood Guides
+                                </h2>
+                            </div>
+                        </div>
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '16px' }}>
+                            {[
+                                { name: 'South Bank', postcode: 'SE1', photo: '/media/southbank/pull-golden-hour.jpg', matchUrl: '/vibe-match/southbank?autostart=1', guideUrl: '/destinations/london/south-bank' },
+                                { name: 'Richmond', postcode: 'TW9', photo: '/media/london/richmond.jpg', matchUrl: '/vibe-match/richmond?autostart=1', guideUrl: '/destinations/london/richmond' },
+                                { name: 'Fulham Pier & Putney', postcode: 'SW6 / SW15', photo: '/media/london/fulham-putney.jpg', matchUrl: '/vibe-match/fulham-putney?autostart=1', guideUrl: '/destinations/london/fulham-putney' },
+                                { name: 'Borough & Bermondsey', postcode: 'SE1', photo: '/media/london/borough-bermondsey.jpg', matchUrl: '/vibe-match/borough-bermondsey?autostart=1', guideUrl: '/destinations/london/borough-bermondsey' },
+                                { name: 'Soho', postcode: 'W1', photo: '/media/london/soho.jpg', matchUrl: '/vibe-match/soho?autostart=1', guideUrl: '/destinations/london/soho' },
+                                { name: 'Shoreditch', postcode: 'E1 / E2', photo: '/media/london/shoreditch.jpg', matchUrl: '/vibe-match/shoreditch?autostart=1', guideUrl: '/destinations/london/shoreditch' }
+                            ].map((hood) => (
+                                <div
+                                    key={hood.name}
+                                    className="london-drop-card"
+                                    style={{
+                                        borderRadius: '20px',
+                                        overflow: 'hidden',
+                                        minHeight: '220px',
+                                        backgroundImage: `linear-gradient(180deg, rgba(5,11,20,0.22) 0%, rgba(5,11,20,0.94) 100%), url(${hood.photo})`,
+                                        backgroundSize: 'cover',
+                                        backgroundPosition: 'center',
+                                        padding: '16px',
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        justifyContent: 'space-between'
+                                    }}
+                                >
+                                    <span style={{ alignSelf: 'flex-start', fontSize: '10px', fontWeight: 800, color: '#34d399', background: 'rgba(16, 185, 129, 0.22)', border: '1px solid rgba(52, 211, 153, 0.45)', padding: '3px 9px', borderRadius: '999px' }}>
+                                        LIVE · {hood.postcode}
+                                    </span>
+                                    <div>
+                                        <h3 style={{ margin: '0 0 10px 0', fontSize: '20px', fontWeight: 900, color: '#ffffff' }}>{hood.name}</h3>
+                                        <div style={{ display: 'flex', gap: '8px' }}>
+                                            <Link to={hood.matchUrl} style={{ flex: 1, background: 'linear-gradient(135deg, #38bdf8, #10b981)', color: '#04101d', padding: '9px 10px', borderRadius: '10px', fontSize: '12px', fontWeight: 900, textDecoration: 'none', textAlign: 'center' }}>
+                                                Take Vibe Match
+                                            </Link>
+                                            <Link to={hood.guideUrl} style={{ background: 'rgba(15,23,42,0.85)', border: '1px solid rgba(255,255,255,0.22)', color: '#ffffff', padding: '9px 12px', borderRadius: '10px', fontSize: '12px', fontWeight: 700, textDecoration: 'none' }}>
+                                                Guide
+                                            </Link>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
                     </div>
 
                     <div style={{ 

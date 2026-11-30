@@ -140,7 +140,16 @@ const MOOD_FILTERS = ['All London (6)', 'Riverside', 'Culture & Art', 'Food & Ma
 
 export default function ConsumerHomeSections() {
   const [selectedMood, setSelectedMood] = useState('All London (6)');
-  const [savedIds, setSavedIds] = useState([]);
+  const [savedIds, setSavedIds] = useState(() => {
+    if (typeof window === 'undefined') return [];
+    try {
+      const raw = window.localStorage.getItem('travelvrse_saved_london_drops_v1');
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
   const [previewDrop, setPreviewDrop] = useState(null);
 
   const visibleDrops = selectedMood === 'All London (6)'
@@ -148,7 +157,11 @@ export default function ConsumerHomeSections() {
     : LONDON_DROPS.filter((drop) => drop.moods.includes(selectedMood));
 
   const toggleSave = (id) => {
-    setSavedIds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
+    setSavedIds((prev) => {
+      const next = prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id];
+      try { window.localStorage.setItem('travelvrse_saved_london_drops_v1', JSON.stringify(next)); } catch {}
+      return next;
+    });
   };
 
   return (
@@ -254,14 +267,12 @@ export default function ConsumerHomeSections() {
             return (
               <article
                 key={drop.id}
+                className="london-drop-card"
                 style={{
                   position: 'relative',
                   borderRadius: '24px',
                   overflow: 'hidden',
                   minHeight: '420px',
-                  border: drop.isLive
-                    ? '1px solid rgba(56, 189, 248, 0.48)'
-                    : '1px solid rgba(255, 255, 255, 0.13)',
                   backgroundImage: `linear-gradient(180deg, rgba(5, 11, 20, 0.28) 0%, rgba(5, 11, 20, 0.12) 34%, rgba(5, 11, 20, 0.88) 74%, rgba(5, 11, 20, 0.98) 100%), url(${drop.photo})`,
                   backgroundSize: 'cover',
                   backgroundPosition: 'center',
@@ -269,9 +280,7 @@ export default function ConsumerHomeSections() {
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
-                  boxShadow: drop.isLive
-                    ? '0 18px 44px rgba(14, 165, 233, 0.16)'
-                    : '0 14px 36px rgba(0, 0, 0, 0.42)'
+                  boxShadow: '0 14px 36px rgba(0, 0, 0, 0.42)'
                 }}
               >
                 {/* Top Status + Heart Save */}
@@ -500,12 +509,15 @@ export default function ConsumerHomeSections() {
             </p>
           </div>
 
-          {/* 5 REAL SOUTH BANK VIBE WALK STOPS (USING TELEPORT PAGE PHOTOS) */}
+          {/* 5 REAL SOUTH BANK VIBE WALK STOPS (CLEAN 5-COL DESKTOP / SCROLL-SNAP MOBILE) */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+            gridTemplateColumns: 'repeat(5, minmax(170px, 1fr))',
+            overflowX: 'auto',
+            scrollSnapType: 'x mandatory',
             gap: '12px',
-            marginBottom: '22px'
+            marginBottom: '22px',
+            paddingBottom: '4px'
           }}>
             {[
               { num: '01', name: 'Room With a View', note: 'Sea Containers balcony', img: '/media/southbank/teleport/sea-containers_experience_1_preview.jpg' },
@@ -517,12 +529,14 @@ export default function ConsumerHomeSections() {
               <a
                 key={stop.num}
                 href="/play/sea-containers"
+                className="vibe-stop-card"
                 style={{
                   position: 'relative',
-                  height: '132px',
+                  height: '136px',
+                  scrollSnapAlign: 'start',
                   borderRadius: '14px',
                   overflow: 'hidden',
-                  border: '1px solid rgba(255, 255, 255, 0.16)',
+                  border: '1px solid rgba(255, 255, 255, 0.14)',
                   backgroundImage: `linear-gradient(180deg, rgba(5,11,20,0.18) 0%, rgba(5,11,20,0.92) 100%), url(${stop.img})`,
                   backgroundSize: 'cover',
                   backgroundPosition: 'center',

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Layout from '../components/Layout';
 import Footer from '../components/Footer';
 import VibeSearchChallengeWidget from '../components/VibeSearchChallengeWidget';
+import VibeChecklistCard from '../components/VibeChecklistCard';
 import { SOUTH_BANK_VIBE_DATA } from '../data/southbankVibeData';
 import {
   CANONICAL_URLS,
@@ -235,7 +236,7 @@ const SOUTHBANK_JSON_LD = {
 
 const VibeDirectoryPage = ({ isPrivateDemo = false }) => {
   const [telemetry] = useState(() => getVibeIntentTelemetry());
-  const [openFaqIdx, setOpenFaqIdx] = useState(0);
+  const [openFaqIdx, setOpenFaqIdx] = useState(-1);
 
   const pageTitle = 'South Bank, London: Curated Hotels, Hidden Gems & Insider Guide (2026) | TravelVRSE';
   const pageDesc =
@@ -290,28 +291,27 @@ const VibeDirectoryPage = ({ isPrivateDemo = false }) => {
 
             <h1
               style={{
-                fontSize: 'clamp(21px, 3vw, 29px)',
-                fontWeight: 800,
+                fontSize: 'clamp(22px, 3vw, 28px)',
+                fontWeight: 900,
                 letterSpacing: '-0.02em',
-                lineHeight: 1.18,
-                margin: '0 0 6px 0',
+                lineHeight: 1.15,
+                margin: 0,
                 background: 'linear-gradient(135deg, #ffffff 45%, #93c5fd 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent'
               }}
             >
-              South Bank, London: Curated Hotels, Hidden Gems &amp; Insider Guide
+              South Bank, London
             </h1>
-
-            <p style={{ fontSize: '13px', color: '#cbd5e1', lineHeight: 1.45, margin: 0 }}>
-              <strong style={{ color: '#f8fafc' }}>4 hotels within 2–5 min of Tate Modern (from £170)</strong> — plus independent Zero-Chain local gems at Gabriel’s Wharf &amp; Lower Marsh.
-            </p>
           </div>
 
           {/* THE GAMIFIED DESTINATION VIBE CHALLENGE & UNIFIED DISCOVERY TABS */}
-          <div style={{ marginBottom: '40px' }}>
+          <div style={{ marginBottom: '26px' }}>
             <VibeSearchChallengeWidget initialLocation="london-southbank" isPrivateDemo={isPrivateDemo} />
           </div>
+
+          {/* NON-BOOKABLE SOUTH BANK VIBE CHECKLIST (NOT ON ANY OTA · SEO/GEO ITEMLIST) */}
+          <VibeChecklistCard neighbourhoodId="southbank" neighbourhoodName="South Bank" />
 
           {/* GEO SECTION 1: LAYERED NATIVE <details> HOTEL COMPARISON TABLE (100% IN DOM & STATIC HTML) */}
           <details

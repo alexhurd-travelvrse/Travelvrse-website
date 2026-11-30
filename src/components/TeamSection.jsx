@@ -58,13 +58,6 @@ const TeamSection = () => {
         <section className="section-padding team-section" id="team">
             <div className="container">
                 <div className="section-header text-center animate-fade-up" style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-                    <div className="hero-executive-badge" style={{ marginBottom: '1.25rem' }}>
-                        <span className="badge-status-dot"></span>
-                        <span className="badge-tag">OPERATORS</span>
-                        <span className="badge-divider"></span>
-                        <span className="badge-text">LEADERSHIP &amp; ADVISORS</span>
-                    </div>
-
                     <h2 className="team-title" style={{ 
                         fontFamily: "'Outfit', system-ui, -apple-system, sans-serif",
                         fontSize: 'clamp(2.4rem, 4.5vw, 3.5rem)',

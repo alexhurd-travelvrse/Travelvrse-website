@@ -18,12 +18,25 @@ const Layout = ({ children }) => {
         <>
             <header className="main-header">
                 <div className="container header-content">
-                    <Link to={isConsumerDirectoryRoute ? '/destinations/london/south-bank' : '/'} className="logo" onClick={() => setIsMenuOpen(false)}>
+                    <Link to="/" className="logo" onClick={() => setIsMenuOpen(false)} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
                         <img
                             src="/models/travelvrse_logo_main.svg"
                             alt="Travelvrse"
                             className="nav-logo"
                         />
+                        <span style={{
+                            fontSize: '10px',
+                            fontWeight: 800,
+                            letterSpacing: '0.08em',
+                            color: '#ffd700',
+                            background: 'rgba(255, 215, 0, 0.12)',
+                            border: '1px solid rgba(255, 215, 0, 0.35)',
+                            borderRadius: '999px',
+                            padding: '2px 7px',
+                            textTransform: 'uppercase'
+                        }}>
+                            BETA
+                        </span>
                     </Link>
 
                     {/* Mobile Menu Button */}
@@ -36,18 +49,10 @@ const Layout = ({ children }) => {
                     </button>
 
                     <nav className={`header-nav ${isMenuOpen ? 'open' : ''}`}>
-                        {isConsumerDirectoryRoute ? (
-                            <>
-                                <Link to="/destinations/london/south-bank" className="nav-link" onClick={() => setIsMenuOpen(false)}>SOUTH BANK GUIDE</Link>
-                            </>
-                        ) : (
-                            <>
-                                <a href="#solution" className="nav-link" onClick={() => setIsMenuOpen(false)}>CHALLENGE MARKETPLACE</a>
-                                <Link to="/creator" className="nav-link" onClick={() => setIsMenuOpen(false)}>CREATOR LOGIN</Link>
-                                <a href="#journal" className="nav-link" onClick={() => setIsMenuOpen(false)}>JOURNAL</a>
-                                <a href="#team" className="nav-link" onClick={() => setIsMenuOpen(false)}>OUR TEAM</a>
-                            </>
-                        )}
+                        <Link to="/destinations/london/south-bank" className="nav-link" onClick={() => setIsMenuOpen(false)}>EXPLORE</Link>
+                        <Link to="/pull/southbank" className="nav-link" onClick={() => setIsMenuOpen(false)}>VIBE MATCH</Link>
+                        <Link to="/creator" className="nav-link" onClick={() => setIsMenuOpen(false)}>CREATORS</Link>
+                        <Link to="/partner" className="nav-link" onClick={() => setIsMenuOpen(false)}>FOR TRAVEL BRANDS &amp; DMOS</Link>
                     </nav>
                 </div>
             </header>

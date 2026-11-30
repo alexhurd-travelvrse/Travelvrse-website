@@ -23,12 +23,12 @@ const TARGETS = [
   {
     path: '/pull/southbank',
     expectedCanonical: 'https://www.travelvrse.com/pull/southbank',
-    mustContain: ['<h1', 'South Bank, London Vibe Pull', '/media/southbank/tate-modern.jpg', 'application/ld+json']
+    mustContain: ['<h1', 'South Bank, London Vibe Match', '/media/southbank/pull-golden-hour.jpg', 'application/ld+json']
   },
   {
     path: '/pull/copenhagen',
     expectedCanonical: 'https://www.travelvrse.com/pull/copenhagen',
-    mustContain: ['<h1', 'Copenhagen Indre By Vibe Pull', '/media/copenhagen/nyhavn-dusk.jpg', 'application/ld+json']
+    mustContain: ['<h1', 'Copenhagen Indre By Vibe Match', '/media/copenhagen/nyhavn-dusk.jpg', 'application/ld+json']
   }
 ];
 

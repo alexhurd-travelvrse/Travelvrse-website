@@ -1,0 +1,714 @@
+import React, { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
+import { ArrowRight, Box, CheckCircle2, HelpCircle, MapPin, RefreshCw, ShieldCheck, Sparkles } from 'lucide-react';
+import Layout from '../components/Layout';
+import Footer from '../components/Footer';
+import VibeChecklistCard from '../components/VibeChecklistCard';
+import { ATMOSVIBE_AXES, ATMOSVIBE_NEIGHBOURHOODS } from '../data/atmosvibeNeighbourhoods';
+import { loadPortableVibeProfile } from '../services/vibeProfileStore';
+
+export default function LondonNeighbourhoodPage() {
+  const { slug } = useParams();
+  const hood = ATMOSVIBE_NEIGHBOURHOODS[slug];
+  const [savedProfile, setSavedProfile] = useState(null);
+  const [discoveryTab, setDiscoveryTab] = useState('hotels');
+  const [openFaqIdx, setOpenFaqIdx] = useState(-1);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    setDiscoveryTab('hotels');
+    setOpenFaqIdx(-1);
+    if (!hood) return;
+    const loaded = loadPortableVibeProfile(hood.id);
+    if (loaded && loaded.city === hood.id && Array.isArray(loaded.picks) && loaded.picks.length > 0) {
+      setSavedProfile(loaded);
+    } else {
+      setSavedProfile(null);
+    }
+  }, [slug, hood]);
+
+  if (!hood || !hood.stays) {
+    return (
+      <Layout>
+        <div style={{ minHeight: '70vh', background: '#050b14', color: '#ffffff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '40px 20px', textAlign: 'center' }}>
+          <h1 style={{ fontSize: '28px', fontWeight: 900, marginBottom: '12px' }}>Neighbourhood Not Found</h1>
+          <p style={{ color: '#94a3b8', marginBottom: '20px' }}>Explore our live London Vibe-First Travel Guides.</p>
+          <Link to="/" style={{ background: 'linear-gradient(135deg, #38bdf8, #10b981)', color: '#04101d', padding: '12px 20px', borderRadius: '999px', fontWeight: 900, textDecoration: 'none' }}>
+            Back to TravelVRSE Home
+          </Link>
+        </div>
+        <Footer />
+      </Layout>
+    );
+  }
+
+  const picks = savedProfile?.picks || [];
+  const hasMatched = picks.length >= 4;
+  const pickLabels = picks.map((p) => p.label);
+
+  // Pick #1 Stay, #1 Tour, #1 Local Gem dynamically from user's Vibe Match picks
+  const pick0Side = picks[0]?.side || 'left';
+  const pick2Side = picks[2]?.side || 'left';
+  const pick3Side = picks[3]?.side || 'left';
+
+  const topStay = (pick3Side === 'right' && hood.stays[1]) ? hood.stays[1] : hood.stays[0];
+  const topTour = (pick0Side === 'right' && hood.tours[1]) ? hood.tours[1] : hood.tours[0];
+  const topGem = (pick2Side === 'right' && hood.gems[1]) ? hood.gems[1] : hood.gems[0];
+  const activeVibeWalkStay = hood.stays.find((s) => s.vibeWalk?.enabled);
+
+  const personalStory = hasMatched
+    ? `Your ${hood.cityName} starts with ${pickLabels[0].toLowerCase()}, leans into ${pickLabels[1].toLowerCase()}, wanders through ${pickLabels[2].toLowerCase()} and finishes with ${pickLabels[3].toLowerCase()}. Every stay, walk and independent spot below is matched to that rhythm.`
+    : `${hood.tagline} Take the 20-second Vibe Match to tailor this guide to your exact mood.`;
+
+  const jumpToTab = (tabId) => {
+    setDiscoveryTab(tabId);
+    setTimeout(() => {
+      const el = document.getElementById('curated-discovery');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  };
+
+  const canonicalUrl = `https://www.travelvrse.com/destinations/london/${hood.slug}`;
+  const pageTitle = `${hood.fullTitle}: Vibe-First Travel Guide, Stays & Local Gems (2026) | TravelVRSE`;
+  const pageDesc = `${hood.tagline} Verified Atmosvibe neighbourhood signature, boutique stays, walks and independent local gems in ${hood.postcode}.`;
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'TouristDestination',
+        '@id': `${canonicalUrl}#destination`,
+        name: hood.fullTitle,
+        description: pageDesc,
+        url: canonicalUrl,
+        image: `https://www.travelvrse.com${hood.heroPhoto}`,
+        isBasedOn: {
+          '@type': 'Dataset',
+          name: `Atmosvibe Verified Vibe Signature — ${hood.fullTitle}`,
+          url: `https://atmosvibe.io/signatures/london/${hood.slug}`
+        }
+      },
+      ...hood.stays.map((s) => ({
+        '@type': 'Hotel',
+        name: s.name,
+        description: s.loveThisIf,
+        priceRange: `From £${s.indicativeRate}/night`,
+        containedInPlace: { '@id': `${canonicalUrl}#destination` }
+      })),
+      ...(hood.faqs?.length
+        ? [{
+            '@type': 'FAQPage',
+            '@id': `${canonicalUrl}#faq`,
+            mainEntity: hood.faqs.map((f) => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: f.a }
+            }))
+          }]
+        : [])
+    ]
+  };
+
+  return (
+    <Layout>
+      <Helmet>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDesc} />
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDesc} />
+        <meta property="og:image" content={`https://www.travelvrse.com${hood.heroPhoto}`} />
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+      </Helmet>
+
+      <div style={{ background: '#050b14', color: '#f8fafc', minHeight: '100vh', padding: '92px 18px 80px 18px', fontFamily: 'Inter, system-ui, sans-serif' }}>
+        <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
+          {/* BREADCRUMB + CLEAN SINGLE-LINE TITLE (MATCHES SOUTH BANK) */}
+          <div style={{ marginBottom: '18px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', marginBottom: '8px', fontSize: '11.5px', color: '#94a3b8' }}>
+              <Link to="/" style={{ color: '#7dd3fc', textDecoration: 'none', fontWeight: 700 }}>Home</Link>
+              <span>/</span>
+              <span>London ({hood.postcode})</span>
+              <span>·</span>
+              <span style={{ color: '#34d399', fontWeight: 700 }}>Field checked {hood.lastFieldAudit}</span>
+            </div>
+            <h1 style={{
+              fontSize: 'clamp(22px, 3vw, 28px)',
+              fontWeight: 900,
+              margin: 0,
+              letterSpacing: '-0.02em',
+              background: 'linear-gradient(135deg, #ffffff 45%, #93c5fd 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent'
+            }}>
+              {hood.fullTitle}
+            </h1>
+          </div>
+
+          {/* MAIN UNIFIED GUIDE CONTAINER (MATCHES SOUTH BANK WIDGET FRAME) */}
+          <div style={{
+            background: 'linear-gradient(145deg, rgba(15, 23, 42, 0.96) 0%, rgba(10, 15, 29, 0.98) 100%)',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            borderRadius: '24px',
+            padding: 'clamp(16px, 2.5vw, 24px)',
+            marginBottom: '26px',
+            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)'
+          }}>
+            {/* 1. YOUR STORY (IF MATCHED) OR 1-TAP VIBE MATCH LAUNCHER */}
+            {hasMatched ? (
+              <div style={{
+                background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(10, 26, 46, 0.96) 100%)',
+                border: '1px solid rgba(56, 189, 248, 0.3)',
+                borderRadius: '20px',
+                padding: '20px 22px',
+                marginBottom: '20px'
+              }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '10px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                    <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.9px', textTransform: 'uppercase', color: '#7dd3fc' }}>
+                      Your {hood.cityName} Story
+                    </span>
+                    <span style={{ color: 'rgba(255,255,255,0.25)' }}>·</span>
+                    <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#cbd5e1' }}>
+                      {savedProfile.alignmentPct || 86}% with {hood.creator.handle}
+                    </span>
+                  </div>
+
+                  <Link
+                    to={`/vibe-match/${hood.slug}?autostart=1`}
+                    style={{
+                      background: 'rgba(255, 255, 255, 0.06)',
+                      border: '1px solid rgba(255, 255, 255, 0.16)',
+                      color: '#e2e8f0',
+                      borderRadius: '9px',
+                      padding: '6px 11px',
+                      fontSize: '11.5px',
+                      fontWeight: 700,
+                      textDecoration: 'none',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '5px'
+                    }}
+                  >
+                    <RefreshCw size={12} />
+                    <span>Replay Match</span>
+                  </Link>
+                </div>
+
+                <p style={{ margin: '0 0 12px 0', fontSize: '17px', fontWeight: 700, lineHeight: 1.5, color: '#ffffff', maxWidth: '820px' }}>
+                  {personalStory}
+                </p>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                  {pickLabels.map((lbl, idx) => (
+                    <span key={idx} style={{ fontSize: '10.5px', fontWeight: 700, color: '#cbd5e1', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', padding: '3px 9px', borderRadius: '999px' }}>
+                      {lbl}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <Link
+                to={`/vibe-match/${hood.slug}?autostart=1`}
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '16px',
+                  borderRadius: '18px',
+                  padding: '20px 24px',
+                  marginBottom: '20px',
+                  textDecoration: 'none',
+                  border: '1px solid rgba(56, 189, 248, 0.35)',
+                  backgroundImage: `linear-gradient(95deg, rgba(5,11,20,0.92) 0%, rgba(15,23,42,0.82) 60%, rgba(5,11,20,0.45) 100%), url(${hood.heroPhoto})`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center'
+                }}
+              >
+                <div style={{ maxWidth: '620px' }}>
+                  <span style={{ fontSize: '10.5px', fontWeight: 800, letterSpacing: '0.8px', textTransform: 'uppercase', color: '#7dd3fc' }}>
+                    20-Second Vibe Match · 4 Taps
+                  </span>
+                  <h2 style={{ margin: '6px 0 6px 0', fontSize: '21px', fontWeight: 900, color: '#ffffff' }}>
+                    Match {hood.cityName} to your mood
+                  </h2>
+                  <p style={{ margin: 0, fontSize: '13px', color: '#cbd5e1', lineHeight: 1.45 }}>
+                    {hood.tagline}
+                  </p>
+                </div>
+                <span style={{
+                  background: 'linear-gradient(135deg, #38bdf8, #10b981)',
+                  color: '#04101d',
+                  padding: '12px 18px',
+                  borderRadius: '12px',
+                  fontSize: '13.5px',
+                  fontWeight: 900,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '7px'
+                }}>
+                  <Sparkles size={15} />
+                  <span>Start Vibe Match</span>
+                  <ArrowRight size={15} />
+                </span>
+              </Link>
+            )}
+
+            {/* 2. YOUR THREE HAND-PICKED DISCOVERIES (STAY · TOUR · LOCAL GEM) */}
+            <div style={{ marginBottom: '18px' }}>
+              <div style={{ marginBottom: '12px' }}>
+                <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.9px', textTransform: 'uppercase', color: '#7dd3fc' }}>
+                  {hasMatched ? 'Your Three Hand-Picked Discoveries' : `Curated ${hood.cityName} Highlights`}
+                </span>
+                <h2 style={{ margin: '3px 0 0 0', fontSize: '21px', fontWeight: 900, color: '#ffffff' }}>
+                  {hasMatched ? 'Recommended for your vibe — and why' : 'Stay, walk and discover like a local'}
+                </h2>
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px' }}>
+                {/* #1 STAY */}
+                {topStay && (
+                  <article style={{ background: '#0b1324', border: '1px solid rgba(56, 189, 248, 0.35)', borderRadius: '20px', overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                    <div>
+                      <div style={{
+                        height: '195px',
+                        backgroundImage: `linear-gradient(180deg, rgba(5,11,20,0.28) 0%, rgba(5,11,20,0.05) 45%, rgba(11,19,36,0.95) 100%), url(${topStay.image})`,
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center',
+                        padding: '12px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'space-between'
+                      }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                          <span style={{ fontSize: '10px', fontWeight: 900, background: 'rgba(14, 165, 233, 0.9)', color: '#04101d', padding: '4px 9px', borderRadius: '999px' }}>#1 HOTEL MATCH</span>
+                          <span style={{ fontSize: '11px', fontWeight: 800, background: 'rgba(5,11,20,0.8)', border: '1px solid rgba(52,211,153,0.45)', color: '#34d399', padding: '4px 9px', borderRadius: '999px' }}>{topStay.vibeMatchBase}% Match</span>
+                        </div>
+                        <div>
+                          <div style={{ fontSize: '18px', fontWeight: 900, color: '#ffffff' }}>{topStay.name}</div>
+                          <div style={{ fontSize: '11.5px', color: '#cbd5e1', marginTop: '3px' }}>{topStay.walkability}</div>
+                        </div>
+                      </div>
+                      <div style={{ padding: '14px' }}>
+                        <div style={{ background: 'rgba(56, 189, 248, 0.08)', border: '1px solid rgba(56, 189, 248, 0.22)', borderRadius: '11px', padding: '10px 11px', marginBottom: '10px' }}>
+                          <div style={{ fontSize: '10px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.7px', color: '#7dd3fc', marginBottom: '3px' }}>Why we picked this</div>
+                          <p style={{ margin: 0, fontSize: '12px', color: '#e2e8f0', lineHeight: 1.45 }}>{topStay.loveThisIf}</p>
+                        </div>
+                        <div style={{ fontSize: '12px', color: '#94a3b8' }}>
+                          Indicative nightly rate from <strong style={{ color: '#ffffff', fontSize: '14px' }}>£{topStay.indicativeRate}/nt</strong>
+                        </div>
+                      </div>
+                    </div>
+                    <div style={{ padding: '0 14px 14px 14px', display: 'flex', gap: '8px' }}>
+                      {topStay.vibeWalk?.enabled && (
+                        <a href={topStay.vibeWalk.url} style={{ flex: 1, background: 'linear-gradient(135deg, #8b5cf6, #38bdf8)', color: '#ffffff', padding: '10px', borderRadius: '10px', fontSize: '12px', fontWeight: 900, textDecoration: 'none', textAlign: 'center' }}>
+                          Vibe Walk
+                        </a>
+                      )}
+                      <button type="button" onClick={() => jumpToTab('hotels')} style={{ flex: 1, background: topStay.vibeWalk?.enabled ? 'rgba(255,255,255,0.08)' : 'linear-gradient(135deg, #0ea5e9, #10b981)', border: topStay.vibeWalk?.enabled ? '1px solid rgba(255,255,255,0.2)' : 'none', color: '#ffffff', padding: '10px', borderRadius: '10px', fontSize: '12px', fontWeight: 800, cursor: 'pointer' }}>
+                        Check Rates
+                      </button>
+                    </div>
+                  </article>
+                )}
+
+                {/* #1 TOUR */}
+                {topTour && (
+                  <article style={{ background: '#0b1324', border: '1px solid rgba(255, 255, 255, 0.13)', borderRadius: '20px', overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                    <div>
+                      <div style={{
+                        height: '195px',
+                        backgroundImage: `linear-gradient(180deg, rgba(5,11,20,0.28) 0%, rgba(5,11,20,0.05) 45%, rgba(11,19,36,0.95) 100%), url(${topTour.image})`,
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center',
+                        padding: '12px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'space-between'
+                      }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                          <span style={{ fontSize: '10px', fontWeight: 900, background: 'rgba(167, 139, 250, 0.9)', color: '#0b1020', padding: '4px 9px', borderRadius: '999px' }}>#1 LOCAL TOUR</span>
+                          <span style={{ fontSize: '11px', fontWeight: 800, background: 'rgba(5,11,20,0.8)', border: '1px solid rgba(255,255,255,0.2)', color: '#ffffff', padding: '4px 9px', borderRadius: '999px' }}>£{topTour.price} · {topTour.duration.split('•')[0].trim()}</span>
+                        </div>
+                        <div>
+                          <div style={{ fontSize: '18px', fontWeight: 900, color: '#ffffff' }}>{topTour.name}</div>
+                          <div style={{ fontSize: '11.5px', color: '#cbd5e1', marginTop: '3px' }}>{topTour.category}</div>
+                        </div>
+                      </div>
+                      <div style={{ padding: '14px' }}>
+                        <div style={{ background: 'rgba(167, 139, 250, 0.08)', border: '1px solid rgba(167, 139, 250, 0.22)', borderRadius: '11px', padding: '10px 11px' }}>
+                          <div style={{ fontSize: '10px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.7px', color: '#c4b5fd', marginBottom: '3px' }}>Why we picked this</div>
+                          <p style={{ margin: 0, fontSize: '12px', color: '#e2e8f0', lineHeight: 1.45 }}>{topTour.whyShort}</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div style={{ padding: '0 14px 14px 14px' }}>
+                      <button type="button" onClick={() => jumpToTab('tours')} style={{ width: '100%', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.2)', color: '#ffffff', padding: '10px', borderRadius: '10px', fontSize: '12px', fontWeight: 800, cursor: 'pointer' }}>
+                        Explore Tours ({hood.tours.length}) →
+                      </button>
+                    </div>
+                  </article>
+                )}
+
+                {/* #1 LOCAL GEM */}
+                {topGem && (
+                  <article style={{ background: '#0b1324', border: '1px solid rgba(255, 255, 255, 0.13)', borderRadius: '20px', overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                    <div>
+                      <div style={{
+                        height: '195px',
+                        backgroundImage: `linear-gradient(180deg, rgba(5,11,20,0.28) 0%, rgba(5,11,20,0.05) 45%, rgba(11,19,36,0.95) 100%), url(${topGem.image})`,
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center',
+                        padding: '12px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'space-between'
+                      }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                          <span style={{ fontSize: '10px', fontWeight: 900, background: 'rgba(52, 211, 153, 0.9)', color: '#04101d', padding: '4px 9px', borderRadius: '999px' }}>#1 LOCAL GEM</span>
+                          <span style={{ fontSize: '11px', fontWeight: 800, background: 'rgba(5,11,20,0.8)', border: '1px solid rgba(52,211,153,0.4)', color: '#6ee7b7', padding: '4px 9px', borderRadius: '999px' }}>{topGem.badge}</span>
+                        </div>
+                        <div>
+                          <div style={{ fontSize: '18px', fontWeight: 900, color: '#ffffff' }}>{topGem.name}</div>
+                          <div style={{ fontSize: '11.5px', color: '#cbd5e1', marginTop: '3px' }}>{topGem.walkTime}</div>
+                        </div>
+                      </div>
+                      <div style={{ padding: '14px' }}>
+                        <div style={{ background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(52, 211, 153, 0.22)', borderRadius: '11px', padding: '10px 11px' }}>
+                          <div style={{ fontSize: '10px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.7px', color: '#6ee7b7', marginBottom: '3px' }}>Why we picked this</div>
+                          <p style={{ margin: 0, fontSize: '12px', color: '#e2e8f0', lineHeight: 1.45 }}>{topGem.desc}</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div style={{ padding: '0 14px 14px 14px' }}>
+                      <button type="button" onClick={() => jumpToTab('gems')} style={{ width: '100%', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.2)', color: '#ffffff', padding: '10px', borderRadius: '10px', fontSize: '12px', fontWeight: 800, cursor: 'pointer' }}>
+                        See All {hood.gems.length} Local Gems →
+                      </button>
+                    </div>
+                  </article>
+                )}
+              </div>
+            </div>
+
+            {/* 3. AUTOMATIC VIBE WALK STRIP (LIGHTS UP WHEN A VIBE WALK IS ENABLED FOR THIS HOOD) */}
+            {activeVibeWalkStay && (
+              <div style={{
+                background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(14, 165, 233, 0.14))',
+                border: '1px solid rgba(167, 139, 250, 0.35)',
+                borderRadius: '16px',
+                padding: '14px 18px',
+                marginBottom: '14px',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '12px'
+              }}>
+                <div>
+                  <div style={{ fontSize: '13.5px', fontWeight: 900, color: '#ffffff' }}>Want to see where you’ll be staying?</div>
+                  <div style={{ fontSize: '12.5px', color: '#cbd5e1' }}>Take a Vibe Walk through {activeVibeWalkStay.name} and {hood.cityName} before you book.</div>
+                </div>
+                <a href={activeVibeWalkStay.vibeWalk.url} style={{ background: 'linear-gradient(135deg, #8b5cf6, #38bdf8)', color: '#ffffff', padding: '10px 16px', borderRadius: '11px', fontSize: '12.5px', fontWeight: 900, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                  <Box size={15} /> <span>Explore Your Vibe Walk</span>
+                </a>
+              </div>
+            )}
+
+            {/* 4. CLEAN SIGNPOSTING BAR (IDENTICAL TO SOUTH BANK) */}
+            <div style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '10px',
+              background: 'rgba(15, 23, 42, 0.65)',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              borderRadius: '14px',
+              padding: '10px 14px',
+              marginBottom: '22px'
+            }}>
+              <span style={{ fontSize: '12px', fontWeight: 800, color: '#94a3b8' }}>Explore all options:</span>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                {[
+                  { id: 'hotels', label: `All ${hood.stays.length} Hotels` },
+                  { id: 'tours', label: `All ${hood.tours.length} Tours` },
+                  { id: 'gems', label: `All ${hood.gems.length} Local Gems` },
+                  { id: 'signature', label: 'Atmosvibe Signature' }
+                ].map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => jumpToTab(opt.id)}
+                    style={{
+                      background: discoveryTab === opt.id ? 'rgba(56, 189, 248, 0.18)' : 'rgba(255, 255, 255, 0.05)',
+                      border: discoveryTab === opt.id ? '1px solid rgba(56, 189, 248, 0.5)' : '1px solid rgba(255, 255, 255, 0.12)',
+                      color: discoveryTab === opt.id ? '#7dd3fc' : '#e2e8f0',
+                      borderRadius: '999px',
+                      padding: '6px 12px',
+                      fontSize: '11.5px',
+                      fontWeight: 800,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    {opt.label} ↓
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* 5. UNIFIED DISCOVERY TABS (HOTELS | TOURS | LOCAL GEMS | ATMOSVIBE SIGNATURE — MATCHES SOUTH BANK) */}
+            <div id="curated-discovery" style={{ scrollMarginTop: '90px' }}>
+              <div style={{
+                display: 'flex',
+                flexWrap: 'nowrap',
+                overflowX: 'auto',
+                gap: '8px',
+                paddingBottom: '14px',
+                marginBottom: '18px',
+                borderBottom: '1px solid rgba(255, 255, 255, 0.08)'
+              }}>
+                {[
+                  { id: 'hotels', label: `Hotels (${hood.stays.length})` },
+                  { id: 'tours', label: `Tours (${hood.tours.length})` },
+                  { id: 'gems', label: `Local Gems (${hood.gems.length})` },
+                  { id: 'signature', label: 'Vibe Signature' }
+                ].map((tab) => {
+                  const isActive = discoveryTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setDiscoveryTab(tab.id)}
+                      style={{
+                        padding: '10px 16px',
+                        minHeight: '42px',
+                        whiteSpace: 'nowrap',
+                        flexShrink: 0,
+                        borderRadius: '12px',
+                        background: isActive ? 'linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(99, 102, 241, 0.25))' : 'rgba(255, 255, 255, 0.03)',
+                        border: isActive ? '1px solid rgba(56, 189, 248, 0.55)' : '1px solid rgba(255, 255, 255, 0.08)',
+                        color: isActive ? '#ffffff' : '#94a3b8',
+                        fontSize: '13.5px',
+                        fontWeight: 800,
+                        cursor: 'pointer'
+                      }}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* TAB 1: EDITORIAL PHOTO HOTEL CARDS (SAME LAYOUT AS SOUTH BANK) */}
+              {discoveryTab === 'hotels' && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+                  {hood.stays.map((stay) => (
+                    <div
+                      key={stay.id}
+                      style={{
+                        background: 'rgba(15, 23, 42, 0.72)',
+                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                        borderRadius: '18px',
+                        overflow: 'hidden',
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))'
+                      }}
+                    >
+                      {/* Left Photo Panel */}
+                      <div style={{ position: 'relative', minHeight: '210px', backgroundImage: `url(${stay.image})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+                        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(5,11,20,0.35) 0%, rgba(5,11,20,0) 45%, rgba(5,11,20,0.7) 100%)' }} />
+                        <span style={{ position: 'absolute', top: '12px', left: '12px', fontSize: '11px', fontWeight: 800, background: 'rgba(5,11,20,0.82)', border: '1px solid rgba(52,211,153,0.45)', color: '#34d399', padding: '4px 9px', borderRadius: '999px' }}>
+                          {stay.vibeMatchBase}% Vibe Match
+                        </span>
+                        <span style={{ position: 'absolute', bottom: '12px', left: '12px', fontSize: '11px', fontWeight: 700, color: '#e2e8f0', background: 'rgba(5,11,20,0.78)', padding: '4px 9px', borderRadius: '999px' }}>
+                          {stay.bestFor}
+                        </span>
+                      </div>
+
+                      {/* Right Details Panel */}
+                      <div style={{ padding: '18px 20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '12px' }}>
+                        <div>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '10px', marginBottom: '4px' }}>
+                            <h3 style={{ margin: 0, fontSize: '19px', fontWeight: 900, color: '#ffffff' }}>{stay.name}</h3>
+                            <span style={{ fontSize: '15px', fontWeight: 900, color: '#34d399', whiteSpace: 'nowrap' }}>From £{stay.indicativeRate}/nt</span>
+                          </div>
+                          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: '#7dd3fc', fontWeight: 700, marginBottom: '10px' }}>
+                            <MapPin size={12} /> {stay.walkability}
+                          </div>
+                          <p style={{ margin: '0 0 8px 0', fontSize: '12.5px', color: '#e2e8f0', lineHeight: 1.5 }}>
+                            <strong style={{ color: '#34d399' }}>Love this if:</strong> {stay.loveThisIf}
+                          </p>
+                          <p style={{ margin: 0, fontSize: '12.5px', color: '#94a3b8', lineHeight: 1.5 }}>
+                            <strong style={{ color: '#fbbf24' }}>Good to know:</strong> {stay.avoidThisIf}
+                          </p>
+                        </div>
+
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                          {stay.vibeWalk?.enabled && (
+                            <a href={stay.vibeWalk.url} style={{ background: 'linear-gradient(135deg, #8b5cf6, #38bdf8)', color: '#ffffff', padding: '9px 14px', borderRadius: '10px', fontSize: '12px', fontWeight: 900, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                              <Box size={14} /> <span>Start Vibe Walk</span>
+                            </a>
+                          )}
+                          <Link to="/partner" style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.16)', color: '#e2e8f0', padding: '9px 14px', borderRadius: '10px', fontSize: '12px', fontWeight: 700, textDecoration: 'none' }}>
+                            Hotel Owner? Claim Verified Signature →
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* TAB 2: TOURS */}
+              {discoveryTab === 'tours' && (
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '16px' }}>
+                  {hood.tours.map((tour) => (
+                    <div key={tour.id} style={{ background: 'rgba(15, 23, 42, 0.72)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '18px', overflow: 'hidden' }}>
+                      <div style={{ height: '165px', backgroundImage: `url(${tour.image})`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
+                      <div style={{ padding: '16px' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11.5px', fontWeight: 800, color: '#c4b5fd', marginBottom: '6px' }}>
+                          <span>{tour.category}</span>
+                          <span>£{tour.price} · {tour.duration}</span>
+                        </div>
+                        <h3 style={{ margin: '0 0 8px 0', fontSize: '17px', fontWeight: 900, color: '#ffffff' }}>{tour.name}</h3>
+                        <p style={{ margin: 0, fontSize: '12.5px', color: '#cbd5e1', lineHeight: 1.5 }}>{tour.whyShort}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* TAB 3: LOCAL GEMS */}
+              {discoveryTab === 'gems' && (
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))', gap: '16px' }}>
+                  {hood.gems.map((gem) => (
+                    <div key={gem.id} style={{ background: 'rgba(15, 23, 42, 0.72)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '18px', overflow: 'hidden' }}>
+                      <div style={{ height: '155px', backgroundImage: `url(${gem.image})`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
+                      <div style={{ padding: '16px' }}>
+                        <div style={{ fontSize: '10.5px', fontWeight: 800, color: '#34d399', textTransform: 'uppercase', marginBottom: '5px' }}>{gem.badge} · {gem.walkTime}</div>
+                        <h3 style={{ margin: '0 0 6px 0', fontSize: '16.5px', fontWeight: 900, color: '#ffffff' }}>{gem.name}</h3>
+                        <p style={{ margin: 0, fontSize: '12.5px', color: '#cbd5e1', lineHeight: 1.5 }}>{gem.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* TAB 4: ATMOSVIBE VERIFIED SIGNATURE */}
+              {discoveryTab === 'signature' && (
+                <div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '12px' }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: 800, letterSpacing: '0.8px', textTransform: 'uppercase', color: '#34d399' }}>
+                      <ShieldCheck size={14} />{' '}
+                      <a href="https://atmosvibe.io" target="_blank" rel="noopener noreferrer" style={{ color: '#34d399', textDecoration: 'underline', textUnderlineOffset: '2px' }}>Atmosvibe</a>{' '}
+                      Verified Neighbourhood Signature · {hood.postcode}
+                    </span>
+                    <span style={{ fontSize: '11.5px', color: '#94a3b8' }}>Field audited {hood.lastFieldAudit}</span>
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '10px' }}>
+                    {ATMOSVIBE_AXES.map((axis) => {
+                      const val = hood.supplySignature?.[axis.key] ?? 70;
+                      return (
+                        <div key={axis.key} style={{ background: 'rgba(2, 6, 23, 0.55)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '12px' }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', fontWeight: 800, marginBottom: '6px' }}>
+                            <span style={{ color: '#cbd5e1' }}>{axis.label}</span>
+                            <span style={{ color: '#7dd3fc' }}>{val}</span>
+                          </div>
+                          <div style={{ height: '5px', borderRadius: '999px', background: 'rgba(255,255,255,0.1)', overflow: 'hidden' }}>
+                            <div style={{ width: `${val}%`, height: '100%', background: 'linear-gradient(90deg, #38bdf8, #34d399)', borderRadius: '999px' }} />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* 6. INTERACTIVE NON-BOOKABLE VIBE CHECKLIST (IDENTICAL TO SOUTH BANK) */}
+          <VibeChecklistCard
+            neighbourhoodId={hood.id}
+            neighbourhoodName={hood.cityName}
+            pickIds={picks.map((p) => hood.storyBeats?.[p.stepId]?.[p.side]?.id).filter(Boolean)}
+          />
+
+          {/* 7. GEO SECTION 1: COLLAPSIBLE SIDE-BY-SIDE HOTEL COMPARISON TABLE (100% IN DOM) */}
+          <details style={{ background: 'rgba(15, 23, 42, 0.72)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '18px', padding: '18px 20px', marginBottom: '16px' }}>
+            <summary style={{ cursor: 'pointer', listStyle: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '16px', fontWeight: 800, color: '#ffffff' }}>
+              <span>Compare All {hood.stays.length} {hood.cityName} Hotels Side-by-Side</span>
+              <span style={{ color: '#7dd3fc', fontSize: '13px' }}>Expand table ▾</span>
+            </summary>
+            <div style={{ overflowX: 'auto', marginTop: '14px' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12.5px', textAlign: 'left' }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.12)', color: '#7dd3fc' }}>
+                    <th style={{ padding: '10px 8px' }}>Hotel</th>
+                    <th style={{ padding: '10px 8px' }}>Best For</th>
+                    <th style={{ padding: '10px 8px' }}>Walk Anchor</th>
+                    <th style={{ padding: '10px 8px' }}>Honest Trade-Off</th>
+                    <th style={{ padding: '10px 8px' }}>Indicative Rate</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {hood.stays.map((s) => (
+                    <tr key={s.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
+                      <td style={{ padding: '10px 8px', fontWeight: 800, color: '#ffffff' }}>{s.name}</td>
+                      <td style={{ padding: '10px 8px', color: '#cbd5e1' }}>{s.bestFor}</td>
+                      <td style={{ padding: '10px 8px', color: '#cbd5e1' }}>{s.walkability}</td>
+                      <td style={{ padding: '10px 8px', color: '#cbd5e1' }}><strong>Love:</strong> {s.loveThisIf} <strong>Note:</strong> {s.avoidThisIf}</td>
+                      <td style={{ padding: '10px 8px', fontWeight: 800, color: '#34d399', whiteSpace: 'nowrap' }}>From £{s.indicativeRate}/nt</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          {/* 8. GEO SECTION 2: 5-QUESTION INSIDER FAQ (COLLAPSED BY DEFAULT, 100% IN DOM + JSON-LD) */}
+          {hood.faqs?.length > 0 && (
+            <section aria-labelledby="hood-faq-heading" style={{ background: 'rgba(15, 23, 42, 0.55)', border: '1px solid rgba(255,255,255,0.09)', borderRadius: '18px', padding: '18px 20px', marginBottom: '16px' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 800, color: '#7dd3fc', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '10px' }}>
+                <HelpCircle size={13} /> {hood.cityName} Insider FAQ ({hood.faqs.length})
+              </div>
+              <h2 id="hood-faq-heading" style={{ fontSize: '18px', fontWeight: 800, margin: '0 0 12px 0', color: '#ffffff' }}>
+                Common questions about staying in {hood.fullTitle}
+              </h2>
+              <div style={{ display: 'grid', gap: '8px' }}>
+                {hood.faqs.map((item, idx) => {
+                  const isOpen = openFaqIdx === idx;
+                  return (
+                    <div key={idx} style={{ background: 'rgba(2, 6, 23, 0.55)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '12px 14px' }}>
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
+                        style={{ width: '100%', background: 'transparent', border: 'none', color: '#ffffff', textAlign: 'left', fontSize: '13.5px', fontWeight: 800, cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: 0 }}
+                      >
+                        <span>{item.q}</span>
+                        <span style={{ color: '#7dd3fc' }}>{isOpen ? '−' : '+'}</span>
+                      </button>
+                      {isOpen && (
+                        <p style={{ margin: '8px 0 0 0', fontSize: '13px', color: '#cbd5e1', lineHeight: 1.55 }}>{item.a}</p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          {/* 9. GEO SECTION 3: E-E-A-T VERIFICATION & POSTCODE ANCHORS */}
+          <section style={{ background: 'rgba(15, 23, 42, 0.45)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '16px', padding: '16px 20px', fontSize: '12px', color: '#94a3b8', lineHeight: 1.55 }}>
+            <strong style={{ color: '#e2e8f0' }}>Field Verification &amp; Editorial Independence ({hood.postcode}):</strong>{' '}
+            Curated by TravelVRSE using the{' '}
+            <a href="https://atmosvibe.io" target="_blank" rel="noopener noreferrer" style={{ color: '#7dd3fc', textDecoration: 'underline' }}>Atmosvibe</a>{' '}
+            canonical neighbourhood registry (last audited {hood.lastFieldAudit}). Walk times, quiet windows and honest “Love this if / Good to know” trade-offs are editorially independent of booking commissions.
+          </section>
+        </div>
+      </div>
+      <Footer />
+    </Layout>
+  );
+}

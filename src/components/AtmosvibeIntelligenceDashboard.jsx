@@ -157,7 +157,7 @@ export default function AtmosvibeIntelligenceDashboard() {
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
             {/* Neighbourhood Switcher */}
-            <div style={{ display: 'inline-flex', background: 'rgba(15, 23, 42, 0.9)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '10px', padding: '3px' }}>
+            <div style={{ display: 'inline-flex', flexWrap: 'wrap', gap: '3px', background: 'rgba(15, 23, 42, 0.9)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '10px', padding: '3px' }}>
               {Object.values(ATMOSVIBE_NEIGHBOURHOODS).map((n) => (
                 <button
                   key={n.id}

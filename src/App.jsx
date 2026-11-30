@@ -2,9 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Layout from './components/Layout';
 import Hero from './components/Hero';
-import ProblemSection from './components/ProblemSection';
-import HowItWorksSection from './components/HowItWorksSection';
-import GoToMarketSection from './components/GoToMarketSection';
+import ConsumerHomeSections from './components/ConsumerHomeSections';
 import BlogJournal from './components/BlogJournal';
 import TeamSection from './components/TeamSection';
 import Footer from './components/Footer';
@@ -14,6 +12,7 @@ import CreatorPage from './pages/CreatorPage';
 import BarcelonaPage from './pages/BarcelonaPage';
 import PrivateDemoPage from './pages/PrivateDemoPage';
 import VibeDirectoryPage from './pages/VibeDirectoryPage';
+import LondonNeighbourhoodPage from './pages/LondonNeighbourhoodPage';
 import CompareHotelsPage from './pages/CompareHotelsPage';
 import ScoutProfilePage from './pages/ScoutProfilePage';
 import BookingConfirmPage from './pages/BookingConfirmPage';
@@ -217,14 +216,11 @@ const IgnoreAnalyticsPage = () => {
   );
 };
 
-const B2BHome = () => {
+const ConsumerHome = () => {
   return (
     <Layout>
       <Hero />
-      <ProblemSection />
-      <RevenueSection />
-      <HowItWorksSection />
-      <GoToMarketSection />
+      <ConsumerHomeSections />
       <BlogJournal />
       <TeamSection />
       <Footer />
@@ -241,13 +237,14 @@ const App = () => {
         <CookieConsentBanner />
         <MobileSimulatorWrapper>
           <Routes>
-            <Route path="/" element={<B2BHome />} />
+            <Route path="/" element={<ConsumerHome />} />
             <Route path="/ignore-me" element={<IgnoreAnalyticsPage />} />
             <Route path="/notrack" element={<IgnoreAnalyticsPage />} />
             <Route path="/cookies" element={<CookiePolicyPage />} />
             <Route path="/cookie-policy" element={<CookiePolicyPage />} />
             {/* Public Canonical SEO & GEO Destination Hubs, Comparisons & Verified Scouts */}
             <Route path="/destinations/london/south-bank" element={<VibeDirectoryPage isPrivateDemo={false} />} />
+            <Route path="/destinations/london/:slug" element={<LondonNeighbourhoodPage />} />
             <Route path="/compare/sea-containers-vs-bankside-hotel" element={<CompareHotelsPage />} />
             <Route path="/scouts/alex-hurd" element={<ScoutProfilePage />} />
             <Route path="/booking/confirm" element={<BookingConfirmPage />} />
@@ -263,6 +260,12 @@ const App = () => {
             <Route path="/pull" element={<MobileVibePullChallenge initialCity="southbank" />} />
             <Route path="/pull/southbank" element={<MobileVibePullChallenge initialCity="southbank" />} />
             <Route path="/pull/copenhagen" element={<MobileVibePullChallenge initialCity="copenhagen" />} />
+            <Route path="/pull/:slug" element={<MobileVibePullChallenge />} />
+            <Route path="/vibe-match" element={<MobileVibePullChallenge initialCity="southbank" />} />
+            <Route path="/vibe-match/southbank" element={<MobileVibePullChallenge initialCity="southbank" />} />
+            <Route path="/vibe-match/south-bank" element={<MobileVibePullChallenge initialCity="southbank" />} />
+            <Route path="/vibe-match/copenhagen" element={<MobileVibePullChallenge initialCity="copenhagen" />} />
+            <Route path="/vibe-match/:slug" element={<MobileVibePullChallenge />} />
             <Route path="/presenter" element={<PresenterPhoneHubPage />} />
             <Route path="/demo-hub" element={<PresenterPhoneHubPage />} />
             <Route path="/play/mobile-demo" element={<LightweightMobileChallengeDemo />} />

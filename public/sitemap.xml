@@ -29,9 +29,39 @@
   <!-- Canonical Public Destination Hubs, Comparisons & Verified Scouts (Prerendered Static HTML) -->
   <url>
     <loc>https://www.travelvrse.com/destinations/london/south-bank</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.travelvrse.com/destinations/london/richmond</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.travelvrse.com/destinations/london/fulham-putney</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.travelvrse.com/destinations/london/borough-bermondsey</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.travelvrse.com/destinations/london/soho</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.travelvrse.com/destinations/london/shoreditch</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://www.travelvrse.com/compare/sea-containers-vs-bankside-hotel</loc>
@@ -46,10 +76,16 @@
     <priority>0.85</priority>
   </url>
 
-  <!-- Public Spatial Play Experiences -->
+  <!-- Public Interactive Vibe Match & 3D Vibe Walk Experiences -->
+  <url>
+    <loc>https://www.travelvrse.com/pull/southbank</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
   <url>
     <loc>https://www.travelvrse.com/play/sea-containers</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>

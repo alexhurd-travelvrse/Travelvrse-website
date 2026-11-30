@@ -183,15 +183,15 @@ const MarketplacePage = () => {
             }}>
                 <div className="container">
                     <Helmet>
-                        <title>Destination Challenges Marketplace | Hotels, Cruise &amp; Tour Experiences | Travelvrse</title>
-                        <meta name="description" content="Explore live Destination Challenges across London, Las Vegas, Barcelona, Seoul, Copenhagen, and Dubai. Mobile discovery paired with real-time local vibes." />
+                        <title>All Destinations &amp; Vibe Walks | The Vibe-First Travel Guide | TravelVRSE</title>
+                        <meta name="description" content="Explore Vibe Matches, Vibe Walks and Atmosvibe-verified local guides across London, Copenhagen, Las Vegas, Barcelona, Seoul and Dubai." />
                         <link rel="canonical" href="https://www.travelvrse.com/marketplace" />
                         <script type="application/ld+json">
                             {JSON.stringify({
                                 '@context': 'https://schema.org',
                                 '@type': 'CollectionPage',
                                 '@id': 'https://www.travelvrse.com/marketplace#collection',
-                                'name': 'TravelVRSE Destination Challenges Marketplace',
+                                'name': 'TravelVRSE — All Destinations & Vibe Walks',
                                 'url': 'https://www.travelvrse.com/marketplace',
                                 'isBasedOn': { '@id': 'https://atmosvibe.io/#dataset' },
                                 'mainEntity': {
@@ -219,7 +219,7 @@ const MarketplacePage = () => {
                             <span className="badge-status-dot"></span>
                             <span className="badge-tag">EXPLORE</span>
                             <span className="badge-divider"></span>
-                            <span className="badge-text">LOCAL VIBE CHALLENGES</span>
+                            <span className="badge-text">THE VIBE-FIRST TRAVEL GUIDE</span>
                             <span className="badge-beta-pill">BETA</span>
                         </div>
 
@@ -233,7 +233,7 @@ const MarketplacePage = () => {
                             color: '#ffffff',
                             textShadow: '0 4px 20px rgba(0,0,0,0.5)'
                         }}>
-                            <span className="text-gradient">Vibe Challenge Marketplace</span>
+                            <span className="text-gradient">All Destinations &amp; Vibe Walks</span>
                         </h1>
 
                         <p className="animate-fade-up delay-2" style={{ 
@@ -243,7 +243,7 @@ const MarketplacePage = () => {
                             margin: '0 auto',
                             lineHeight: '1.6'
                         }}>
-                            Designed for mobile exploration: check out hotels, resorts &amp; cruise destinations paired with real-time local vibes
+                            Explore neighbourhoods, stays, cruises and local walks paired with Atmosvibe-verified local trends
                         </p>
                     </div>
 

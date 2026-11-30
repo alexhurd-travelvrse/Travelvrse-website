@@ -12,6 +12,8 @@ import {
   buildScoutProfileJsonLd,
   buildSouthBankHubJsonLd
 } from '../src/data/southBankCanonicalData.js';
+import { ATMOSVIBE_LONDON_EXPANSION } from '../src/data/atmosvibeLondonRegistry.js';
+import { ATMOSVIBE_CHECKLIST_POOLS } from '../src/data/atmosvibeChecklists.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, '..', 'dist');
@@ -57,7 +59,10 @@ function injectIntoTemplate(baseHtml, { title, description, canonicalUrl, ogImag
   ].join('\n    ');
 
   html = html.replace('</head>', `    ${headInject}\n  </head>`);
-  html = html.replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);
+  html = html.replace(
+    '<div id="root"></div>',
+    `<div id="root"><div style="background:#050b14;color:#e2e8f0;min-height:100vh;font-family:Inter,system-ui,-apple-system,sans-serif;padding:48px 20px;max-width:1120px;margin:0 auto">${bodyHtml}</div></div>`
+  );
   return html;
 }
 
@@ -94,7 +99,15 @@ function renderSouthBankHubBody() {
       <p>Audited On-Site: November 2026 &middot; Scouted by <a href="/scouts/alex-hurd">${esc(SCOUT_ALEX_HURD.name)} (${esc(SCOUT_ALEX_HURD.handle)})</a> &middot; <a href="https://atmosvibe.io/">Vibe Data Verified by Atmosvibe</a></p>
       <h1>South Bank, London: Curated Hotels, Hidden Gems &amp; Insider Guide</h1>
       <p>2&ndash;6 min walk between Tate Modern, Gabriel&rsquo;s Wharf &amp; SE1 boutique hotels. Zero-Chain Charter across Gabriel&rsquo;s Wharf &amp; Lower Marsh.</p>
-      <p><a href="/pull/southbank">Start the 20-Second South Bank Vibe Pull &rarr;</a> &middot; <a href="/play/sea-containers">Step Inside Sea Containers London in 3D &rarr;</a></p>
+      <p><a href="/pull/southbank">Start the 20-Second South Bank Vibe Match &rarr;</a> &middot; <a href="/play/sea-containers">Start Sea Containers 3D Vibe Walk &rarr;</a></p>
+      <section aria-label="What is Vibing Now on South Bank Winter 2026">
+        <h2>What&rsquo;s Vibing Now on South Bank (Winter 2026)</h2>
+        <ul>
+          <li><strong>Culture &amp; Art:</strong> Tate Modern (<em>Frida: The Making of an Icon</em> through 3 Jan 2027 &amp; <em>Julio Le Parc</em> kinetic light art) and BFI Southbank&rsquo;s Billy Wilder retrospective &amp; festive screenings.</li>
+          <li><strong>Seasonal Waterfront &amp; Dispersion:</strong> Southbank Centre Winter Market &amp; <em>Winter Light</em> outdoor art trail (2 Nov 2026 &ndash; 10 Jan 2027). To bypass peak Queen&rsquo;s Walk crowds, walk 2&ndash;5 min inland to zero-chain Gabriel&rsquo;s Wharf or Lower Marsh.</li>
+          <li><strong>New Arch Dining:</strong> Caravan South Bank flagship opening Dec 2026 inside two reconstructed railway arches next to Royal Festival Hall.</li>
+        </ul>
+      </section>
 
       <details open>
         <summary><strong>Compare All 4 South Bank Hotels Side-by-Side (SE1)</strong></summary>
@@ -249,22 +262,22 @@ const ROUTES = [
   },
   {
     routePath: 'pull/southbank',
-    title: 'South Bank, London Vibe Pull — Match Your Mood & Stay in 20s | TravelVRSE',
+    title: 'South Bank, London Vibe Match — Feel the Place Before You Book | TravelVRSE',
     description:
-      'Take the 20-second South Bank Vibe Pull: 4 visual trade-offs to compare your taste with @AlexCulture, discover curated SE1 hotels near Tate Modern, and unlock a stay credit.',
+      'Take the 20-second South Bank Vibe Match: 4 visual trade-offs to discover how you want London’s South Bank to feel, explore curated SE1 hotels near Tate Modern, and unlock a stay credit.',
     canonicalUrl: 'https://www.travelvrse.com/pull/southbank',
-    ogImage: 'https://www.travelvrse.com/media/southbank/tate-modern.jpg',
+    ogImage: 'https://www.travelvrse.com/media/southbank/pull-golden-hour.jpg',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'WebApplication',
           '@id': 'https://www.travelvrse.com/pull/southbank#app',
-          name: 'South Bank, London Vibe Pull',
+          name: 'South Bank, London Vibe Match',
           applicationCategory: 'TravelApplication',
           operatingSystem: 'Web',
           url: 'https://www.travelvrse.com/pull/southbank',
-          description: '20-second interactive visual vibe matcher for London’s South Bank (SE1).'
+          description: '20-second interactive visual Vibe Match for London’s South Bank (SE1).'
         },
         {
           '@type': 'TouristDestination',
@@ -276,17 +289,17 @@ const ROUTES = [
     },
     bodyHtml: `
       <main style="max-width:720px;margin:0 auto;padding:32px 20px;font-family:Inter,system-ui,sans-serif;color:#f8fafc;background:#050b14;">
-        <h1>South Bank, London Vibe Pull</h1>
+        <h1>South Bank, London Vibe Match</h1>
         <p>4 quick visual trade-offs (20 seconds) to match London&rsquo;s South Bank (SE1) to your mood, compare your taste with local scout Alex Hurd (@AlexCulture), and discover curated stays near Tate Modern.</p>
-        <p><a href="/destinations/london/south-bank">Explore the Full South Bank Guide &amp; Hotels &rarr;</a> &middot; <a href="/play/sea-containers">Step Inside Sea Containers in 3D &rarr;</a></p>
+        <p><a href="/destinations/london/south-bank">Explore the Full South Bank Guide &amp; Hotels &rarr;</a> &middot; <a href="/play/sea-containers">Start Sea Containers 3D Vibe Walk &rarr;</a></p>
       </main>
     `
   },
   {
     routePath: 'pull/copenhagen',
-    title: 'Copenhagen Indre By Vibe Pull — Match Your Mood in 20s | TravelVRSE',
+    title: 'Copenhagen Indre By Vibe Match — Feel the Place Before You Book | TravelVRSE',
     description:
-      'Take the 20-second Copenhagen Indre By Vibe Pull: 4 visual trade-offs to match Nordic design, canals, and hidden courtyards to your trip mood.',
+      'Take the 20-second Copenhagen Indre By Vibe Match: 4 visual trade-offs to match Nordic design, canals, and hidden courtyards to your trip mood.',
     canonicalUrl: 'https://www.travelvrse.com/pull/copenhagen',
     ogImage: 'https://www.travelvrse.com/media/copenhagen/nyhavn-dusk.jpg',
     jsonLd: {
@@ -295,11 +308,11 @@ const ROUTES = [
         {
           '@type': 'WebApplication',
           '@id': 'https://www.travelvrse.com/pull/copenhagen#app',
-          name: 'Copenhagen Indre By Vibe Pull',
+          name: 'Copenhagen Indre By Vibe Match',
           applicationCategory: 'TravelApplication',
           operatingSystem: 'Web',
           url: 'https://www.travelvrse.com/pull/copenhagen',
-          description: '20-second interactive visual vibe matcher for Copenhagen Indre By.'
+          description: '20-second interactive visual Vibe Match for Copenhagen Indre By.'
         },
         {
           '@type': 'TouristDestination',
@@ -310,12 +323,93 @@ const ROUTES = [
     },
     bodyHtml: `
       <main style="max-width:720px;margin:0 auto;padding:32px 20px;font-family:Inter,system-ui,sans-serif;color:#f8fafc;background:#050b14;">
-        <h1>Copenhagen Indre By Vibe Pull</h1>
+        <h1>Copenhagen Indre By Vibe Match</h1>
         <p>4 quick visual trade-offs (20 seconds) to match Copenhagen&rsquo;s Indre By to your mood and unlock curated Nordic stays.</p>
-        <p><a href="/play/25-hours">Step Inside 25hours Hotel Indre By in 3D &rarr;</a></p>
+        <p><a href="/play/25-hours">Start 25hours Hotel 3D Vibe Walk &rarr;</a></p>
       </main>
     `
-  }
+  },
+  ...Object.values(ATMOSVIBE_LONDON_EXPANSION).map((hood) => {
+    const canonicalUrl = `https://www.travelvrse.com/destinations/london/${hood.slug}`;
+    const title = `${hood.fullTitle}: Vibe-First Travel Guide, Stays & Local Gems (2026) | TravelVRSE`;
+    const description = `${hood.tagline} Atmosvibe verified neighbourhood signature, boutique stays, walks and independent gems in ${hood.postcode}.`;
+    const staysHtml = (hood.stays || [])
+      .map((s) => `<tr><td><strong>${esc(s.name)}</strong></td><td>${esc(s.bestFor)}</td><td>${esc(s.walkability)}</td><td>Love: ${esc(s.loveThisIf)} Note: ${esc(s.avoidThisIf)}</td><td>From £${s.indicativeRate}/night</td></tr>`)
+      .join('');
+    const gemsHtml = (hood.gems || [])
+      .map((g) => `<li><strong>${esc(g.name)}</strong> (${esc(g.walkTime)}) — ${esc(g.desc)}</li>`)
+      .join('');
+    const faqsList = hood.faqs || [];
+    const faqsHtml = faqsList
+      .map((f) => `<dt><strong>${esc(f.q)}</strong></dt><dd>${esc(f.a)}</dd>`)
+      .join('');
+    const checklistItems = ATMOSVIBE_CHECKLIST_POOLS[hood.id] || [];
+    const checklistHtml = checklistItems
+      .map((c) => `<li><strong>${esc(c.title)}</strong> (${esc(c.slot)} · ${esc(c.timeWindow)} · ${esc(c.walkFromAnchor)}) — ${esc(c.why)}</li>`)
+      .join('');
+    return {
+      routePath: `destinations/london/${hood.slug}`,
+      title,
+      description,
+      canonicalUrl,
+      ogImage: `https://www.travelvrse.com${hood.heroPhoto}`,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'TouristDestination',
+            '@id': `${canonicalUrl}#destination`,
+            name: hood.fullTitle,
+            description,
+            url: canonicalUrl,
+            image: `https://www.travelvrse.com${hood.heroPhoto}`,
+            isBasedOn: {
+              '@type': 'Dataset',
+              name: `Atmosvibe Verified Vibe Signature — ${hood.fullTitle}`,
+              url: `https://atmosvibe.io/signatures/london/${hood.slug}`
+            }
+          },
+          {
+            '@type': 'ItemList',
+            '@id': `${canonicalUrl}#vibe-checklist`,
+            name: `${hood.fullTitle} Non-Bookable Vibe Checklist`,
+            itemListElement: checklistItems.map((c, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              name: c.title,
+              description: `${c.timeWindow} (${c.walkFromAnchor}): ${c.why}`
+            }))
+          },
+          ...(faqsList.length > 0
+            ? [{
+                '@type': 'FAQPage',
+                '@id': `${canonicalUrl}#faq`,
+                mainEntity: faqsList.map((f) => ({
+                  '@type': 'Question',
+                  name: f.q,
+                  acceptedAnswer: { '@type': 'Answer', text: f.a }
+                }))
+              }]
+            : [])
+        ]
+      },
+      bodyHtml: `
+        <main>
+          <h1>${esc(hood.fullTitle)} — Vibe-First Travel Guide</h1>
+          <p>${esc(hood.tagline)}</p>
+          <h2>Non-Bookable Vibe Checklist (Free Local Moments)</h2>
+          <ul>${checklistHtml}</ul>
+          <h2>Compare ${esc(hood.cityName)} Hotels Side-by-Side</h2>
+          <table><thead><tr><th>Hotel</th><th>Best For</th><th>Walk Anchor</th><th>Honest Trade-Off</th><th>Indicative Rate</th></tr></thead><tbody>${staysHtml}</tbody></table>
+          <h2>Independent Local Gems</h2>
+          <ul>${gemsHtml}</ul>
+          <h2>${esc(hood.cityName)} Insider FAQ</h2>
+          <dl>${faqsHtml}</dl>
+          <p><a href="/vibe-match/${esc(hood.slug)}">Take the 20-Second ${esc(hood.cityName)} Vibe Match &rarr;</a></p>
+        </main>
+      `
+    };
+  })
 ];
 
 function main() {

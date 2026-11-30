@@ -8,6 +8,8 @@
  *  - 3-Tier Distribution Modes (Tier 1 Solo | Tier 2 Non-Exclusive Creator | Tier 3 Partner)
  */
 
+import { ATMOSVIBE_LONDON_EXPANSION } from './atmosvibeLondonRegistry.js';
+
 export const ATMOSVIBE_SCHEMA_VERSION = 'atmosvibe.intent.v1';
 
 export const ATMOSVIBE_AXES = [
@@ -82,22 +84,22 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
       { id: 'bfi-mediatheque', name: 'BFI Mediatheque & Wilder Season', walkFromPeak: '3 min walk', category: 'culture_art', subCategory: 'repertory_cinema' }
     ],
 
-    // 4-Beat Day Story Arc (3 DNA + 1 Live Winter 2026 Trending Pulse)
+    // 4-Beat Day Story Arc (Identity -> Atmosphere -> Discovery -> Mood)
     storyBeats: {
       culture: {
-        beatLabel: 'Beat 1 · Arrival',
-        storyWhisper: 'You step off at Waterloo. First stop?',
+        beatLabel: '01 / 04 · Identity',
+        storyWhisper: 'Which side of South Bank draws you in?',
         category: 'culture_art',
         left: {
-          label: 'BIG ART',
-          subLabel: 'Tate: Frida & Le Parc',
+          label: 'ICONIC CULTURE',
+          subLabel: 'Tate Modern',
           subCategory: 'blockbuster_exhibition',
           dispersionType: 'honey_pot',
           vectorDelta: { culturalDepth: +18, dispersion: -10, designEdge: +10 }
         },
         right: {
-          label: 'HIDDEN WALLS',
-          subLabel: 'Leake Street Arches',
+          label: 'HIDDEN ENERGY',
+          subLabel: 'Leake Street',
           subCategory: 'underground_street_art',
           dispersionType: 'spatial_dispersion',
           corridorId: 'leake-street',
@@ -105,52 +107,52 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
         }
       },
       time: {
-        beatLabel: 'Beat 2 · The Light',
-        storyWhisper: 'When does the Thames feel like yours?',
+        beatLabel: '02 / 04 · Atmosphere',
+        storyWhisper: 'When would you want the river to be yours?',
         category: 'atmosphere_rhythm',
         left: {
-          label: 'MISTY 8:30',
-          subLabel: 'Quiet footpaths & espresso',
+          label: 'FIRST LIGHT',
+          subLabel: '8:30am mist',
           subCategory: 'morning_river_calm',
           dispersionType: 'temporal_dispersion',
           vectorDelta: { diurnalPeak: -22, acousticCalm: +16, dispersion: +12 }
         },
         right: {
-          label: 'WINTER LIGHT 6PM',
-          subLabel: 'Light trail & St Paul’s dusk',
+          label: 'CITY GLOW',
+          subLabel: '6pm winter light',
           subCategory: 'twilight_waterfront',
           dispersionType: 'temporal_dispersion',
           vectorDelta: { diurnalPeak: +24, designEdge: +8, spendEthos: +10 }
         }
       },
       wander: {
-        beatLabel: 'Beat 3 · The Detour',
-        storyWhisper: 'Queen’s Walk fills up. Slip inland?',
+        beatLabel: '03 / 04 · Discovery',
+        storyWhisper: 'Where would you rather lose an hour?',
         category: 'makers_retail',
         left: {
           label: 'HIDDEN LANES',
-          subLabel: 'Zero-chain Gabriel’s Wharf',
+          subLabel: "Gabriel's Wharf",
           subCategory: 'zero_chain_courtyard',
           dispersionType: 'spatial_dispersion',
           corridorId: 'gabriels-wharf',
           vectorDelta: { dispersion: +28, culturalDepth: +10, acousticCalm: +10 }
         },
         right: {
-          label: 'WINTER MARKET',
-          subLabel: 'Alpine chalets & river buzz',
+          label: 'WINTER BUZZ',
+          subLabel: 'Southbank Winter Market',
           subCategory: 'seasonal_street_market',
           dispersionType: 'honey_pot',
           vectorDelta: { dispersion: -16, diurnalPeak: +10, acousticCalm: -14 }
         }
       },
       sleep: {
-        beatLabel: 'Beat 4 · Tonight (Trending)',
-        storyWhisper: 'How does your South Bank night end?',
+        beatLabel: '04 / 04 · Mood',
+        storyWhisper: 'How should your evening feel?',
         category: 'stay_sanctuary',
         isTrendingSlot: true,
         left: {
           label: 'QUIET & FILM',
-          subLabel: 'Acoustic room + BFI Wilder',
+          subLabel: 'Slow moments',
           subCategory: 'acoustic_quiet_retreat',
           dispersionType: 'spatial_dispersion',
           corridorId: 'bfi-mediatheque',
@@ -158,7 +160,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
         },
         right: {
           label: 'FIRESIDE & BAR',
-          subLabel: '12th Knot & river fire pits',
+          subLabel: 'Warm company',
           subCategory: 'craft_cocktail_bar',
           dispersionType: 'honey_pot',
           vectorDelta: { acousticCalm: -20, diurnalPeak: +18, spendEthos: +16, designEdge: +12 }
@@ -255,7 +257,8 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
         { category: 'wellness_restore', subCategory: 'acoustic_quiet_retreat', label: 'Sauna & Quiet Retreat', sharePct: 64, conviction: 0.85, actionRatePct: 42 }
       ]
     }
-  }
+  },
+  ...ATMOSVIBE_LONDON_EXPANSION
 };
 
 /**

@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Volume2, VolumeX, Share2, Copy, Check, Sparkles, ShieldCheck, RotateCcw, Sun, ChevronRight, ChevronLeft } from 'lucide-react';
 import { fetchLiveSouthBankNuiteeFeeds } from '../services/nuiteeLiveFeedService';
@@ -41,7 +42,9 @@ const CHALLENGE_DESTINATIONS = {
         type: 'pull',
         left: {
           id: 'big_art',
-          label: 'BIG ART',
+          label: 'ICONIC CULTURE',
+          subLabel: 'Tate Modern',
+          whisper: 'Turbine Hall-scale art, with the Thames at the door.',
           photo: '/media/southbank/tate-modern.jpg',
           creatorPhoto: null,
           soundProfile: 'cavern',
@@ -49,7 +52,9 @@ const CHALLENGE_DESTINATIONS = {
         },
         right: {
           id: 'hidden_walls',
-          label: 'HIDDEN WALLS',
+          label: 'HIDDEN ENERGY',
+          subLabel: 'Leake Street',
+          whisper: 'Spray paint, late-night bars, a tunnel that keeps changing.',
           photo: '/media/southbank/pull-hidden-walls.jpg',
           creatorPhoto: null,
           soundProfile: 'spray',
@@ -63,7 +68,9 @@ const CHALLENGE_DESTINATIONS = {
         type: 'sun',
         left: {
           id: 'misty_830',
-          label: 'MISTY 8:30',
+          label: 'FIRST LIGHT',
+          subLabel: '8:30am mist',
+          whisper: 'Mist on the Thames. The city still half asleep.',
           photo: '/media/southbank/pull-misty-morning.jpg',
           creatorPhoto: null,
           soundProfile: 'mist',
@@ -71,7 +78,9 @@ const CHALLENGE_DESTINATIONS = {
         },
         right: {
           id: 'golden_6pm',
-          label: 'WINTER LIGHT 6PM',
+          label: 'CITY GLOW',
+          subLabel: '6pm winter light',
+          whisper: 'Dusk on the river. London lights itself up.',
           photo: '/media/southbank/pull-golden-hour.jpg',
           creatorPhoto: null,
           soundProfile: 'golden',
@@ -86,6 +95,8 @@ const CHALLENGE_DESTINATIONS = {
         left: {
           id: 'hidden_lanes',
           label: 'HIDDEN LANES',
+          subLabel: "Gabriel's Wharf",
+          whisper: "A courtyard of makers, coffee and things you didn't plan to buy.",
           photo: '/media/southbank/pull-hidden-lanes.jpg',
           creatorPhoto: null,
           soundProfile: 'courtyard',
@@ -93,7 +104,9 @@ const CHALLENGE_DESTINATIONS = {
         },
         right: {
           id: 'river_buzz',
-          label: 'WINTER MARKET',
+          label: 'WINTER BUZZ',
+          subLabel: 'Southbank Winter Market',
+          whisper: 'Chalets, mulled wine and the Thames glowing behind you.',
           photo: '/media/southbank/pull-river-buzz.jpg',
           creatorPhoto: null,
           soundProfile: 'crowd',
@@ -105,10 +118,12 @@ const CHALLENGE_DESTINATIONS = {
       {
         id: 'sleep',
         type: 'pull',
-        holdBackCreator: true, // Spec: hold back creator's Step 4 pick until Reveal 1!
+        holdBackCreator: true,
         left: {
           id: 'deep_quiet',
           label: 'QUIET & FILM',
+          subLabel: 'Slow moments',
+          whisper: 'A dark screen, a slow drink, the city outside.',
           photo: '/media/southbank/pull-deep-quiet.jpg',
           creatorPhoto: null,
           soundProfile: 'rain',
@@ -117,6 +132,8 @@ const CHALLENGE_DESTINATIONS = {
         right: {
           id: 'rooftop_buzz',
           label: 'FIRESIDE & BAR',
+          subLabel: 'Warm company',
+          whisper: 'Low lights, a proper pour, nowhere you need to be.',
           photo: '/media/southbank/pull-rooftop-buzz.jpg',
           creatorPhoto: null,
           soundProfile: 'lounge',
@@ -296,6 +313,65 @@ function getArchetype(picks) {
  * Lightweight Web Audio API Synthesizer for crossfade ambience & tactile UI sounds
  * Works 100% reliably on iOS Safari & Chrome once unlocked on Screen 0 tap.
  */
+
+// Dynamically sync any additional Atmosvibe neighbourhood into Vibe Match
+Object.values(ATMOSVIBE_NEIGHBOURHOODS).forEach((hood) => {
+  if (CHALLENGE_DESTINATIONS[hood.id] || !hood.storyBeats || !hood.stays) return;
+  const beatKeys = ['culture', 'time', 'wander', 'sleep'];
+  const steps = beatKeys.map((k) => {
+    const b = hood.storyBeats[k];
+    return {
+      id: k,
+      type: b.type || 'pull',
+      holdBackCreator: Boolean(b.holdBackCreator),
+      left: {
+        id: b.left.id,
+        label: b.left.label,
+        subLabel: b.left.subLabel,
+        whisper: b.left.whisper,
+        photo: b.left.photo,
+        creatorPhoto: null,
+        soundProfile: b.left.soundProfile || 'courtyard',
+        crowdPct: b.left.crowdPct || 50
+      },
+      right: {
+        id: b.right.id,
+        label: b.right.label,
+        subLabel: b.right.subLabel,
+        whisper: b.right.whisper,
+        photo: b.right.photo,
+        creatorPhoto: null,
+        soundProfile: b.right.soundProfile || 'crowd',
+        crowdPct: b.right.crowdPct || 50
+      },
+      creatorSide: b.creatorSide || 'left',
+      creatorIntensity: b.creatorIntensity || 0.85
+    };
+  });
+  CHALLENGE_DESTINATIONS[hood.id] = {
+    id: hood.id,
+    cityName: hood.cityName,
+    shortCode: hood.shortCode || hood.postcode,
+    shareUrl: `travelvrse.com/vibe-match/${hood.slug}`,
+    completionUrl: `/destinations/london/${hood.slug}`,
+    hookBg: hood.heroPhoto,
+    hookHeadline: `Are you a ${hood.cityName} local at heart?`,
+    creatorHeadline: `Do you vibe like ${hood.creator?.firstName || 'Alex'}?`,
+    creator: hood.creator || CHALLENGE_DESTINATIONS.southbank.creator,
+    reelAvatars: CHALLENGE_DESTINATIONS.southbank.reelAvatars,
+    steps,
+    hotels: hood.stays.map((s) => ({
+      id: s.id,
+      name: s.name,
+      rating: 4.7,
+      retail: s.indicativeRate,
+      member: s.indicativeRate,
+      photo: s.image,
+      highlight: s.loveThisIf
+    }))
+  };
+});
+
 class PullAudioEngine {
   constructor() {
     this.ctx = null;
@@ -426,38 +502,81 @@ export default function MobileVibePullChallenge({
   embeddedDesktopMode = false,
   onDesktopComplete = null
 }) {
+  const { slug: routeSlug } = useParams();
   const urlParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
-  const cityParam = urlParams?.get('city')?.toLowerCase();
+  const cityParam = (routeSlug || urlParams?.get('city') || initialCity || 'southbank').toLowerCase();
   const refParam = urlParams?.get('ref');
   const fromParam = urlParams?.get('from');
   const modeParam = urlParams?.get('mode')?.toLowerCase();
   const creatorParam = urlParams?.get('creator');
   const partnerParam = urlParams?.get('partner');
+  const entryParam = urlParams?.get('entry')?.toLowerCase();
+  const autostartParam = urlParams?.get('autostart') === '1';
+  const hasEntryPick = entryParam === 'left' || entryParam === 'right';
   const isSoloMode = modeParam === 'solo';
-  const activeCityKey = cityParam === 'copenhagen' || initialCity === 'copenhagen' ? 'copenhagen' : 'southbank';
+  const normalizedCity = cityParam === 'south-bank' ? 'southbank' : cityParam;
+  const activeCityKey = CHALLENGE_DESTINATIONS[normalizedCity] ? normalizedCity : 'southbank';
   const config = CHALLENGE_DESTINATIONS[activeCityKey];
   const atmosHood = ATMOSVIBE_NEIGHBOURHOODS[activeCityKey] || ATMOSVIBE_NEIGHBOURHOODS.southbank;
-  const returnBasePath = fromParam && fromParam.startsWith('/') ? fromParam : '/destinations/london/south-bank';
+  const defaultReturnPath = activeCityKey === 'southbank' ? '/destinations/london/south-bank' : (activeCityKey === 'copenhagen' ? '/destinations/london/south-bank' : `/destinations/london/${activeCityKey}`);
+  const returnBasePath = fromParam && fromParam.startsWith('/') ? fromParam : defaultReturnPath;
   const stepStartTimeRef = useRef(Date.now());
   const decisionTimesRef = useRef([]);
   const trustedEventsRef = useRef([]);
   const pointerMoveCountRef = useRef(0);
 
   // Screen flow: 'hook' | 'pull' | 'blend' | 'story1' | 'story2' | 'story3' | 'credit'
-  const [screen, setScreen] = useState(embeddedDesktopMode ? 'pull' : 'hook');
-  const [stepIdx, setStepIdx] = useState(0);
+  const [screen, setScreen] = useState((embeddedDesktopMode || hasEntryPick || autostartParam) ? 'pull' : 'hook');
+  const [stepIdx, setStepIdx] = useState(hasEntryPick ? 1 : 0);
   const [splitPct, setSplitPct] = useState(50); // 0 = full right shown, 50 = center, 100 = full left shown
   const [isDragging, setIsDragging] = useState(false);
   const [holdingSide, setHoldingSide] = useState(null); // 'left' | 'right' | null
   const [microReveal, setMicroReveal] = useState(null); // { side, intensity, agreed, microLine }
-  const [picks, setPicks] = useState([]); // Array of { stepId, side, intensity, label, photo, matchedCreator }
+  const [picks, setPicks] = useState(() => {
+    if (!hasEntryPick || !config?.steps?.[0]) return [];
+    const step0 = config.steps[0];
+    const chosen0 = entryParam === 'left' ? step0.left : step0.right;
+    return [{
+      stepId: step0.id,
+      side: entryParam,
+      intensity: 0.78,
+      decisionMs: 1200,
+      label: chosen0.label,
+      photo: chosen0.creatorPhoto || chosen0.photo,
+      matchedCreator: entryParam === step0.creatorSide
+    }];
+  }); // Array of { stepId, side, intensity, label, photo, matchedCreator }
   const [muted, setMuted] = useState(false);
   const [reelIdx, setReelIdx] = useState(0);
   const [animatedPct, setAnimatedPct] = useState(0);
   const [copiedGrid, setCopiedGrid] = useState(false);
   const [claimedCredit, setClaimedCredit] = useState(false);
+  const [revealProgressPct, setRevealProgressPct] = useState(0);
+  const [revealPaused, setRevealPaused] = useState(false);
+  const [isDesktopViewport, setIsDesktopViewport] = useState(() => (typeof window !== 'undefined' ? window.innerWidth > 768 : false));
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onResize = () => setIsDesktopViewport(window.innerWidth > 768);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  const isDesktopStandalone = !embeddedDesktopMode && isDesktopViewport;
+  const isContainedFrame = embeddedDesktopMode || isDesktopStandalone;
+
+  const navigate = useNavigate();
   const [liveHotelRates, setLiveHotelRates] = useState({});
   const [tripContext, setTripContext] = useState(() => getDefaultTripContext());
+
+  const proceedToCompletion = useCallback(() => {
+    savePortableTripContext(tripContext);
+    if (isDesktopStandalone || (activeCityKey !== 'southbank' && activeCityKey !== 'copenhagen')) {
+      navigate(returnBasePath);
+      return;
+    }
+    setScreen('credit');
+  }, [tripContext, isDesktopStandalone, activeCityKey, returnBasePath, navigate]);
 
   const handleSelectWindow = (winKey) => {
     const { checkin, checkout, nights } = computeTripDates(winKey, tripContext.nights, tripContext.checkin);
@@ -487,9 +606,31 @@ export default function MobileVibePullChallenge({
     savePortableTripContext(updated);
   };
 
+  // Smooth 4-second auto-advance from Unified Reveal -> Completion Page (pauses on touch or Share)
+  useEffect(() => {
+    if (screen !== 'reveal' || revealPaused) return;
+    const totalMs = 4000;
+    const stepMs = 50;
+    const inc = (stepMs / totalMs) * 100;
+    const timer = setInterval(() => {
+      setRevealProgressPct((prev) => {
+        const next = prev + inc;
+        if (next >= 100) {
+          clearInterval(timer);
+          proceedToCompletion();
+          return 100;
+        }
+        return next;
+      });
+    }, stepMs);
+    return () => clearInterval(timer);
+  }, [screen, revealPaused, proceedToCompletion]);
+
   const surfaceRef = useRef(null);
   const dragStartRef = useRef(null);
   const holdTimerRef = useRef(null);
+  const advanceTimerRef = useRef(null);
+  const advanceNowRef = useRef(null);
   const audioRef = useRef(null);
 
   if (!audioRef.current) {
@@ -617,17 +758,8 @@ export default function MobileVibePullChallenge({
     // Snap photo full-bleed
     setSplitPct(side === 'left' ? 100 : 0);
 
-    // Pick micro-line (max 4 words — respects Tier 1 Solo Mode vs. Tier 2 Creator Duel)
-    let microLine = isSoloMode ? 'Vibe captured.' : ('Same as ' + config.creator.firstName + '.');
-    if (step.holdBackCreator || isSoloMode) {
-      microLine = intensity >= 0.92 ? 'Strong pull.' : 'Locked in.';
-    } else if (intensity >= 0.94) {
-      microLine = 'No hesitation.';
-    } else if (matchedCreator && chosen.crowdPct < 48) {
-      microLine = `You and ${config.creator.firstName}. Rare.`;
-    } else if (!matchedCreator) {
-      microLine = `${config.creator.firstName} went the other way.`;
-    }
+    // Prefer vivid Atmosvibe Insider Whisper; fallback to concise reaction
+    const microLine = chosen.whisper || (isSoloMode ? 'Vibe captured.' : ('Same as ' + config.creator.firstName + '.'));
 
     const decisionMs = Math.max(400, Math.min(15000, Date.now() - stepStartTimeRef.current));
     decisionTimesRef.current = [...decisionTimesRef.current, decisionMs];
@@ -665,8 +797,10 @@ export default function MobileVibePullChallenge({
       intensity: Number(newPick.intensity.toFixed(2))
     });
 
-    // Auto-advance after 820ms micro-reveal
-    setTimeout(() => {
+    // Interruptible 1100ms insider whisper (tapping again advances immediately)
+    const finishAdvance = () => {
+      if (advanceTimerRef.current) { clearTimeout(advanceTimerRef.current); advanceTimerRef.current = null; }
+      advanceNowRef.current = null;
       setMicroReveal(null);
       if (stepIdx < config.steps.length - 1) {
         stepStartTimeRef.current = Date.now();
@@ -684,54 +818,56 @@ export default function MobileVibePullChallenge({
           strongestPick: strongest
         });
 
-        // Compute Atmosvibe 6-axis demand vector & write back verified intent record
-        const atmosResult = computeAtmosvibeVector(activeCityKey, nextPicks);
-        const avgDecisionMs = Math.round(
-          decisionTimesRef.current.reduce((acc, ms) => acc + ms, 0) / Math.max(1, decisionTimesRef.current.length)
-        );
-        const minDecisionMs = decisionTimesRef.current.length > 0 ? Math.min(...decisionTimesRef.current) : avgDecisionMs;
-        const maxDecisionMs = decisionTimesRef.current.length > 0 ? Math.max(...decisionTimesRef.current) : avgDecisionMs;
-        const decisionVarianceMs = maxDecisionMs - minDecisionMs;
-        const allTrusted = trustedEventsRef.current.length > 0 ? trustedEventsRef.current.every(Boolean) : true;
-        const webdriverDetected = typeof navigator !== 'undefined' && Boolean(navigator.webdriver);
-        const dragIntensityAvg = Number(
-          (nextPicks.reduce((acc, p) => acc + (p.intensity || 0.75), 0) / Math.max(1, nextPicks.length)).toFixed(2)
-        );
-        writeAtmosvibeIntent({
-          location: {
-            neighbourhoodId: activeCityKey,
-            city: atmosHood.citySlug,
-            neighbourhood: atmosHood.neighbourhoodSlug,
-            postcode: atmosHood.postcode
-          },
-          tier: partnerParam ? 'tier3_partner' : (isSoloMode ? 'tier1_solo' : 'tier2_creator'),
-          attribution: {
-            source: refParam || (embeddedDesktopMode ? 'desktop_directory' : 'direct'),
-            creatorHandle: isSoloMode ? null : (creatorParam ? `@${creatorParam.replace(/^@/, '')}` : config.creator.handle),
-            partnerId: partnerParam || null
-          },
-          vibeVector: atmosResult.vibeVector,
-          archetype: atmosResult.archetypeKey,
-          dispersionSignal: {
-            willingToDisperse: atmosResult.willingToDisperse,
-            selectedCorridors: atmosResult.selectedCorridors
-          },
-          categorySignals: atmosResult.categorySignals,
-          tripIntent: tripContext,
-          verification: {
-            avgDecisionMs,
-            dragIntensityAvg,
-            vibeWalkStarted: false,
-            hotelClicked: null,
-            humanSignals: {
-              allTrusted,
-              webdriverDetected,
-              pointerMoveFrames: pointerMoveCountRef.current,
-              minDecisionMs,
-              decisionVarianceMs
+        // Compute Atmosvibe 6-axis demand vector & write back verified intent record (never blocks UI transition)
+        try {
+          const atmosResult = computeAtmosvibeVector(activeCityKey, nextPicks);
+          const avgDecisionMs = Math.round(
+            decisionTimesRef.current.reduce((acc, ms) => acc + ms, 0) / Math.max(1, decisionTimesRef.current.length)
+          );
+          const minDecisionMs = decisionTimesRef.current.length > 0 ? Math.min(...decisionTimesRef.current) : avgDecisionMs;
+          const maxDecisionMs = decisionTimesRef.current.length > 0 ? Math.max(...decisionTimesRef.current) : avgDecisionMs;
+          const decisionVarianceMs = maxDecisionMs - minDecisionMs;
+          const allTrusted = trustedEventsRef.current.length > 0 ? trustedEventsRef.current.every(Boolean) : true;
+          const webdriverDetected = typeof navigator !== 'undefined' && Boolean(navigator.webdriver);
+          const dragIntensityAvg = Number(
+            (nextPicks.reduce((acc, p) => acc + (p.intensity || 0.75), 0) / Math.max(1, nextPicks.length)).toFixed(2)
+          );
+          writeAtmosvibeIntent({
+            location: {
+              neighbourhoodId: activeCityKey,
+              city: atmosHood.citySlug,
+              neighbourhood: atmosHood.neighbourhoodSlug,
+              postcode: atmosHood.postcode
+            },
+            tier: partnerParam ? 'tier3_partner' : (isSoloMode ? 'tier1_solo' : 'tier2_creator'),
+            attribution: {
+              source: refParam || (embeddedDesktopMode ? 'desktop_directory' : 'direct'),
+              creatorHandle: isSoloMode ? null : (creatorParam ? `@${creatorParam.replace(/^@/, '')}` : config.creator.handle),
+              partnerId: partnerParam || null
+            },
+            vibeVector: atmosResult.vibeVector,
+            archetype: atmosResult.archetypeKey,
+            dispersionSignal: {
+              willingToDisperse: atmosResult.willingToDisperse,
+              selectedCorridors: atmosResult.selectedCorridors
+            },
+            categorySignals: atmosResult.categorySignals,
+            tripIntent: tripContext,
+            verification: {
+              avgDecisionMs,
+              dragIntensityAvg,
+              vibeWalkStarted: false,
+              hotelClicked: null,
+              humanSignals: {
+                allTrusted,
+                webdriverDetected,
+                pointerMoveFrames: pointerMoveCountRef.current,
+                minDecisionMs,
+                decisionVarianceMs
+              }
             }
-          }
-        });
+          });
+        } catch (_) {}
 
         trackPullFunnelEvent('pull_completed', {
           city: activeCityKey,
@@ -749,15 +885,35 @@ export default function MobileVibePullChallenge({
           onDesktopComplete(savedProfile);
           return;
         }
-        setScreen('blend');
+        audioRef.current.stopAmbience();
+        proceedToCompletion();
       }
-    }, 880);
-  }, [microReveal, config, stepIdx, picks]);
+    };
+    advanceNowRef.current = finishAdvance;
+    advanceTimerRef.current = setTimeout(finishAdvance, 1100);
+  }, [microReveal, config, stepIdx, picks, embeddedDesktopMode, onDesktopComplete, proceedToCompletion, isSoloMode, atmosHood, tripContext, activeCityKey, refParam, creatorParam, partnerParam]);
 
   // Pointer drag + tap + hold-to-hear handlers
+  const handleGoBack = (e) => {
+    e.stopPropagation();
+    if (advanceTimerRef.current) { clearTimeout(advanceTimerRef.current); advanceTimerRef.current = null; }
+    advanceNowRef.current = null;
+    setMicroReveal(null);
+    if (stepIdx > 0) {
+      setPicks(prev => prev.slice(0, stepIdx - 1));
+      setStepIdx(prev => Math.max(0, prev - 1));
+      setSplitPct(50);
+    }
+  };
+
   const handlePointerDown = (e) => {
-    if (microReveal || !surfaceRef.current) return;
+    if (microReveal) {
+      if (typeof advanceNowRef.current === 'function') advanceNowRef.current();
+      return;
+    }
+    if (!surfaceRef.current) return;
     trustedEventsRef.current = [...trustedEventsRef.current, Boolean(e?.isTrusted)];
+    try { e.currentTarget?.setPointerCapture?.(e.pointerId); } catch (_) {}
     const rect = surfaceRef.current.getBoundingClientRect();
     const relX = (e.clientX - rect.left) / rect.width;
     dragStartRef.current = { x: e.clientX, y: e.clientY, time: Date.now(), moved: false, startRelX: relX };
@@ -776,58 +932,49 @@ export default function MobileVibePullChallenge({
   const handlePointerMove = (e) => {
     if (!isDragging || microReveal || !surfaceRef.current || !dragStartRef.current) return;
     pointerMoveCountRef.current += 1;
-    const dx = Math.abs(e.clientX - dragStartRef.current.x);
-    if (dx > 8) {
+    const rawDx = e.clientX - dragStartRef.current.x;
+    if (Math.abs(rawDx) > 18) {
       dragStartRef.current.moved = true;
       if (holdTimerRef.current) clearTimeout(holdTimerRef.current);
       setHoldingSide(null);
     }
+    if (!dragStartRef.current.moved) return;
     const rect = surfaceRef.current.getBoundingClientRect();
-    const clampedX = Math.max(0.05, Math.min(0.95, (e.clientX - rect.left) / rect.width));
-    const newSplit = clampedX * 100;
+    // Natural direction: swiping LEFT (rawDx < 0) expands LEFT photo; swiping RIGHT (rawDx > 0) expands RIGHT photo
+    const deltaPct = (rawDx / Math.max(1, rect.width)) * 95;
+    const newSplit = Math.max(5, Math.min(95, 50 - deltaPct));
     setSplitPct(newSplit);
     // Crossfade audio: 0 = full left (splitPct=100), 1 = full right (splitPct=0)
-    audioRef.current.setCrossfade(1 - clampedX);
+    audioRef.current.setCrossfade(1 - newSplit / 100);
   };
 
   const handlePointerUp = (e) => {
     if (holdTimerRef.current) clearTimeout(holdTimerRef.current);
     setHoldingSide(null);
+    try { e.currentTarget?.releasePointerCapture?.(e.pointerId); } catch (_) {}
     if (!isDragging || microReveal || !surfaceRef.current || !dragStartRef.current) {
       setIsDragging(false);
       return;
     }
     const rect = surfaceRef.current.getBoundingClientRect();
     const relX = (e.clientX - rect.left) / rect.width;
-    const wasTap = !dragStartRef.current.moved && (Date.now() - dragStartRef.current.time < 320);
+    const rawDx = e.clientX - dragStartRef.current.x;
+    const elapsedMs = Date.now() - dragStartRef.current.time;
+    const wasTap = !dragStartRef.current.moved && elapsedMs < 900;
     setIsDragging(false);
 
-    const step = config.steps[stepIdx];
-
     if (wasTap) {
-      // Tap fallback commits at 75% intensity
-      commitChoice(relX < 0.5 ? 'left' : 'right', 0.75);
+      // Tap Left = Left, Tap Right = Right
+      commitChoice(relX < 0.5 ? 'left' : 'right', 0.78);
       return;
     }
 
-    if (step.type === 'sun') {
-      // Scrub the Sun: wherever you let go commits with continuous intensity!
-      if (Math.abs(splitPct - 50) >= 8) {
-        const side = splitPct > 50 ? 'left' : 'right';
-        const intensity = Math.min(1, 0.55 + (Math.abs(splitPct - 50) / 50) * 0.45);
-        commitChoice(side, intensity);
-      } else {
-        setSplitPct(50);
-      }
-      return;
-    }
-
-    // Standard Pull: past ~66% commits; otherwise springs back
-    if (splitPct >= 66) {
-      const intensity = Math.min(1, 0.65 + ((splitPct - 66) / 34) * 0.35);
+    // Natural Swipe: Swipe Left (rawDx <= -28) = Left, Swipe Right (rawDx >= 28) = Right
+    if (rawDx <= -28) {
+      const intensity = Math.min(1, 0.68 + (Math.abs(rawDx) / Math.max(1, rect.width)) * 0.45);
       commitChoice('left', intensity);
-    } else if (splitPct <= 34) {
-      const intensity = Math.min(1, 0.65 + ((34 - splitPct) / 34) * 0.35);
+    } else if (rawDx >= 28) {
+      const intensity = Math.min(1, 0.68 + (Math.abs(rawDx) / Math.max(1, rect.width)) * 0.45);
       commitChoice('right', intensity);
     } else {
       setSplitPct(50);
@@ -866,8 +1013,8 @@ export default function MobileVibePullChallenge({
     ? 'https://www.travelvrse.com/pull/copenhagen'
     : 'https://www.travelvrse.com/pull/southbank';
   const pullTitle = activeCityKey === 'copenhagen'
-    ? 'Copenhagen Indre By Vibe Pull (20-Second Match) | TravelVRSE'
-    : 'South Bank, London Vibe Pull — Find Your Stay & Mood in 20s | TravelVRSE';
+    ? 'Copenhagen Indre By Vibe Match (20-Second Match) | TravelVRSE'
+    : 'South Bank, London Vibe Match — Find Your Stay & Mood in 20s | TravelVRSE';
   const pullDesc = activeCityKey === 'copenhagen'
     ? '4 quick visual trade-offs to match Copenhagen Indre By to your mood, compare with local scouts, and unlock stay credits.'
     : '4 quick visual trade-offs to match London’s South Bank to your mood, compare with @AlexCulture, and discover curated stays near Tate Modern.';
@@ -875,13 +1022,13 @@ export default function MobileVibePullChallenge({
     ? 'https://www.travelvrse.com/media/copenhagen/nyhavn-dusk.jpg'
     : 'https://www.travelvrse.com/media/southbank/tate-modern.jpg';
 
-  return (
+  const challengeViewport = (
     <div
       style={{
         position: 'relative',
         width: '100%',
-        height: embeddedDesktopMode ? '100%' : (screen === 'credit' ? 'auto' : '100dvh'),
-        minHeight: embeddedDesktopMode ? '100%' : '100dvh',
+        height: isContainedFrame ? '100%' : (screen === 'credit' ? 'auto' : '100dvh'),
+        minHeight: isContainedFrame ? '100%' : '100dvh',
         background: '#050811',
         color: '#ffffff',
         fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, sans-serif',
@@ -928,7 +1075,7 @@ export default function MobileVibePullChallenge({
           style={{
             position: 'relative',
             width: '100%',
-            height: '100dvh',
+            height: isContainedFrame ? '100%' : '100dvh',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'flex-end',
@@ -1014,7 +1161,7 @@ export default function MobileVibePullChallenge({
           style={{
             position: 'relative',
             width: '100%',
-            height: embeddedDesktopMode ? '100%' : '100dvh',
+            height: isContainedFrame ? '100%' : '100dvh',
             touchAction: 'none',
             overflow: 'hidden',
             cursor: isDragging ? 'grabbing' : 'grab'
@@ -1124,20 +1271,40 @@ export default function MobileVibePullChallenge({
               alignItems: 'center',
               textAlign: 'center'
             }}>
-              <span style={{
-                fontSize: '10px',
-                fontWeight: 800,
-                letterSpacing: '0.9px',
-                textTransform: 'uppercase',
-                color: '#7dd3fc',
-                background: 'rgba(5, 8, 17, 0.72)',
-                border: '1px solid rgba(56, 189, 248, 0.3)',
-                padding: '3px 9px',
-                borderRadius: '999px',
-                marginBottom: '5px'
-              }}>
-                {atmosHood.storyBeats[activeStep.id].beatLabel}
-              </span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '6px', pointerEvents: 'auto' }}>
+                {stepIdx > 0 && (
+                  <button
+                    type="button"
+                    onPointerDown={e => e.stopPropagation()}
+                    onClick={handleGoBack}
+                    style={{
+                      fontSize: '10px',
+                      fontWeight: 800,
+                      color: '#e2e8f0',
+                      background: 'rgba(5, 8, 17, 0.78)',
+                      border: '1px solid rgba(255,255,255,0.22)',
+                      padding: '3px 8px',
+                      borderRadius: '999px',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    ← Back
+                  </button>
+                )}
+                <span style={{
+                  fontSize: '10px',
+                  fontWeight: 800,
+                  letterSpacing: '0.9px',
+                  textTransform: 'uppercase',
+                  color: '#7dd3fc',
+                  background: 'rgba(5, 8, 17, 0.74)',
+                  border: '1px solid rgba(56, 189, 248, 0.3)',
+                  padding: '3px 9px',
+                  borderRadius: '999px'
+                }}>
+                  Your {config.cityName} · {stepIdx + 1}/{config.steps.length}{picks[stepIdx - 1]?.label ? ` · ${picks[stepIdx - 1].label}` : ''}
+                </span>
+              </div>
               <div style={{
                 fontSize: '14.5px',
                 fontWeight: 800,
@@ -1233,89 +1400,75 @@ export default function MobileVibePullChallenge({
               pointerEvents: 'none',
               zIndex: 20
             }}>
-              <div style={{
-                fontSize: '23px',
-                fontWeight: 900,
-                letterSpacing: '-0.02em',
-                color: '#ffffff',
-                opacity: splitPct < 20 ? 0.25 : 1,
-                textShadow: holdingSide === 'left' ? '0 0 22px #38bdf8' : '0 2px 12px rgba(0,0,0,0.85)',
-                maxWidth: '46%',
-                lineHeight: 1.08
-              }}>
-                {activeStep.left.label}
+              <div style={{ maxWidth: '46%', opacity: splitPct < 20 ? 0.25 : 1 }}>
+                <div style={{
+                  fontSize: '21px',
+                  fontWeight: 900,
+                  letterSpacing: '-0.02em',
+                  color: '#ffffff',
+                  textShadow: holdingSide === 'left' ? '0 0 22px #38bdf8' : '0 2px 12px rgba(0,0,0,0.85)',
+                  lineHeight: 1.08
+                }}>
+                  {activeStep.left.label}
+                </div>
+                {activeStep.left.subLabel && (
+                  <div style={{ fontSize: '12px', fontWeight: 700, color: '#cbd5e1', marginTop: '3px', textShadow: '0 1px 6px rgba(0,0,0,0.9)' }}>
+                    {activeStep.left.subLabel}
+                  </div>
+                )}
               </div>
 
-              <div style={{
-                fontSize: '23px',
-                fontWeight: 900,
-                letterSpacing: '-0.02em',
-                color: '#ffffff',
-                opacity: splitPct > 80 ? 0.25 : 1,
-                textAlign: 'right',
-                textShadow: holdingSide === 'right' ? '0 0 22px #f59e0b' : '0 2px 12px rgba(0,0,0,0.85)',
-                maxWidth: '46%',
-                lineHeight: 1.08
-              }}>
-                {activeStep.right.label}
+              <div style={{ maxWidth: '46%', textAlign: 'right', opacity: splitPct > 80 ? 0.25 : 1 }}>
+                <div style={{
+                  fontSize: '21px',
+                  fontWeight: 900,
+                  letterSpacing: '-0.02em',
+                  color: '#ffffff',
+                  textShadow: holdingSide === 'right' ? '0 0 22px #f59e0b' : '0 2px 12px rgba(0,0,0,0.85)',
+                  lineHeight: 1.08
+                }}>
+                  {activeStep.right.label}
+                </div>
+                {activeStep.right.subLabel && (
+                  <div style={{ fontSize: '12px', fontWeight: 700, color: '#cbd5e1', marginTop: '3px', textShadow: '0 1px 6px rgba(0,0,0,0.9)' }}>
+                    {activeStep.right.subLabel}
+                  </div>
+                )}
               </div>
             </div>
           )}
 
-          {/* Thumb-Zone Drag Handle (or Sun Handle on Step 2) */}
+          {/* Clean Tap / Swipe Cue (Left = Left, Right = Right) */}
           {!microReveal && (
             <div
               style={{
                 position: 'absolute',
-                bottom: '92px',
-                left: `${Math.max(12, Math.min(88, splitPct))}%`,
-                transform: 'translate(-50%, 50%)',
+                bottom: '42px',
+                left: '16px',
+                right: '16px',
                 zIndex: 30,
                 pointerEvents: 'none',
-                animation: stepIdx === 0 && !isDragging && picks.length === 0 ? 'ghostNudge 1.1s ease-in-out 1' : 'none',
-                transition: isDragging ? 'none' : 'left 0.28s cubic-bezier(0.22, 1, 0.36, 1)'
+                display: 'flex',
+                justifyContent: 'center'
               }}
             >
-              {activeStep.type === 'sun' ? (
-                <div style={{
-                  width: '58px',
-                  height: '58px',
-                  borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #fde047, #f97316)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: '0 0 30px rgba(251, 146, 60, 0.9), 0 0 0 4px rgba(255,255,255,0.4)'
-                }}>
-                  <Sun size={28} color="#ffffff" />
-                </div>
-              ) : (
-                <div style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px'
-                }}>
-                  <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.75)' }}>◀</span>
-                  <div style={{
-                    width: '54px',
-                    height: '54px',
-                    borderRadius: '50%',
-                    background: 'rgba(15, 23, 42, 0.85)',
-                    border: '2.5px solid #ffffff',
-                    boxShadow: '0 0 24px rgba(56, 189, 248, 0.75)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center'
-                  }}>
-                    <div style={{ width: '14px', height: '14px', borderRadius: '50%', background: '#38bdf8' }} />
-                  </div>
-                  <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.75)' }}>▶</span>
-                </div>
-              )}
+              <span style={{
+                fontSize: '11.5px',
+                fontWeight: 700,
+                letterSpacing: '0.4px',
+                color: '#e2e8f0',
+                background: 'rgba(5, 8, 17, 0.78)',
+                border: '1px solid rgba(255, 255, 255, 0.18)',
+                backdropFilter: 'blur(8px)',
+                padding: '6px 14px',
+                borderRadius: '999px'
+              }}>
+                Tap or swipe toward the feeling you prefer
+              </span>
             </div>
           )}
 
-          {/* 700ms INSTAGRAM-POLL MICRO-REVEAL OVERLAY */}
+          {/* CINEMATIC INSIDER WHISPER OVERLAY (~1.1s, tap to advance immediately) */}
           {microReveal && (
             <div style={{
               position: 'absolute',
@@ -1325,74 +1478,21 @@ export default function MobileVibePullChallenge({
               zIndex: 45,
               background: 'rgba(5, 8, 17, 0.86)',
               backdropFilter: 'blur(14px)',
-              border: '1px solid rgba(255,255,255,0.18)',
+              border: '1px solid rgba(56, 189, 248, 0.32)',
               borderRadius: '18px',
-              padding: '16px',
-              animation: 'popBounce 0.25s ease-out'
+              padding: '16px 18px',
+              textAlign: 'center',
+              animation: 'popBounce 0.24s ease-out',
+              pointerEvents: 'none'
             }}>
-              <div style={{ textAlign: 'center', fontSize: '17px', fontWeight: 900, marginBottom: '12px', color: '#ffffff' }}>
+              <div style={{ fontSize: '10.5px', fontWeight: 800, letterSpacing: '0.9px', textTransform: 'uppercase', color: '#7dd3fc', marginBottom: '6px' }}>
+                {microReveal.side === 'left' ? activeStep.left.label : activeStep.right.label}
+              </div>
+              <div style={{ fontSize: '16.5px', fontWeight: 800, lineHeight: 1.35, color: '#ffffff', marginBottom: '6px' }}>
                 {microReveal.microLine}
               </div>
-
-              {/* Crowd Split Bar */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', fontWeight: 800, marginBottom: '6px' }}>
-                <span style={{ color: microReveal.side === 'left' ? '#38bdf8' : '#94a3b8' }}>
-                  {microReveal.leftPct}% {activeStep.left.label}
-                </span>
-                <span style={{ color: microReveal.side === 'right' ? '#38bdf8' : '#94a3b8' }}>
-                  {microReveal.rightPct}% {activeStep.right.label}
-                </span>
-              </div>
-
-              <div style={{ position: 'relative', height: '10px', borderRadius: '999px', background: 'rgba(255,255,255,0.12)', overflow: 'visible' }}>
-                <div style={{
-                  width: `${microReveal.leftPct}%`,
-                  height: '100%',
-                  borderRadius: '999px',
-                  background: microReveal.side === 'left' ? '#38bdf8' : 'rgba(255,255,255,0.3)'
-                }} />
-
-                {/* Creator Avatar Drop (or ? on Step 4 held-back surprise) */}
-                <div style={{
-                  position: 'absolute',
-                  top: '-13px',
-                  left: microReveal.holdBackCreator ? '50%' : (microReveal.creatorSide === 'left' ? '18%' : '82%'),
-                  transform: 'translateX(-50%)',
-                  animation: 'popBounce 0.35s ease-out'
-                }}>
-                  {microReveal.holdBackCreator ? (
-                    <div style={{
-                      width: '32px',
-                      height: '32px',
-                      borderRadius: '50%',
-                      background: '#6366f1',
-                      border: '2px solid #ffffff',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      fontWeight: 900,
-                      fontSize: '16px'
-                    }}>
-                      ?
-                    </div>
-                  ) : (
-                    <img
-                      src={config.creator.avatar}
-                      alt={config.creator.firstName}
-                      style={{
-                        width: '32px',
-                        height: '32px',
-                        borderRadius: '50%',
-                        objectFit: 'cover',
-                        border: `2px solid ${microReveal.matchedCreator ? '#34d399' : '#f59e0b'}`
-                      }}
-                    />
-                  )}
-                </div>
-              </div>
-
-              <div style={{ textAlign: 'center', fontSize: '10.5px', color: '#64748b', marginTop: '10px' }}>
-                early travelers · {config.shortCode}
+              <div style={{ fontSize: '10.5px', color: '#94a3b8' }}>
+                Tap anywhere to continue
               </div>
             </div>
           )}
@@ -1765,7 +1865,7 @@ export default function MobileVibePullChallenge({
           style={{
             position: 'relative',
             width: '100%',
-            height: '100dvh',
+            height: isContainedFrame ? '100%' : '100dvh',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'flex-end',
@@ -1978,6 +2078,257 @@ export default function MobileVibePullChallenge({
       )}
 
       {/* ============================================================
+          UNIFIED 1-SCREEN VIBE REVEAL (MERGES ALIGNMENT + ARCHETYPE + MOSAIC WITH 4S PAUSE-ON-TOUCH AUTO-ADVANCE)
+         ============================================================ */}
+      {screen === 'reveal' && (
+        <div
+          onPointerDown={() => {
+            if (!revealPaused) setRevealPaused(true);
+          }}
+          style={{
+            height: isContainedFrame ? '100%' : '100dvh',
+            width: '100%',
+            background: 'radial-gradient(circle at 50% 15%, rgba(14, 165, 233, 0.2) 0%, #050811 65%)',
+            padding: '20px 18px 24px 18px',
+            boxSizing: 'border-box',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            overflow: 'hidden'
+          }}
+        >
+          <div style={{ width: '100%', maxWidth: '400px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            {/* Top Badge */}
+            <div style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              background: 'rgba(56, 189, 248, 0.14)',
+              border: '1px solid rgba(56, 189, 248, 0.38)',
+              color: '#7dd3fc',
+              fontSize: '10.5px',
+              fontWeight: 800,
+              letterSpacing: '0.9px',
+              textTransform: 'uppercase',
+              padding: '4px 11px',
+              borderRadius: '999px',
+              marginBottom: '12px'
+            }}>
+              <Sparkles size={12} />
+              <span>Your {config.cityName} Vibe Match</span>
+            </div>
+
+            {/* Compact 2x2 Mosaic of the User's 4 Chosen Photos */}
+            <div style={{
+              width: '100%',
+              height: 'min(33vh, 235px)',
+              display: 'grid',
+              gridTemplateColumns: '1fr 1fr',
+              gridTemplateRows: '1fr 1fr',
+              gap: '6px',
+              borderRadius: '18px',
+              overflow: 'hidden',
+              border: '1px solid rgba(255, 255, 255, 0.16)',
+              boxShadow: '0 18px 40px rgba(0, 0, 0, 0.55)',
+              marginBottom: '16px'
+            }}>
+              {picks.slice(0, 4).map((p) => (
+                <div
+                  key={p.stepId}
+                  style={{
+                    position: 'relative',
+                    backgroundImage: `url(${p.photo})`,
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center'
+                  }}
+                >
+                  <div style={{
+                    position: 'absolute',
+                    inset: 0,
+                    background: 'linear-gradient(180deg, rgba(5,8,17,0) 45%, rgba(5,8,17,0.82) 100%)'
+                  }} />
+                  <span style={{
+                    position: 'absolute',
+                    bottom: '6px',
+                    left: '8px',
+                    fontSize: '10px',
+                    fontWeight: 900,
+                    color: '#ffffff',
+                    letterSpacing: '0.5px',
+                    textShadow: '0 1px 4px rgba(0,0,0,0.9)'
+                  }}>
+                    {p.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {/* Archetype Headline */}
+            <h2 style={{
+              fontSize: 'clamp(22px, 6vw, 28px)',
+              fontWeight: 900,
+              color: '#ffffff',
+              margin: '0 0 6px 0',
+              textAlign: 'center',
+              lineHeight: 1.15,
+              letterSpacing: '-0.02em'
+            }}>
+              {archetype.name}
+            </h2>
+            <p style={{
+              fontSize: '13px',
+              color: '#cbd5e1',
+              textAlign: 'center',
+              margin: '0 0 14px 0',
+              lineHeight: 1.45,
+              maxWidth: '340px'
+            }}>
+              {archetype.tagline || `Your ${config.cityName} stays & local gems are now matched to your vibe.`}
+            </p>
+
+            {/* Unified 2-Pill Social Proof Row (Alignment + Dispersion) */}
+            <div style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'center',
+              gap: '8px',
+              marginBottom: '12px',
+              width: '100%'
+            }}>
+              {!isSoloMode ? (
+                <div style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '7px',
+                  background: 'rgba(15, 23, 42, 0.85)',
+                  border: '1px solid rgba(56, 189, 248, 0.35)',
+                  borderRadius: '999px',
+                  padding: '5px 12px 5px 6px'
+                }}>
+                  <img
+                    src={config.creator.avatar}
+                    alt={config.creator.firstName}
+                    style={{ width: '22px', height: '22px', borderRadius: '50%', objectFit: 'cover' }}
+                  />
+                  <span style={{ fontSize: '12px', fontWeight: 800, color: '#ffffff' }}>
+                    {finalMatchPct}% with <span style={{ color: '#7dd3fc' }}>{config.creator.handle}</span>
+                  </span>
+                </div>
+              ) : (
+                <div style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  background: 'rgba(15, 23, 42, 0.85)',
+                  border: '1px solid rgba(56, 189, 248, 0.35)',
+                  borderRadius: '999px',
+                  padding: '6px 12px',
+                  fontSize: '12px',
+                  fontWeight: 800,
+                  color: '#7dd3fc'
+                }}>
+                  <ShieldCheck size={13} />
+                  <span>Atmosvibe Matched</span>
+                </div>
+              )}
+
+              <div style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                background: 'rgba(16, 185, 129, 0.14)',
+                border: '1px solid rgba(52, 211, 153, 0.38)',
+                borderRadius: '999px',
+                padding: '6px 12px',
+                fontSize: '12px',
+                fontWeight: 800,
+                color: '#34d399'
+              }}>
+                <span>{picks[2]?.side === 'left' ? 'Inland Explorer' : 'Waterfront Buzz'}</span>
+              </div>
+            </div>
+
+            {/* Compact Secondary Share Button (Pauses Auto-Advance) */}
+            <button
+              type="button"
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={() => {
+                setRevealPaused(true);
+                handleShareGrid();
+              }}
+              style={{
+                background: 'rgba(255, 255, 255, 0.06)',
+                border: '1px solid rgba(255, 255, 255, 0.16)',
+                color: copiedGrid ? '#34d399' : '#e2e8f0',
+                borderRadius: '999px',
+                padding: '7px 14px',
+                fontSize: '12px',
+                fontWeight: 700,
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px'
+              }}
+            >
+              {copiedGrid ? <Check size={13} /> : <Share2 size={13} />}
+              <span>{copiedGrid ? 'Vibe Grid Copied ✓' : 'Share My Vibe'}</span>
+            </button>
+          </div>
+
+          {/* Bottom Thumb-Zone CTA with Smooth 4-Second Progress-Fill Bar */}
+          <div style={{ width: '100%', maxWidth: '400px' }}>
+            <button
+              type="button"
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={() => {
+                audioRef.current.playThunk();
+                proceedToCompletion();
+              }}
+              style={{
+                position: 'relative',
+                overflow: 'hidden',
+                width: '100%',
+                height: '56px',
+                borderRadius: '16px',
+                border: '1px solid rgba(52, 211, 153, 0.5)',
+                background: 'rgba(6, 78, 59, 0.88)',
+                color: '#ffffff',
+                fontSize: '15.5px',
+                fontWeight: 900,
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+                boxShadow: '0 12px 30px rgba(16, 185, 129, 0.35)'
+              }}
+            >
+              {/* Smooth Auto-Advance Fill Layer */}
+              <div style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                bottom: 0,
+                width: `${revealProgressPct}%`,
+                background: 'linear-gradient(135deg, #0ea5e9 0%, #10b981 100%)',
+                transition: 'width 50ms linear',
+                pointerEvents: 'none'
+              }} />
+              <span style={{ position: 'relative', zIndex: 2 }}>Open My Vibe Passport &amp; Stays</span>
+              <ChevronRight size={18} style={{ position: 'relative', zIndex: 2 }} />
+            </button>
+
+            <div style={{ textAlign: 'center', fontSize: '11.5px', color: '#94a3b8', marginTop: '8px', fontWeight: 600 }}>
+              {revealPaused
+                ? 'Paused — tap above whenever you’re ready'
+                : `Opening automatically in ${Math.max(1, Math.ceil((100 - revealProgressPct) / 25))}s · tap screen to pause`}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ============================================================
           SCREEN 9: EXACT NORMAL DESTINATION CHALLENGE CONFIRMATION PAGE (VibePassportModal)
          ============================================================ */}
       {screen === 'credit' && (
@@ -2017,7 +2368,7 @@ export default function MobileVibePullChallenge({
               boxShadow: '0 4px 16px rgba(0,0,0,0.6)'
             }}
           >
-            <RotateCcw size={12} /> Replay Pull
+            <RotateCcw size={12} /> Replay Vibe Match
           </button>
           <a
             href={returnBasePath}
@@ -2046,4 +2397,78 @@ export default function MobileVibePullChallenge({
       )}
     </div>
   );
+
+  if (isDesktopStandalone) {
+    return (
+      <div
+        style={{
+          minHeight: '100vh',
+          width: '100vw',
+          backgroundImage: `linear-gradient(180deg, rgba(5, 11, 20, 0.86) 0%, rgba(5, 11, 20, 0.94) 100%), url(${config.hookBg})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '20px',
+          boxSizing: 'border-box',
+          fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, sans-serif'
+        }}
+      >
+        <div
+          style={{
+            width: '440px',
+            maxWidth: '94vw',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            marginBottom: '12px'
+          }}
+        >
+          <a
+            href="/"
+            style={{
+              fontSize: '13px',
+              fontWeight: 900,
+              letterSpacing: '0.08em',
+              color: '#ffffff',
+              textDecoration: 'none',
+              textTransform: 'uppercase'
+            }}
+          >
+            TravelVRSE · {config.cityName}
+          </a>
+          <a
+            href={returnBasePath}
+            style={{
+              fontSize: '12px',
+              fontWeight: 700,
+              color: '#7dd3fc',
+              textDecoration: 'none'
+            }}
+          >
+            Skip to {config.cityName} Guide →
+          </a>
+        </div>
+
+        <div
+          style={{
+            width: '440px',
+            maxWidth: '94vw',
+            height: 'min(85vh, 720px)',
+            borderRadius: '24px',
+            overflow: 'hidden',
+            border: '1px solid rgba(56, 189, 248, 0.35)',
+            boxShadow: '0 28px 80px rgba(0, 0, 0, 0.72)',
+            background: '#050811'
+          }}
+        >
+          {challengeViewport}
+        </div>
+      </div>
+    );
+  }
+
+  return challengeViewport;
 }

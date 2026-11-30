@@ -1818,6 +1818,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
     }}>
 
       {/* COMPACT CURATOR ATTRIBUTION BAR & DESTINATION SWITCHER */}
+      {(!hasUserPulled || isPrivateDemo) && (
       <div style={{
         display: 'flex',
         flexWrap: 'wrap',
@@ -1923,311 +1924,537 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
           </div>
         )}
       </div>
+      )}
 
-      {/* DISCOVER YOUR VIBE: COLLAPSE CHALLENGE CONTAINER INTO HORIZONTAL CONFIRMATION CARDS ONCE COMPLETED */}
-      {hasUserPulled ? (
-        <div style={{ marginBottom: '20px' }}>
-          {/* Compact Top Bar */}
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '8px',
-            marginBottom: '10px'
-          }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              <CheckCircle2 size={15} color="#34d399" />
-              <span style={{ fontSize: '12px', fontWeight: '800', color: '#34d399', textTransform: 'uppercase', letterSpacing: '0.7px' }}>
-                Vibe Match Complete
-              </span>
-              <span style={{ fontSize: '11.5px', color: '#94a3b8' }}>
-                · Hotels below reordered
-              </span>
-            </div>
-            <Link
-              to={pullLaunchHref}
-              onClick={(e) => handleOpenVibePull(e, 'return_strip_replay')}
-              style={{
-                background: 'rgba(255, 255, 255, 0.06)',
-                border: '1px solid rgba(255, 255, 255, 0.16)',
-                color: '#e2e8f0',
-                borderRadius: '8px',
-                padding: '6px 11px',
-                fontSize: '11.5px',
-                fontWeight: '700',
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
-                minHeight: '34px'
-              }}
-            >
-              <RefreshCw size={12} />
-              <span>Replay Vibe Pull</span>
-            </Link>
-          </div>
+      {/* DISCOVER YOUR VIBE: STORY FIRST -> 3 VISUAL MATCHES -> 3D VIBE WALK CONFIDENCE UPGRADE -> SIGNPOSTING */}
+      {hasUserPulled ? (() => {
+        const pickedLabels = PULL_VISUALS.map((pv) => (
+          userAnswers[pv.id] === pv.left.id ? pv.left.label : pv.right.label
+        ));
+        const wantsHiddenWalls = userAnswers['morning'] === 'hidden-walls' || userAnswers['energy'] === 'hidden-walls';
+        const wantsFirstLight = userAnswers['time'] === 'misty-830' || userAnswers['light'] === 'misty-830';
+        const wantsHiddenLanes = userAnswers['crowd'] === 'hidden-lanes' || userAnswers['food'] === 'hidden-lanes';
+        const wantsQuiet = userAnswers['night'] === 'deep-quiet' || userAnswers['evening'] === 'deep-quiet';
 
-          {/* Horizontal Swipeable Confirmation Cards (Swipe on mobile · 3-up row on desktop) */}
-          <div style={{
-            display: 'flex',
-            flexWrap: 'nowrap',
-            overflowX: 'auto',
-            scrollSnapType: 'x mandatory',
-            WebkitOverflowScrolling: 'touch',
-            gap: '12px',
-            paddingBottom: '6px'
-          }}>
-            {/* CARD 1: YOUR VIBE & CREATOR ALIGNMENT */}
+        // Dynamic 2-sentence "Your South Bank Story" built directly from their 4 picks
+        const openingClause = wantsHiddenWalls
+          ? 'starts off the main riverfront among Leake Street’s changing street-art vaults'
+          : 'begins with Turbine Hall-scale art at Tate Modern right on the Thames';
+        const lightClause = wantsFirstLight
+          ? 'catches the river at first light while the walkways are still half asleep'
+          : 'follows the winter dusk as London lights itself up along the water';
+        const detourClause = wantsHiddenLanes
+          ? 'slips inland to Gabriel’s Wharf’s independent makers'
+          : 'lingers among the warm chalets along Queen’s Walk';
+        const nightClause = wantsQuiet
+          ? 'and winds down in a quiet, acoustic riverside sanctuary.'
+          : 'and finishes over a proper pour in a low-lit riverside bar.';
+        const personalStory = `Your South Bank ${openingClause}, ${lightClause}, ${detourClause} ${nightClause}`;
+
+        // #1 Matched Stay
+        const topStay = (wantsQuiet && wantsHiddenLanes && location.stayAnchors.find(s => s.id === 'bankside-autograph'))
+          || location.stayAnchors[0];
+        const topStayRate = nuiteeRates.hotels[topStay.id] || {
+          retailRate: topStay.fallbackRetail
+        };
+        const topStayPhotos = getFilteredHotelPhotos(topStay, 'all');
+        const topStayImg = topStayPhotos[0]?.url || '/media/southbank/pull-golden-hour.jpg';
+        const topStayMatchPct = Math.min(99, (topStay.vibeMatchBase || 95) + (matchCalculation.matchCount >= 3 ? 2 : 0));
+        const topStayWhy = topStay.id === 'sea-containers'
+          ? `Chosen for your ${pickedLabels[0]} and ${pickedLabels[1]} instincts — Tom Dixon riverfront design 4 min from Tate Modern, with 12th Knot views and quiet upper rooms.`
+          : `Chosen for your ${pickedLabels[2]} and ${pickedLabels[3]} instincts — art-led boutique calm tucked off the main river crowd, 3 min from Tate Modern.`;
+
+        // #1 Matched Tour
+        const toursList = location.tours || [];
+        const topTour = (wantsHiddenWalls && toursList.find(t => t.id === 'leake-street-underground'))
+          || (wantsHiddenLanes && toursList.find(t => t.id === 'gabriels-wharf-makers'))
+          || toursList[0];
+        const topTourWhy = topTour?.id === 'leake-street-underground'
+          ? `Matched to your ${pickedLabels[0]} instinct — explores the 300m legal street-art vaults and a tucked-away cocktail bar.`
+          : topTour?.id === 'gabriels-wharf-makers'
+            ? `Matched to your ${pickedLabels[2]} choice — early morning studio access to independent makers before the riverside gets busy.`
+            : `Matched to your ${pickedLabels[0]} and ${pickedLabels[1]} choices — an unhurried audio trail linking Tate Modern, antique books and quiet arches.`;
+
+        // #1 Matched Local Gem
+        const gemsList = location.gems || [];
+        const topGem = (wantsHiddenWalls && gemsList.find(g => g.id === 'leake-street'))
+          || (wantsQuiet && gemsList.find(g => g.id === 'bfi-mediatheque'))
+          || gemsList[0];
+        const topGemWhy = topGem?.id === 'leake-street'
+          ? `Matches your ${pickedLabels[0]} choice — London’s 300m legal graffiti tunnel and indie underground lounges, 6 min off the main strip.`
+          : topGem?.id === 'bfi-mediatheque'
+            ? `Matches your ${pickedLabels[3]} mood — calm, sound-dampened private film booths 4 min from Tate Modern (free entry).`
+            : `Matches your ${pickedLabels[2]} choice — a courtyard of independent makers and local cafés just 2 min inland.`;
+
+        const jumpToSection = (tabId) => {
+          setDiscoveryTab(tabId);
+          setTimeout(() => {
+            const el = document.getElementById('curated-discovery');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 60);
+        };
+
+        return (
+          <div style={{ marginBottom: '26px' }}>
+            {/* 1. YOUR SOUTH BANK STORY (EMOTIONAL PAYOFF FIRST — ZERO COUPON CLUTTER) */}
             <div style={{
-              flex: '1 0 min(82vw, 310px)',
-              scrollSnapAlign: 'start',
-              background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(12, 22, 42, 0.98) 100%)',
-              border: '1px solid rgba(56, 189, 248, 0.35)',
-              borderRadius: '16px',
-              padding: '16px',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              gap: '10px'
+              background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(10, 26, 46, 0.96) 100%)',
+              border: '1px solid rgba(56, 189, 248, 0.3)',
+              borderRadius: '20px',
+              padding: isMobileViewport ? '18px 16px' : '22px 24px',
+              marginBottom: '20px'
             }}>
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                  <img
-                    src={activeCurator.avatar}
-                    alt={activeCurator.name}
-                    style={{ width: '30px', height: '30px', borderRadius: '50%', objectFit: 'cover', border: '1.5px solid #38bdf8' }}
-                  />
-                  <div>
-                    <div style={{ fontSize: '11px', fontWeight: '800', color: '#7dd3fc', textTransform: 'uppercase', letterSpacing: '0.6px' }}>
-                      {matchCalculation.percentage}% Aligned · {activeCurator.handle}
-                    </div>
-                    <div style={{ fontSize: '11px', color: '#94a3b8' }}>
-                      {matchCalculation.matchCount} of {matchCalculation.details.length} scout picks matched
-                    </div>
-                  </div>
+              <div style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '10px',
+                marginBottom: '10px'
+              }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                  <span style={{ fontSize: '11px', fontWeight: '800', letterSpacing: '0.9px', textTransform: 'uppercase', color: '#7dd3fc' }}>
+                    Your South Bank Story
+                  </span>
+                  <span style={{ color: 'rgba(255,255,255,0.25)' }}>·</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: '700', color: '#cbd5e1' }}>
+                    <img
+                      src={activeCurator.avatar}
+                      alt={activeCurator.name}
+                      style={{ width: '20px', height: '20px', borderRadius: '50%', objectFit: 'cover', border: '1px solid #38bdf8' }}
+                    />
+                    {matchCalculation.percentage}% with {activeCurator.handle}
+                  </span>
                 </div>
 
-                <h3 style={{ fontSize: '18px', fontWeight: '900', color: '#ffffff', margin: '0 0 6px 0', lineHeight: 1.25 }}>
-                  {crowdBenchmark.archetype}
-                </h3>
-                <p style={{ fontSize: '12.5px', color: '#cbd5e1', lineHeight: 1.5, margin: 0 }}>
-                  {matchCalculation.alignmentSummary}
-                </p>
-              </div>
-
-              <details
-                style={{
-                  background: 'rgba(255, 255, 255, 0.04)',
-                  border: '1px solid rgba(56, 189, 248, 0.22)',
-                  borderRadius: '10px',
-                  padding: '8px 10px'
-                }}
-              >
-                <summary
+                <Link
+                  to={pullLaunchHref}
+                  onClick={(e) => handleOpenVibePull(e, 'return_strip_replay')}
                   style={{
-                    cursor: 'pointer',
+                    background: 'rgba(255, 255, 255, 0.06)',
+                    border: '1px solid rgba(255, 255, 255, 0.16)',
+                    color: '#e2e8f0',
+                    borderRadius: '9px',
+                    padding: '6px 11px',
                     fontSize: '11.5px',
                     fontWeight: '700',
-                    color: '#7dd3fc',
-                    display: 'flex',
+                    textDecoration: 'none',
+                    display: 'inline-flex',
                     alignItems: 'center',
-                    justifyContent: 'space-between',
-                    listStyle: 'none'
+                    gap: '5px'
                   }}
                 >
-                  <span>See why {activeCurator.handle} picked each</span>
-                  <span style={{ color: '#94a3b8' }}>▾</span>
-                </summary>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '7px', marginTop: '8px' }}>
-                  {matchCalculation.details.map((item, idx) => (
-                    <div
-                      key={item.id}
-                      style={{
-                        background: 'rgba(2, 6, 23, 0.55)',
-                        border: `1px solid ${item.isMatch ? 'rgba(52, 211, 153, 0.28)' : 'rgba(251, 191, 36, 0.28)'}`,
-                        borderRadius: '8px',
-                        padding: '7px 9px'
-                      }}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', marginBottom: '3px' }}>
-                        <span style={{ fontSize: '11px', fontWeight: '800', color: '#e2e8f0' }}>
-                          {idx + 1}. {item.title}
-                        </span>
-                        <span style={{
-                          fontSize: '10px',
-                          fontWeight: '800',
-                          padding: '1px 6px',
-                          borderRadius: '999px',
-                          background: item.isMatch ? 'rgba(16, 185, 129, 0.18)' : 'rgba(251, 191, 36, 0.16)',
-                          color: item.isMatch ? '#34d399' : '#fbbf24'
-                        }}>
-                          {item.isMatch ? '✓ Match' : 'Different'}
-                        </span>
-                      </div>
-                      <div style={{ fontSize: '11px', color: '#cbd5e1', lineHeight: 1.35, marginBottom: item.creatorReason ? '3px' : 0 }}>
-                        <strong style={{ color: '#7dd3fc' }}>{activeCurator.name.split(' ')[0]}:</strong> {item.creatorPickLabel}
-                        {!item.isMatch && (
-                          <span style={{ color: '#94a3b8' }}> · <strong style={{ color: '#f8fafc' }}>You:</strong> {item.userPickLabel}</span>
-                        )}
-                      </div>
-                      {item.creatorReason && (
-                        <div style={{ fontSize: '10.5px', fontStyle: 'italic', color: '#94a3b8', lineHeight: 1.35 }}>
-                          {item.creatorReason}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </details>
+                  <RefreshCw size={12} />
+                  <span>Replay Match</span>
+                </Link>
+              </div>
+
+              <p style={{
+                margin: '0 0 12px 0',
+                fontSize: isMobileViewport ? '16px' : '18px',
+                fontWeight: '700',
+                lineHeight: 1.48,
+                color: '#ffffff',
+                maxWidth: '820px'
+              }}>
+                {personalStory}
+              </p>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                {pickedLabels.map((lbl, i) => (
+                  <span
+                    key={i}
+                    style={{
+                      fontSize: '10.5px',
+                      fontWeight: '700',
+                      color: '#cbd5e1',
+                      background: 'rgba(255, 255, 255, 0.06)',
+                      border: '1px solid rgba(255, 255, 255, 0.12)',
+                      padding: '3px 9px',
+                      borderRadius: '999px'
+                    }}
+                  >
+                    {lbl}
+                  </span>
+                ))}
+              </div>
             </div>
 
-            {/* CARD 2: UNLOCKED SINGLE-USE STAY CREDIT VOUCHER */}
-            <div style={{
-              flex: '1 0 min(82vw, 290px)',
-              scrollSnapAlign: 'start',
-              background: 'linear-gradient(135deg, rgba(6, 44, 36, 0.72) 0%, rgba(15, 23, 42, 0.96) 100%)',
-              border: '1px solid rgba(52, 211, 153, 0.42)',
-              borderRadius: '16px',
-              padding: '16px',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              gap: '12px'
-            }}>
-              <div>
-                <div style={{ fontSize: '11px', fontWeight: '800', color: '#34d399', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '6px' }}>
-                  Unlocked Stay Credit
-                </div>
-                <div style={{
+            {/* 2. YOUR 3 HAND-PICKED DISCOVERIES (1 HOTEL · 1 TOUR · 1 LOCAL GEM) */}
+            <div style={{ marginBottom: '18px' }}>
+              <div style={{ marginBottom: '12px' }}>
+                <span style={{ fontSize: '11px', fontWeight: '800', letterSpacing: '0.9px', textTransform: 'uppercase', color: '#7dd3fc' }}>
+                  Your Three Hand-Picked Discoveries
+                </span>
+                <h3 style={{ margin: '3px 0 0 0', fontSize: isMobileViewport ? '19px' : '22px', fontWeight: '900', color: '#ffffff' }}>
+                  Recommended for your vibe — and why
+                </h3>
+              </div>
+
+              <div style={{
+                display: isMobileViewport ? 'flex' : 'grid',
+                gridTemplateColumns: isMobileViewport ? undefined : 'repeat(3, minmax(0, 1fr))',
+                overflowX: isMobileViewport ? 'auto' : 'visible',
+                scrollSnapType: isMobileViewport ? 'x mandatory' : undefined,
+                gap: '14px',
+                paddingBottom: isMobileViewport ? '6px' : 0
+              }}>
+                {/* TRIO CARD 1: #1 MATCHED STAY */}
+                <article style={{
+                  flex: isMobileViewport ? '0 0 85vw' : undefined,
+                  scrollSnapAlign: isMobileViewport ? 'start' : undefined,
+                  background: '#0b1324',
+                  border: '1px solid rgba(56, 189, 248, 0.35)',
+                  borderRadius: '20px',
+                  overflow: 'hidden',
                   display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '8px',
-                  background: 'rgba(2, 6, 23, 0.65)',
-                  border: '1px dashed rgba(52, 211, 153, 0.5)',
-                  borderRadius: '10px',
-                  padding: '10px 12px',
-                  marginBottom: '8px'
+                  flexDirection: 'column',
+                  justifyContent: 'space-between'
                 }}>
-                  <span style={{ fontSize: '17px', fontWeight: '900', color: '#ffffff', fontFamily: 'monospace', letterSpacing: '0.6px' }}>
-                    {personalVoucher?.voucherCode || 'Generating…'}
-                  </span>
-                  {personalVoucher?.voucherCode && (
+                  <div>
+                    <div style={{
+                      position: 'relative',
+                      height: '195px',
+                      backgroundImage: `linear-gradient(180deg, rgba(5,11,20,0.28) 0%, rgba(5,11,20,0.05) 45%, rgba(11,19,36,0.95) 100%), url(${topStayImg})`,
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center',
+                      padding: '12px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'space-between'
+                    }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
+                        <span style={{ fontSize: '10px', fontWeight: '900', letterSpacing: '0.6px', background: 'rgba(14, 165, 233, 0.88)', color: '#04101d', padding: '4px 9px', borderRadius: '999px' }}>
+                          #1 HOTEL MATCH
+                        </span>
+                        <span style={{ fontSize: '11px', fontWeight: '800', background: 'rgba(5, 11, 20, 0.8)', border: '1px solid rgba(52, 211, 153, 0.5)', color: '#34d399', padding: '4px 9px', borderRadius: '999px' }}>
+                          {topStayMatchPct}% Match
+                        </span>
+                      </div>
+                      <div>
+                        <div style={{ fontSize: '18px', fontWeight: '900', color: '#ffffff', lineHeight: 1.15 }}>
+                          {topStay.name}
+                        </div>
+                        <div style={{ fontSize: '11.5px', color: '#cbd5e1', marginTop: '3px' }}>
+                          {topStay.walkability}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div style={{ padding: '14px' }}>
+                      <div style={{
+                        background: 'rgba(56, 189, 248, 0.08)',
+                        border: '1px solid rgba(56, 189, 248, 0.22)',
+                        borderRadius: '11px',
+                        padding: '10px 11px',
+                        marginBottom: '12px'
+                      }}>
+                        <div style={{ fontSize: '10px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.7px', color: '#7dd3fc', marginBottom: '3px' }}>
+                          Why we picked this
+                        </div>
+                        <p style={{ margin: 0, fontSize: '12px', color: '#e2e8f0', lineHeight: 1.45 }}>
+                          {topStayWhy}
+                        </p>
+                      </div>
+
+                      <div style={{ fontSize: '12px', color: '#94a3b8' }}>
+                        Indicative nightly rate from <strong style={{ color: '#ffffff', fontSize: '14px' }}>£{topStayRate.retailRate}/nt</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style={{ padding: '0 14px 14px 14px', display: 'flex', gap: '8px' }}>
+                    {topStay.hasSpatial3D ? (
+                      <a
+                        href="/play/sea-containers"
+                        style={{
+                          flex: 1,
+                          background: 'linear-gradient(135deg, #8b5cf6, #38bdf8)',
+                          color: '#ffffff',
+                          padding: '10px 10px',
+                          borderRadius: '10px',
+                          fontSize: '12px',
+                          fontWeight: '900',
+                          textDecoration: 'none',
+                          textAlign: 'center'
+                        }}
+                      >
+                        3D Vibe Walk
+                      </a>
+                    ) : null}
                     <button
                       type="button"
-                      onClick={() => {
-                        try {
-                          navigator.clipboard?.writeText(personalVoucher.voucherCode);
-                        } catch {}
-                        setVoucherCopied(true);
-                        setTimeout(() => setVoucherCopied(false), 2000);
-                      }}
+                      onClick={() => jumpToSection('hotels')}
                       style={{
-                        background: voucherCopied ? 'rgba(52, 211, 153, 0.25)' : 'rgba(255, 255, 255, 0.1)',
-                        border: '1px solid rgba(52, 211, 153, 0.4)',
-                        color: voucherCopied ? '#6ee7b7' : '#ffffff',
-                        borderRadius: '7px',
-                        padding: '5px 10px',
-                        fontSize: '11px',
+                        flex: 1,
+                        background: topStay.hasSpatial3D ? 'rgba(255, 255, 255, 0.08)' : 'linear-gradient(135deg, #0ea5e9, #10b981)',
+                        border: topStay.hasSpatial3D ? '1px solid rgba(255, 255, 255, 0.2)' : 'none',
+                        color: '#ffffff',
+                        padding: '10px 10px',
+                        borderRadius: '10px',
+                        fontSize: '12px',
                         fontWeight: '800',
                         cursor: 'pointer'
                       }}
                     >
-                      {voucherCopied ? 'Copied ✓' : 'Copy'}
+                      Check Rates
                     </button>
-                  )}
-                </div>
-                <p style={{ fontSize: '12px', color: '#d1fae5', lineHeight: 1.45, margin: 0 }}>
-                  <strong>5% off up to £30</strong> on your stay — single-use code, auto-applied at checkout (valid 7 days).
-                </p>
-              </div>
+                  </div>
+                </article>
 
-              <button
-                type="button"
-                onClick={() => {
-                  const el = document.getElementById('stage-04-stays');
-                  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }}
-                style={{
-                  width: '100%',
-                  minHeight: '42px',
-                  background: 'linear-gradient(135deg, #0284c7, #10b981)',
-                  color: '#ffffff',
-                  border: 'none',
-                  borderRadius: '10px',
-                  padding: '10px 14px',
-                  fontSize: '13px',
-                  fontWeight: '800',
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px'
-                }}
-              >
-                <span>Browse Matched Stays</span>
-                <ArrowRight size={14} />
-              </button>
-            </div>
+                {/* TRIO CARD 2: #1 MATCHED TOUR */}
+                {topTour && (
+                  <article style={{
+                    flex: isMobileViewport ? '0 0 85vw' : undefined,
+                    scrollSnapAlign: isMobileViewport ? 'start' : undefined,
+                    background: '#0b1324',
+                    border: '1px solid rgba(255, 255, 255, 0.13)',
+                    borderRadius: '20px',
+                    overflow: 'hidden',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between'
+                  }}>
+                    <div>
+                      <div style={{
+                        position: 'relative',
+                        height: '195px',
+                        backgroundImage: `linear-gradient(180deg, rgba(5,11,20,0.28) 0%, rgba(5,11,20,0.05) 45%, rgba(11,19,36,0.95) 100%), url(${topTour.image})`,
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center',
+                        padding: '12px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'space-between'
+                      }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
+                          <span style={{ fontSize: '10px', fontWeight: '900', letterSpacing: '0.6px', background: 'rgba(167, 139, 250, 0.9)', color: '#0b1020', padding: '4px 9px', borderRadius: '999px' }}>
+                            #1 LOCAL TOUR
+                          </span>
+                          <span style={{ fontSize: '11px', fontWeight: '800', background: 'rgba(5, 11, 20, 0.8)', border: '1px solid rgba(255, 255, 255, 0.2)', color: '#ffffff', padding: '4px 9px', borderRadius: '999px' }}>
+                            £{topTour.price} · {topTour.duration.split('•')[0].trim()}
+                          </span>
+                        </div>
+                        <div>
+                          <div style={{ fontSize: '18px', fontWeight: '900', color: '#ffffff', lineHeight: 1.15 }}>
+                            {topTour.name}
+                          </div>
+                          <div style={{ fontSize: '11.5px', color: '#cbd5e1', marginTop: '3px' }}>
+                            {topTour.category}
+                          </div>
+                        </div>
+                      </div>
 
-            {/* CARD 3: YOUR 4 CHOSEN TRADE-OFFS (TAP ANY TO REFINE) */}
-            <div style={{
-              flex: '1 0 min(82vw, 290px)',
-              scrollSnapAlign: 'start',
-              background: 'rgba(15, 23, 42, 0.92)',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
-              borderRadius: '16px',
-              padding: '16px',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              gap: '10px'
-            }}>
-              <div>
-                <div style={{ fontSize: '11px', fontWeight: '800', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '10px' }}>
-                  Your 4 Picks · Tap Any to Edit
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
-                  {PULL_VISUALS.map((pv, idx) => {
-                    const chosenId = userAnswers[pv.id];
-                    const chosenLabel = chosenId === pv.left.id ? pv.left.label : pv.right.label;
-                    return (
+                      <div style={{ padding: '14px' }}>
+                        <div style={{
+                          background: 'rgba(167, 139, 250, 0.08)',
+                          border: '1px solid rgba(167, 139, 250, 0.22)',
+                          borderRadius: '11px',
+                          padding: '10px 11px'
+                        }}>
+                          <div style={{ fontSize: '10px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.7px', color: '#c4b5fd', marginBottom: '3px' }}>
+                            Why we picked this
+                          </div>
+                          <p style={{ margin: 0, fontSize: '12px', color: '#e2e8f0', lineHeight: 1.45 }}>
+                            {topTourWhy}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div style={{ padding: '0 14px 14px 14px' }}>
                       <button
-                        key={pv.id}
                         type="button"
-                        onClick={() => {
-                          setPullRevealMsg(null);
-                          setPullSplitPct(50);
-                          setPullCompleted(false);
-                          setDuelStep(idx);
-                        }}
+                        onClick={() => jumpToSection('tours')}
                         style={{
-                          background: 'rgba(255, 255, 255, 0.05)',
-                          border: '1px solid rgba(56, 189, 248, 0.22)',
-                          borderRadius: '9px',
-                          padding: '8px 9px',
-                          minHeight: '46px',
-                          textAlign: 'left',
+                          width: '100%',
+                          background: 'rgba(255, 255, 255, 0.08)',
+                          border: '1px solid rgba(255, 255, 255, 0.2)',
+                          color: '#ffffff',
+                          padding: '10px 12px',
+                          borderRadius: '10px',
+                          fontSize: '12px',
+                          fontWeight: '800',
                           cursor: 'pointer'
                         }}
                       >
-                        <div style={{ fontSize: '10px', color: '#94a3b8', fontWeight: '700' }}>Step {idx + 1}</div>
-                        <div style={{ fontSize: '11.5px', color: '#ffffff', fontWeight: '800', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                          {chosenLabel}
-                        </div>
+                        Explore Tour &amp; {Math.max(0, toursList.length - 1)} More →
                       </button>
-                    );
-                  })}
+                    </div>
+                  </article>
+                )}
+
+                {/* TRIO CARD 3: #1 MATCHED LOCAL GEM */}
+                {topGem && (
+                  <article style={{
+                    flex: isMobileViewport ? '0 0 85vw' : undefined,
+                    scrollSnapAlign: isMobileViewport ? 'start' : undefined,
+                    background: '#0b1324',
+                    border: '1px solid rgba(255, 255, 255, 0.13)',
+                    borderRadius: '20px',
+                    overflow: 'hidden',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between'
+                  }}>
+                    <div>
+                      <div style={{
+                        position: 'relative',
+                        height: '195px',
+                        backgroundImage: `linear-gradient(180deg, rgba(5,11,20,0.28) 0%, rgba(5,11,20,0.05) 45%, rgba(11,19,36,0.95) 100%), url(${topGem.image})`,
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center',
+                        padding: '12px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'space-between'
+                      }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
+                          <span style={{ fontSize: '10px', fontWeight: '900', letterSpacing: '0.6px', background: 'rgba(52, 211, 153, 0.9)', color: '#04101d', padding: '4px 9px', borderRadius: '999px' }}>
+                            #1 LOCAL GEM
+                          </span>
+                          <span style={{ fontSize: '11px', fontWeight: '800', background: 'rgba(5, 11, 20, 0.8)', border: '1px solid rgba(52, 211, 153, 0.4)', color: '#6ee7b7', padding: '4px 9px', borderRadius: '999px' }}>
+                            {topGem.badge}
+                          </span>
+                        </div>
+                        <div>
+                          <div style={{ fontSize: '18px', fontWeight: '900', color: '#ffffff', lineHeight: 1.15 }}>
+                            {topGem.name}
+                          </div>
+                          <div style={{ fontSize: '11.5px', color: '#cbd5e1', marginTop: '3px' }}>
+                            {topGem.walkTime}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div style={{ padding: '14px' }}>
+                        <div style={{
+                          background: 'rgba(16, 185, 129, 0.08)',
+                          border: '1px solid rgba(52, 211, 153, 0.22)',
+                          borderRadius: '11px',
+                          padding: '10px 11px'
+                        }}>
+                          <div style={{ fontSize: '10px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.7px', color: '#6ee7b7', marginBottom: '3px' }}>
+                            Why we picked this
+                          </div>
+                          <p style={{ margin: 0, fontSize: '12px', color: '#e2e8f0', lineHeight: 1.45 }}>
+                            {topGemWhy}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div style={{ padding: '0 14px 14px 14px' }}>
+                      <button
+                        type="button"
+                        onClick={() => jumpToSection('gems')}
+                        style={{
+                          width: '100%',
+                          background: 'rgba(255, 255, 255, 0.08)',
+                          border: '1px solid rgba(255, 255, 255, 0.2)',
+                          color: '#ffffff',
+                          padding: '10px 12px',
+                          borderRadius: '10px',
+                          fontSize: '12px',
+                          fontWeight: '800',
+                          cursor: 'pointer'
+                        }}
+                      >
+                        See All {gemsList.length} Local Gems →
+                      </button>
+                    </div>
+                  </article>
+                )}
+              </div>
+            </div>
+
+            {/* 3. CLEAN 3D VIBE WALK CONFIDENCE UPGRADE STRIP (BELOW THE MATCHES — NO COUPON CLUTTER) */}
+            <div style={{
+              background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(14, 165, 233, 0.14))',
+              border: '1px solid rgba(167, 139, 250, 0.35)',
+              borderRadius: '16px',
+              padding: '14px 18px',
+              marginBottom: '14px',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '12px'
+            }}>
+              <div>
+                <div style={{ fontSize: '13.5px', fontWeight: '900', color: '#ffffff', marginBottom: '2px' }}>
+                  Want to see where you’ll be staying?
+                </div>
+                <div style={{ fontSize: '12.5px', color: '#cbd5e1' }}>
+                  Take a 3D Vibe Walk through Sea Containers and its South Bank neighbourhood before you book.
                 </div>
               </div>
-              <div style={{ fontSize: '11px', color: '#94a3b8' }}>
-                Live hotel galleries &amp; order below reflect these 4 choices.
+              <a
+                href="/play/sea-containers"
+                style={{
+                  background: 'linear-gradient(135deg, #8b5cf6, #38bdf8)',
+                  color: '#ffffff',
+                  padding: '10px 16px',
+                  borderRadius: '11px',
+                  fontSize: '12.5px',
+                  fontWeight: '900',
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  whiteSpace: 'nowrap'
+                }}
+              >
+                <span>Explore Your Vibe Walk</span>
+                <ArrowRight size={14} />
+              </a>
+            </div>
+
+            {/* 4. CLEAN SIGNPOSTING TO ALL OTHER OPTIONS */}
+            <div style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '10px',
+              background: 'rgba(15, 23, 42, 0.65)',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              borderRadius: '14px',
+              padding: '10px 14px'
+            }}>
+              <span style={{ fontSize: '12px', fontWeight: '800', color: '#94a3b8' }}>
+                Explore all options:
+              </span>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                {[
+                  { id: 'hotels', label: `All ${location.stayAnchors.length} Hotels` },
+                  { id: 'tours', label: `All ${toursList.length} Tours` },
+                  { id: 'gems', label: `All ${gemsList.length} Local Gems` },
+                  { id: 'guide', label: 'Full Neighbourhood Guide' }
+                ].map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => jumpToSection(opt.id)}
+                    style={{
+                      background: discoveryTab === opt.id ? 'rgba(56, 189, 248, 0.18)' : 'rgba(255, 255, 255, 0.05)',
+                      border: discoveryTab === opt.id ? '1px solid rgba(56, 189, 248, 0.5)' : '1px solid rgba(255, 255, 255, 0.12)',
+                      color: discoveryTab === opt.id ? '#7dd3fc' : '#e2e8f0',
+                      borderRadius: '999px',
+                      padding: '6px 12px',
+                      fontSize: '11.5px',
+                      fontWeight: '800',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    {opt.label} ↓
+                  </button>
+                ))}
               </div>
             </div>
           </div>
-        </div>
-      ) : (
+        );
+      })() : (
         /* SINGLE HERO VIBE PULL LAUNCHER (MOBILE & DESKTOP GATEWAY TO FULL-SCREEN /pull/southbank) */
         <Link
           to={pullLaunchHref}
@@ -2264,7 +2491,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                 padding: '3px 9px',
                 borderRadius: '999px'
               }}>
-                20-Second Vibe Pull · 4 Taps
+                20-Second Vibe Match · 4 Taps
               </span>
             </div>
             <h2 style={{ fontSize: isMobileViewport ? '19px' : '22px', fontWeight: '900', color: '#ffffff', margin: '0 0 5px 0', lineHeight: 1.2 }}>
@@ -2291,7 +2518,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
             whiteSpace: 'nowrap',
             boxShadow: '0 8px 22px rgba(14, 165, 233, 0.35)'
           }}>
-            <span>Start the Vibe Pull</span>
+            <span>Start Vibe Match</span>
             <ArrowRight size={15} />
           </div>
         </Link>
@@ -2811,7 +3038,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                           }}>
                             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', marginBottom: '6px' }}>
                               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '11px', fontWeight: '800', color: '#7dd3fc', textTransform: 'uppercase', letterSpacing: '0.6px' }}>
-                                <Box size={13} color="#38bdf8" /> 3D Vibe Challenge Included
+                                <Box size={13} color="#38bdf8" /> 3D Vibe Walk Included
                               </span>
                               <a
                                 href={stay.spatialUrl || '/play/sea-containers'}
@@ -2833,7 +3060,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                                   boxShadow: '0 4px 12px rgba(14, 165, 233, 0.35)'
                                 }}
                               >
-                                Step Inside in 3D →
+                                Start 3D Vibe Walk →
                               </a>
                             </div>
                             {Array.isArray(stay.stepInsideScenes) && stay.stepInsideScenes.length > 0 && (
@@ -3009,7 +3236,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                             }}
                           >
                             <Box size={13} />
-                            <span>Play 3D Vibe Challenge</span>
+                            <span>Start 3D Vibe Walk</span>
                           </a>
                         )}
                       </div>

@@ -85,13 +85,6 @@ const BlogJournal = () => {
         <section id="journal" className="journal-section section-padding">
             <div className="container">
                 <div className="section-header animate-fade-up" style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-                    <div className="hero-executive-badge" style={{ marginBottom: '1.25rem', cursor: 'pointer' }} onClick={() => window.open('https://travelvrse.substack.com', '_blank')}>
-                        <span className="badge-status-dot"></span>
-                        <span className="badge-tag">PERSPECTIVES</span>
-                        <span className="badge-divider"></span>
-                        <span className="badge-text">THE TRAVELVRSE JOURNAL</span>
-                        <span className="badge-beta-pill">SUBSTACK</span>
-                    </div>
 
                     <h2 className="journal-title" style={{ 
                         fontFamily: "var(--font-display)",

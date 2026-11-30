@@ -42,8 +42,10 @@ const CHALLENGE_DESTINATIONS = {
         type: 'pull',
         left: {
           id: 'big_art',
-          label: 'ICONIC CULTURE',
-          subLabel: 'Tate Modern',
+          label: 'Tate Modern & Riverfront',
+          subLabel: 'Iconic Culture',
+          trendingTag: 'TRENDING · WINTER 2026',
+          sensoryLine: 'Turbine Hall-scale exhibitions + glowing St Paul’s views across the water',
           whisper: 'Turbine Hall-scale art, with the Thames at the door.',
           photo: '/media/southbank/tate-modern.jpg',
           creatorPhoto: null,
@@ -52,8 +54,10 @@ const CHALLENGE_DESTINATIONS = {
         },
         right: {
           id: 'hidden_walls',
-          label: 'HIDDEN ENERGY',
-          subLabel: 'Leake Street',
+          label: 'Leake Street Arches',
+          subLabel: 'Hidden Energy',
+          trendingTag: 'CHANGES WEEKLY · 300M TUNNEL',
+          sensoryLine: 'Live spray-paint murals & late-night vault bars tucked under Waterloo',
           whisper: 'Spray paint, late-night bars, a tunnel that keeps changing.',
           photo: '/media/southbank/pull-hidden-walls.jpg',
           creatorPhoto: null,
@@ -68,8 +72,10 @@ const CHALLENGE_DESTINATIONS = {
         type: 'sun',
         left: {
           id: 'misty_830',
-          label: 'FIRST LIGHT',
+          label: 'First Light on the Thames',
           subLabel: '8:30am mist',
+          trendingTag: 'QUIET WINDOW · 08:30–10:00',
+          sensoryLine: 'Mist on the river, flat white in hand, benches to yourself before crowds',
           whisper: 'Mist on the Thames. The city still half asleep.',
           photo: '/media/southbank/pull-misty-morning.jpg',
           creatorPhoto: null,
@@ -78,8 +84,10 @@ const CHALLENGE_DESTINATIONS = {
         },
         right: {
           id: 'golden_6pm',
-          label: 'CITY GLOW',
-          subLabel: '6pm winter light',
+          label: 'Winter Light 6pm',
+          subLabel: 'City Glow',
+          trendingTag: 'LIVE UNTIL 3 JAN · WINTER LIGHT',
+          sensoryLine: 'Outdoor light trail along Southbank Centre as London lights itself up',
           whisper: 'Dusk on the river. London lights itself up.',
           photo: '/media/southbank/pull-golden-hour.jpg',
           creatorPhoto: null,
@@ -94,8 +102,10 @@ const CHALLENGE_DESTINATIONS = {
         type: 'pull',
         left: {
           id: 'hidden_lanes',
-          label: 'HIDDEN LANES',
-          subLabel: "Gabriel's Wharf",
+          label: "Gabriel's Wharf Makers",
+          subLabel: 'Hidden Lanes',
+          trendingTag: '2 MIN INLAND · ZERO-CHAIN',
+          sensoryLine: 'Independent printmakers, jewellers & wood-fired cafés off the main strip',
           whisper: "A courtyard of makers, coffee and things you didn't plan to buy.",
           photo: '/media/southbank/pull-hidden-lanes.jpg',
           creatorPhoto: null,
@@ -104,8 +114,10 @@ const CHALLENGE_DESTINATIONS = {
         },
         right: {
           id: 'river_buzz',
-          label: 'WINTER BUZZ',
-          subLabel: 'Southbank Winter Market',
+          label: 'Southbank Winter Market',
+          subLabel: 'Winter Buzz',
+          trendingTag: 'UNDER HUNGERFORD BRIDGE · LIVE',
+          sensoryLine: 'Alpine wooden chalets, mulled wine & lively riverside energy after 5pm',
           whisper: 'Chalets, mulled wine and the Thames glowing behind you.',
           photo: '/media/southbank/pull-river-buzz.jpg',
           creatorPhoto: null,
@@ -121,8 +133,10 @@ const CHALLENGE_DESTINATIONS = {
         holdBackCreator: true,
         left: {
           id: 'deep_quiet',
-          label: 'QUIET & FILM',
-          subLabel: 'Slow moments',
+          label: 'Quiet & Film Sanctuary',
+          subLabel: 'BFI & Acoustic Rooms',
+          trendingTag: 'CALM SANCTUARY · FREE ARCHIVES',
+          sensoryLine: 'Dark cinema screen, BFI private booths & whisper-quiet river rooms',
           whisper: 'A dark screen, a slow drink, the city outside.',
           photo: '/media/southbank/pull-deep-quiet.jpg',
           creatorPhoto: null,
@@ -131,8 +145,10 @@ const CHALLENGE_DESTINATIONS = {
         },
         right: {
           id: 'rooftop_buzz',
-          label: 'FIRESIDE & BAR',
-          subLabel: 'Warm company',
+          label: 'Fireside & Riverside Bar',
+          subLabel: '12th Knot & Fire Pits',
+          trendingTag: 'WARM WINTER NIGHTS · SE1',
+          sensoryLine: 'Low lights, skyline pours at 12th Knot & glowing riverfront fire pits',
           whisper: 'Low lights, a proper pour, nowhere you need to be.',
           photo: '/media/southbank/pull-rooftop-buzz.jpg',
           creatorPhoto: null,
@@ -1149,141 +1165,49 @@ export default function MobileVibePullChallenge({
       )}
 
       {/* ============================================================
-          SCREENS 1–4: THE PULL & SCRUB THE SUN (Zero scroll, touch-action: none)
+          SCREENS 1–4: TOP / BOTTOM FULL-WIDTH CINEMATIC TRENDING FRAMES
          ============================================================ */}
       {screen === 'pull' && activeStep && (
         <div
           ref={surfaceRef}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
+          onClick={() => {
+            if (microReveal && typeof advanceNowRef.current === 'function') {
+              advanceNowRef.current();
+            }
+          }}
           style={{
             position: 'relative',
             width: '100%',
             height: isContainedFrame ? '100%' : '100dvh',
-            touchAction: 'none',
+            display: 'flex',
+            flexDirection: 'column',
+            background: '#050811',
             overflow: 'hidden',
-            cursor: isDragging ? 'grabbing' : 'grab'
+            userSelect: 'none',
+            WebkitUserSelect: 'none'
           }}
         >
-          {/* Top Safe-Area Progress + Creator Live Meter */}
-          <div
-            onPointerDown={e => e.stopPropagation()}
-            style={{
-              position: 'absolute',
-              top: '48px',
-              left: '16px',
-              right: '16px',
-              zIndex: 40,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '12px'
-            }}
-          >
-            {/* 4 Pill Progress Segments */}
-            <div style={{ display: 'flex', gap: '5px', flex: 1, maxWidth: '170px' }}>
-              {config.steps.map((s, idx) => (
-                <div
-                  key={s.id}
-                  style={{
-                    height: '5px',
-                    flex: 1,
-                    borderRadius: '999px',
-                    background: idx < stepIdx ? '#38bdf8' : idx === stepIdx ? '#ffffff' : 'rgba(255,255,255,0.28)',
-                    transition: 'background 0.25s ease'
-                  }}
-                />
-              ))}
-            </div>
-
-            {/* Creator Avatar + Live Match % (hidden in Tier 1 Solo Mode) + Mute Toggle */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              {!isSoloMode ? (
-                <div style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  background: 'rgba(5, 8, 17, 0.7)',
-                  backdropFilter: 'blur(8px)',
-                  padding: '4px 10px 4px 4px',
-                  borderRadius: '999px',
-                  border: '1px solid rgba(255,255,255,0.18)'
-                }}>
-                  <img
-                    src={config.creator.avatar}
-                    alt={config.creator.firstName}
-                    style={{ width: '26px', height: '26px', borderRadius: '50%', objectFit: 'cover' }}
-                  />
-                  <span style={{ fontSize: '12px', fontWeight: 800, color: '#ffffff' }}>
-                    {picks.length === 0 ? '—' : `${liveMatchPct}%`}
-                  </span>
-                </div>
-              ) : (
-                <div style={{
-                  background: 'rgba(5, 8, 17, 0.72)',
-                  backdropFilter: 'blur(8px)',
-                  padding: '5px 10px',
-                  borderRadius: '999px',
-                  border: '1px solid rgba(56, 189, 248, 0.35)',
-                  fontSize: '11px',
-                  fontWeight: 800,
-                  color: '#7dd3fc'
-                }}>
-                  Vibe Match
-                </div>
-              )}
-
-              <button
-                type="button"
-                onClick={toggleMute}
-                aria-label={muted ? 'Unmute' : 'Mute'}
-                style={{
-                  width: '34px',
-                  height: '34px',
-                  borderRadius: '50%',
-                  background: 'rgba(5, 8, 17, 0.7)',
-                  border: '1px solid rgba(255,255,255,0.18)',
-                  color: '#ffffff',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  cursor: 'pointer'
-                }}
-              >
-                {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
-              </button>
-            </div>
-          </div>
-
-          {/* 4-Beat Day Story Whisper (Crisp 6-word local narrative above the photos) */}
-          {!microReveal && atmosHood?.storyBeats?.[activeStep.id] && (
-            <div style={{
-              position: 'absolute',
-              top: '96px',
-              left: '16px',
-              right: '16px',
-              zIndex: 35,
-              pointerEvents: 'none',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              textAlign: 'center'
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '6px', pointerEvents: 'auto' }}>
+          {/* COMPACT TOP HEADER: PROGRESS + FILMSTRIP TRAIL + PROMPT */}
+          <div style={{
+            flexShrink: 0,
+            padding: isContainedFrame ? '14px 16px 10px 16px' : '44px 16px 10px 16px',
+            background: 'linear-gradient(180deg, #050811 75%, rgba(5, 8, 17, 0.92) 100%)',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+            zIndex: 40
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '8px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1 }}>
                 {stepIdx > 0 && (
                   <button
                     type="button"
-                    onPointerDown={e => e.stopPropagation()}
                     onClick={handleGoBack}
                     style={{
-                      fontSize: '10px',
+                      fontSize: '11px',
                       fontWeight: 800,
                       color: '#e2e8f0',
-                      background: 'rgba(5, 8, 17, 0.78)',
-                      border: '1px solid rgba(255,255,255,0.22)',
-                      padding: '3px 8px',
+                      background: 'rgba(255, 255, 255, 0.08)',
+                      border: '1px solid rgba(255, 255, 255, 0.18)',
+                      padding: '4px 9px',
                       borderRadius: '999px',
                       cursor: 'pointer'
                     }}
@@ -1291,211 +1215,319 @@ export default function MobileVibePullChallenge({
                     ← Back
                   </button>
                 )}
-                <span style={{
-                  fontSize: '10px',
-                  fontWeight: 800,
-                  letterSpacing: '0.9px',
-                  textTransform: 'uppercase',
-                  color: '#7dd3fc',
-                  background: 'rgba(5, 8, 17, 0.74)',
-                  border: '1px solid rgba(56, 189, 248, 0.3)',
-                  padding: '3px 9px',
-                  borderRadius: '999px'
-                }}>
-                  Your {config.cityName} · {stepIdx + 1}/{config.steps.length}{picks[stepIdx - 1]?.label ? ` · ${picks[stepIdx - 1].label}` : ''}
+                <div style={{ display: 'flex', gap: '5px', flex: 1, maxWidth: '140px' }}>
+                  {config.steps.map((s, idx) => (
+                    <div
+                      key={s.id}
+                      style={{
+                        height: '4px',
+                        flex: 1,
+                        borderRadius: '999px',
+                        background: idx < stepIdx ? '#38bdf8' : idx === stepIdx ? '#ffffff' : 'rgba(255,255,255,0.22)',
+                        transition: 'background 0.25s ease'
+                      }}
+                    />
+                  ))}
+                </div>
+                <span style={{ fontSize: '11px', fontWeight: 800, color: '#7dd3fc', whiteSpace: 'nowrap' }}>
+                  {config.cityName} · {stepIdx + 1}/{config.steps.length}
                 </span>
               </div>
-              <div style={{
-                fontSize: '14.5px',
-                fontWeight: 800,
-                color: '#ffffff',
-                textShadow: '0 2px 10px rgba(0, 0, 0, 0.9)',
-                maxWidth: '310px',
-                lineHeight: 1.3
-              }}>
-                {atmosHood.storyBeats[activeStep.id].storyWhisper}
+
+              {/* Live 4-Scene Filmstrip + Mute */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <div style={{ display: 'flex', gap: '4px' }}>
+                  {[0, 1, 2, 3].map((slotIdx) => {
+                    const chosen = picks[slotIdx];
+                    return (
+                      <div
+                        key={slotIdx}
+                        style={{
+                          width: '22px',
+                          height: '22px',
+                          borderRadius: '6px',
+                          overflow: 'hidden',
+                          border: chosen ? '1.5px solid #38bdf8' : '1px dashed rgba(255,255,255,0.2)',
+                          background: 'rgba(255,255,255,0.04)'
+                        }}
+                      >
+                        {chosen?.photo && (
+                          <img src={chosen.photo} alt={chosen.label} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+                <button
+                  type="button"
+                  onClick={toggleMute}
+                  aria-label={muted ? 'Unmute' : 'Mute'}
+                  style={{
+                    width: '30px',
+                    height: '30px',
+                    borderRadius: '50%',
+                    background: 'rgba(255, 255, 255, 0.08)',
+                    border: '1px solid rgba(255,255,255,0.16)',
+                    color: '#ffffff',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer'
+                  }}
+                >
+                  {muted ? <VolumeX size={14} /> : <Volume2 size={14} />}
+                </button>
               </div>
             </div>
-          )}
 
-          {/* RIGHT PHOTO (Background Full Layer — supports creatorPhoto override + editorial grading) */}
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              backgroundImage: `url(${activeStep.right.creatorPhoto || activeStep.right.photo})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              filter: 'contrast(1.06) saturate(1.12)',
-              transform: holdingSide === 'right' ? 'scale(1.035)' : 'scale(1)',
-              transition: isDragging ? 'none' : 'transform 0.25s ease'
-            }}
-          />
-
-          {/* LEFT PHOTO (Clipped by splitPct or crossfaded on Step 2 Scrub the Sun) */}
-          {activeStep.type === 'sun' ? (
-            <div
-              style={{
-                position: 'absolute',
-                inset: 0,
-                backgroundImage: `url(${activeStep.left.creatorPhoto || activeStep.left.photo})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                filter: 'contrast(1.06) saturate(1.12)',
-                opacity: splitPct / 100,
-                transition: isDragging ? 'none' : 'opacity 0.25s ease'
-              }}
-            />
-          ) : (
-            <div
-              style={{
-                position: 'absolute',
-                inset: 0,
-                backgroundImage: `url(${activeStep.left.creatorPhoto || activeStep.left.photo})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                filter: 'contrast(1.06) saturate(1.12)',
-                clipPath: `inset(0 ${100 - splitPct}% 0 0)`,
-                transform: holdingSide === 'left' ? 'scale(1.035)' : 'scale(1)',
-                transition: isDragging ? 'none' : 'clip-path 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s ease'
-              }}
-            />
-          )}
-
-          {/* Editorial Depth Vignette + High-Contrast Thumb Zone Gradient */}
-          <div style={{
-            position: 'absolute',
-            inset: 0,
-            background: 'radial-gradient(circle at 50% 42%, rgba(5,8,17,0) 46%, rgba(5,8,17,0.42) 100%), linear-gradient(180deg, rgba(5,8,17,0.52) 0%, rgba(5,8,17,0) 26%, rgba(5,8,17,0) 56%, rgba(5,8,17,0.90) 100%)',
-            pointerEvents: 'none'
-          }} />
-
-          {/* Glowing Vertical Seam (for Pull steps) */}
-          {activeStep.type !== 'sun' && !microReveal && (
-            <div
-              style={{
-                position: 'absolute',
-                top: 0,
-                bottom: 0,
-                left: `${splitPct}%`,
-                width: '2px',
-                background: 'rgba(255, 255, 255, 0.85)',
-                boxShadow: '0 0 18px rgba(56, 189, 248, 0.9)',
-                pointerEvents: 'none',
-                transition: isDragging ? 'none' : 'left 0.28s cubic-bezier(0.22, 1, 0.36, 1)'
-              }}
-            />
-          )}
-
-          {/* 2-Word Labels in Thumb Zone (Max ~4–6 words on screen!) */}
-          {!microReveal && (
             <div style={{
-              position: 'absolute',
-              bottom: '165px',
-              left: '16px',
-              right: '16px',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'flex-end',
-              pointerEvents: 'none',
-              zIndex: 20
+              fontSize: '15px',
+              fontWeight: 900,
+              color: '#ffffff',
+              letterSpacing: '-0.01em',
+              lineHeight: 1.25
             }}>
-              <div style={{ maxWidth: '46%', opacity: splitPct < 20 ? 0.25 : 1 }}>
-                <div style={{
-                  fontSize: '21px',
-                  fontWeight: 900,
-                  letterSpacing: '-0.02em',
-                  color: '#ffffff',
-                  textShadow: holdingSide === 'left' ? '0 0 22px #38bdf8' : '0 2px 12px rgba(0,0,0,0.85)',
-                  lineHeight: 1.08
-                }}>
-                  {activeStep.left.label}
-                </div>
-                {activeStep.left.subLabel && (
-                  <div style={{ fontSize: '12px', fontWeight: 700, color: '#cbd5e1', marginTop: '3px', textShadow: '0 1px 6px rgba(0,0,0,0.9)' }}>
-                    {activeStep.left.subLabel}
-                  </div>
-                )}
-              </div>
-
-              <div style={{ maxWidth: '46%', textAlign: 'right', opacity: splitPct > 80 ? 0.25 : 1 }}>
-                <div style={{
-                  fontSize: '21px',
-                  fontWeight: 900,
-                  letterSpacing: '-0.02em',
-                  color: '#ffffff',
-                  textShadow: holdingSide === 'right' ? '0 0 22px #f59e0b' : '0 2px 12px rgba(0,0,0,0.85)',
-                  lineHeight: 1.08
-                }}>
-                  {activeStep.right.label}
-                </div>
-                {activeStep.right.subLabel && (
-                  <div style={{ fontSize: '12px', fontWeight: 700, color: '#cbd5e1', marginTop: '3px', textShadow: '0 1px 6px rgba(0,0,0,0.9)' }}>
-                    {activeStep.right.subLabel}
-                  </div>
-                )}
-              </div>
+              {atmosHood?.storyBeats?.[activeStep.id]?.storyWhisper || 'Which scene feels more like your trip?'}
             </div>
-          )}
+          </div>
 
-          {/* Clean Tap / Swipe Cue (Left = Left, Right = Right) */}
-          {!microReveal && (
-            <div
+          {/* TWO STACKED FULL-WIDTH CINEMATIC FRAMES (TOP vs BOTTOM) */}
+          <div style={{ position: 'relative', flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+            {/* TOP CINEMA FRAME (LEFT OPTION) */}
+            <button
+              type="button"
+              disabled={Boolean(microReveal)}
+              onClick={(e) => {
+                trustedEventsRef.current = [...trustedEventsRef.current, Boolean(e?.isTrusted)];
+                commitChoice('left', 0.85);
+              }}
               style={{
-                position: 'absolute',
-                bottom: '42px',
-                left: '16px',
-                right: '16px',
-                zIndex: 30,
-                pointerEvents: 'none',
-                display: 'flex',
-                justifyContent: 'center'
+                position: 'relative',
+                flex: microReveal ? (microReveal.side === 'left' ? '1 1 100%' : '0 0 0%') : '1 1 50%',
+                width: '100%',
+                padding: 0,
+                border: 'none',
+                overflow: 'hidden',
+                cursor: microReveal ? 'default' : 'pointer',
+                textAlign: 'left',
+                background: '#070d19',
+                opacity: microReveal && microReveal.side !== 'left' ? 0 : 1,
+                transition: 'flex 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease'
               }}
             >
-              <span style={{
-                fontSize: '11.5px',
-                fontWeight: 700,
-                letterSpacing: '0.4px',
-                color: '#e2e8f0',
-                background: 'rgba(5, 8, 17, 0.78)',
-                border: '1px solid rgba(255, 255, 255, 0.18)',
-                backdropFilter: 'blur(8px)',
-                padding: '6px 14px',
-                borderRadius: '999px'
-              }}>
-                Tap or swipe toward the feeling you prefer
-              </span>
-            </div>
-          )}
+              <div style={{
+                position: 'absolute',
+                inset: 0,
+                backgroundImage: `url(${activeStep.left.creatorPhoto || activeStep.left.photo})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                filter: 'contrast(1.06) saturate(1.12)',
+                transform: microReveal?.side === 'left' ? 'scale(1.04)' : 'scale(1)',
+                transition: 'transform 0.45s ease'
+              }} />
+              <div style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'linear-gradient(180deg, rgba(5,8,17,0.22) 0%, rgba(5,8,17,0.08) 38%, rgba(5,8,17,0.88) 100%)',
+                pointerEvents: 'none'
+              }} />
 
-          {/* CINEMATIC INSIDER WHISPER OVERLAY (~1.1s, tap to advance immediately) */}
-          {microReveal && (
-            <div style={{
-              position: 'absolute',
-              left: '18px',
-              right: '18px',
-              bottom: '84px',
-              zIndex: 45,
-              background: 'rgba(5, 8, 17, 0.86)',
-              backdropFilter: 'blur(14px)',
-              border: '1px solid rgba(56, 189, 248, 0.32)',
-              borderRadius: '18px',
-              padding: '16px 18px',
-              textAlign: 'center',
-              animation: 'popBounce 0.24s ease-out',
-              pointerEvents: 'none'
-            }}>
-              <div style={{ fontSize: '10.5px', fontWeight: 800, letterSpacing: '0.9px', textTransform: 'uppercase', color: '#7dd3fc', marginBottom: '6px' }}>
-                {microReveal.side === 'left' ? activeStep.left.label : activeStep.right.label}
+              <div style={{
+                position: 'absolute',
+                inset: '12px 16px 16px 16px',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                pointerEvents: 'none'
+              }}>
+                <span style={{
+                  alignSelf: 'flex-start',
+                  fontSize: '10px',
+                  fontWeight: 900,
+                  letterSpacing: '0.7px',
+                  textTransform: 'uppercase',
+                  color: '#34d399',
+                  background: 'rgba(5, 11, 20, 0.82)',
+                  border: '1px solid rgba(52, 211, 153, 0.48)',
+                  backdropFilter: 'blur(8px)',
+                  padding: '4px 10px',
+                  borderRadius: '999px'
+                }}>
+                  {activeStep.left.trendingTag || activeStep.left.subLabel || 'LOCAL PULSE'}
+                </span>
+
+                <div>
+                  <div style={{
+                    fontSize: '21px',
+                    fontWeight: 900,
+                    color: '#ffffff',
+                    letterSpacing: '-0.02em',
+                    lineHeight: 1.12,
+                    textShadow: '0 2px 12px rgba(0,0,0,0.9)',
+                    marginBottom: '4px'
+                  }}>
+                    {activeStep.left.label}
+                  </div>
+                  <div style={{
+                    fontSize: '12.5px',
+                    fontWeight: 600,
+                    color: '#e2e8f0',
+                    lineHeight: 1.38,
+                    textShadow: '0 1px 8px rgba(0,0,0,0.95)',
+                    maxWidth: '92%'
+                  }}>
+                    {activeStep.left.sensoryLine || activeStep.left.whisper}
+                  </div>
+                </div>
               </div>
-              <div style={{ fontSize: '16.5px', fontWeight: 800, lineHeight: 1.35, color: '#ffffff', marginBottom: '6px' }}>
-                {microReveal.microLine}
+            </button>
+
+            {/* HORIZONTAL GLOWING SEAM + OR PILL */}
+            {!microReveal && (
+              <div style={{
+                position: 'relative',
+                height: '2px',
+                background: 'linear-gradient(90deg, rgba(56,189,248,0.3), rgba(255,255,255,0.85), rgba(52,211,153,0.3))',
+                zIndex: 25,
+                flexShrink: 0
+              }}>
+                <span style={{
+                  position: 'absolute',
+                  top: '50%',
+                  left: '50%',
+                  transform: 'translate(-50%, -50%)',
+                  background: '#050811',
+                  border: '1px solid rgba(255,255,255,0.28)',
+                  color: '#7dd3fc',
+                  fontSize: '10px',
+                  fontWeight: 900,
+                  letterSpacing: '0.8px',
+                  padding: '3px 10px',
+                  borderRadius: '999px'
+                }}>
+                  OR
+                </span>
               </div>
-              <div style={{ fontSize: '10.5px', color: '#94a3b8' }}>
-                Tap anywhere to continue
+            )}
+
+            {/* BOTTOM CINEMA FRAME (RIGHT OPTION) */}
+            <button
+              type="button"
+              disabled={Boolean(microReveal)}
+              onClick={(e) => {
+                trustedEventsRef.current = [...trustedEventsRef.current, Boolean(e?.isTrusted)];
+                commitChoice('right', 0.85);
+              }}
+              style={{
+                position: 'relative',
+                flex: microReveal ? (microReveal.side === 'right' ? '1 1 100%' : '0 0 0%') : '1 1 50%',
+                width: '100%',
+                padding: 0,
+                border: 'none',
+                overflow: 'hidden',
+                cursor: microReveal ? 'default' : 'pointer',
+                textAlign: 'left',
+                background: '#070d19',
+                opacity: microReveal && microReveal.side !== 'right' ? 0 : 1,
+                transition: 'flex 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease'
+              }}
+            >
+              <div style={{
+                position: 'absolute',
+                inset: 0,
+                backgroundImage: `url(${activeStep.right.creatorPhoto || activeStep.right.photo})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                filter: 'contrast(1.06) saturate(1.12)',
+                transform: microReveal?.side === 'right' ? 'scale(1.04)' : 'scale(1)',
+                transition: 'transform 0.45s ease'
+              }} />
+              <div style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'linear-gradient(180deg, rgba(5,8,17,0.24) 0%, rgba(5,8,17,0.08) 38%, rgba(5,8,17,0.9) 100%)',
+                pointerEvents: 'none'
+              }} />
+
+              <div style={{
+                position: 'absolute',
+                inset: '14px 16px 18px 16px',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                pointerEvents: 'none'
+              }}>
+                <span style={{
+                  alignSelf: 'flex-start',
+                  fontSize: '10px',
+                  fontWeight: 900,
+                  letterSpacing: '0.7px',
+                  textTransform: 'uppercase',
+                  color: '#fbbf24',
+                  background: 'rgba(5, 11, 20, 0.82)',
+                  border: '1px solid rgba(251, 191, 36, 0.48)',
+                  backdropFilter: 'blur(8px)',
+                  padding: '4px 10px',
+                  borderRadius: '999px'
+                }}>
+                  {activeStep.right.trendingTag || activeStep.right.subLabel || 'TRENDING NOW'}
+                </span>
+
+                <div>
+                  <div style={{
+                    fontSize: '21px',
+                    fontWeight: 900,
+                    color: '#ffffff',
+                    letterSpacing: '-0.02em',
+                    lineHeight: 1.12,
+                    textShadow: '0 2px 12px rgba(0,0,0,0.9)',
+                    marginBottom: '4px'
+                  }}>
+                    {activeStep.right.label}
+                  </div>
+                  <div style={{
+                    fontSize: '12.5px',
+                    fontWeight: 600,
+                    color: '#e2e8f0',
+                    lineHeight: 1.38,
+                    textShadow: '0 1px 8px rgba(0,0,0,0.95)',
+                    maxWidth: '92%'
+                  }}>
+                    {activeStep.right.sensoryLine || activeStep.right.whisper}
+                  </div>
+                </div>
               </div>
-            </div>
-          )}
+            </button>
+
+            {/* CINEMATIC INSIDER WHISPER OVERLAY (~1.1s, tap anywhere to continue immediately) */}
+            {microReveal && (
+              <div style={{
+                position: 'absolute',
+                left: '16px',
+                right: '16px',
+                bottom: '28px',
+                zIndex: 45,
+                background: 'rgba(5, 8, 17, 0.88)',
+                backdropFilter: 'blur(14px)',
+                border: '1px solid rgba(56, 189, 248, 0.35)',
+                borderRadius: '18px',
+                padding: '15px 18px',
+                textAlign: 'center',
+                animation: 'popBounce 0.24s ease-out',
+                pointerEvents: 'none'
+              }}>
+                <div style={{ fontSize: '10.5px', fontWeight: 800, letterSpacing: '0.9px', textTransform: 'uppercase', color: '#7dd3fc', marginBottom: '5px' }}>
+                  {microReveal.side === 'left' ? activeStep.left.label : activeStep.right.label}
+                </div>
+                <div style={{ fontSize: '16px', fontWeight: 800, lineHeight: 1.35, color: '#ffffff', marginBottom: '5px' }}>
+                  {microReveal.microLine}
+                </div>
+                <div style={{ fontSize: '10.5px', color: '#94a3b8' }}>
+                  Tap anywhere to continue
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       )}
 

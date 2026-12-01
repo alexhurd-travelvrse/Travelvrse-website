@@ -2084,7 +2084,10 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                 mode="unlocked"
                 cityKey="southbank"
                 cityName="South Bank"
-                picks={portableProfile?.picks || []}
+                picks={PULL_VISUALS.map((pv) => ({
+                  side: userAnswers[pv.id] === pv.left.id ? 'left' : 'right',
+                  label: userAnswers[pv.id] === pv.left.id ? pv.left.label : pv.right.label
+                }))}
                 defaultExpanded={true}
               />
             </div>

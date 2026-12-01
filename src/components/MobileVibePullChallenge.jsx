@@ -1239,47 +1239,6 @@ export default function MobileVibePullChallenge({
                   {config.cityName} · {stepIdx + 1}/{config.steps.length}
                 </span>
               </div>
-
-              {/* Prominent Neighbourhood Spotify Soundtrack Toggle (Option C Hybrid) */}
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  triggerVibeHaptic('tap');
-                  setShowSpotifyDrawer((prev) => !prev);
-                }}
-                aria-label="Toggle Spotify soundtrack"
-                style={{
-                  height: '30px',
-                  padding: '0 11px',
-                  borderRadius: '999px',
-                  background: showSpotifyDrawer
-                    ? 'rgba(30, 215, 96, 0.22)'
-                    : 'linear-gradient(135deg, rgba(30, 215, 96, 0.24) 0%, rgba(16, 185, 129, 0.16) 100%)',
-                  border: '1px solid rgba(30, 215, 96, 0.6)',
-                  color: '#86efac',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px',
-                  fontSize: '11px',
-                  fontWeight: 800,
-                  letterSpacing: '0.2px',
-                  cursor: 'pointer',
-                  flexShrink: 0,
-                  boxShadow: showSpotifyDrawer ? 'none' : '0 0 14px rgba(30, 215, 96, 0.22)'
-                }}
-              >
-                <span style={{
-                  width: '7px',
-                  height: '7px',
-                  borderRadius: '50%',
-                  background: '#1ed760',
-                  boxShadow: '0 0 8px #1ed760'
-                }} />
-                <Music size={12} color="#1ed760" />
-                <span>{showSpotifyDrawer ? `${config.shortCode || 'Vibe'} Soundtrack` : `Play ${config.shortCode || ''} Soundtrack`}</span>
-              </button>
             </div>
 
             <div style={{
@@ -1567,8 +1526,8 @@ export default function MobileVibePullChallenge({
             )}
           </div>
 
-          {/* DOCKED BOTTOM SPOTIFY SOUNDTRACK BAR (Auto-open on Desktop, 1-Tap on Mobile) */}
-          {showSpotifyDrawer && (
+          {/* DOCKED BOTTOM SPOTIFY SOUNDTRACK BAR (Auto-open on Desktop, 1-Tap slim dock on Mobile) */}
+          {showSpotifyDrawer ? (
             <VibeSoundtrackCard
               mode="drawer"
               cityKey={activeCityKey}
@@ -1576,6 +1535,35 @@ export default function MobileVibePullChallenge({
               picks={picks}
               onClose={() => setShowSpotifyDrawer(false)}
             />
+          ) : (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                triggerVibeHaptic('tap');
+                setShowSpotifyDrawer(true);
+              }}
+              style={{
+                flexShrink: 0,
+                width: '100%',
+                padding: '9px 14px',
+                background: '#070e1a',
+                border: 'none',
+                borderTop: '1px solid rgba(30, 215, 96, 0.3)',
+                color: '#86efac',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+                fontSize: '11.5px',
+                fontWeight: 800,
+                cursor: 'pointer',
+                zIndex: 42
+              }}
+            >
+              <Music size={13} color="#1ed760" />
+              <span>Play {config.cityName} ({config.shortCode || 'LDN'}) Soundtrack on Spotify</span>
+            </button>
           )}
         </div>
       )}

@@ -55,13 +55,14 @@ function injectIntoTemplate(baseHtml, { title, description, canonicalUrl, ogImag
     `<meta name="twitter:title" content="${esc(title)}" />`,
     `<meta name="twitter:description" content="${esc(description)}" />`,
     `<meta name="twitter:image" content="${esc(ogImage)}" />`,
-    `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
+    `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
+    `<style>.prerender-seo-shell{background:#050b14;color:#cbd5e1;min-height:100vh;font-family:Inter,system-ui,-apple-system,sans-serif;padding:48px 20px;max-width:1120px;margin:0 auto}.prerender-seo-shell h1,.prerender-seo-shell h2,.prerender-seo-shell h3{color:#f8fafc;letter-spacing:-0.02em}.prerender-seo-shell a{color:#7dd3fc;text-decoration:none}.prerender-seo-shell table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}.prerender-seo-shell th,.prerender-seo-shell td{border:1px solid rgba(255,255,255,0.08);padding:10px 12px;text-align:left;vertical-align:top}.prerender-seo-shell th{background:rgba(15,23,42,0.85);color:#94a3b8}</style>`
   ].join('\n    ');
 
   html = html.replace('</head>', `    ${headInject}\n  </head>`);
   html = html.replace(
     '<div id="root"></div>',
-    `<div id="root"><div style="background:#050b14;color:#e2e8f0;min-height:100vh;font-family:Inter,system-ui,-apple-system,sans-serif;padding:48px 20px;max-width:1120px;margin:0 auto">${bodyHtml}</div></div>`
+    `<div id="root"><div class="prerender-seo-shell">${bodyHtml}</div></div>`
   );
   return html;
 }

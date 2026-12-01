@@ -8,7 +8,7 @@ import { trackCoreFunnelEvent } from '../services/vibeIntentTelemetry';
 import { ATMOSVIBE_NEIGHBOURHOODS, computeAtmosvibeVector } from '../data/atmosvibeNeighbourhoods';
 import { writeAtmosvibeIntent } from '../services/atmosvibeIntentService';
 import mediaCredits from '../data/mediaCredits.json';
-import VibeSoundtrackCard from './VibeSoundtrackCard';
+import { useSpotifyPlayer } from '../context/SpotifyPlayerContext';
 import { triggerVibeHaptic, getInsiderSplitBadge } from '../services/vibeSoundtrackService';
 
 /**
@@ -566,7 +566,7 @@ export default function MobileVibePullChallenge({
     }];
   }); // Array of { stepId, side, intensity, label, photo, matchedCreator }
   const [muted, setMuted] = useState(false);
-  const [showSpotifyDrawer, setShowSpotifyDrawer] = useState(() => (typeof window !== 'undefined' ? window.innerWidth > 768 : false));
+  const spotifyPlayer = useSpotifyPlayer();
   const [reelIdx, setReelIdx] = useState(0);
   const [animatedPct, setAnimatedPct] = useState(0);
   const [copiedGrid, setCopiedGrid] = useState(false);
@@ -581,6 +581,12 @@ export default function MobileVibePullChallenge({
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
+
+    useEffect(() => {
+    if (screen === 'pull' && spotifyPlayer) {
+      spotifyPlayer.activateNeighbourhood(activeCityKey, { autoOpenDesktop: true });
+    }
+  }, [screen, activeCityKey, spotifyPlayer]);
 
   const isDesktopStandalone = !embeddedDesktopMode && isDesktopViewport;
   const isContainedFrame = embeddedDesktopMode || isDesktopStandalone;
@@ -1188,6 +1194,8 @@ export default function MobileVibePullChallenge({
             display: 'flex',
             flexDirection: 'column',
             background: '#050811',
+            paddingBottom: (!isContainedFrame && spotifyPlayer?.isDockVisible) ? (spotifyPlayer?.isDockOpen ? '122px' : '42px') : '0px',
+            boxSizing: 'border-box',
             overflow: 'hidden',
             userSelect: 'none',
             WebkitUserSelect: 'none'
@@ -1526,45 +1534,6 @@ export default function MobileVibePullChallenge({
             )}
           </div>
 
-          {/* DOCKED BOTTOM SPOTIFY SOUNDTRACK BAR (Auto-open on Desktop, 1-Tap slim dock on Mobile) */}
-          {showSpotifyDrawer ? (
-            <VibeSoundtrackCard
-              mode="drawer"
-              cityKey={activeCityKey}
-              cityName={config.cityName}
-              picks={picks}
-              onClose={() => setShowSpotifyDrawer(false)}
-            />
-          ) : (
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                triggerVibeHaptic('tap');
-                setShowSpotifyDrawer(true);
-              }}
-              style={{
-                flexShrink: 0,
-                width: '100%',
-                padding: '9px 14px',
-                background: '#070e1a',
-                border: 'none',
-                borderTop: '1px solid rgba(30, 215, 96, 0.3)',
-                color: '#86efac',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                fontSize: '11.5px',
-                fontWeight: 800,
-                cursor: 'pointer',
-                zIndex: 42
-              }}
-            >
-              <Music size={13} color="#1ed760" />
-              <span>Play {config.cityName} ({config.shortCode || 'LDN'}) Soundtrack on Spotify</span>
-            </button>
-          )}
         </div>
       )}
 
@@ -2441,6 +2410,7 @@ export default function MobileVibePullChallenge({
           </button>
           <a
             href={returnBasePath}
+            onClick={(e) => { e.preventDefault(); navigate(returnBasePath); }}
             style={{
               position: 'fixed',
               bottom: '14px',
@@ -2480,7 +2450,7 @@ export default function MobileVibePullChallenge({
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: '20px',
+          padding: spotifyPlayer?.isDockOpen ? '16px 20px 132px 20px' : '20px 20px 56px 20px',
           boxSizing: 'border-box',
           fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, sans-serif'
         }}
@@ -2510,6 +2480,7 @@ export default function MobileVibePullChallenge({
           </a>
           <a
             href={returnBasePath}
+            onClick={(e) => { e.preventDefault(); navigate(returnBasePath); }}
             style={{
               fontSize: '12px',
               fontWeight: 700,

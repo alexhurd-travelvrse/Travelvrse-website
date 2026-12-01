@@ -18,6 +18,8 @@ import BookingConfirmPage from './pages/BookingConfirmPage';
 import CookiePolicyPage from './pages/CookiePolicyPage';
 import { trackAiSearchReferrer } from './services/vibeIntentTelemetry';
 import CookieConsentBanner from './components/CookieConsentBanner';
+import PersistentSpotifyDock from './components/PersistentSpotifyDock';
+import { SpotifyPlayerProvider } from './context/SpotifyPlayerContext';
 import MobileSimulatorWrapper from './components/MobileSimulatorWrapper';
 import LightweightMobileChallengeDemo from './components/LightweightMobileChallengeDemo';
 import MobileVibePullChallenge from './components/MobileVibePullChallenge';
@@ -228,6 +230,7 @@ const ConsumerHome = () => {
 const App = () => {
   return (
     <HelmetProvider>
+      <SpotifyPlayerProvider>
       <Router>
         <ScrollToTop />
         <OwnerModeBanner />
@@ -276,7 +279,9 @@ const App = () => {
             <Route path="/barcelona" element={<BarcelonaPage />} />
           </Routes>
         </MobileSimulatorWrapper>
+        <PersistentSpotifyDock />
       </Router>
+      </SpotifyPlayerProvider>
       {typeof window !== 'undefined' && !['localhost', '127.0.0.1'].includes(window.location.hostname) && (
         <Analytics
           beforeSend={(event) => {

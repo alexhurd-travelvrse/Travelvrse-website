@@ -1,143 +1,66 @@
 // src/components/VibeSoundtrackCard.jsx
-import React, { useState } from 'react';
-import { Music, ExternalLink, ChevronDown, ChevronUp, X } from 'lucide-react';
+import React from 'react';
+import { Music, ExternalLink, Play, Volume2 } from 'lucide-react';
 import { resolveVibeSoundtrack, triggerVibeHaptic } from '../services/vibeSoundtrackService';
+import { useSpotifyPlayer } from '../context/SpotifyPlayerContext';
 
 /**
- * Compact Spotify soundtrack player for Vibe Match & Neighbourhood Guides.
- * - mode="drawer": Sleek docked 80px Spotify strip mounted inside the 4-tap Vibe Match screen.
- * - mode="unlocked": Unlocked mood-matched soundtrack card inside the Guide / Match result.
+ * Unlocked Neighbourhood Soundtrack card rendered on Confirmation / Neighbourhood Guide pages.
+ * Connects directly to the single app-level PersistentSpotifyDock so playback from Vibe Match
+ * continues uninterrupted and there are never two competing Spotify players on screen.
  */
 export default function VibeSoundtrackCard({
   cityKey = 'southbank',
-  cityName = 'London',
-  picks = [],
-  mode = 'unlocked',
-  defaultExpanded = true,
-  onClose = null
+  picks = []
 }) {
-  const [expanded, setExpanded] = useState(defaultExpanded);
+  const player = useSpotifyPlayer();
   const soundtrack = resolveVibeSoundtrack(cityKey, picks);
+  const normalizedKey = String(cityKey || 'southbank').toLowerCase().replace(/^london-/, '');
 
-  if (mode === 'drawer') {
-    return (
-      <div
-        onClick={(e) => e.stopPropagation()}
-        style={{
-          flexShrink: 0,
-          background: '#070e1a',
-          borderTop: '1px solid rgba(30, 215, 96, 0.35)',
-          padding: '8px 12px 10px 12px',
-          zIndex: 42
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '6px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '7px', minWidth: 0 }}>
-            <span style={{
-              width: '18px',
-              height: '18px',
-              borderRadius: '50%',
-              background: 'rgba(30, 215, 96, 0.18)',
-              color: '#1ed760',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0
-            }}>
-              <Music size={10} />
-            </span>
-            <div style={{ minWidth: 0 }}>
-              <div style={{ fontSize: '11px', fontWeight: 800, color: '#f8fafc', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {soundtrack.title}
-              </div>
-              <div style={{ fontSize: '10px', color: '#94a3b8', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {soundtrack.subtitle}
-              </div>
-            </div>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
-            <a
-              href={soundtrack.playlistUrl || soundtrack.openUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                fontSize: '10.5px',
-                fontWeight: 700,
-                color: '#4ade80',
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '3px'
-              }}
-            >
-              <span>Listen on Spotify</span>
-              <ExternalLink size={10} />
-            </a>
-            {typeof onClose === 'function' && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  triggerVibeHaptic('tap');
-                  onClose();
-                }}
-                aria-label="Hide Spotify player"
-                style={{
-                  width: '22px',
-                  height: '22px',
-                  borderRadius: '50%',
-                  background: 'rgba(255,255,255,0.08)',
-                  border: '1px solid rgba(255,255,255,0.14)',
-                  color: '#cbd5e1',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  cursor: 'pointer'
-                }}
-              >
-                <X size={12} />
-              </button>
-            )}
-          </div>
-        </div>
-        <iframe
-          title={`${cityName} Spotify Soundtrack`}
-          src={soundtrack.embedUrl}
-          width="100%"
-          height="80"
-          frameBorder="0"
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          loading="lazy"
-          style={{ borderRadius: '10px', display: 'block' }}
-        />
-      </div>
-    );
-  }
+  const isSameTrackActive =
+    player?.isDockVisible &&
+    player?.activeCityKey === normalizedKey &&
+    player?.activeMood === soundtrack.mood;
 
-  // mode === 'unlocked'
+  const isHoodAlreadyPlaying =
+    player?.isDockVisible &&
+    player?.activeCityKey === normalizedKey &&
+    player?.isDockOpen;
+
+  const handlePlayInDock = () => {
+    triggerVibeHaptic('tap');
+    if (player) {
+      if (isSameTrackActive) {
+        player.openDock();
+      } else {
+        player.switchSoundtrack(normalizedKey, soundtrack.mood);
+      }
+    }
+  };
+
   return (
     <div style={{
       marginTop: '14px',
       background: 'linear-gradient(135deg, rgba(16, 28, 44, 0.92) 0%, rgba(10, 22, 34, 0.96) 100%)',
-      border: '1px solid rgba(29, 185, 84, 0.3)',
+      border: '1px solid rgba(30, 215, 96, 0.32)',
       borderRadius: '14px',
       padding: '12px 14px'
     }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', flexWrap: 'wrap' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '9px', minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
           <div style={{
-            width: '30px',
-            height: '30px',
-            borderRadius: '9px',
-            background: 'rgba(29, 185, 84, 0.16)',
-            border: '1px solid rgba(29, 185, 84, 0.35)',
-            color: '#4ade80',
+            width: '32px',
+            height: '32px',
+            borderRadius: '10px',
+            background: 'rgba(30, 215, 96, 0.16)',
+            border: '1px solid rgba(30, 215, 96, 0.35)',
+            color: '#1ed760',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             flexShrink: 0
           }}>
-            <Music size={15} />
+            <Music size={16} />
           </div>
           <div style={{ minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
@@ -156,10 +79,52 @@ export default function VibeSoundtrackCard({
                 {soundtrack.matchedPicksLine}
               </div>
             )}
+            <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '2px' }}>
+              {soundtrack.subtitle}
+            </div>
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            onClick={handlePlayInDock}
+            style={{
+              background: isSameTrackActive && isHoodAlreadyPlaying
+                ? 'rgba(30, 215, 96, 0.2)'
+                : 'linear-gradient(135deg, #1ed760, #10b981)',
+              border: isSameTrackActive && isHoodAlreadyPlaying
+                ? '1px solid rgba(30, 215, 96, 0.55)'
+                : 'none',
+              color: isSameTrackActive && isHoodAlreadyPlaying ? '#86efac' : '#04101d',
+              borderRadius: '9px',
+              padding: '7px 12px',
+              fontSize: '11.5px',
+              fontWeight: 800,
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '5px'
+            }}
+          >
+            {isSameTrackActive && isHoodAlreadyPlaying ? (
+              <>
+                <Volume2 size={13} />
+                <span>Playing in Dock</span>
+              </>
+            ) : isHoodAlreadyPlaying ? (
+              <>
+                <Play size={12} />
+                <span>Switch to {soundtrack.moodLabel}</span>
+              </>
+            ) : (
+              <>
+                <Play size={12} />
+                <span>Play Soundtrack</span>
+              </>
+            )}
+          </button>
+
           <a
             href={soundtrack.playlistUrl || soundtrack.openUrl}
             target="_blank"
@@ -171,8 +136,8 @@ export default function VibeSoundtrackCard({
               textDecoration: 'none',
               background: 'rgba(29, 185, 84, 0.12)',
               border: '1px solid rgba(29, 185, 84, 0.3)',
-              padding: '5px 9px',
-              borderRadius: '8px',
+              padding: '6px 10px',
+              borderRadius: '9px',
               display: 'inline-flex',
               alignItems: 'center',
               gap: '4px'
@@ -181,49 +146,8 @@ export default function VibeSoundtrackCard({
             <span>Listen on Spotify</span>
             <ExternalLink size={11} />
           </a>
-          <button
-            type="button"
-            onClick={() => {
-              triggerVibeHaptic('tap');
-              setExpanded((prev) => !prev);
-            }}
-            style={{
-              background: 'rgba(255,255,255,0.06)',
-              border: '1px solid rgba(255,255,255,0.14)',
-              color: '#cbd5e1',
-              borderRadius: '8px',
-              padding: '5px 8px',
-              fontSize: '11px',
-              fontWeight: 700,
-              cursor: 'pointer',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '3px'
-            }}
-          >
-            <span>{expanded ? 'Hide' : 'Play'}</span>
-            {expanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
-          </button>
         </div>
       </div>
-
-      {expanded && (
-        <div style={{ marginTop: '10px' }}>
-          <div style={{ fontSize: '11.5px', color: '#94a3b8', marginBottom: '8px' }}>
-            {soundtrack.subtitle}
-          </div>
-          <iframe
-            title={`${cityName} Unlocked Spotify Soundtrack`}
-            src={soundtrack.embedUrl}
-            width="100%"
-            height="80"
-            frameBorder="0"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy"
-            style={{ borderRadius: '12px', display: 'block' }}
-          />
-        </div>
-      )}
     </div>
   );
 }

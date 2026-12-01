@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ArrowRight, Box, CheckCircle2, HelpCircle, MapPin, RefreshCw, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, Box, ChevronLeft, ChevronRight, HelpCircle, MapPin, RefreshCw, ShieldCheck, Sparkles } from 'lucide-react';
 import Layout from '../components/Layout';
 import Footer from '../components/Footer';
 import VibeChecklistCard from '../components/VibeChecklistCard';
+import VibeSoundtrackCard from '../components/VibeSoundtrackCard';
 import { ATMOSVIBE_AXES, ATMOSVIBE_NEIGHBOURHOODS } from '../data/atmosvibeNeighbourhoods';
-import { loadPortableVibeProfile } from '../services/vibeProfileStore';
+import { computeTripDates, getDefaultTripContext, loadPortableVibeProfile, savePortableTripContext } from '../services/vibeProfileStore';
+import { fetchLiveLondonNuiteeFeeds } from '../services/nuiteeLiveFeedService';
 
 export default function LondonNeighbourhoodPage() {
   const { slug } = useParams();
@@ -14,11 +16,16 @@ export default function LondonNeighbourhoodPage() {
   const [savedProfile, setSavedProfile] = useState(null);
   const [discoveryTab, setDiscoveryTab] = useState('hotels');
   const [openFaqIdx, setOpenFaqIdx] = useState(-1);
+  const [tripContext, setTripContext] = useState(() => getDefaultTripContext());
+  const [liveHotelsById, setLiveHotelsById] = useState({});
+  const [loadingRates, setLoadingRates] = useState(false);
+  const [photoIdxByStay, setPhotoIdxByStay] = useState({});
 
   useEffect(() => {
     window.scrollTo(0, 0);
     setDiscoveryTab('hotels');
     setOpenFaqIdx(-1);
+    setPhotoIdxByStay({});
     if (!hood) return;
     const loaded = loadPortableVibeProfile(hood.id);
     if (loaded && loaded.city === hood.id && Array.isArray(loaded.picks) && loaded.picks.length > 0) {
@@ -27,6 +34,43 @@ export default function LondonNeighbourhoodPage() {
       setSavedProfile(null);
     }
   }, [slug, hood]);
+
+  // Fetch real Nuitée hotel photos & live GBP rates for this neighbourhood's curated stays
+  useEffect(() => {
+    if (!hood?.stays?.length) return;
+    let cancelled = false;
+    setLoadingRates(true);
+    fetchLiveLondonNuiteeFeeds(hood.stays, {
+      checkin: tripContext.checkin,
+      checkout: tripContext.checkout,
+      adults: tripContext.guests || 2
+    })
+      .then((res) => {
+        if (!cancelled && res?.hotelsById) {
+          setLiveHotelsById(res.hotelsById);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setLoadingRates(false);
+      });
+    return () => { cancelled = true; };
+  }, [hood, tripContext.checkin, tripContext.checkout, tripContext.guests]);
+
+  const updateTrip = (patch) => {
+    const nextNights = patch.nights ?? tripContext.nights;
+    const nextCheckin = patch.checkin ?? tripContext.checkin;
+    const { checkin, checkout, nights } = computeTripDates('custom', nextNights, nextCheckin);
+    const updated = {
+      ...tripContext,
+      ...patch,
+      checkin,
+      checkout,
+      nights
+    };
+    setTripContext(updated);
+    savePortableTripContext(updated);
+  };
 
   if (!hood || !hood.stays) {
     return (
@@ -47,7 +91,6 @@ export default function LondonNeighbourhoodPage() {
   const hasMatched = picks.length >= 4;
   const pickLabels = picks.map((p) => p.label);
 
-  // Pick #1 Stay, #1 Tour, #1 Local Gem dynamically from user's Vibe Match picks
   const pick0Side = picks[0]?.side || 'left';
   const pick2Side = picks[2]?.side || 'left';
   const pick3Side = picks[3]?.side || 'left';
@@ -56,6 +99,23 @@ export default function LondonNeighbourhoodPage() {
   const topTour = (pick0Side === 'right' && hood.tours[1]) ? hood.tours[1] : hood.tours[0];
   const topGem = (pick2Side === 'right' && hood.gems[1]) ? hood.gems[1] : hood.gems[0];
   const activeVibeWalkStay = hood.stays.find((s) => s.vibeWalk?.enabled);
+
+  const getStayVisuals = (stay) => {
+    const live = liveHotelsById[stay.id];
+    const photos = live?.photos?.length ? live.photos : [{ url: stay.image, caption: stay.name }];
+    const idx = (photoIdxByStay[stay.id] || 0) % photos.length;
+    return {
+      photos,
+      activePhoto: photos[idx] || photos[0],
+      activeIdx: idx,
+      nightlyRate: live?.liveRate || stay.indicativeRate,
+      isLiveRate: Boolean(live?.isLiveRate),
+      roomName: live?.roomName || stay.bestFor,
+      address: live?.address || null
+    };
+  };
+
+  const topStayVis = topStay ? getStayVisuals(topStay) : null;
 
   const personalStory = hasMatched
     ? `Your ${hood.cityName} starts with ${pickLabels[0].toLowerCase()}, leans into ${pickLabels[1].toLowerCase()}, wanders through ${pickLabels[2].toLowerCase()} and finishes with ${pickLabels[3].toLowerCase()}. Every stay, walk and independent spot below is matched to that rhythm.`
@@ -124,7 +184,7 @@ export default function LondonNeighbourhoodPage() {
 
       <div style={{ background: '#050b14', color: '#f8fafc', minHeight: '100vh', padding: '28px 20px 80px 20px', fontFamily: 'Inter, system-ui, sans-serif' }}>
         <div style={{ maxWidth: '1160px', margin: '0 auto' }}>
-          {/* BREADCRUMB + CLEAN SINGLE-LINE TITLE (MATCHES SOUTH BANK) */}
+          {/* BREADCRUMB + CLEAN SINGLE-LINE TITLE */}
           <div style={{ marginBottom: '18px' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', marginBottom: '8px', fontSize: '11.5px', color: '#94a3b8' }}>
               <Link to="/" style={{ color: '#7dd3fc', textDecoration: 'none', fontWeight: 700 }}>Home</Link>
@@ -207,6 +267,14 @@ export default function LondonNeighbourhoodPage() {
                     </span>
                   ))}
                 </div>
+
+                <VibeSoundtrackCard
+                  mode="unlocked"
+                  cityKey={hood.id}
+                  cityName={hood.cityName}
+                  picks={savedProfile?.picks || []}
+                  defaultExpanded={true}
+                />
               </div>
             ) : (
               <Link
@@ -256,7 +324,7 @@ export default function LondonNeighbourhoodPage() {
               </Link>
             )}
 
-            {/* 2. YOUR THREE HAND-PICKED DISCOVERIES (STAY · TOUR · LOCAL GEM) */}
+            {/* 2. YOUR THREE HAND-PICKED DISCOVERIES (STAY USES REAL LIVE NUITÉE HOTEL PHOTO!) */}
             <div style={{ marginBottom: '18px' }}>
               <div style={{ marginBottom: '12px' }}>
                 <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.9px', textTransform: 'uppercase', color: '#7dd3fc' }}>
@@ -268,13 +336,13 @@ export default function LondonNeighbourhoodPage() {
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px' }}>
-                {/* #1 STAY */}
-                {topStay && (
+                {/* #1 STAY (REAL NUITÉE PHOTO & LIVE RATE) */}
+                {topStay && topStayVis && (
                   <article style={{ background: '#0b1324', border: '1px solid rgba(56, 189, 248, 0.35)', borderRadius: '20px', overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                     <div>
                       <div style={{
                         height: '195px',
-                        backgroundImage: `linear-gradient(180deg, rgba(5,11,20,0.28) 0%, rgba(5,11,20,0.05) 45%, rgba(11,19,36,0.95) 100%), url(${topStay.image})`,
+                        backgroundImage: `linear-gradient(180deg, rgba(5,11,20,0.28) 0%, rgba(5,11,20,0.05) 45%, rgba(11,19,36,0.95) 100%), url(${topStayVis.activePhoto.url})`,
                         backgroundSize: 'cover',
                         backgroundPosition: 'center',
                         padding: '12px',
@@ -297,7 +365,8 @@ export default function LondonNeighbourhoodPage() {
                           <p style={{ margin: 0, fontSize: '12px', color: '#e2e8f0', lineHeight: 1.45 }}>{topStay.loveThisIf}</p>
                         </div>
                         <div style={{ fontSize: '12px', color: '#94a3b8' }}>
-                          Indicative nightly rate from <strong style={{ color: '#ffffff', fontSize: '14px' }}>£{topStay.indicativeRate}/nt</strong>
+                          {topStayVis.isLiveRate ? 'Live nightly rate from ' : 'Indicative nightly rate from '}
+                          <strong style={{ color: '#ffffff', fontSize: '14px' }}>£{topStayVis.nightlyRate}/nt</strong>
                         </div>
                       </div>
                     </div>
@@ -308,7 +377,7 @@ export default function LondonNeighbourhoodPage() {
                         </a>
                       )}
                       <button type="button" onClick={() => jumpToTab('hotels')} style={{ flex: 1, background: topStay.vibeWalk?.enabled ? 'rgba(255,255,255,0.08)' : 'linear-gradient(135deg, #0ea5e9, #10b981)', border: topStay.vibeWalk?.enabled ? '1px solid rgba(255,255,255,0.2)' : 'none', color: '#ffffff', padding: '10px', borderRadius: '10px', fontSize: '12px', fontWeight: 800, cursor: 'pointer' }}>
-                        Check Rates
+                        Check Live Rates
                       </button>
                     </div>
                   </article>
@@ -392,7 +461,7 @@ export default function LondonNeighbourhoodPage() {
               </div>
             </div>
 
-            {/* 3. AUTOMATIC VIBE WALK STRIP (LIGHTS UP WHEN A VIBE WALK IS ENABLED FOR THIS HOOD) */}
+            {/* 3. AUTOMATIC VIBE WALK STRIP (WHEN ENABLED) */}
             {activeVibeWalkStay && (
               <div style={{
                 background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(14, 165, 233, 0.14))',
@@ -416,7 +485,7 @@ export default function LondonNeighbourhoodPage() {
               </div>
             )}
 
-            {/* 4. CLEAN SIGNPOSTING BAR (IDENTICAL TO SOUTH BANK) */}
+            {/* 4. CLEAN SIGNPOSTING BAR */}
             <div style={{
               display: 'flex',
               flexWrap: 'wrap',
@@ -458,106 +527,225 @@ export default function LondonNeighbourhoodPage() {
               </div>
             </div>
 
-            {/* 5. UNIFIED DISCOVERY TABS (HOTELS | TOURS | LOCAL GEMS | ATMOSVIBE SIGNATURE — MATCHES SOUTH BANK) */}
+            {/* 5. UNIFIED DISCOVERY TABS (IDENTICAL TO SOUTH BANK) */}
             <div id="curated-discovery" style={{ scrollMarginTop: '90px' }}>
               <div style={{
                 display: 'flex',
-                flexWrap: 'nowrap',
-                overflowX: 'auto',
-                gap: '8px',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '12px',
                 paddingBottom: '14px',
                 marginBottom: '18px',
                 borderBottom: '1px solid rgba(255, 255, 255, 0.08)'
               }}>
-                {[
-                  { id: 'hotels', label: `Hotels (${hood.stays.length})` },
-                  { id: 'tours', label: `Tours (${hood.tours.length})` },
-                  { id: 'gems', label: `Local Gems (${hood.gems.length})` },
-                  { id: 'signature', label: 'Vibe Signature' }
-                ].map((tab) => {
-                  const isActive = discoveryTab === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => setDiscoveryTab(tab.id)}
-                      style={{
-                        padding: '10px 16px',
-                        minHeight: '42px',
-                        whiteSpace: 'nowrap',
-                        flexShrink: 0,
-                        borderRadius: '12px',
-                        background: isActive ? 'linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(99, 102, 241, 0.25))' : 'rgba(255, 255, 255, 0.03)',
-                        border: isActive ? '1px solid rgba(56, 189, 248, 0.55)' : '1px solid rgba(255, 255, 255, 0.08)',
-                        color: isActive ? '#ffffff' : '#94a3b8',
-                        fontSize: '13.5px',
-                        fontWeight: 800,
-                        cursor: 'pointer'
-                      }}
-                    >
-                      {tab.label}
-                    </button>
-                  );
-                })}
+                <div style={{ display: 'flex', flexWrap: 'nowrap', overflowX: 'auto', gap: '8px' }}>
+                  {[
+                    { id: 'hotels', label: `Hotels (${hood.stays.length})` },
+                    { id: 'tours', label: `Tours (${hood.tours.length})` },
+                    { id: 'gems', label: `Local Gems (${hood.gems.length})` },
+                    { id: 'signature', label: 'Vibe Signature' }
+                  ].map((tab) => {
+                    const isActive = discoveryTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setDiscoveryTab(tab.id)}
+                        style={{
+                          padding: '10px 16px',
+                          minHeight: '42px',
+                          whiteSpace: 'nowrap',
+                          flexShrink: 0,
+                          borderRadius: '12px',
+                          background: isActive ? 'linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(99, 102, 241, 0.25))' : 'rgba(255, 255, 255, 0.03)',
+                          border: isActive ? '1px solid rgba(56, 189, 248, 0.55)' : '1px solid rgba(255, 255, 255, 0.08)',
+                          color: isActive ? '#ffffff' : '#94a3b8',
+                          fontSize: '13.5px',
+                          fontWeight: 800,
+                          cursor: 'pointer'
+                        }}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  background: 'rgba(16, 185, 129, 0.12)',
+                  border: '1px solid rgba(52, 211, 153, 0.35)',
+                  color: '#34d399',
+                  padding: '6px 12px',
+                  borderRadius: '999px',
+                  fontSize: '12px',
+                  fontWeight: 700
+                }}>
+                  <Sparkles size={13} />
+                  <span>{loadingRates ? 'Checking Live Nuitée Rates…' : 'Live Nuitée Photos & Rates'}</span>
+                </div>
               </div>
 
-              {/* TAB 1: EDITORIAL PHOTO HOTEL CARDS (SAME LAYOUT AS SOUTH BANK) */}
+              {/* TAB 1: LIVE NUITÉE TRIP BAR + EDITORIAL PHOTO-GALLERY HOTEL CARDS (IDENTICAL TO SOUTH BANK) */}
               {discoveryTab === 'hotels' && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-                  {hood.stays.map((stay) => (
-                    <div
-                      key={stay.id}
-                      style={{
-                        background: 'rgba(15, 23, 42, 0.72)',
-                        border: '1px solid rgba(255, 255, 255, 0.1)',
-                        borderRadius: '18px',
-                        overflow: 'hidden',
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))'
-                      }}
-                    >
-                      {/* Left Photo Panel */}
-                      <div style={{ position: 'relative', minHeight: '210px', backgroundImage: `url(${stay.image})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
-                        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(5,11,20,0.35) 0%, rgba(5,11,20,0) 45%, rgba(5,11,20,0.7) 100%)' }} />
-                        <span style={{ position: 'absolute', top: '12px', left: '12px', fontSize: '11px', fontWeight: 800, background: 'rgba(5,11,20,0.82)', border: '1px solid rgba(52,211,153,0.45)', color: '#34d399', padding: '4px 9px', borderRadius: '999px' }}>
-                          {stay.vibeMatchBase}% Vibe Match
-                        </span>
-                        <span style={{ position: 'absolute', bottom: '12px', left: '12px', fontSize: '11px', fontWeight: 700, color: '#e2e8f0', background: 'rgba(5,11,20,0.78)', padding: '4px 9px', borderRadius: '999px' }}>
-                          {stay.bestFor}
-                        </span>
-                      </div>
-
-                      {/* Right Details Panel */}
-                      <div style={{ padding: '18px 20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '12px' }}>
-                        <div>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '10px', marginBottom: '4px' }}>
-                            <h3 style={{ margin: 0, fontSize: '19px', fontWeight: 900, color: '#ffffff' }}>{stay.name}</h3>
-                            <span style={{ fontSize: '15px', fontWeight: 900, color: '#34d399', whiteSpace: 'nowrap' }}>From £{stay.indicativeRate}/nt</span>
-                          </div>
-                          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: '#7dd3fc', fontWeight: 700, marginBottom: '10px' }}>
-                            <MapPin size={12} /> {stay.walkability}
-                          </div>
-                          <p style={{ margin: '0 0 8px 0', fontSize: '12.5px', color: '#e2e8f0', lineHeight: 1.5 }}>
-                            <strong style={{ color: '#34d399' }}>Love this if:</strong> {stay.loveThisIf}
-                          </p>
-                          <p style={{ margin: 0, fontSize: '12.5px', color: '#94a3b8', lineHeight: 1.5 }}>
-                            <strong style={{ color: '#fbbf24' }}>Good to know:</strong> {stay.avoidThisIf}
-                          </p>
-                        </div>
-
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                          {stay.vibeWalk?.enabled && (
-                            <a href={stay.vibeWalk.url} style={{ background: 'linear-gradient(135deg, #8b5cf6, #38bdf8)', color: '#ffffff', padding: '9px 14px', borderRadius: '10px', fontSize: '12px', fontWeight: 900, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                              <Box size={14} /> <span>Start Vibe Walk</span>
-                            </a>
-                          )}
-                          <a href="#hotel-compare-table" style={{ background: 'rgba(56, 189, 248, 0.12)', border: '1px solid rgba(56, 189, 248, 0.35)', color: '#7dd3fc', padding: '9px 14px', borderRadius: '10px', fontSize: '12px', fontWeight: 800, textDecoration: 'none' }}>
-                            Compare Stays Side-by-Side ↓
-                          </a>
-                        </div>
-                      </div>
+                <div>
+                  {/* Live Trip Bar (Check-in · Nights · Guests) */}
+                  <div style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '12px',
+                    background: 'rgba(15, 23, 42, 0.72)',
+                    border: '1px solid rgba(255, 255, 255, 0.09)',
+                    borderRadius: '14px',
+                    padding: '10px 16px',
+                    marginBottom: '18px'
+                  }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '14px' }}>
+                      <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#94a3b8', fontWeight: 700 }}>
+                        <span>Check-in</span>
+                        <input
+                          type="date"
+                          value={tripContext.checkin}
+                          onChange={(e) => e.target.value && updateTrip({ checkin: e.target.value })}
+                          style={{ background: 'rgba(0, 0, 0, 0.4)', border: '1px solid rgba(56, 189, 248, 0.35)', borderRadius: '8px', padding: '4px 8px', color: '#ffffff', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}
+                        />
+                      </label>
+                      <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#94a3b8', fontWeight: 700 }}>
+                        <span>Nights</span>
+                        <select
+                          value={tripContext.nights}
+                          onChange={(e) => updateTrip({ nights: Number(e.target.value) })}
+                          style={{ background: 'rgba(0, 0, 0, 0.45)', border: '1px solid rgba(255, 255, 255, 0.14)', borderRadius: '8px', padding: '5px 8px', color: '#ffffff', fontSize: '12px', fontWeight: 700, cursor: 'pointer' }}
+                        >
+                          {[1, 2, 3, 4, 5].map((n) => (
+                            <option key={n} value={n} style={{ background: '#0f172a' }}>{n} {n === 1 ? 'night' : 'nights'}</option>
+                          ))}
+                        </select>
+                      </label>
+                      <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#94a3b8', fontWeight: 700 }}>
+                        <span>Guests</span>
+                        <select
+                          value={tripContext.guests || 2}
+                          onChange={(e) => updateTrip({ guests: Number(e.target.value) })}
+                          style={{ background: 'rgba(0, 0, 0, 0.45)', border: '1px solid rgba(255, 255, 255, 0.14)', borderRadius: '8px', padding: '5px 8px', color: '#ffffff', fontSize: '12px', fontWeight: 700, cursor: 'pointer' }}
+                        >
+                          {[1, 2, 3, 4].map((g) => (
+                            <option key={g} value={g} style={{ background: '#0f172a' }}>{g} {g === 1 ? 'adult' : 'adults'}</option>
+                          ))}
+                        </select>
+                      </label>
                     </div>
-                  ))}
+                    <span style={{ fontSize: '11.5px', color: '#7dd3fc', fontWeight: 700 }}>
+                      {tripContext.checkin} → {tripContext.checkout}
+                    </span>
+                  </div>
+
+                  {/* Hotel Cards with Real Nuitée Multi-Photo Gallery */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+                    {hood.stays.map((stay) => {
+                      const vis = getStayVisuals(stay);
+                      const hasMulti = vis.photos.length > 1;
+                      return (
+                        <div
+                          key={stay.id}
+                          style={{
+                            background: 'rgba(15, 23, 42, 0.72)',
+                            border: '1px solid rgba(255, 255, 255, 0.1)',
+                            borderRadius: '18px',
+                            overflow: 'hidden',
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))'
+                          }}
+                        >
+                          {/* Left Real Nuitée Photo Gallery */}
+                          <div style={{ position: 'relative', minHeight: '235px', background: '#050811' }}>
+                            <img
+                              src={vis.activePhoto.url}
+                              alt={`${stay.name} — ${vis.activePhoto.caption}`}
+                              style={{ width: '100%', height: '100%', minHeight: '235px', maxHeight: '290px', objectFit: 'cover', display: 'block' }}
+                            />
+                            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(5,11,20,0.35) 0%, rgba(5,11,20,0) 45%, rgba(5,11,20,0.72) 100%)', pointerEvents: 'none' }} />
+                            <span style={{ position: 'absolute', top: '12px', left: '12px', fontSize: '11px', fontWeight: 800, background: 'rgba(5,11,20,0.82)', border: '1px solid rgba(52,211,153,0.45)', color: '#34d399', padding: '4px 9px', borderRadius: '999px' }}>
+                              {stay.vibeMatchBase}% Vibe Match
+                            </span>
+                            {hasMulti && (
+                              <div style={{ position: 'absolute', top: '12px', right: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                <button
+                                  type="button"
+                                  aria-label="Previous hotel photo"
+                                  onClick={() => setPhotoIdxByStay((prev) => ({ ...prev, [stay.id]: (vis.activeIdx - 1 + vis.photos.length) % vis.photos.length }))}
+                                  style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'rgba(5,11,20,0.8)', border: '1px solid rgba(255,255,255,0.25)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+                                >
+                                  <ChevronLeft size={14} />
+                                </button>
+                                <span style={{ fontSize: '10.5px', fontWeight: 800, color: '#ffffff', background: 'rgba(5,11,20,0.8)', padding: '3px 7px', borderRadius: '999px' }}>
+                                  {vis.activeIdx + 1}/{vis.photos.length}
+                                </span>
+                                <button
+                                  type="button"
+                                  aria-label="Next hotel photo"
+                                  onClick={() => setPhotoIdxByStay((prev) => ({ ...prev, [stay.id]: (vis.activeIdx + 1) % vis.photos.length }))}
+                                  style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'rgba(5,11,20,0.8)', border: '1px solid rgba(255,255,255,0.25)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+                                >
+                                  <ChevronRight size={14} />
+                                </button>
+                              </div>
+                            )}
+                            <span style={{ position: 'absolute', bottom: '12px', left: '12px', fontSize: '11px', fontWeight: 700, color: '#e2e8f0', background: 'rgba(5,11,20,0.78)', padding: '4px 9px', borderRadius: '999px' }}>
+                              {stay.bestFor}
+                            </span>
+                          </div>
+
+                          {/* Right Hotel Info & Live Rate Panel */}
+                          <div style={{ padding: '18px 20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '12px' }}>
+                            <div>
+                              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '10px', marginBottom: '4px' }}>
+                                <h3 style={{ margin: 0, fontSize: '19px', fontWeight: 900, color: '#ffffff' }}>{stay.name}</h3>
+                                <div style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                                  <div style={{ fontSize: '16px', fontWeight: 900, color: '#34d399' }}>£{vis.nightlyRate}/nt</div>
+                                  <div style={{ fontSize: '10px', fontWeight: 700, color: vis.isLiveRate ? '#7dd3fc' : '#94a3b8' }}>
+                                    {vis.isLiveRate ? 'Live Nuitée Rate' : 'Indicative Rate'}
+                                  </div>
+                                </div>
+                              </div>
+                              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: '#7dd3fc', fontWeight: 700, marginBottom: '10px' }}>
+                                <MapPin size={12} /> {stay.walkability}
+                              </div>
+                              <p style={{ margin: '0 0 8px 0', fontSize: '12.5px', color: '#e2e8f0', lineHeight: 1.5 }}>
+                                <strong style={{ color: '#34d399' }}>Love this if:</strong> {stay.loveThisIf}
+                              </p>
+                              <p style={{ margin: 0, fontSize: '12.5px', color: '#94a3b8', lineHeight: 1.5 }}>
+                                <strong style={{ color: '#fbbf24' }}>Good to know:</strong> {stay.avoidThisIf}
+                              </p>
+                            </div>
+
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', justifyContent: 'space-between' }}>
+                              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                                {stay.vibeWalk?.enabled && (
+                                  <a href={stay.vibeWalk.url} style={{ background: 'linear-gradient(135deg, #8b5cf6, #38bdf8)', color: '#ffffff', padding: '9px 14px', borderRadius: '10px', fontSize: '12px', fontWeight: 900, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                                    <Box size={14} /> <span>Start Vibe Walk</span>
+                                  </a>
+                                )}
+                                <a href="#hotel-compare-table" style={{ background: 'rgba(56, 189, 248, 0.12)', border: '1px solid rgba(56, 189, 248, 0.35)', color: '#7dd3fc', padding: '9px 14px', borderRadius: '10px', fontSize: '12px', fontWeight: 800, textDecoration: 'none' }}>
+                                  Compare Stays Side-by-Side ↓
+                                </a>
+                              </div>
+                              {vis.roomName && (
+                                <span style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 600 }}>
+                                  {vis.roomName}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
 
@@ -628,7 +816,7 @@ export default function LondonNeighbourhoodPage() {
             </div>
           </div>
 
-          {/* 6. INTERACTIVE NON-BOOKABLE VIBE CHECKLIST (IDENTICAL TO SOUTH BANK) */}
+          {/* 6. INTERACTIVE NON-BOOKABLE VIBE CHECKLIST */}
           <VibeChecklistCard
             neighbourhoodId={hood.id}
             neighbourhoodName={hood.cityName}
@@ -649,25 +837,28 @@ export default function LondonNeighbourhoodPage() {
                     <th style={{ padding: '10px 8px' }}>Best For</th>
                     <th style={{ padding: '10px 8px' }}>Walk Anchor</th>
                     <th style={{ padding: '10px 8px' }}>Honest Trade-Off</th>
-                    <th style={{ padding: '10px 8px' }}>Indicative Rate</th>
+                    <th style={{ padding: '10px 8px' }}>Rate</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {hood.stays.map((s) => (
-                    <tr key={s.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
-                      <td style={{ padding: '10px 8px', fontWeight: 800, color: '#ffffff' }}>{s.name}</td>
-                      <td style={{ padding: '10px 8px', color: '#cbd5e1' }}>{s.bestFor}</td>
-                      <td style={{ padding: '10px 8px', color: '#cbd5e1' }}>{s.walkability}</td>
-                      <td style={{ padding: '10px 8px', color: '#cbd5e1' }}><strong>Love:</strong> {s.loveThisIf} <strong>Note:</strong> {s.avoidThisIf}</td>
-                      <td style={{ padding: '10px 8px', fontWeight: 800, color: '#34d399', whiteSpace: 'nowrap' }}>From £{s.indicativeRate}/nt</td>
-                    </tr>
-                  ))}
+                  {hood.stays.map((s) => {
+                    const vis = getStayVisuals(s);
+                    return (
+                      <tr key={s.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
+                        <td style={{ padding: '10px 8px', fontWeight: 800, color: '#ffffff' }}>{s.name}</td>
+                        <td style={{ padding: '10px 8px', color: '#cbd5e1' }}>{s.bestFor}</td>
+                        <td style={{ padding: '10px 8px', color: '#cbd5e1' }}>{s.walkability}</td>
+                        <td style={{ padding: '10px 8px', color: '#cbd5e1' }}><strong>Love:</strong> {s.loveThisIf} <strong>Note:</strong> {s.avoidThisIf}</td>
+                        <td style={{ padding: '10px 8px', fontWeight: 800, color: '#34d399', whiteSpace: 'nowrap' }}>From £{vis.nightlyRate}/nt</td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
           </details>
 
-          {/* 8. GEO SECTION 2: 5-QUESTION INSIDER FAQ (COLLAPSED BY DEFAULT, 100% IN DOM + JSON-LD) */}
+          {/* 8. GEO SECTION 2: 5-QUESTION INSIDER FAQ */}
           {hood.faqs?.length > 0 && (
             <section aria-labelledby="hood-faq-heading" style={{ background: 'rgba(15, 23, 42, 0.55)', border: '1px solid rgba(255,255,255,0.09)', borderRadius: '18px', padding: '18px 20px', marginBottom: '16px' }}>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 800, color: '#7dd3fc', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '10px' }}>

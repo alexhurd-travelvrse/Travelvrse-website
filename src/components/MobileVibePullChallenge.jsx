@@ -1,12 +1,15 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { Volume2, VolumeX, Share2, Copy, Check, Sparkles, ShieldCheck, RotateCcw, Sun, ChevronRight, ChevronLeft } from 'lucide-react';
+import { Volume2, VolumeX, Share2, Copy, Check, Sparkles, ShieldCheck, RotateCcw, Sun, ChevronRight, ChevronLeft, Music } from 'lucide-react';
 import { fetchLiveSouthBankNuiteeFeeds } from '../services/nuiteeLiveFeedService';
 import { savePortableVibeProfile, savePortableTripContext, computeTripDates, getDefaultTripContext, trackPullFunnelEvent } from '../services/vibeProfileStore';
 import { trackCoreFunnelEvent } from '../services/vibeIntentTelemetry';
 import { ATMOSVIBE_NEIGHBOURHOODS, computeAtmosvibeVector } from '../data/atmosvibeNeighbourhoods';
 import { writeAtmosvibeIntent } from '../services/atmosvibeIntentService';
+import mediaCredits from '../data/mediaCredits.json';
+import VibeSoundtrackCard from './VibeSoundtrackCard';
+import { triggerVibeHaptic, getInsiderSplitBadge } from '../services/vibeSoundtrackService';
 
 /**
  * TravelVRSE Mobile-First Vibe Challenge: "The Pull"
@@ -72,11 +75,11 @@ const CHALLENGE_DESTINATIONS = {
         type: 'sun',
         left: {
           id: 'misty_830',
-          label: 'First Light on the Thames',
-          subLabel: '8:30am mist',
+          label: 'Quiet 8:30am Riverfront',
+          subLabel: 'Early Morning Calm',
           trendingTag: 'QUIET WINDOW · 08:30–10:00',
-          sensoryLine: 'Mist on the river, flat white in hand, benches to yourself before crowds',
-          whisper: 'Mist on the Thames. The city still half asleep.',
+          sensoryLine: 'Overcast morning calm, flat white in hand, benches to yourself before crowds',
+          whisper: 'Early light on the Thames. The city still half asleep.',
           photo: '/media/southbank/pull-misty-morning.jpg',
           creatorPhoto: null,
           soundProfile: 'mist',
@@ -563,6 +566,7 @@ export default function MobileVibePullChallenge({
     }];
   }); // Array of { stepId, side, intensity, label, photo, matchedCreator }
   const [muted, setMuted] = useState(false);
+  const [showSpotifyDrawer, setShowSpotifyDrawer] = useState(() => (typeof window !== 'undefined' ? window.innerWidth > 768 : false));
   const [reelIdx, setReelIdx] = useState(0);
   const [animatedPct, setAnimatedPct] = useState(0);
   const [copiedGrid, setCopiedGrid] = useState(false);
@@ -777,6 +781,7 @@ export default function MobileVibePullChallenge({
     // Prefer vivid Atmosvibe Insider Whisper; fallback to concise reaction
     const microLine = chosen.whisper || (isSoloMode ? 'Vibe captured.' : ('Same as ' + config.creator.firstName + '.'));
 
+    triggerVibeHaptic('tap');
     const decisionMs = Math.max(400, Math.min(15000, Date.now() - stepStartTimeRef.current));
     decisionTimesRef.current = [...decisionTimesRef.current, decisionMs];
 
@@ -823,6 +828,7 @@ export default function MobileVibePullChallenge({
         setStepIdx(prev => prev + 1);
         setSplitPct(50);
       } else {
+        triggerVibeHaptic('complete');
         const finalPct = computeMatchPct(nextPicks);
         const finalArch = getArchetype(nextPicks);
         const strongest = [...nextPicks].sort((a, b) => b.intensity - a.intensity)[0];
@@ -1234,50 +1240,46 @@ export default function MobileVibePullChallenge({
                 </span>
               </div>
 
-              {/* Live 4-Scene Filmstrip + Mute */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <div style={{ display: 'flex', gap: '4px' }}>
-                  {[0, 1, 2, 3].map((slotIdx) => {
-                    const chosen = picks[slotIdx];
-                    return (
-                      <div
-                        key={slotIdx}
-                        style={{
-                          width: '22px',
-                          height: '22px',
-                          borderRadius: '6px',
-                          overflow: 'hidden',
-                          border: chosen ? '1.5px solid #38bdf8' : '1px dashed rgba(255,255,255,0.2)',
-                          background: 'rgba(255,255,255,0.04)'
-                        }}
-                      >
-                        {chosen?.photo && (
-                          <img src={chosen.photo} alt={chosen.label} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-                <button
-                  type="button"
-                  onClick={toggleMute}
-                  aria-label={muted ? 'Unmute' : 'Mute'}
-                  style={{
-                    width: '30px',
-                    height: '30px',
-                    borderRadius: '50%',
-                    background: 'rgba(255, 255, 255, 0.08)',
-                    border: '1px solid rgba(255,255,255,0.16)',
-                    color: '#ffffff',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    cursor: 'pointer'
-                  }}
-                >
-                  {muted ? <VolumeX size={14} /> : <Volume2 size={14} />}
-                </button>
-              </div>
+              {/* Prominent Neighbourhood Spotify Soundtrack Toggle (Option C Hybrid) */}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  triggerVibeHaptic('tap');
+                  setShowSpotifyDrawer((prev) => !prev);
+                }}
+                aria-label="Toggle Spotify soundtrack"
+                style={{
+                  height: '30px',
+                  padding: '0 11px',
+                  borderRadius: '999px',
+                  background: showSpotifyDrawer
+                    ? 'rgba(30, 215, 96, 0.22)'
+                    : 'linear-gradient(135deg, rgba(30, 215, 96, 0.24) 0%, rgba(16, 185, 129, 0.16) 100%)',
+                  border: '1px solid rgba(30, 215, 96, 0.6)',
+                  color: '#86efac',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px',
+                  fontSize: '11px',
+                  fontWeight: 800,
+                  letterSpacing: '0.2px',
+                  cursor: 'pointer',
+                  flexShrink: 0,
+                  boxShadow: showSpotifyDrawer ? 'none' : '0 0 14px rgba(30, 215, 96, 0.22)'
+                }}
+              >
+                <span style={{
+                  width: '7px',
+                  height: '7px',
+                  borderRadius: '50%',
+                  background: '#1ed760',
+                  boxShadow: '0 0 8px #1ed760'
+                }} />
+                <Music size={12} color="#1ed760" />
+                <span>{showSpotifyDrawer ? `${config.shortCode || 'Vibe'} Soundtrack` : `Play ${config.shortCode || ''} Soundtrack`}</span>
+              </button>
             </div>
 
             <div style={{
@@ -1340,21 +1342,27 @@ export default function MobileVibePullChallenge({
                 justifyContent: 'space-between',
                 pointerEvents: 'none'
               }}>
-                <span style={{
-                  alignSelf: 'flex-start',
-                  fontSize: '10px',
-                  fontWeight: 900,
-                  letterSpacing: '0.7px',
-                  textTransform: 'uppercase',
-                  color: '#34d399',
-                  background: 'rgba(5, 11, 20, 0.82)',
-                  border: '1px solid rgba(52, 211, 153, 0.48)',
-                  backdropFilter: 'blur(8px)',
-                  padding: '4px 10px',
-                  borderRadius: '999px'
-                }}>
-                  {activeStep.left.trendingTag || activeStep.left.subLabel || 'LOCAL PULSE'}
-                </span>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                  <span style={{
+                    fontSize: '10px',
+                    fontWeight: 900,
+                    letterSpacing: '0.7px',
+                    textTransform: 'uppercase',
+                    color: '#34d399',
+                    background: 'rgba(5, 11, 20, 0.82)',
+                    border: '1px solid rgba(52, 211, 153, 0.48)',
+                    backdropFilter: 'blur(8px)',
+                    padding: '4px 10px',
+                    borderRadius: '999px'
+                  }}>
+                    {activeStep.left.trendingTag || activeStep.left.subLabel || 'LOCAL PULSE'}
+                  </span>
+                  {mediaCredits[activeStep.left.photo] && (
+                    <span style={{ fontSize: '9px', color: 'rgba(226,232,240,0.72)', background: 'rgba(5,8,17,0.55)', padding: '2px 6px', borderRadius: '6px', maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {mediaCredits[activeStep.left.photo].license}
+                    </span>
+                  )}
+                </div>
 
                 <div>
                   <div style={{
@@ -1457,21 +1465,27 @@ export default function MobileVibePullChallenge({
                 justifyContent: 'space-between',
                 pointerEvents: 'none'
               }}>
-                <span style={{
-                  alignSelf: 'flex-start',
-                  fontSize: '10px',
-                  fontWeight: 900,
-                  letterSpacing: '0.7px',
-                  textTransform: 'uppercase',
-                  color: '#fbbf24',
-                  background: 'rgba(5, 11, 20, 0.82)',
-                  border: '1px solid rgba(251, 191, 36, 0.48)',
-                  backdropFilter: 'blur(8px)',
-                  padding: '4px 10px',
-                  borderRadius: '999px'
-                }}>
-                  {activeStep.right.trendingTag || activeStep.right.subLabel || 'TRENDING NOW'}
-                </span>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                  <span style={{
+                    fontSize: '10px',
+                    fontWeight: 900,
+                    letterSpacing: '0.7px',
+                    textTransform: 'uppercase',
+                    color: '#fbbf24',
+                    background: 'rgba(5, 11, 20, 0.82)',
+                    border: '1px solid rgba(251, 191, 36, 0.48)',
+                    backdropFilter: 'blur(8px)',
+                    padding: '4px 10px',
+                    borderRadius: '999px'
+                  }}>
+                    {activeStep.right.trendingTag || activeStep.right.subLabel || 'TRENDING NOW'}
+                  </span>
+                  {mediaCredits[activeStep.right.photo] && (
+                    <span style={{ fontSize: '9px', color: 'rgba(226,232,240,0.72)', background: 'rgba(5,8,17,0.55)', padding: '2px 6px', borderRadius: '6px', maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {mediaCredits[activeStep.right.photo].license}
+                    </span>
+                  )}
+                </div>
 
                 <div>
                   <div style={{
@@ -1516,18 +1530,53 @@ export default function MobileVibePullChallenge({
                 animation: 'popBounce 0.24s ease-out',
                 pointerEvents: 'none'
               }}>
-                <div style={{ fontSize: '10.5px', fontWeight: 800, letterSpacing: '0.9px', textTransform: 'uppercase', color: '#7dd3fc', marginBottom: '5px' }}>
-                  {microReveal.side === 'left' ? activeStep.left.label : activeStep.right.label}
-                </div>
-                <div style={{ fontSize: '16px', fontWeight: 800, lineHeight: 1.35, color: '#ffffff', marginBottom: '5px' }}>
-                  {microReveal.microLine}
-                </div>
+                {(() => {
+                  const chosenPct = microReveal.side === 'left' ? (microReveal.leftPct || 50) : (microReveal.rightPct || 50);
+                  const splitBadge = getInsiderSplitBadge(chosenPct);
+                  return (
+                    <>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '7px' }}>
+                        <span style={{ fontSize: '10.5px', fontWeight: 800, letterSpacing: '0.8px', textTransform: 'uppercase', color: '#7dd3fc' }}>
+                          {microReveal.side === 'left' ? activeStep.left.label : activeStep.right.label}
+                        </span>
+                        <span style={{
+                          fontSize: '10.5px',
+                          fontWeight: 900,
+                          color: splitBadge.color,
+                          background: splitBadge.bg,
+                          border: `1px solid ${splitBadge.border}`,
+                          padding: '2px 9px',
+                          borderRadius: '999px'
+                        }}>
+                          ✦ {splitBadge.pct}% choose this · {splitBadge.tag}
+                        </span>
+                      </div>
+                      <div style={{ fontSize: '16px', fontWeight: 800, lineHeight: 1.35, color: '#ffffff', marginBottom: '8px' }}>
+                        {microReveal.microLine}
+                      </div>
+                      <div style={{ width: '100%', maxWidth: '220px', height: '4px', borderRadius: '999px', background: 'rgba(255,255,255,0.14)', margin: '0 auto 7px auto', overflow: 'hidden' }}>
+                        <div style={{ width: `${splitBadge.pct}%`, height: '100%', borderRadius: '999px', background: splitBadge.color, transition: 'width 0.35s ease' }} />
+                      </div>
+                    </>
+                  );
+                })()}
                 <div style={{ fontSize: '10.5px', color: '#94a3b8' }}>
                   Tap anywhere to continue
                 </div>
               </div>
             )}
           </div>
+
+          {/* DOCKED BOTTOM SPOTIFY SOUNDTRACK BAR (Auto-open on Desktop, 1-Tap on Mobile) */}
+          {showSpotifyDrawer && (
+            <VibeSoundtrackCard
+              mode="drawer"
+              cityKey={activeCityKey}
+              cityName={config.cityName}
+              picks={picks}
+              onClose={() => setShowSpotifyDrawer(false)}
+            />
+          )}
         </div>
       )}
 

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowDown, ArrowRight, Sparkles } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import { triggerVibeHaptic } from '../services/vibeSoundtrackService';
 import './Hero.css';
 
 const Hero = () => {
@@ -10,6 +11,7 @@ const Hero = () => {
 
     const handleBeat1Pick = (side) => {
         if (pickedSide) return;
+        triggerVibeHaptic('tap');
         setPickedSide(side);
         setTimeout(() => {
             navigate(`/vibe-match/southbank?ref=home_beat1&entry=${side}`);

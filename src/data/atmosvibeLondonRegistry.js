@@ -182,6 +182,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
     stays: [
       {
         id: 'the-petersham',
+        nuiteeHotelId: 'lp93f3b',
         name: 'The Petersham Hotel',
         walkability: '3 min to Petersham Meadows • 10 min to Richmond Bridge',
         bestFor: 'Hilltop River Views & Classic Calm',
@@ -194,6 +195,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
       },
       {
         id: 'harbour-hotel-richmond',
+        nuiteeHotelId: 'lp4fa39',
         name: 'Harbour Hotel Richmond',
         walkability: '2 min to Richmond Park Gate • 8 min to the Green',
         bestFor: 'Deer-Park Mornings & Spa Restore',
@@ -206,6 +208,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
       },
       {
         id: 'the-orange-tree',
+        nuiteeHotelId: 'lp655a58f7',
         name: 'The Orange Tree Boutique Rooms',
         walkability: '4 min to Richmond Station • 6 min to Richmond Green',
         bestFor: 'Village Pub Warmth & Easy Tube Access',
@@ -464,19 +467,21 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
     },
     stays: [
       {
-        id: 'fulham-pier-hotel',
-        name: 'Fulham Pier Boutique Hotel',
-        walkability: 'Direct on the Thames Path • 5 min to Bishop’s Park',
-        bestFor: 'Modern Thames Waterfront & Dining',
-        indicativeRate: 240,
+        id: 'chelsea-harbour-riverside',
+        nuiteeHotelId: 'lp2152d',
+        name: 'The Chelsea Harbour Hotel & Spa',
+        walkability: 'Direct on the Thames Riverside • Easy hop to Fulham Pier & Putney',
+        bestFor: 'All-Suite Thames Waterfront & Spa',
+        indicativeRate: 255,
         vibeMatchBase: 96,
         image: '/media/london/fulham-putney.jpg',
-        loveThisIf: 'You want brand-new riverfront design, chef-led dining on the pier downstairs and morning walks straight onto the Thames Path.',
-        avoidThisIf: 'You want to be right in the middle of Soho’s theatre district — Fulham Pier is a relaxed West London waterfront base.',
+        loveThisIf: 'You want all-suite marina and Thames views, an indoor spa and effortless Uber Boat / river path access to Fulham Pier and Putney.',
+        avoidThisIf: 'You want to be in the middle of Soho’s theatre district — this is a calm West London waterfront base.',
         vibeWalk: null
       },
       {
         id: 'the-lodge-putney',
+        nuiteeHotelId: 'lp1c794',
         name: 'The Lodge Hotel Putney',
         walkability: '8 min to Putney Embankment • 5 min to East Putney',
         bestFor: 'Boutique Village Calm & Leafy Streets',
@@ -728,6 +733,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
     stays: [
       {
         id: 'bermondsey-square-hotel',
+        nuiteeHotelId: 'lp4c3d6',
         name: 'Bermondsey Square Hotel',
         walkability: '2 min to White Cube • 8 min to Maltby Street',
         bestFor: 'Independent Galleries & Rooftop Lofts',
@@ -740,6 +746,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
       },
       {
         id: 'the-dixon-tower-bridge',
+        nuiteeHotelId: 'lpfc1e6',
         name: 'The Dixon, Tower Bridge',
         walkability: '5 min to Shad Thames • 8 min to Maltby Street',
         bestFor: 'Edwardian Architecture & Design Character',
@@ -980,6 +987,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
     stays: [
       {
         id: 'the-soho-hotel',
+        nuiteeHotelId: 'lp36a51',
         name: 'The Soho Hotel (Firmdale)',
         walkability: '2 min to Berwick Street • 4 min to Dean Street',
         bestFor: 'Private Screening Rooms & Quiet Mews Luxury',
@@ -992,6 +1000,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
       },
       {
         id: 'broadwick-soho',
+        nuiteeHotelId: 'lp656d262a',
         name: 'Broadwick Soho',
         walkability: '1 min to Berwick Street • 3 min to Carnaby',
         bestFor: 'Maximalist Design & Rooftop Flute Bar',
@@ -1232,6 +1241,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
     stays: [
       {
         id: 'redchurch-townhouse',
+        nuiteeHotelId: 'lp6559e524',
         name: 'Redchurch Townhouse',
         walkability: 'On Redchurch Street • 3 min to Arnold Circus',
         bestFor: 'Design Studios & Soho House Warmth',
@@ -1244,6 +1254,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
       },
       {
         id: 'boundary-shoreditch',
+        nuiteeHotelId: 'lp88700',
         name: 'Boundary Shoreditch',
         walkability: '2 min to Redchurch Street • 3 min to Arnold Circus',
         bestFor: 'Designer Loft Rooms & Heated Rooftop',

@@ -547,3 +547,112 @@ export async function completeSouthBankLiveBooking({
         error: json?.error?.message || json?.error?.description || 'Could not finalize booking with Nuitée.'
     };
 }
+
+/**
+ * Generic Live Nuitée Photo & Rate Feed Fetcher for ANY London Neighbourhood's curated stays.
+ * Uses the exact same `/v3.0/data/hotel` (clutter-filtered real hotel images) and `/v3.0/hotels/rates`
+ * endpoints as South Bank so all 6 London neighbourhoods share 1 unified live hotel experience.
+ */
+const LONDON_HOTEL_CLUTTER_RE = /(pool|bath|toilet|sink|shower|meeting|conference|boardroom|banquet|ballroom|fitness|gym|corridor|hallway|parking|elevator)/i;
+
+export async function fetchLiveLondonNuiteeFeeds(stays = [], { checkin, checkout, adults = 2 } = {}) {
+    const validStays = (stays || []).filter((s) => Boolean(s?.nuiteeHotelId));
+    if (validStays.length === 0) return { hotelsById: {}, isLive: false };
+
+    const defaultDates = getDefaultSouthBankDates(28, 2);
+    const activeCheckin = checkin || defaultDates.checkin;
+    const activeCheckout = checkout || defaultDates.checkout;
+    const nights = Math.max(
+        1,
+        Math.round((new Date(activeCheckout).getTime() - new Date(activeCheckin).getTime()) / 86400000) || 2
+    );
+
+    const hotelIds = validStays.map((s) => s.nuiteeHotelId);
+    const idToStay = {};
+    validStays.forEach((s) => { idToStay[s.nuiteeHotelId] = s; });
+
+    // Fetch real hotel images + live GBP rates in parallel
+    const [detailResults, ratesRes] = await Promise.all([
+        Promise.all(
+            validStays.map(async (stay) => {
+                try {
+                    const res = await callNuiteeApi('data/hotel', { query: { hotelId: stay.nuiteeHotelId } });
+                    return { stayId: stay.id, nuiteeId: stay.nuiteeHotelId, data: res.ok ? res.json?.data : null };
+                } catch {
+                    return { stayId: stay.id, nuiteeId: stay.nuiteeHotelId, data: null };
+                }
+            })
+        ),
+        callNuiteeApi('hotels/rates', {
+            method: 'POST',
+            body: {
+                hotelIds,
+                checkin: activeCheckin,
+                checkout: activeCheckout,
+                currency: 'GBP',
+                guestNationality: 'GB',
+                occupancies: [{ adults: Number(adults) || 2 }]
+            }
+        }).catch(() => ({ ok: false, json: null }))
+    ]);
+
+    const hotelsById = {};
+
+    // 1. Curate clutter-filtered real hotel photos for each stay
+    for (const det of detailResults) {
+        const rawImgs = Array.isArray(det.data?.hotelImages) ? det.data.hotelImages : [];
+        const seen = new Set();
+        const curated = [];
+        for (const img of rawImgs) {
+            const url = img.urlHd || img.url;
+            if (!url || seen.has(url)) continue;
+            const cap = (img.caption || '').trim();
+            if (LONDON_HOTEL_CLUTTER_RE.test(cap)) continue;
+            seen.add(url);
+            curated.push({ url, caption: cap || det.data?.name || 'Hotel View' });
+            if (curated.length >= 8) break;
+        }
+        // Fallback to main_photo if filter removed everything
+        if (curated.length === 0 && det.data?.main_photo) {
+            curated.push({ url: det.data.main_photo, caption: det.data?.name || 'Hotel Exterior' });
+        }
+        hotelsById[det.stayId] = {
+            nuiteeHotelId: det.nuiteeId,
+            photos: curated,
+            address: det.data?.address || null,
+            starRating: det.data?.stars || null,
+            liveRate: null,
+            roomName: null,
+            isLiveRate: false
+        };
+    }
+
+    // 2. Attach live GBP nightly rates from Nuitée
+    const rateList = Array.isArray(ratesRes?.json?.data) ? ratesRes.json.data : [];
+    for (const hRate of rateList) {
+        const stay = idToStay[hRate.hotelId];
+        if (!stay || !hotelsById[stay.id]) continue;
+        let bestTotal = Infinity;
+        let bestRoom = null;
+        for (const rt of (hRate.roomTypes || [])) {
+            const offerTotal = Number(rt?.offerRetailRate?.amount ?? rt?.rates?.[0]?.retailRate?.total?.[0]?.amount ?? Infinity);
+            if (Number.isFinite(offerTotal) && offerTotal > 0 && offerTotal < bestTotal) {
+                bestTotal = offerTotal;
+                bestRoom = rt?.rates?.[0]?.name || rt?.name || 'Curated Room';
+            }
+        }
+        if (Number.isFinite(bestTotal) && bestTotal < Infinity) {
+            hotelsById[stay.id].liveRate = Math.round(bestTotal / nights);
+            hotelsById[stay.id].roomName = bestRoom;
+            hotelsById[stay.id].isLiveRate = true;
+        }
+    }
+
+    return {
+        hotelsById,
+        checkin: activeCheckin,
+        checkout: activeCheckout,
+        nights,
+        isLive: Object.values(hotelsById).some((h) => h.photos.length > 0 || h.isLiveRate)
+    };
+}

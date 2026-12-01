@@ -82,6 +82,7 @@ const Footer = () => {
                             <Link to="/creator" style={itemLinkStyle}>For Local Scouts &amp; Creators</Link>
                             <Link to="/partner" style={itemLinkStyle}>For Travel Brands &amp; DMOs</Link>
                             <Link to="/scouts/alex-hurd" style={itemLinkStyle}>Field Verification &amp; Scouts</Link>
+                            <Link to="/credits" style={itemLinkStyle}>Photo Credits &amp; Licences</Link>
                             <Link to="/cookies" style={itemLinkStyle}>Cookie &amp; Privacy Policy</Link>
                         </div>
                     </div>

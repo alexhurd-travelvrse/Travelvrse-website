@@ -11,6 +11,7 @@ import BarcelonaPage from './pages/BarcelonaPage';
 import PrivateDemoPage from './pages/PrivateDemoPage';
 import VibeDirectoryPage from './pages/VibeDirectoryPage';
 import LondonNeighbourhoodPage from './pages/LondonNeighbourhoodPage';
+import PhotoCreditsPage from './pages/PhotoCreditsPage';
 import CompareHotelsPage from './pages/CompareHotelsPage';
 import ScoutProfilePage from './pages/ScoutProfilePage';
 import BookingConfirmPage from './pages/BookingConfirmPage';
@@ -238,6 +239,7 @@ const App = () => {
             <Route path="/notrack" element={<IgnoreAnalyticsPage />} />
             <Route path="/cookies" element={<CookiePolicyPage />} />
             <Route path="/cookie-policy" element={<CookiePolicyPage />} />
+            <Route path="/credits" element={<PhotoCreditsPage />} />
             {/* Public Canonical SEO & GEO Destination Hubs, Comparisons & Verified Scouts */}
             <Route path="/destinations/london/south-bank" element={<VibeDirectoryPage isPrivateDemo={false} />} />
             <Route path="/destinations/london/:slug" element={<LondonNeighbourhoodPage />} />

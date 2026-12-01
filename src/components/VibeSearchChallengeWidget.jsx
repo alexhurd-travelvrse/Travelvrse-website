@@ -17,6 +17,7 @@ import {
 import { loadPortableVibeProfile, savePortableTripContext, computeTripDates, getDefaultTripContext } from '../services/vibeProfileStore';
 import { trackCoreFunnelEvent } from '../services/vibeIntentTelemetry';
 import MobileVibePullChallenge from './MobileVibePullChallenge';
+import VibeSoundtrackCard from './VibeSoundtrackCard';
 
 // Comprehensive DESTINATION-LEVEL Database (Focusing on the neighborhood, not a single hotel)
 const DESTINATION_DATABASE = {
@@ -2078,6 +2079,14 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                   </span>
                 ))}
               </div>
+
+              <VibeSoundtrackCard
+                mode="unlocked"
+                cityKey="southbank"
+                cityName="South Bank"
+                picks={portableProfile?.picks || []}
+                defaultExpanded={true}
+              />
             </div>
 
             {/* 2. YOUR 3 HAND-PICKED DISCOVERIES (1 HOTEL · 1 TOUR · 1 LOCAL GEM) */}

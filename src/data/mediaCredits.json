@@ -1,0 +1,334 @@
+{
+  "/media/southbank/tate-modern.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Tate_Modern",
+    "area": "South Bank"
+  },
+  "/media/southbank/pull-hidden-walls.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Leake_Street",
+    "area": "South Bank"
+  },
+  "/media/southbank/pull-misty-morning.jpg": {
+    "author": "Unsplash Editorial",
+    "license": "Unsplash License",
+    "sourceUrl": "https://unsplash.com",
+    "area": "South Bank"
+  },
+  "/media/southbank/pull-golden-hour.jpg": {
+    "author": "Unsplash Editorial",
+    "license": "Unsplash License",
+    "sourceUrl": "https://unsplash.com",
+    "area": "South Bank"
+  },
+  "/media/southbank/pull-hidden-lanes.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Gabriel%27s_Wharf",
+    "area": "South Bank"
+  },
+  "/media/southbank/pull-river-buzz.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Southbank_Centre",
+    "area": "South Bank"
+  },
+  "/media/southbank/pull-deep-quiet.jpg": {
+    "author": "Unsplash Editorial",
+    "license": "Unsplash License",
+    "sourceUrl": "https://unsplash.com",
+    "area": "South Bank"
+  },
+  "/media/southbank/pull-rooftop-buzz.jpg": {
+    "author": "Unsplash Editorial",
+    "license": "Unsplash License",
+    "sourceUrl": "https://unsplash.com",
+    "area": "South Bank"
+  },
+  "/media/london/richmond.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Richmond_Railway_Bridge_over_the_Thames..jpg",
+    "area": "Richmond"
+  },
+  "/media/london/fulham-putney.jpg": {
+    "author": "Geograph / Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_River_Thames_by_Putney_Bridge_-_geograph.org.uk_-_2336461.jpg",
+    "area": "Fulham Pier & Putney"
+  },
+  "/media/london/borough-bermondsey.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Borough_Market_(4701274756).jpg",
+    "area": "Borough & Bermondsey"
+  },
+  "/media/london/soho.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Admiral_Duncan,_Soho,_W1_(7295077022).jpg",
+    "area": "Soho"
+  },
+  "/media/london/shoreditch.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bird_(13784784194).jpg",
+    "area": "Shoreditch"
+  },
+  "/media/london/richmond/b2-left.jpg": {
+    "author": "Philip Halling",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Thames_Path_at_Richmond_-_geograph.org.uk_-_2593221.jpg",
+    "area": "richmond"
+  },
+  "/media/london/richmond/b3-left.jpg": {
+    "author": "Jim Linwood from London",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paved_Court,_Richmond,_London._(4504252235).jpg",
+    "area": "richmond"
+  },
+  "/media/london/richmond/b4-left.jpg": {
+    "author": "Amandajm",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Richmond_044_the_meadows,_Petersham_Hotel,_the_Star_and_Garter_TT.JPG",
+    "area": "richmond"
+  },
+  "/media/london/fulham-putney/b2-left.jpg": {
+    "author": "Peter Trimming",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Along_the_Thames_Path,_Fulham,_London_-_geograph.org.uk_-_3171915.jpg",
+    "area": "fulham-putney"
+  },
+  "/media/london/fulham-putney/b3-right.jpg": {
+    "author": "No machine-readable author provided. Nichtbesserwisser assum",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Putney_Bridge.jpg",
+    "area": "fulham-putney"
+  },
+  "/media/london/fulham-putney/b4-left.jpg": {
+    "author": "Lewis Clarke",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fulham_,_Bishops_Park_-_geograph.org.uk_-_7368049.jpg",
+    "area": "fulham-putney"
+  },
+  "/media/london/fulham-putney/b4-right.jpg": {
+    "author": "Ewan Munro from London, UK",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Star_and_Garter,_Putney,_SW15.jpg",
+    "area": "fulham-putney"
+  },
+  "/media/london/borough-bermondsey/b3-left.jpg": {
+    "author": "William Harold Amos",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maltby_Street_Market_trading_on_a_Saturday_afternoon.jpg",
+    "area": "borough-bermondsey"
+  },
+  "/media/london/borough-bermondsey/b3-right.jpg": {
+    "author": "Fred Romero from Paris, France",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:London_-_Borough_Market.jpg",
+    "area": "borough-bermondsey"
+  },
+  "/media/london/borough-bermondsey/b4-left.jpg": {
+    "author": "barryloa",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cathedral_Church_of_St_Saviour_and_St_Mary_Overie_(Southwark_Cathedral)_2013-09-25_19-23-03.jpg",
+    "area": "borough-bermondsey"
+  },
+  "/media/london/soho/b1-left.jpg": {
+    "author": "Philafrenzy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berwick_Street,_Soho.JPG",
+    "area": "soho"
+  },
+  "/media/london/soho/b2-left.jpg": {
+    "author": "Prioryman",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Statue_of_Charles_II,_Soho_Square.jpg",
+    "area": "soho"
+  },
+  "/media/london/soho/b3-left.jpg": {
+    "author": "Philafrenzy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kingly_Court_Beak_Street_London.JPG",
+    "area": "soho"
+  },
+  "/media/london/shoreditch/b4-right.jpg": {
+    "author": "Ewan Munro from London, UK",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bar_Music_Hall,_Shoreditch,_EC2_(2624554493).jpg",
+    "area": "shoreditch"
+  },
+  "/media/london/richmond/b1-left.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "richmond"
+  },
+  "/media/london/richmond/b1-right.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "richmond"
+  },
+  "/media/london/richmond/b2-right.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "richmond"
+  },
+  "/media/london/richmond/b3-right.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "richmond"
+  },
+  "/media/london/richmond/b4-right.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "richmond"
+  },
+  "/media/london/fulham-putney/b1-left.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "fulham-putney"
+  },
+  "/media/london/fulham-putney/b1-right.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "fulham-putney"
+  },
+  "/media/london/fulham-putney/b2-right.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "fulham-putney"
+  },
+  "/media/london/fulham-putney/b3-left.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "fulham-putney"
+  },
+  "/media/london/borough-bermondsey/b1-left.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "borough-bermondsey"
+  },
+  "/media/london/borough-bermondsey/b1-right.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "borough-bermondsey"
+  },
+  "/media/london/borough-bermondsey/b2-left.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "borough-bermondsey"
+  },
+  "/media/london/borough-bermondsey/b2-right.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "borough-bermondsey"
+  },
+  "/media/london/borough-bermondsey/b4-right.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "borough-bermondsey"
+  },
+  "/media/london/soho/b1-right.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "soho"
+  },
+  "/media/london/soho/b2-right.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "soho"
+  },
+  "/media/london/soho/b3-right.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "soho"
+  },
+  "/media/london/soho/b4-left.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "soho"
+  },
+  "/media/london/soho/b4-right.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "soho"
+  },
+  "/media/london/shoreditch/b1-left.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "shoreditch"
+  },
+  "/media/london/shoreditch/b1-right.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "shoreditch"
+  },
+  "/media/london/shoreditch/b2-left.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "shoreditch"
+  },
+  "/media/london/shoreditch/b2-right.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "shoreditch"
+  },
+  "/media/london/shoreditch/b3-left.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "shoreditch"
+  },
+  "/media/london/shoreditch/b3-right.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "shoreditch"
+  },
+  "/media/london/shoreditch/b4-left.jpg": {
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/",
+    "area": "shoreditch"
+  }
+}

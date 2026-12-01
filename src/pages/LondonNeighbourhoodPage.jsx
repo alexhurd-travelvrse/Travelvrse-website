@@ -6,6 +6,11 @@ import Layout from '../components/Layout';
 import Footer from '../components/Footer';
 import VibeChecklistCard from '../components/VibeChecklistCard';
 import VibeSoundtrackCard from '../components/VibeSoundtrackCard';
+import {
+  StoryboardConfirmationView,
+  MoodboardConfirmationView,
+  KeepSwapConfirmationView
+} from '../components/prototypes/VibeConfirmPrototypes';
 import { ATMOSVIBE_AXES, ATMOSVIBE_NEIGHBOURHOODS } from '../data/atmosvibeNeighbourhoods';
 import { computeTripDates, getDefaultTripContext, loadPortableVibeProfile, savePortableTripContext } from '../services/vibeProfileStore';
 import { fetchLiveLondonNuiteeFeeds } from '../services/nuiteeLiveFeedService';
@@ -182,7 +187,38 @@ export default function LondonNeighbourhoodPage() {
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
-      <div style={{ background: '#050b14', color: '#f8fafc', minHeight: '100vh', padding: '28px 20px 80px 20px', fontFamily: 'Inter, system-ui, sans-serif' }}>
+      <div style={{ background: '#050b14', color: '#f8fafc', minHeight: '100vh', padding: '20px 16px 80px 16px', fontFamily: 'Inter, system-ui, sans-serif' }}>
+        {hood.slug === 'richmond' ? (
+          <StoryboardConfirmationView
+            hood={hood}
+            savedProfile={savedProfile}
+            personalStory={personalStory}
+            liveHotelsById={liveHotelsById}
+            tripContext={tripContext}
+            loadingRates={loadingRates}
+            onUpdateTrip={updateTrip}
+          />
+        ) : hood.slug === 'soho' ? (
+          <MoodboardConfirmationView
+            hood={hood}
+            savedProfile={savedProfile}
+            personalStory={personalStory}
+            liveHotelsById={liveHotelsById}
+            tripContext={tripContext}
+            loadingRates={loadingRates}
+            onUpdateTrip={updateTrip}
+          />
+        ) : hood.slug === 'shoreditch' ? (
+          <KeepSwapConfirmationView
+            hood={hood}
+            savedProfile={savedProfile}
+            personalStory={personalStory}
+            liveHotelsById={liveHotelsById}
+            tripContext={tripContext}
+            loadingRates={loadingRates}
+            onUpdateTrip={updateTrip}
+          />
+        ) : (
         <div style={{ maxWidth: '1160px', margin: '0 auto' }}>
           {/* BREADCRUMB + CLEAN SINGLE-LINE TITLE */}
           <div style={{ marginBottom: '18px' }}>
@@ -901,6 +937,7 @@ export default function LondonNeighbourhoodPage() {
             </Link>
           </section>
         </div>
+        )}
       </div>
       <Footer />
     </Layout>

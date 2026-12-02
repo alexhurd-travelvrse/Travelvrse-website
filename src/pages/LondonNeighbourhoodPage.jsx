@@ -5,7 +5,7 @@ import { ArrowRight, Box, ChevronLeft, ChevronRight, HelpCircle, MapPin, Refresh
 import Layout from '../components/Layout';
 import Footer from '../components/Footer';
 import VibeChecklistCard from '../components/VibeChecklistCard';
-import VibeSoundtrackCard from '../components/VibeSoundtrackCard';
+import MobileVibeConfirmDeck from '../components/MobileVibeConfirmDeck';
 import {
   StoryboardConfirmationView,
   MoodboardConfirmationView,
@@ -25,6 +25,14 @@ export default function LondonNeighbourhoodPage() {
   const [liveHotelsById, setLiveHotelsById] = useState({});
   const [loadingRates, setLoadingRates] = useState(false);
   const [photoIdxByStay, setPhotoIdxByStay] = useState({});
+  const [isMobileViewport, setIsMobileViewport] = useState(() => (typeof window !== 'undefined' ? window.innerWidth <= 768 : false));
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onResize = () => setIsMobileViewport(window.innerWidth <= 768);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -187,8 +195,26 @@ export default function LondonNeighbourhoodPage() {
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
-      <div style={{ background: '#050b14', color: '#f8fafc', minHeight: '100vh', padding: '20px 16px 80px 16px', fontFamily: 'Inter, system-ui, sans-serif' }}>
-        {hood.slug === 'richmond' ? (
+      <div style={{ background: '#050b14', color: '#f8fafc', minHeight: '100vh', padding: isMobileViewport ? '0 0 80px 0' : '20px 16px 80px 16px', fontFamily: 'Inter, system-ui, sans-serif' }}>
+        {isMobileViewport ? (
+          <MobileVibeConfirmDeck
+            slug={hood.slug}
+            cityKey={hood.id}
+            cityName={hood.cityName}
+            postcode={hood.postcode}
+            matchSlug={hood.slug}
+            picks={picks}
+            gems={hood.gems || []}
+            stays={hood.stays || []}
+            tours={hood.tours || []}
+            faqs={hood.faqs || []}
+            heroPhoto={hood.heroPhoto}
+            liveHotelsById={liveHotelsById}
+            tripContext={tripContext}
+            loadingRates={loadingRates}
+            onUpdateTrip={updateTrip}
+          />
+        ) : hood.slug === 'richmond' ? (
           <StoryboardConfirmationView
             hood={hood}
             savedProfile={savedProfile}
@@ -303,14 +329,6 @@ export default function LondonNeighbourhoodPage() {
                     </span>
                   ))}
                 </div>
-
-                <VibeSoundtrackCard
-                  mode="unlocked"
-                  cityKey={hood.id}
-                  cityName={hood.cityName}
-                  picks={savedProfile?.picks || []}
-                  defaultExpanded={true}
-                />
               </div>
             ) : (
               <Link

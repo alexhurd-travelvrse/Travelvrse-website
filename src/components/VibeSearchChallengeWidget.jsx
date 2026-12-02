@@ -17,7 +17,7 @@ import {
 import { loadPortableVibeProfile, savePortableTripContext, computeTripDates, getDefaultTripContext } from '../services/vibeProfileStore';
 import { trackCoreFunnelEvent } from '../services/vibeIntentTelemetry';
 import MobileVibePullChallenge from './MobileVibePullChallenge';
-import VibeSoundtrackCard from './VibeSoundtrackCard';
+import MobileVibeConfirmDeck from './MobileVibeConfirmDeck';
 
 // Comprehensive DESTINATION-LEVEL Database (Focusing on the neighborhood, not a single hotel)
 const DESTINATION_DATABASE = {
@@ -1952,8 +1952,58 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
       </div>
       )}
 
-      {/* DISCOVER YOUR VIBE: STORY FIRST -> 3 VISUAL MATCHES -> 3D VIBE WALK CONFIDENCE UPGRADE -> SIGNPOSTING */}
+      {/* DISCOVER YOUR VIBE: UNIFIED 4-CARD MOBILE DECK ON MOBILE, EDITORIAL STORY ON DESKTOP */}
       {hasUserPulled ? (() => {
+        const southBankPicks = PULL_VISUALS.map((pv) => {
+          const isLeft = userAnswers[pv.id] === pv.left.id;
+          return {
+            side: isLeft ? 'left' : 'right',
+            label: isLeft ? pv.left.label : pv.right.label,
+            photo: isLeft ? pv.left.image : pv.right.image
+          };
+        });
+
+        if (isMobileViewport) {
+          const sbLiveHotels = {};
+          (location.stayAnchors || []).forEach((s) => {
+            const rateInfo = nuiteeRates?.hotels?.[s.id] || {};
+            sbLiveHotels[s.id] = {
+              photos: getFilteredHotelPhotos(s, 'all'),
+              liveRate: rateInfo.retailRate || s.fallbackRetail,
+              isLiveRate: Boolean(rateInfo.retailRate),
+              roomName: s.roomDetails?.roomType || s.vibeAlignment
+            };
+          });
+          return (
+            <div style={{ margin: '0 -16px' }}>
+              <MobileVibeConfirmDeck
+                slug="south-bank"
+                cityKey="southbank"
+                cityName="South Bank"
+                postcode="SE1"
+                matchSlug="southbank"
+                picks={southBankPicks}
+                gems={location.gems || []}
+                stays={location.stayAnchors || []}
+                tours={location.tours || []}
+                faqs={[]}
+                heroPhoto="/media/southbank/pull-golden-hour.jpg"
+                liveHotelsById={sbLiveHotels}
+                tripContext={tripContext}
+                loadingRates={false}
+                onUpdateTrip={(patch) => {
+                  const nextNights = patch.nights ?? tripContext.nights;
+                  const nextCheckin = patch.checkin ?? tripContext.checkin;
+                  const { checkin, checkout, nights } = computeTripDates('custom', nextNights, nextCheckin);
+                  const updated = { ...tripContext, ...patch, checkin, checkout, nights };
+                  setTripContext(updated);
+                  savePortableTripContext(updated);
+                }}
+              />
+            </div>
+          );
+        }
+
         const pickedLabels = PULL_VISUALS.map((pv) => (
           userAnswers[pv.id] === pv.left.id ? pv.left.label : pv.right.label
         ));
@@ -2104,17 +2154,6 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                   </span>
                 ))}
               </div>
-
-              <VibeSoundtrackCard
-                mode="unlocked"
-                cityKey="southbank"
-                cityName="South Bank"
-                picks={PULL_VISUALS.map((pv) => ({
-                  side: userAnswers[pv.id] === pv.left.id ? 'left' : 'right',
-                  label: userAnswers[pv.id] === pv.left.id ? pv.left.label : pv.right.label
-                }))}
-                defaultExpanded={true}
-              />
             </div>
 
             {/* 2. YOUR 3 HAND-PICKED DISCOVERIES (1 HOTEL · 1 TOUR · 1 LOCAL GEM) */}

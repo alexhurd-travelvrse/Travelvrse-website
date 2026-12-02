@@ -642,7 +642,7 @@ export default function MobileVibePullChallenge({
 
   const proceedToCompletion = useCallback(() => {
     savePortableTripContext(tripContext);
-    if (isDesktopStandalone || (activeCityKey !== 'southbank' && activeCityKey !== 'copenhagen')) {
+    if (isDesktopStandalone || activeCityKey !== 'copenhagen') {
       const sep = returnBasePath.includes('?') ? '&' : '?';
       navigate(`${returnBasePath}${sep}matched=1`);
       return;

@@ -12,6 +12,7 @@ export function SpotifyPlayerProvider({ children }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasStartedPlayback, setHasStartedPlayback] = useState(false);
   const [cardAnchorRect, setCardAnchorRectState] = useState(null);
+  const [isMusicCardActive, setIsMusicCardActive] = useState(false);
 
   const setCardAnchorRect = useCallback((next) => {
     setCardAnchorRectState((prev) => {
@@ -132,6 +133,7 @@ export function SpotifyPlayerProvider({ children }) {
     isPlaying,
     hasStartedPlayback,
     cardAnchorRect,
+    isMusicCardActive,
     soundtrack,
     controllerRef,
     manualExpandWhilePlayingRef,
@@ -139,6 +141,7 @@ export function SpotifyPlayerProvider({ children }) {
     setIsPlaying,
     setHasStartedPlayback,
     setCardAnchorRect,
+    setIsMusicCardActive,
     activateNeighbourhood,
     switchSoundtrack,
     openDock,
@@ -153,6 +156,7 @@ export function SpotifyPlayerProvider({ children }) {
     isPlaying,
     hasStartedPlayback,
     cardAnchorRect,
+    isMusicCardActive,
     soundtrack,
     activateNeighbourhood,
     switchSoundtrack,

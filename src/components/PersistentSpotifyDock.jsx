@@ -201,11 +201,15 @@ export default function PersistentSpotifyDock() {
     isPlaying,
     hasStartedPlayback,
     cardAnchorRect,
+    isMusicCardActive,
     openDock,
     collapseDock,
     hideDock,
     togglePlay
   } = player;
+
+  // Tuck the bottom dock visually when Mobile Card 4 (Music) is snapped into view (without unmounting iframe!)
+  const isTuckedForMusicCard = Boolean(!isDesktop && isMusicCardActive && !isDockOpen);
 
   // Inset strictly by 1px inside the 440px VibeMatch card border so buttons & background never overlap the card outline
   const isAnchoredToCard = Boolean(isDesktop && cardAnchorRect && cardAnchorRect.width > 0);
@@ -259,7 +263,11 @@ export default function PersistentSpotifyDock() {
       backdropFilter: 'blur(14px)',
       borderTop: '1px solid rgba(30, 215, 96, 0.38)',
       boxShadow: '0 -10px 30px rgba(0, 0, 0, 0.55)',
-      fontFamily: 'Inter, system-ui, sans-serif'
+      fontFamily: 'Inter, system-ui, sans-serif',
+      transform: isTuckedForMusicCard ? 'translateY(115%)' : 'translateY(0)',
+      opacity: isTuckedForMusicCard ? 0 : 1,
+      pointerEvents: isTuckedForMusicCard ? 'none' : 'auto',
+      transition: 'transform 0.24s ease, opacity 0.2s ease'
     };
   }
 

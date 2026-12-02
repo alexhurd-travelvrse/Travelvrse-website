@@ -656,3 +656,38 @@ export async function fetchLiveLondonNuiteeFeeds(stays = [], { checkin, checkout
         isLive: Object.values(hotelsById).some((h) => h.photos.length > 0 || h.isLiveRate)
     };
 }
+
+const VIBE_CLUTTER_RE = /\b(bath(room)?|shower|toilet|wc|sink|vanity|corridor|hallway|elevator|lift|gym|fitness|workout|meeting|conference|boardroom|banquet|parking|garage|laundry)\b/i;
+
+/**
+ * Strips OTA utility clutter and dynamically re-ranks hotel photos based on the user's 4 Vibe Match picks:
+ * - Dusk / Social Terrace / Buzz (rightCount >= 2): Rooftop / Skyline / Bar / Terrace -> Design / Lobby -> Room
+ * - Morning Calm / Sanctuary / Hidden Lanes (rightCount < 2): Courtyard / Architecture / Exterior / Calm Lounge -> Serene Room -> Dining
+ */
+export function rankPhotosByVibe(photos = [], picks = []) {
+    if (!Array.isArray(photos) || photos.length === 0) return [];
+    const cleaned = photos.filter((p) => {
+        if (!p?.url) return false;
+        const text = `${p.caption || ''} ${p.title || ''} ${p.category || ''}`;
+        return !VIBE_CLUTTER_RE.test(text);
+    });
+    const list = cleaned.length > 0 ? cleaned : photos.filter((p) => Boolean(p?.url));
+    const rightCount = Array.isArray(picks) ? picks.filter((p) => p?.side === 'right').length : 0;
+    const isBuzz = rightCount >= 2;
+
+    const scorePhoto = (p) => {
+        const text = `${p.caption || ''} ${p.title || ''} ${p.category || ''} ${p.vibeTag || ''}`.toLowerCase();
+        if (isBuzz) {
+            if (/rooftop|skyline|terrace|bar|cocktail|night|dusk|sunset|view|river/.test(text)) return 100;
+            if (/lobby|design|lounge|interior|restaurant|dining/.test(text)) return 70;
+            if (/suite|room|bed/.test(text)) return 45;
+            return 30;
+        }
+        if (/courtyard|garden|exterior|facade|architecture|meadow|river|quiet|lounge|spa|sanctuary/.test(text)) return 100;
+        if (/suite|room|bed|window/.test(text)) return 75;
+        if (/dining|breakfast|cafe|restaurant|lobby/.test(text)) return 50;
+        return 30;
+    };
+
+    return [...list].sort((a, b) => scorePhoto(b) - scorePhoto(a));
+}

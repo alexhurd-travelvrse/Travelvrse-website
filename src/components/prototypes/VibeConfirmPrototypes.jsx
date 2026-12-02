@@ -370,12 +370,6 @@ function PrototypeHeroReveal({ hood, savedProfile, personalStory, prototypeLabel
       <p style={{ margin: 0, fontSize: '13.5px', color: '#cbd5e1', lineHeight: 1.5 }}>
         {personalStory || hood.tagline}
       </p>
-
-      <VibeSoundtrackCard
-        cityKey={hood.id}
-        cityName={hood.cityName}
-        picks={picks}
-      />
     </div>
   );
 }

@@ -158,7 +158,7 @@ const Hero = () => {
                                     style={{
                                         position: 'absolute',
                                         inset: 0,
-                                        backgroundImage: 'url(/media/southbank/pull-golden-hour.jpg)',
+                                        backgroundImage: 'url(/media/southbank/southbank-hero-sunlit.jpg)',
                                         backgroundSize: 'cover',
                                         backgroundPosition: 'center'
                                     }}
@@ -239,7 +239,7 @@ const Hero = () => {
                                             marginBottom: '8px',
                                             textShadow: '0 2px 16px rgba(0,0,0,0.75)'
                                         }}>
-                                            Do you vibe like a South Bank local?
+                                            Unlock your personalised vibe guide
                                         </div>
                                         <p style={{ margin: '0 0 14px 0', fontSize: '13px', color: 'rgba(226,232,240,0.88)', lineHeight: 1.45 }}>
                                             4 visual trade-offs to match your mood, hotel &amp; soundtrack.

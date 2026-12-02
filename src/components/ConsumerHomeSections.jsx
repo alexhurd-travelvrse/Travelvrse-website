@@ -20,7 +20,7 @@ const LONDON_DROPS = [
     postcode: 'London SE1',
     badge: 'LIVE · WINTER 2026',
     isLive: true,
-    photo: '/media/southbank/pull-golden-hour.jpg',
+    photo: '/media/southbank/southbank-hero-sunlit.jpg',
     moods: ['Riverside', 'Culture & Art'],
     tagline: 'Misty Tate mornings, Gabriel’s Wharf makers & golden-hour Thames views.',
     scout: 'Atmosvibe Verified',

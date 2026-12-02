@@ -78,7 +78,7 @@ const CHALLENGE_DESTINATIONS = {
           label: 'Quiet 8:30am Riverfront',
           subLabel: 'Early Morning Calm',
           trendingTag: 'QUIET WINDOW · 08:30–10:00',
-          sensoryLine: 'Overcast morning calm, flat white in hand, benches to yourself before crowds',
+          sensoryLine: 'Crisp sunrise mist, flat white in hand, benches to yourself before crowds',
           whisper: 'Early light on the Thames. The city still half asleep.',
           photo: '/media/southbank/pull-misty-morning.jpg',
           creatorPhoto: null,

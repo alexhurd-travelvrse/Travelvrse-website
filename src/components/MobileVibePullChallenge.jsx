@@ -2598,18 +2598,15 @@ export default function MobileVibePullChallenge({
           >
             TravelVRSE · {config.cityName}
           </a>
-          <a
-            href={returnBasePath}
-            onClick={(e) => { e.preventDefault(); navigate(returnBasePath); }}
+          <span
             style={{
-              fontSize: '12px',
-              fontWeight: 600,
-              color: 'rgba(226, 232, 240, 0.78)',
-              textDecoration: 'none'
+              fontSize: '11.5px',
+              fontWeight: 500,
+              color: 'rgba(226, 232, 240, 0.56)'
             }}
           >
-            Skip to {config.cityName} Guide →
-          </a>
+            20s Vibe Match
+          </span>
         </div>
 
         <div

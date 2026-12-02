@@ -304,8 +304,10 @@ export default function PersistentSpotifyDock() {
               aria-label={isPlaying ? 'Pause soundtrack' : 'Play soundtrack'}
               title={isPlaying ? 'Pause' : 'Resume'}
               style={{
-                width: '26px',
-                height: '26px',
+                width: '28px',
+                height: '28px',
+                minHeight: 0,
+                minWidth: 0,
                 borderRadius: '50%',
                 background: '#1ed760',
                 border: 'none',
@@ -349,6 +351,7 @@ export default function PersistentSpotifyDock() {
               background: 'transparent',
               border: 'none',
               padding: 0,
+              minHeight: 0,
               display: 'flex',
               alignItems: 'center',
               gap: '7px',
@@ -403,8 +406,10 @@ export default function PersistentSpotifyDock() {
               title="Open full playlist in Spotify"
               aria-label="Open full playlist in Spotify"
               style={{
-                width: '26px',
-                height: '26px',
+                width: '28px',
+                height: '28px',
+                minHeight: 0,
+                minWidth: 0,
                 borderRadius: '50%',
                 background: 'rgba(30, 215, 96, 0.14)',
                 border: '1px solid rgba(30, 215, 96, 0.32)',
@@ -430,6 +435,8 @@ export default function PersistentSpotifyDock() {
               title={isDockOpen ? 'Minimise player' : 'Expand player'}
               style={{
                 height: '26px',
+                minHeight: 0,
+                minWidth: 0,
                 padding: (!isDockOpen && !hasStartedPlayback) ? '0 9px' : '0',
                 width: (!isDockOpen && !hasStartedPlayback) ? 'auto' : '26px',
                 borderRadius: '999px',

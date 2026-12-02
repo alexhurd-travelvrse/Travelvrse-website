@@ -1099,7 +1099,7 @@ export default function MobileVibePullChallenge({
   const hasActiveSpotifyBar = Boolean(
     spotifyPlayer && (spotifyPlayer.isDockVisible || spotifyPlayer.isPlaying || spotifyPlayer.hasStartedPlayback)
   );
-  const spotifyBottomClearance = hasActiveSpotifyBar ? (spotifyPlayer.isDockOpen ? '122px' : '40px') : '0px';
+  const spotifyBottomClearance = hasActiveSpotifyBar ? (spotifyPlayer.isDockOpen ? '138px' : '52px') : '0px';
 
   const challengeViewport = (
     <div
@@ -1253,68 +1253,143 @@ export default function MobileVibePullChallenge({
             WebkitUserSelect: 'none'
           }}
         >
-          {/* COMPACT TOP HEADER: PROGRESS + FILMSTRIP TRAIL + PROMPT */}
+          {/* GAMIFIED EDITORIAL HEADER: CRISP BACK CIRCLE + 4-NODE VIBE STEPPER + REFINED PROMPT */}
           <div style={{
             flexShrink: 0,
-            padding: isContainedFrame ? '14px 16px 10px 16px' : '44px 16px 10px 16px',
-            background: 'linear-gradient(180deg, #050811 75%, rgba(5, 8, 17, 0.92) 100%)',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+            padding: isContainedFrame ? '12px 14px 10px 14px' : '42px 14px 10px 14px',
+            background: '#080d16',
             zIndex: 40
           }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '8px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1 }}>
-                {stepIdx > 0 && (
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '9px' }}>
+              {/* Crisp 30x30px Circular Back Button (minHeight: 0 overrides global 44px button rule) */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+                {stepIdx > 0 ? (
                   <button
                     type="button"
                     onClick={handleGoBack}
+                    aria-label="Previous beat"
+                    title="Previous beat"
                     style={{
-                      fontSize: '11px',
-                      fontWeight: 800,
-                      color: '#e2e8f0',
+                      width: '30px',
+                      height: '30px',
+                      minHeight: 0,
+                      minWidth: 0,
+                      padding: 0,
+                      borderRadius: '50%',
                       background: 'rgba(255, 255, 255, 0.08)',
-                      border: '1px solid rgba(255, 255, 255, 0.18)',
-                      padding: '4px 9px',
-                      borderRadius: '999px',
+                      border: '1px solid rgba(255, 255, 255, 0.16)',
+                      color: '#f8fafc',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
                       cursor: 'pointer'
                     }}
                   >
-                    ← Back
+                    <ChevronLeft size={15} />
                   </button>
+                ) : (
+                  <span style={{
+                    width: '8px',
+                    height: '8px',
+                    borderRadius: '50%',
+                    background: '#34d399',
+                    boxShadow: '0 0 10px rgba(52, 211, 153, 0.85)'
+                  }} />
                 )}
-                <div style={{ display: 'flex', gap: '5px', flex: 1, maxWidth: '140px' }}>
-                  {config.steps.map((s, idx) => (
-                    <div
-                      key={s.id}
-                      style={{
-                        height: '4px',
-                        flex: 1,
-                        borderRadius: '999px',
-                        background: idx < stepIdx ? '#38bdf8' : idx === stepIdx ? '#ffffff' : 'rgba(255,255,255,0.22)',
-                        transition: 'background 0.25s ease'
-                      }}
-                    />
-                  ))}
-                </div>
-                <span style={{ fontSize: '11px', fontWeight: 800, color: '#7dd3fc', whiteSpace: 'nowrap' }}>
-                  {config.cityName} · {stepIdx + 1}/{config.steps.length}
-                </span>
               </div>
+
+              {/* Gamified 4-Node Connected Vibe Stepper (matches Vibe Challenges) */}
+              <div style={{ display: 'flex', alignItems: 'center', flex: 1, maxWidth: '210px' }}>
+                {config.steps.map((s, idx) => {
+                  const isDone = idx < stepIdx;
+                  const isActive = idx === stepIdx;
+                  return (
+                    <React.Fragment key={s.id}>
+                      <div style={{
+                        width: isActive ? '22px' : '18px',
+                        height: isActive ? '22px' : '18px',
+                        borderRadius: '50%',
+                        flexShrink: 0,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: '10px',
+                        fontWeight: 700,
+                        background: isDone
+                          ? 'linear-gradient(135deg, #34d399, #38bdf8)'
+                          : isActive
+                            ? '#ffffff'
+                            : 'rgba(255, 255, 255, 0.08)',
+                        color: isDone || isActive ? '#04101d' : 'rgba(255, 255, 255, 0.45)',
+                        border: isActive
+                          ? '2px solid rgba(56, 189, 248, 0.65)'
+                          : isDone
+                            ? 'none'
+                            : '1px solid rgba(255, 255, 255, 0.16)',
+                        boxShadow: isActive ? '0 0 12px rgba(255, 255, 255, 0.35)' : 'none',
+                        transition: 'all 0.25s ease'
+                      }}>
+                        {isDone ? <Check size={11} strokeWidth={3} /> : idx + 1}
+                      </div>
+                      {idx < config.steps.length - 1 && (
+                        <div style={{
+                          flex: 1,
+                          height: '2px',
+                          margin: '0 4px',
+                          borderRadius: '999px',
+                          background: isDone
+                            ? 'linear-gradient(90deg, #34d399, #38bdf8)'
+                            : 'rgba(255, 255, 255, 0.14)',
+                          transition: 'background 0.3s ease'
+                        }} />
+                      )}
+                    </React.Fragment>
+                  );
+                })}
+              </div>
+
+              {/* Clean Compact Counter Pill */}
+              <span style={{
+                fontSize: '11px',
+                fontWeight: 600,
+                letterSpacing: '0.03em',
+                color: 'rgba(226, 232, 240, 0.78)',
+                background: 'rgba(255, 255, 255, 0.06)',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                padding: '3px 9px',
+                borderRadius: '999px',
+                whiteSpace: 'nowrap',
+                flexShrink: 0
+              }}>
+                {stepIdx + 1} / {config.steps.length}
+              </span>
             </div>
 
             <div style={{
-              fontSize: '15px',
-              fontWeight: 900,
+              fontFamily: "'Outfit', Inter, system-ui, sans-serif",
+              fontSize: '15.5px',
+              fontWeight: 600,
               color: '#ffffff',
-              letterSpacing: '-0.01em',
-              lineHeight: 1.25
+              letterSpacing: '-0.015em',
+              lineHeight: 1.28
             }}>
               {atmosHood?.storyBeats?.[activeStep.id]?.storyWhisper || 'Which scene feels more like your trip?'}
             </div>
           </div>
 
-          {/* TWO STACKED FULL-WIDTH CINEMATIC FRAMES (TOP vs BOTTOM) */}
-          <div style={{ position: 'relative', flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-            {/* TOP CINEMA FRAME (LEFT OPTION) */}
+          {/* TWO SLEEK EDITORIAL MAGAZINE PLATES (MATCHES HERO BEAT 1 CARD 1:1) */}
+          <div style={{
+            position: 'relative',
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: microReveal ? '0px' : '8px',
+            padding: '0 10px 8px 10px',
+            background: '#080d16',
+            overflow: 'hidden',
+            boxSizing: 'border-box'
+          }}>
+            {/* TOP MAGAZINE PLATE (LEFT OPTION) */}
             <button
               type="button"
               disabled={Boolean(microReveal)}
@@ -1325,13 +1400,15 @@ export default function MobileVibePullChallenge({
               style={{
                 position: 'relative',
                 flex: microReveal ? (microReveal.side === 'left' ? '1 1 100%' : '0 0 0%') : '1 1 50%',
+                minHeight: 0,
                 width: '100%',
                 padding: 0,
-                border: 'none',
+                border: '1px solid rgba(255, 255, 255, 0.08)',
+                borderRadius: '14px',
                 overflow: 'hidden',
                 cursor: microReveal ? 'default' : 'pointer',
                 textAlign: 'left',
-                background: '#070d19',
+                background: '#0b111e',
                 opacity: microReveal && microReveal.side !== 'left' ? 0 : 1,
                 transition: 'flex 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease'
               }}
@@ -1342,66 +1419,60 @@ export default function MobileVibePullChallenge({
                 backgroundImage: `url(${activeStep.left.creatorPhoto || activeStep.left.photo})`,
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
-                filter: 'contrast(1.06) saturate(1.12)',
                 transform: microReveal?.side === 'left' ? 'scale(1.04)' : 'scale(1)',
                 transition: 'transform 0.45s ease'
               }} />
               <div style={{
                 position: 'absolute',
                 inset: 0,
-                background: 'linear-gradient(180deg, rgba(5,8,17,0.22) 0%, rgba(5,8,17,0.08) 38%, rgba(5,8,17,0.88) 100%)',
+                background: 'linear-gradient(180deg, rgba(5,8,15,0.14) 0%, rgba(5,8,15,0.03) 40%, rgba(5,8,15,0.84) 100%)',
                 pointerEvents: 'none'
               }} />
 
               <div style={{
                 position: 'absolute',
-                inset: '12px 16px 16px 16px',
+                inset: '11px 14px 13px 14px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
                 pointerEvents: 'none'
               }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                  <span style={{
-                    fontSize: '10px',
-                    fontWeight: 900,
-                    letterSpacing: '0.7px',
-                    textTransform: 'uppercase',
-                    color: '#34d399',
-                    background: 'rgba(5, 11, 20, 0.82)',
-                    border: '1px solid rgba(52, 211, 153, 0.48)',
-                    backdropFilter: 'blur(8px)',
-                    padding: '4px 10px',
-                    borderRadius: '999px'
-                  }}>
-                    {activeStep.left.trendingTag || activeStep.left.subLabel || 'LOCAL PULSE'}
-                  </span>
-                  {mediaCredits[activeStep.left.photo] && (
-                    <span style={{ fontSize: '9px', color: 'rgba(226,232,240,0.72)', background: 'rgba(5,8,17,0.55)', padding: '2px 6px', borderRadius: '6px', maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                      {mediaCredits[activeStep.left.photo].license}
-                    </span>
-                  )}
-                </div>
+                <span style={{
+                  alignSelf: 'flex-start',
+                  fontSize: '10px',
+                  fontWeight: 600,
+                  letterSpacing: '0.04em',
+                  color: 'rgba(255, 255, 255, 0.92)',
+                  background: 'rgba(8, 12, 20, 0.56)',
+                  border: '1px solid rgba(255, 255, 255, 0.14)',
+                  backdropFilter: 'blur(10px)',
+                  WebkitBackdropFilter: 'blur(10px)',
+                  padding: '4px 10px',
+                  borderRadius: '999px'
+                }}>
+                  {activeStep.left.trendingTag || activeStep.left.subLabel || 'Local Pulse'}
+                </span>
 
                 <div>
                   <div style={{
-                    fontSize: '21px',
-                    fontWeight: 900,
+                    fontFamily: "'Outfit', Inter, system-ui, sans-serif",
+                    fontSize: '19px',
+                    fontWeight: 700,
                     color: '#ffffff',
-                    letterSpacing: '-0.02em',
-                    lineHeight: 1.12,
-                    textShadow: '0 2px 12px rgba(0,0,0,0.9)',
-                    marginBottom: '4px'
+                    letterSpacing: '-0.018em',
+                    lineHeight: 1.15,
+                    textShadow: '0 2px 12px rgba(0,0,0,0.65)',
+                    marginBottom: '3px'
                   }}>
                     {activeStep.left.label}
                   </div>
                   <div style={{
-                    fontSize: '12.5px',
-                    fontWeight: 600,
-                    color: '#e2e8f0',
-                    lineHeight: 1.38,
-                    textShadow: '0 1px 8px rgba(0,0,0,0.95)',
-                    maxWidth: '92%'
+                    fontSize: '12px',
+                    fontWeight: 400,
+                    color: 'rgba(241, 245, 249, 0.86)',
+                    lineHeight: 1.36,
+                    textShadow: '0 1px 8px rgba(0,0,0,0.8)',
+                    maxWidth: '94%'
                   }}>
                     {activeStep.left.sensoryLine || activeStep.left.whisper}
                   </div>
@@ -1409,35 +1480,34 @@ export default function MobileVibePullChallenge({
               </div>
             </button>
 
-            {/* HORIZONTAL GLOWING SEAM + OR PILL */}
+            {/* MINIMAL FROSTED GLASS "OR" BADGE */}
             {!microReveal && (
-              <div style={{
-                position: 'relative',
-                height: '2px',
-                background: 'linear-gradient(90deg, rgba(56,189,248,0.3), rgba(255,255,255,0.85), rgba(52,211,153,0.3))',
+              <span style={{
+                position: 'absolute',
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)',
                 zIndex: 25,
-                flexShrink: 0
+                width: '30px',
+                height: '30px',
+                borderRadius: '50%',
+                background: 'rgba(8, 13, 22, 0.92)',
+                border: '1px solid rgba(255, 255, 255, 0.18)',
+                color: 'rgba(255, 255, 255, 0.84)',
+                fontSize: '10px',
+                fontWeight: 600,
+                letterSpacing: '0.03em',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                pointerEvents: 'none',
+                boxShadow: '0 4px 14px rgba(0,0,0,0.55)'
               }}>
-                <span style={{
-                  position: 'absolute',
-                  top: '50%',
-                  left: '50%',
-                  transform: 'translate(-50%, -50%)',
-                  background: '#050811',
-                  border: '1px solid rgba(255,255,255,0.28)',
-                  color: '#7dd3fc',
-                  fontSize: '10px',
-                  fontWeight: 900,
-                  letterSpacing: '0.8px',
-                  padding: '3px 10px',
-                  borderRadius: '999px'
-                }}>
-                  OR
-                </span>
-              </div>
+                or
+              </span>
             )}
 
-            {/* BOTTOM CINEMA FRAME (RIGHT OPTION) */}
+            {/* BOTTOM MAGAZINE PLATE (RIGHT OPTION) */}
             <button
               type="button"
               disabled={Boolean(microReveal)}
@@ -1448,13 +1518,15 @@ export default function MobileVibePullChallenge({
               style={{
                 position: 'relative',
                 flex: microReveal ? (microReveal.side === 'right' ? '1 1 100%' : '0 0 0%') : '1 1 50%',
+                minHeight: 0,
                 width: '100%',
                 padding: 0,
-                border: 'none',
+                border: '1px solid rgba(255, 255, 255, 0.08)',
+                borderRadius: '14px',
                 overflow: 'hidden',
                 cursor: microReveal ? 'default' : 'pointer',
                 textAlign: 'left',
-                background: '#070d19',
+                background: '#0b111e',
                 opacity: microReveal && microReveal.side !== 'right' ? 0 : 1,
                 transition: 'flex 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease'
               }}
@@ -1465,66 +1537,60 @@ export default function MobileVibePullChallenge({
                 backgroundImage: `url(${activeStep.right.creatorPhoto || activeStep.right.photo})`,
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
-                filter: 'contrast(1.06) saturate(1.12)',
                 transform: microReveal?.side === 'right' ? 'scale(1.04)' : 'scale(1)',
                 transition: 'transform 0.45s ease'
               }} />
               <div style={{
                 position: 'absolute',
                 inset: 0,
-                background: 'linear-gradient(180deg, rgba(5,8,17,0.24) 0%, rgba(5,8,17,0.08) 38%, rgba(5,8,17,0.9) 100%)',
+                background: 'linear-gradient(180deg, rgba(5,8,15,0.14) 0%, rgba(5,8,15,0.03) 40%, rgba(5,8,15,0.86) 100%)',
                 pointerEvents: 'none'
               }} />
 
               <div style={{
                 position: 'absolute',
-                inset: '14px 16px 18px 16px',
+                inset: '11px 14px 13px 14px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
                 pointerEvents: 'none'
               }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                  <span style={{
-                    fontSize: '10px',
-                    fontWeight: 900,
-                    letterSpacing: '0.7px',
-                    textTransform: 'uppercase',
-                    color: '#fbbf24',
-                    background: 'rgba(5, 11, 20, 0.82)',
-                    border: '1px solid rgba(251, 191, 36, 0.48)',
-                    backdropFilter: 'blur(8px)',
-                    padding: '4px 10px',
-                    borderRadius: '999px'
-                  }}>
-                    {activeStep.right.trendingTag || activeStep.right.subLabel || 'TRENDING NOW'}
-                  </span>
-                  {mediaCredits[activeStep.right.photo] && (
-                    <span style={{ fontSize: '9px', color: 'rgba(226,232,240,0.72)', background: 'rgba(5,8,17,0.55)', padding: '2px 6px', borderRadius: '6px', maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                      {mediaCredits[activeStep.right.photo].license}
-                    </span>
-                  )}
-                </div>
+                <span style={{
+                  alignSelf: 'flex-start',
+                  fontSize: '10px',
+                  fontWeight: 600,
+                  letterSpacing: '0.04em',
+                  color: 'rgba(255, 255, 255, 0.92)',
+                  background: 'rgba(8, 12, 20, 0.56)',
+                  border: '1px solid rgba(255, 255, 255, 0.14)',
+                  backdropFilter: 'blur(10px)',
+                  WebkitBackdropFilter: 'blur(10px)',
+                  padding: '4px 10px',
+                  borderRadius: '999px'
+                }}>
+                  {activeStep.right.trendingTag || activeStep.right.subLabel || 'Trending Now'}
+                </span>
 
                 <div>
                   <div style={{
-                    fontSize: '21px',
-                    fontWeight: 900,
+                    fontFamily: "'Outfit', Inter, system-ui, sans-serif",
+                    fontSize: '19px',
+                    fontWeight: 700,
                     color: '#ffffff',
-                    letterSpacing: '-0.02em',
-                    lineHeight: 1.12,
-                    textShadow: '0 2px 12px rgba(0,0,0,0.9)',
-                    marginBottom: '4px'
+                    letterSpacing: '-0.018em',
+                    lineHeight: 1.15,
+                    textShadow: '0 2px 12px rgba(0,0,0,0.65)',
+                    marginBottom: '3px'
                   }}>
                     {activeStep.right.label}
                   </div>
                   <div style={{
-                    fontSize: '12.5px',
-                    fontWeight: 600,
-                    color: '#e2e8f0',
-                    lineHeight: 1.38,
-                    textShadow: '0 1px 8px rgba(0,0,0,0.95)',
-                    maxWidth: '92%'
+                    fontSize: '12px',
+                    fontWeight: 400,
+                    color: 'rgba(241, 245, 249, 0.86)',
+                    lineHeight: 1.36,
+                    textShadow: '0 1px 8px rgba(0,0,0,0.8)',
+                    maxWidth: '94%'
                   }}>
                     {activeStep.right.sensoryLine || activeStep.right.whisper}
                   </div>
@@ -2522,10 +2588,10 @@ export default function MobileVibePullChallenge({
           <a
             href="/"
             style={{
-              fontSize: '13px',
-              fontWeight: 900,
-              letterSpacing: '0.08em',
-              color: '#ffffff',
+              fontSize: '12px',
+              fontWeight: 700,
+              letterSpacing: '0.1em',
+              color: 'rgba(255, 255, 255, 0.88)',
               textDecoration: 'none',
               textTransform: 'uppercase'
             }}
@@ -2537,8 +2603,8 @@ export default function MobileVibePullChallenge({
             onClick={(e) => { e.preventDefault(); navigate(returnBasePath); }}
             style={{
               fontSize: '12px',
-              fontWeight: 700,
-              color: '#7dd3fc',
+              fontWeight: 600,
+              color: 'rgba(226, 232, 240, 0.78)',
               textDecoration: 'none'
             }}
           >
@@ -2553,9 +2619,9 @@ export default function MobileVibePullChallenge({
             height: 'min(85vh, 720px)',
             borderRadius: '24px',
             overflow: 'hidden',
-            border: '1px solid rgba(56, 189, 248, 0.35)',
-            boxShadow: '0 28px 80px rgba(0, 0, 0, 0.72)',
-            background: '#050811'
+            border: '1px solid rgba(255, 255, 255, 0.11)',
+            boxShadow: '0 28px 80px rgba(0, 0, 0, 0.65)',
+            background: '#080d16'
           }}
         >
           {challengeViewport}

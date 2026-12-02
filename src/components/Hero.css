@@ -170,17 +170,70 @@
     color: #94a3b8;
 }
 
-/* Interactive Beat 1 Stage Card — Sleek Editorial Split-Plate */
-.hero-beat1-card {
-    position: relative;
+/* 3D Perspective Flip Stage for Hero Beat 1 Card */
+.hero-flip-stage {
+    perspective: 1400px;
     width: 100%;
     max-width: 416px;
     height: 520px;
     margin: 0 auto;
+}
+
+.hero-flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-flip-inner.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.hero-flip-face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     border-radius: 22px;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62);
+    background: #080d16;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.hero-flip-back {
+    transform: rotateY(180deg);
+}
+
+@keyframes heroCoverKenBurns {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.07); }
+}
+
+@keyframes heroFlipCountdown {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+.hero-cover-photo {
+    animation: heroCoverKenBurns 5s ease-out forwards;
+}
+
+.hero-flip-progress-fill {
+    animation: heroFlipCountdown 2.7s linear forwards;
+}
+
+/* Interactive Beat 1 Stage Card — Sleek Editorial Split-Plate */
+.hero-beat1-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
     background: #080d16;
     user-select: none;
     -webkit-user-select: none;
@@ -235,8 +288,12 @@
         justify-content: center;
     }
 
-    .hero-beat1-card {
+    .hero-flip-stage {
         height: 430px;
         max-width: 390px;
+    }
+
+    .hero-beat1-card {
+        height: 100%;
     }
 }

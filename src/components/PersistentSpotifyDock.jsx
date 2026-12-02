@@ -216,21 +216,26 @@ export default function PersistentSpotifyDock() {
 
   let outerStyle;
   if (isAnchoredToCard) {
-    const bottomPx = Math.max(0, Math.round(viewportHeight - cardAnchorRect.bottom)) + 1;
+    // Float cleanly as a separate rounded capsule BELOW the 440px Vibe Match card (zero overlap with 2nd panel!)
+    const dockHeightEst = isDockOpen ? 132 : 46;
+    const idealTop = Math.round(cardAnchorRect.bottom) + 12;
+    const clampedTop = Math.min(idealTop, Math.max(12, viewportHeight - dockHeightEst - 12));
     outerStyle = {
       position: 'fixed',
-      left: `${Math.round(cardAnchorRect.left) + 1}px`,
-      width: `${Math.max(240, Math.round(cardAnchorRect.width) - 2)}px`,
-      bottom: `${bottomPx}px`,
-      borderRadius: '0 0 23px 23px',
+      left: `${Math.round(cardAnchorRect.left)}px`,
+      width: `${Math.max(260, Math.round(cardAnchorRect.width))}px`,
+      top: `${clampedTop}px`,
+      borderRadius: isDockOpen ? '18px' : '999px',
       boxSizing: 'border-box',
       zIndex: 100020,
-      background: 'rgba(7, 14, 26, 0.97)',
-      backdropFilter: 'blur(14px)',
-      borderTop: '1px solid rgba(30, 215, 96, 0.36)',
-      boxShadow: '0 -8px 24px rgba(0, 0, 0, 0.5)',
+      background: 'rgba(10, 17, 30, 0.94)',
+      backdropFilter: 'blur(16px)',
+      WebkitBackdropFilter: 'blur(16px)',
+      border: '1px solid rgba(30, 215, 96, 0.34)',
+      boxShadow: '0 14px 36px rgba(0, 0, 0, 0.55)',
       overflow: 'hidden',
-      fontFamily: 'Inter, system-ui, sans-serif'
+      fontFamily: 'Inter, system-ui, sans-serif',
+      transition: 'top 0.22s ease, border-radius 0.22s ease'
     };
   } else if (isDesktop) {
     outerStyle = {

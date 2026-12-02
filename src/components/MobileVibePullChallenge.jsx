@@ -1099,7 +1099,11 @@ export default function MobileVibePullChallenge({
   const hasActiveSpotifyBar = Boolean(
     spotifyPlayer && (spotifyPlayer.isDockVisible || spotifyPlayer.isPlaying || spotifyPlayer.hasStartedPlayback)
   );
-  const spotifyBottomClearance = hasActiveSpotifyBar ? (spotifyPlayer.isDockOpen ? '138px' : '52px') : '0px';
+  // On desktop, Spotify floats cleanly as a separate capsule BELOW the card (0px overlap).
+  // On mobile, reserve exact bottom clearance so the 2nd panel never clips behind the dock.
+  const spotifyBottomClearance = (!isContainedFrame && hasActiveSpotifyBar)
+    ? (spotifyPlayer.isDockOpen ? '138px' : '52px')
+    : '0px';
 
   const challengeViewport = (
     <div
@@ -1261,41 +1265,40 @@ export default function MobileVibePullChallenge({
             zIndex: 40
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '9px' }}>
-              {/* Crisp 30x30px Circular Back Button (minHeight: 0 overrides global 44px button rule) */}
+              {/* Exact Vibe Challenge Top-Left Circular Home Button */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
-                {stepIdx > 0 ? (
-                  <button
-                    type="button"
-                    onClick={handleGoBack}
-                    aria-label="Previous beat"
-                    title="Previous beat"
-                    style={{
-                      width: '30px',
-                      height: '30px',
-                      minHeight: 0,
-                      minWidth: 0,
-                      padding: 0,
-                      borderRadius: '50%',
-                      background: 'rgba(255, 255, 255, 0.08)',
-                      border: '1px solid rgba(255, 255, 255, 0.16)',
-                      color: '#f8fafc',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      cursor: 'pointer'
-                    }}
-                  >
-                    <ChevronLeft size={15} />
-                  </button>
-                ) : (
-                  <span style={{
-                    width: '8px',
-                    height: '8px',
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    triggerVibeHaptic('back');
+                    navigate('/');
+                  }}
+                  aria-label="Return to Home"
+                  title="Return to Home"
+                  style={{
+                    width: '34px',
+                    height: '34px',
+                    minHeight: 0,
+                    minWidth: 0,
+                    padding: 0,
                     borderRadius: '50%',
-                    background: '#34d399',
-                    boxShadow: '0 0 10px rgba(52, 211, 153, 0.85)'
-                  }} />
-                )}
+                    background: 'rgba(0, 0, 0, 0.45)',
+                    border: '1px solid rgba(255, 255, 255, 0.18)',
+                    backdropFilter: 'blur(12px)',
+                    WebkitBackdropFilter: 'blur(12px)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                    boxShadow: '0 4px 14px rgba(0, 0, 0, 0.35)'
+                  }}
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                  </svg>
+                </button>
               </div>
 
               {/* Gamified 4-Node Connected Vibe Stepper (matches Vibe Challenges) */}
@@ -1348,21 +1351,35 @@ export default function MobileVibePullChallenge({
                 })}
               </div>
 
-              {/* Clean Compact Counter Pill */}
-              <span style={{
-                fontSize: '11px',
-                fontWeight: 600,
-                letterSpacing: '0.03em',
-                color: 'rgba(226, 232, 240, 0.78)',
-                background: 'rgba(255, 255, 255, 0.06)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
-                padding: '3px 9px',
-                borderRadius: '999px',
-                whiteSpace: 'nowrap',
-                flexShrink: 0
+              {/* Exact Vibe Challenge Unlock Streak Pill (matches TopHUD.jsx) */}
+              <div style={{
+                padding: '5px 10px',
+                borderRadius: '10px',
+                border: picks.length >= config.steps.length
+                  ? '1px solid rgba(52, 211, 153, 0.45)'
+                  : '1px solid rgba(245, 158, 11, 0.35)',
+                background: 'linear-gradient(135deg, rgba(20, 14, 5, 0.65) 0%, rgba(10, 10, 10, 0.55) 100%)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                flexShrink: 0,
+                boxShadow: '0 4px 12px rgba(245, 158, 11, 0.12)'
               }}>
-                {stepIdx + 1} / {config.steps.length}
-              </span>
+                <span style={{ fontSize: '11px', lineHeight: 1 }}>
+                  {picks.length >= config.steps.length ? '🔓' : '🔒'}
+                </span>
+                <span style={{
+                  color: picks.length >= config.steps.length ? '#34d399' : '#fbbf24',
+                  fontSize: '10.5px',
+                  letterSpacing: '0.6px',
+                  fontWeight: 800,
+                  textTransform: 'uppercase',
+                  fontFamily: "'Outfit', Inter, sans-serif",
+                  whiteSpace: 'nowrap'
+                }}>
+                  {picks.length >= config.steps.length ? 'UNLOCKED' : 'VIBE'}
+                </span>
+              </div>
             </div>
 
             <div style={{
@@ -1377,21 +1394,35 @@ export default function MobileVibePullChallenge({
             </div>
           </div>
 
-          {/* TWO SLEEK EDITORIAL MAGAZINE PLATES (MATCHES HERO BEAT 1 CARD 1:1) */}
-          <div style={{
-            position: 'relative',
-            flex: 1,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: microReveal ? '0px' : '8px',
-            padding: '0 10px 8px 10px',
-            background: '#080d16',
-            overflow: 'hidden',
-            boxSizing: 'border-box'
-          }}>
+          {/* TWO GAME-LIKE HEAD-TO-HEAD DUEL PLATES */}
+          <style>{`
+            .tv-vibe-duel:hover .tv-vibe-plate:not(:hover) { opacity: 0.74 !important; }
+            .tv-vibe-plate { transition: flex 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, border-color 0.22s ease, transform 0.16s ease, box-shadow 0.22s ease; }
+            .tv-vibe-plate:hover { border-color: rgba(255, 255, 255, 0.44) !important; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55); }
+            .tv-vibe-plate:active { transform: scale(0.985); }
+            .tv-vibe-plate .tv-vibe-photo { transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+            .tv-vibe-plate:hover .tv-vibe-photo { transform: scale(1.045) !important; }
+            .tv-vibe-pick-cue { opacity: 0; transform: translateX(-4px); transition: opacity 0.2s ease, transform 0.2s ease; }
+            .tv-vibe-plate:hover .tv-vibe-pick-cue { opacity: 1; transform: translateX(0); }
+          `}</style>
+          <div
+            className="tv-vibe-duel"
+            style={{
+              position: 'relative',
+              flex: 1,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: microReveal ? '0px' : '10px',
+              padding: '0 10px 10px 10px',
+              background: '#080d16',
+              overflow: 'hidden',
+              boxSizing: 'border-box'
+            }}
+          >
             {/* TOP MAGAZINE PLATE (LEFT OPTION) */}
             <button
               type="button"
+              className="tv-vibe-plate"
               disabled={Boolean(microReveal)}
               onClick={(e) => {
                 trustedEventsRef.current = [...trustedEventsRef.current, Boolean(e?.isTrusted)];
@@ -1403,25 +1434,26 @@ export default function MobileVibePullChallenge({
                 minHeight: 0,
                 width: '100%',
                 padding: 0,
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-                borderRadius: '14px',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                borderRadius: '15px',
                 overflow: 'hidden',
                 cursor: microReveal ? 'default' : 'pointer',
                 textAlign: 'left',
                 background: '#0b111e',
-                opacity: microReveal && microReveal.side !== 'left' ? 0 : 1,
-                transition: 'flex 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease'
+                opacity: microReveal && microReveal.side !== 'left' ? 0 : 1
               }}
             >
-              <div style={{
-                position: 'absolute',
-                inset: 0,
-                backgroundImage: `url(${activeStep.left.creatorPhoto || activeStep.left.photo})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                transform: microReveal?.side === 'left' ? 'scale(1.04)' : 'scale(1)',
-                transition: 'transform 0.45s ease'
-              }} />
+              <div
+                className="tv-vibe-photo"
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  backgroundImage: `url(${activeStep.left.creatorPhoto || activeStep.left.photo})`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                  transform: microReveal?.side === 'left' ? 'scale(1.04)' : 'scale(1)'
+                }}
+              />
               <div style={{
                 position: 'absolute',
                 inset: 0,
@@ -1437,21 +1469,32 @@ export default function MobileVibePullChallenge({
                 justifyContent: 'space-between',
                 pointerEvents: 'none'
               }}>
-                <span style={{
-                  alignSelf: 'flex-start',
-                  fontSize: '10px',
-                  fontWeight: 600,
-                  letterSpacing: '0.04em',
-                  color: 'rgba(255, 255, 255, 0.92)',
-                  background: 'rgba(8, 12, 20, 0.56)',
-                  border: '1px solid rgba(255, 255, 255, 0.14)',
-                  backdropFilter: 'blur(10px)',
-                  WebkitBackdropFilter: 'blur(10px)',
-                  padding: '4px 10px',
-                  borderRadius: '999px'
-                }}>
-                  {activeStep.left.trendingTag || activeStep.left.subLabel || 'Local Pulse'}
-                </span>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                  <span style={{
+                    fontSize: '10px',
+                    fontWeight: 600,
+                    letterSpacing: '0.04em',
+                    color: 'rgba(255, 255, 255, 0.92)',
+                    background: 'rgba(8, 12, 20, 0.56)',
+                    border: '1px solid rgba(255, 255, 255, 0.14)',
+                    backdropFilter: 'blur(10px)',
+                    WebkitBackdropFilter: 'blur(10px)',
+                    padding: '4px 10px',
+                    borderRadius: '999px'
+                  }}>
+                    {activeStep.left.trendingTag || activeStep.left.subLabel || 'Local Pulse'}
+                  </span>
+                  <span className="tv-vibe-pick-cue" style={{
+                    fontSize: '10.5px',
+                    fontWeight: 700,
+                    color: '#04101d',
+                    background: '#ffffff',
+                    padding: '3px 9px',
+                    borderRadius: '999px'
+                  }}>
+                    Pick →
+                  </span>
+                </div>
 
                 <div>
                   <div style={{
@@ -1480,7 +1523,7 @@ export default function MobileVibePullChallenge({
               </div>
             </button>
 
-            {/* MINIMAL FROSTED GLASS "OR" BADGE */}
+            {/* PLAYFUL HEAD-TO-HEAD "VS" DUEL EMBLEM */}
             {!microReveal && (
               <span style={{
                 position: 'absolute',
@@ -1488,28 +1531,30 @@ export default function MobileVibePullChallenge({
                 left: '50%',
                 transform: 'translate(-50%, -50%)',
                 zIndex: 25,
-                width: '30px',
-                height: '30px',
+                width: '34px',
+                height: '34px',
                 borderRadius: '50%',
-                background: 'rgba(8, 13, 22, 0.92)',
-                border: '1px solid rgba(255, 255, 255, 0.18)',
-                color: 'rgba(255, 255, 255, 0.84)',
-                fontSize: '10px',
-                fontWeight: 600,
-                letterSpacing: '0.03em',
+                background: 'linear-gradient(135deg, #0b1322 0%, #111c33 100%)',
+                border: '1.5px solid rgba(56, 189, 248, 0.45)',
+                color: '#ffffff',
+                fontFamily: "'Outfit', Inter, system-ui, sans-serif",
+                fontSize: '10.5px',
+                fontWeight: 800,
+                letterSpacing: '0.06em',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 pointerEvents: 'none',
-                boxShadow: '0 4px 14px rgba(0,0,0,0.55)'
+                boxShadow: '0 6px 18px rgba(0,0,0,0.65), 0 0 14px rgba(56, 189, 248, 0.25)'
               }}>
-                or
+                VS
               </span>
             )}
 
             {/* BOTTOM MAGAZINE PLATE (RIGHT OPTION) */}
             <button
               type="button"
+              className="tv-vibe-plate"
               disabled={Boolean(microReveal)}
               onClick={(e) => {
                 trustedEventsRef.current = [...trustedEventsRef.current, Boolean(e?.isTrusted)];
@@ -1521,25 +1566,26 @@ export default function MobileVibePullChallenge({
                 minHeight: 0,
                 width: '100%',
                 padding: 0,
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-                borderRadius: '14px',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                borderRadius: '15px',
                 overflow: 'hidden',
                 cursor: microReveal ? 'default' : 'pointer',
                 textAlign: 'left',
                 background: '#0b111e',
-                opacity: microReveal && microReveal.side !== 'right' ? 0 : 1,
-                transition: 'flex 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease'
+                opacity: microReveal && microReveal.side !== 'right' ? 0 : 1
               }}
             >
-              <div style={{
-                position: 'absolute',
-                inset: 0,
-                backgroundImage: `url(${activeStep.right.creatorPhoto || activeStep.right.photo})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                transform: microReveal?.side === 'right' ? 'scale(1.04)' : 'scale(1)',
-                transition: 'transform 0.45s ease'
-              }} />
+              <div
+                className="tv-vibe-photo"
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  backgroundImage: `url(${activeStep.right.creatorPhoto || activeStep.right.photo})`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                  transform: microReveal?.side === 'right' ? 'scale(1.04)' : 'scale(1)'
+                }}
+              />
               <div style={{
                 position: 'absolute',
                 inset: 0,
@@ -1555,21 +1601,32 @@ export default function MobileVibePullChallenge({
                 justifyContent: 'space-between',
                 pointerEvents: 'none'
               }}>
-                <span style={{
-                  alignSelf: 'flex-start',
-                  fontSize: '10px',
-                  fontWeight: 600,
-                  letterSpacing: '0.04em',
-                  color: 'rgba(255, 255, 255, 0.92)',
-                  background: 'rgba(8, 12, 20, 0.56)',
-                  border: '1px solid rgba(255, 255, 255, 0.14)',
-                  backdropFilter: 'blur(10px)',
-                  WebkitBackdropFilter: 'blur(10px)',
-                  padding: '4px 10px',
-                  borderRadius: '999px'
-                }}>
-                  {activeStep.right.trendingTag || activeStep.right.subLabel || 'Trending Now'}
-                </span>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                  <span style={{
+                    fontSize: '10px',
+                    fontWeight: 600,
+                    letterSpacing: '0.04em',
+                    color: 'rgba(255, 255, 255, 0.92)',
+                    background: 'rgba(8, 12, 20, 0.56)',
+                    border: '1px solid rgba(255, 255, 255, 0.14)',
+                    backdropFilter: 'blur(10px)',
+                    WebkitBackdropFilter: 'blur(10px)',
+                    padding: '4px 10px',
+                    borderRadius: '999px'
+                  }}>
+                    {activeStep.right.trendingTag || activeStep.right.subLabel || 'Trending Now'}
+                  </span>
+                  <span className="tv-vibe-pick-cue" style={{
+                    fontSize: '10.5px',
+                    fontWeight: 700,
+                    color: '#04101d',
+                    background: '#ffffff',
+                    padding: '3px 9px',
+                    borderRadius: '999px'
+                  }}>
+                    Pick →
+                  </span>
+                </div>
 
                 <div>
                   <div style={{
@@ -2570,7 +2627,7 @@ export default function MobileVibePullChallenge({
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: '20px',
+          padding: '16px 20px 84px 20px',
           boxSizing: 'border-box',
           fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, sans-serif'
         }}
@@ -2598,22 +2655,13 @@ export default function MobileVibePullChallenge({
           >
             TravelVRSE · {config.cityName}
           </a>
-          <span
-            style={{
-              fontSize: '11.5px',
-              fontWeight: 500,
-              color: 'rgba(226, 232, 240, 0.56)'
-            }}
-          >
-            20s Vibe Match
-          </span>
         </div>
 
         <div
           style={{
             width: '440px',
             maxWidth: '94vw',
-            height: 'min(85vh, 720px)',
+            height: 'min(74vh, 620px)',
             borderRadius: '24px',
             overflow: 'hidden',
             border: '1px solid rgba(255, 255, 255, 0.11)',

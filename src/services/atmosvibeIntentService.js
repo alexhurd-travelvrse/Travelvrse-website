@@ -40,24 +40,35 @@ export async function writeAtmosvibeIntent(payload) {
     }
   }
 
-  // Write back to /api/atmosvibe-intent
-  try {
-    const res = await fetch('/api/atmosvibe-intent', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(record)
-    });
-    if (res.ok) {
-      return await res.json();
+  // Write back to /api/atmosvibe-intent (skip network call on bare localhost Vite preview where serverless /api isn't mounted)
+  const isLocalViteOnly =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  if (!isLocalViteOnly) {
+    try {
+      const res = await fetch('/api/atmosvibe-intent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(record)
+      });
+      if (res.ok) {
+        return await res.json();
+      }
+    } catch {
+      // Non-blocking in offline/local preview
     }
-  } catch {
-    // Non-blocking in offline/local preview
   }
   return { ok: true, localOnly: true, eventId: record.eventId };
 }
 
 export async function fetchAtmosvibeLiveRecords(neighbourhoodId = 'southbank') {
   const localRecords = readLocalAtmosvibeStream(neighbourhoodId);
+  const isLocalViteOnly =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  if (isLocalViteOnly) {
+    return { records: localRecords, storageMode: 'local_browser' };
+  }
   try {
     const res = await fetch(`/api/atmosvibe-intent?neighbourhood=${encodeURIComponent(neighbourhoodId)}`);
     if (!res.ok) return { records: localRecords, storageMode: 'local_browser' };

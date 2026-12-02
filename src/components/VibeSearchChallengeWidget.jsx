@@ -1052,8 +1052,33 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
     }
     setPullCompleted(true);
     setBlueprintRecentlyUpdated(true);
+    setTimeout(() => {
+      const confEl = document.getElementById('southbank-vibe-confirmation');
+      if (confEl) {
+        confEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 90);
     setTimeout(() => setBlueprintRecentlyUpdated(false), 2400);
   };
+
+  // Auto-scroll straight to the unlocked Confirmation view when arriving from /vibe-match?matched=1
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('matched') === '1') {
+      const saved = loadPortableVibeProfile();
+      if (saved?.desktopAnswers) {
+        setUserAnswers(saved.desktopAnswers);
+        setPullCompleted(true);
+      }
+      setTimeout(() => {
+        const confEl = document.getElementById('southbank-vibe-confirmation');
+        if (confEl) {
+          confEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 120);
+    }
+  }, []);
 
   // Curate & filter real live Nuitée hotelImages (removing pools, bathrooms, meeting rooms, gyms)
   const curateLiveNuiteePhotos = (rawHotelDetail, fallbackPhotos = []) => {
@@ -1996,7 +2021,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
         };
 
         return (
-          <div style={{ marginBottom: '26px' }}>
+          <div id="southbank-vibe-confirmation" style={{ marginBottom: '26px', scrollMarginTop: '24px' }}>
             {/* 1. YOUR SOUTH BANK STORY (EMOTIONAL PAYOFF FIRST — ZERO COUPON CLUTTER) */}
             <div style={{
               background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(10, 26, 46, 0.96) 100%)',

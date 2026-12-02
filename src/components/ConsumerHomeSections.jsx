@@ -24,7 +24,7 @@ const LONDON_DROPS = [
     moods: ['Riverside', 'Culture & Art'],
     tagline: 'Misty Tate mornings, Gabriel’s Wharf makers & golden-hour Thames views.',
     scout: 'Atmosvibe Verified',
-    stats: '4 Curated Stays · 3D Vibe Walk',
+    stats: '4 Curated Stays · Vibe Walk',
     matchUrl: '/vibe-match/southbank?autostart=1&ref=home_card',
     guideUrl: '/destinations/london/south-bank',
     previewBeats: [
@@ -254,12 +254,12 @@ export default function ConsumerHomeSections() {
           })}
         </div>
 
-        {/* 6 SOCIAL 4:5 PORTRAIT NEIGHBOURHOOD CARDS */}
+        {/* 6 SLEEK EDITORIAL NEIGHBOURHOOD CARDS (UNOBSTRUCTED PHOTO + CLEAN BODY) */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-            gap: '20px'
+            gridTemplateColumns: 'repeat(auto-fill, minmax(310px, 1fr))',
+            gap: '22px'
           }}
         >
           {visibleDrops.map((drop) => {
@@ -270,190 +270,176 @@ export default function ConsumerHomeSections() {
                 className="london-drop-card"
                 style={{
                   position: 'relative',
-                  borderRadius: '24px',
+                  borderRadius: '20px',
                   overflow: 'hidden',
-                  minHeight: '420px',
-                  backgroundImage: `linear-gradient(180deg, rgba(5, 11, 20, 0.28) 0%, rgba(5, 11, 20, 0.12) 34%, rgba(5, 11, 20, 0.88) 74%, rgba(5, 11, 20, 0.98) 100%), url(${drop.photo})`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                  padding: '18px',
+                  background: '#0a101c',
+                  border: '1px solid rgba(255, 255, 255, 0.09)',
                   display: 'flex',
                   flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  boxShadow: '0 14px 36px rgba(0, 0, 0, 0.42)'
+                  boxShadow: '0 16px 40px rgba(0, 0, 0, 0.38)',
+                  transition: 'transform 0.28s ease, border-color 0.28s ease'
                 }}
               >
-                {/* Top Status + Heart Save */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                  <span style={{
-                    fontSize: '10.5px',
-                    fontWeight: 800,
-                    letterSpacing: '0.6px',
-                    background: drop.isLive ? 'rgba(16, 185, 129, 0.24)' : 'rgba(5, 11, 20, 0.72)',
-                    border: drop.isLive
-                      ? '1px solid rgba(52, 211, 153, 0.55)'
-                      : '1px solid rgba(255, 255, 255, 0.22)',
-                    color: drop.isLive ? '#34d399' : '#e2e8f0',
-                    padding: '5px 10px',
-                    borderRadius: '999px',
-                    backdropFilter: 'blur(8px)'
-                  }}>
-                    {drop.badge}
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={() => toggleSave(drop.id)}
-                    aria-label={isSaved ? `Remove ${drop.name} from saved` : `Save ${drop.name}`}
+                {/* Unobstructed Top Editorial Photograph */}
+                <Link
+                  to={drop.matchUrl}
+                  style={{
+                    position: 'relative',
+                    display: 'block',
+                    height: '236px',
+                    overflow: 'hidden',
+                    background: '#0d1524',
+                    textDecoration: 'none'
+                  }}
+                >
+                  <img
+                    src={drop.photo}
+                    alt={`${drop.name}, ${drop.postcode}`}
                     style={{
-                      width: '34px',
-                      height: '34px',
-                      borderRadius: '50%',
-                      background: 'rgba(5, 11, 20, 0.72)',
-                      border: isSaved ? '1px solid rgba(244, 63, 94, 0.65)' : '1px solid rgba(255, 255, 255, 0.2)',
-                      color: isSaved ? '#fb7185' : '#ffffff',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      cursor: 'pointer',
-                      backdropFilter: 'blur(8px)'
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      display: 'block',
+                      transition: 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)'
                     }}
-                  >
-                    <Heart size={15} fill={isSaved ? '#fb7185' : 'none'} />
-                  </button>
-                </div>
+                  />
+                  <div style={{
+                    position: 'absolute',
+                    inset: 0,
+                    background: 'linear-gradient(180deg, rgba(5,10,18,0.28) 0%, rgba(5,10,18,0) 42%, rgba(10,16,28,0.42) 100%)',
+                    pointerEvents: 'none'
+                  }} />
 
-                {/* Bottom Editorial Content */}
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
-                    <MapPin size={12} color="#7dd3fc" />
-                    <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#cbd5e1' }}>
-                      {drop.postcode}
-                    </span>
-                    <span style={{ color: 'rgba(255,255,255,0.35)' }}>·</span>
-                    <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#7dd3fc' }}>
-                      {drop.scout}
-                    </span>
-                  </div>
-
-                  <h3 style={{
-                    fontSize: '25px',
-                    fontWeight: 900,
-                    margin: '0 0 7px 0',
-                    letterSpacing: '-0.02em',
-                    color: '#ffffff'
+                  {/* Whisper-Quiet Top-Left Postcode Pill */}
+                  <span style={{
+                    position: 'absolute',
+                    top: '12px',
+                    left: '12px',
+                    fontSize: '10.5px',
+                    fontWeight: 600,
+                    letterSpacing: '0.04em',
+                    background: 'rgba(8, 12, 20, 0.58)',
+                    border: '1px solid rgba(255, 255, 255, 0.14)',
+                    color: 'rgba(255, 255, 255, 0.92)',
+                    padding: '4px 10px',
+                    borderRadius: '999px',
+                    backdropFilter: 'blur(10px)',
+                    WebkitBackdropFilter: 'blur(10px)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px'
                   }}>
-                    {drop.name}
-                  </h3>
+                    <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#34d399' }} />
+                    {drop.postcode}
+                  </span>
+                </Link>
 
-                  <p style={{
-                    fontSize: '13px',
-                    color: '#cbd5e1',
-                    lineHeight: 1.48,
-                    margin: '0 0 12px 0'
-                  }}>
-                    {drop.tagline}
-                  </p>
+                {/* Minimal Frosted Heart Save */}
+                <button
+                  type="button"
+                  onClick={() => toggleSave(drop.id)}
+                  aria-label={isSaved ? `Remove ${drop.name} from saved` : `Save ${drop.name}`}
+                  style={{
+                    position: 'absolute',
+                    top: '12px',
+                    right: '12px',
+                    width: '32px',
+                    height: '32px',
+                    borderRadius: '50%',
+                    background: 'rgba(8, 12, 20, 0.58)',
+                    border: isSaved ? '1px solid rgba(251, 113, 133, 0.6)' : '1px solid rgba(255, 255, 255, 0.16)',
+                    color: isSaved ? '#fb7185' : 'rgba(255, 255, 255, 0.9)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                    backdropFilter: 'blur(10px)',
+                    WebkitBackdropFilter: 'blur(10px)',
+                    zIndex: 5
+                  }}
+                >
+                  <Heart size={14} fill={isSaved ? '#fb7185' : 'none'} />
+                </button>
 
-                  {/* Mood Pills */}
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '14px' }}>
-                    {drop.moods.map((m) => (
-                      <span
-                        key={m}
-                        style={{
-                          fontSize: '10.5px',
-                          fontWeight: 700,
-                          color: '#e2e8f0',
-                          background: 'rgba(255, 255, 255, 0.1)',
-                          border: '1px solid rgba(255, 255, 255, 0.14)',
-                          padding: '3px 9px',
-                          borderRadius: '999px'
-                        }}
-                      >
-                        {m}
+                {/* Sleek Editorial Body Below Photo */}
+                <div style={{
+                  padding: '16px 18px 16px 18px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  flex: 1,
+                  justifyContent: 'space-between'
+                }}>
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '8px', marginBottom: '5px' }}>
+                      <h3 style={{
+                        fontSize: '19px',
+                        fontWeight: 700,
+                        margin: 0,
+                        letterSpacing: '-0.015em',
+                        color: '#ffffff'
+                      }}>
+                        {drop.name}
+                      </h3>
+                      <span style={{ fontSize: '11px', fontWeight: 500, color: '#64748b', whiteSpace: 'nowrap' }}>
+                        {drop.stats.split('·')[0].trim()}
                       </span>
-                    ))}
-                    <span style={{
-                      fontSize: '10.5px',
-                      fontWeight: 700,
+                    </div>
+
+                    <p style={{
+                      fontSize: '13px',
                       color: '#94a3b8',
-                      padding: '3px 4px'
+                      lineHeight: 1.5,
+                      margin: '0 0 16px 0'
                     }}>
-                      {drop.stats}
-                    </span>
+                      {drop.tagline}
+                    </p>
                   </div>
 
-                  {/* Card CTAs */}
-                  {drop.isLive ? (
-                    <div style={{ display: 'flex', gap: '8px' }}>
-                      <Link
-                        to={drop.matchUrl}
-                        style={{
-                          flex: 1,
-                          background: 'linear-gradient(135deg, #38bdf8, #10b981)',
-                          color: '#04101d',
-                          padding: '10px 12px',
-                          borderRadius: '12px',
-                          fontSize: '12.5px',
-                          fontWeight: 900,
-                          textDecoration: 'none',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          gap: '6px'
-                        }}
-                      >
-                        <Sparkles size={14} />
-                        <span>Take Vibe Match</span>
-                      </Link>
-                      <Link
-                        to={drop.guideUrl}
-                        style={{
-                          background: 'rgba(15, 23, 42, 0.85)',
-                          border: '1px solid rgba(255, 255, 255, 0.22)',
-                          color: '#ffffff',
-                          padding: '10px 13px',
-                          borderRadius: '12px',
-                          fontSize: '12.5px',
-                          fontWeight: 700,
-                          textDecoration: 'none',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          gap: '5px'
-                        }}
-                      >
-                        <Compass size={14} color="#7dd3fc" />
-                        <span>Guide</span>
-                      </Link>
-                    </div>
-                  ) : (
-                    <div style={{ display: 'flex', gap: '8px' }}>
-                      <button
-                        type="button"
-                        onClick={() => setPreviewDrop(drop)}
-                        style={{
-                          flex: 1,
-                          background: 'rgba(255, 255, 255, 0.12)',
-                          border: '1px solid rgba(255, 255, 255, 0.24)',
-                          color: '#ffffff',
-                          padding: '10px 12px',
-                          borderRadius: '12px',
-                          fontSize: '12.5px',
-                          fontWeight: 800,
-                          cursor: 'pointer',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          gap: '6px',
-                          backdropFilter: 'blur(8px)'
-                        }}
-                      >
-                        <Sparkles size={14} color="#7dd3fc" />
-                        <span>Preview 4 Vibe Beats</span>
-                      </button>
-                    </div>
-                  )}
+                  {/* Clean Single Action Bar */}
+                  <div style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '10px',
+                    paddingTop: '12px',
+                    borderTop: '1px solid rgba(255, 255, 255, 0.07)'
+                  }}>
+                    <Link
+                      to={drop.matchUrl}
+                      style={{
+                        background: '#ffffff',
+                        color: '#070d19',
+                        padding: '8px 14px',
+                        borderRadius: '999px',
+                        fontSize: '12px',
+                        fontWeight: 700,
+                        textDecoration: 'none',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        transition: 'opacity 0.2s ease'
+                      }}
+                    >
+                      <span>Vibe Match</span>
+                      <ArrowRight size={13} />
+                    </Link>
+
+                    <Link
+                      to={drop.guideUrl}
+                      style={{
+                        color: '#cbd5e1',
+                        fontSize: '12px',
+                        fontWeight: 600,
+                        textDecoration: 'none',
+                        padding: '6px 4px',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px'
+                      }}
+                    >
+                      <span>Explore guide</span>
+                    </Link>
+                  </div>
                 </div>
               </article>
             );

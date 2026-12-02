@@ -181,12 +181,17 @@ export function resolveVibeSoundtrack(cityKey = 'southbank', picks = []) {
     ? `Matched to your picks: ${pickLabels.join(' & ')}`
     : null;
 
+  const playlistMatch = String(chosen.playlistUrl || '').match(/playlist\/([A-Za-z0-9]+)/);
+  const playlistId = playlistMatch ? playlistMatch[1] : '37i9dQZF1DXcBWIGoYBM5M';
+
   return {
     ...chosen,
     postcode: entry.postcode || 'LDN',
     neighbourhoodName: entry.neighbourhoodName || 'London',
     matchedPicksLine,
     mood,
+    spotifyUri: `spotify:${chosen.spotifyType}:${chosen.spotifyId}`,
+    playlistUri: `spotify:playlist:${playlistId}`,
     embedUrl: `https://open.spotify.com/embed/${chosen.spotifyType}/${chosen.spotifyId}?utm_source=generator&theme=0`,
     openUrl: `https://open.spotify.com/${chosen.spotifyType}/${chosen.spotifyId}`
   };

@@ -170,47 +170,45 @@
     color: #94a3b8;
 }
 
-/* Interactive Beat 1 Stage Card */
+/* Interactive Beat 1 Stage Card — Sleek Editorial Split-Plate */
 .hero-beat1-card {
     position: relative;
     width: 100%;
-    max-width: 410px;
-    height: 515px;
+    max-width: 416px;
+    height: 520px;
     margin: 0 auto;
-    border-radius: 28px;
+    border-radius: 22px;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow:
-        0 28px 70px rgba(0, 0, 0, 0.72),
-        0 0 0 1px rgba(56, 189, 248, 0.22);
-    background: #070d19;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62);
+    background: #080d16;
     user-select: none;
     -webkit-user-select: none;
 }
 
-.hero-beat1-half {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 50%;
-    z-index: 25;
-    background: transparent;
-    border: none;
+.hero-beat1-plate {
+    position: relative;
+    width: 100%;
     padding: 0;
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
     cursor: pointer;
+    text-align: left;
+    background: #0b111e;
 }
 
-.hero-beat1-half-left {
-    left: 0;
+.hero-beat1-plate .hero-beat1-photo {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero-beat1-half-right {
-    right: 0;
+.hero-beat1-plate:hover .hero-beat1-photo {
+    transform: scale(1.045);
 }
 
-.hero-beat1-half:focus-visible {
-    outline: 2px solid #38bdf8;
-    outline-offset: -4px;
+.hero-beat1-plate:focus-visible {
+    outline: 1.5px solid rgba(255, 255, 255, 0.75);
+    outline-offset: -2px;
 }
 
 @media (max-width: 960px) {

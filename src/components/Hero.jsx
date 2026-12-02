@@ -91,44 +91,42 @@ const Hero = () => {
                     </div>
                 </div>
 
-                {/* RIGHT COLUMN: LIVE TOP / BOTTOM CINEMATIC BEAT 1 CARD (MATCHES VIBE MATCH 1:1) */}
+                {/* RIGHT COLUMN: SLEEK EDITORIAL SPLIT-PLATE BEAT 1 CARD */}
                 <div
                     className="hero-beat1-card"
-                    style={{ display: 'flex', flexDirection: 'column' }}
+                    style={{ display: 'flex', flexDirection: 'column', padding: '12px' }}
                     aria-label="Interactive Beat 1 Vibe Match: Tate Modern & Riverfront vs Leake Street Arches"
                 >
-                    {/* Compact Top Header Strip */}
+                    {/* Minimal Editorial Header */}
                     <div style={{
                         flexShrink: 0,
-                        padding: '13px 15px 10px 15px',
-                        background: '#050811',
-                        borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+                        padding: '4px 6px 12px 6px',
                         zIndex: 20
                     }}>
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '7px' }}>
-                            <div style={{ display: 'flex', gap: '5px', flex: 1, maxWidth: '135px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', marginBottom: '8px' }}>
+                            <div style={{ display: 'flex', gap: '4px', flex: 1, maxWidth: '112px' }}>
                                 {[0, 1, 2, 3].map((i) => (
                                     <div
                                         key={i}
                                         style={{
-                                            height: '4px',
+                                            height: '2px',
                                             flex: 1,
                                             borderRadius: '999px',
-                                            background: i === 0 ? '#ffffff' : 'rgba(255,255,255,0.22)'
+                                            background: i === 0 ? '#ffffff' : 'rgba(255,255,255,0.2)'
                                         }}
                                     />
                                 ))}
                             </div>
                             <span style={{
-                                fontSize: '10.5px',
-                                fontWeight: 800,
-                                letterSpacing: '0.6px',
-                                color: '#7dd3fc'
+                                fontSize: '11px',
+                                fontWeight: 600,
+                                letterSpacing: '0.04em',
+                                color: 'rgba(226, 232, 240, 0.72)'
                             }}>
-                                South Bank · 1/4
+                                South Bank · 1 of 4
                             </span>
                         </div>
-                        <div style={{ fontSize: '14.5px', fontWeight: 900, color: '#ffffff', lineHeight: 1.25 }}>
+                        <div style={{ fontSize: '15px', fontWeight: 600, color: '#ffffff', letterSpacing: '-0.01em', lineHeight: 1.3 }}>
                             {pickedSide
                                 ? (pickedSide === 'left'
                                     ? 'Turbine Hall-scale art, with the Thames at the door.'
@@ -137,135 +135,34 @@ const Hero = () => {
                         </div>
                     </div>
 
-                    {/* Stacked Full-Width Cinematic Frames */}
-                    <div style={{ position: 'relative', flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-                        {/* TOP FRAME: TATE MODERN & RIVERFRONT */}
+                    {/* Two Clean Magazine Plates Separated by a Crisp 8px Matte Gap */}
+                    <div style={{ position: 'relative', flex: 1, display: 'flex', flexDirection: 'column', gap: pickedSide ? '0px' : '8px', overflow: 'hidden' }}>
+                        {/* TOP PLATE: TATE MODERN & RIVERFRONT */}
                         <button
                             type="button"
+                            className="hero-beat1-plate"
                             onClick={() => handleBeat1Pick('left')}
                             style={{
-                                position: 'relative',
                                 flex: pickedSide ? (pickedSide === 'left' ? '1 1 100%' : '0 0 0%') : '1 1 50%',
-                                width: '100%',
-                                padding: 0,
-                                border: 'none',
-                                overflow: 'hidden',
-                                cursor: 'pointer',
-                                textAlign: 'left',
-                                background: '#070d19',
                                 opacity: pickedSide && pickedSide !== 'left' ? 0 : 1,
-                                transition: 'flex 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease'
+                                transition: 'flex 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease'
                             }}
                         >
-                            <div style={{
-                                position: 'absolute',
-                                inset: 0,
-                                backgroundImage: 'url(/media/southbank/tate-modern.jpg)',
-                                backgroundSize: 'cover',
-                                backgroundPosition: 'center',
-                                filter: 'contrast(1.06) saturate(1.12)',
-                                transform: pickedSide === 'left' ? 'scale(1.04)' : 'scale(1)',
-                                transition: 'transform 0.35s ease'
-                            }} />
-                            <div style={{
-                                position: 'absolute',
-                                inset: 0,
-                                background: 'linear-gradient(180deg, rgba(5,8,17,0.22) 0%, rgba(5,8,17,0.08) 38%, rgba(5,8,17,0.9) 100%)',
-                                pointerEvents: 'none'
-                            }} />
-                            <div style={{
-                                position: 'absolute',
-                                inset: '11px 14px 13px 14px',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                justifyContent: 'space-between',
-                                pointerEvents: 'none'
-                            }}>
-                                <span style={{
-                                    alignSelf: 'flex-start',
-                                    fontSize: '9.5px',
-                                    fontWeight: 900,
-                                    letterSpacing: '0.7px',
-                                    textTransform: 'uppercase',
-                                    color: '#34d399',
-                                    background: 'rgba(5, 11, 20, 0.82)',
-                                    border: '1px solid rgba(52, 211, 153, 0.48)',
-                                    padding: '3px 9px',
-                                    borderRadius: '999px'
-                                }}>
-                                    TRENDING · WINTER 2026
-                                </span>
-                                <div>
-                                    <div style={{ fontSize: '18.5px', fontWeight: 900, color: '#ffffff', lineHeight: 1.12, textShadow: '0 2px 10px rgba(0,0,0,0.9)', marginBottom: '3px' }}>
-                                        Tate Modern &amp; Riverfront
-                                    </div>
-                                    <div style={{ fontSize: '11.5px', fontWeight: 600, color: '#e2e8f0', lineHeight: 1.35, textShadow: '0 1px 6px rgba(0,0,0,0.95)' }}>
-                                        Turbine Hall-scale exhibitions + glowing St Paul’s views
-                                    </div>
-                                </div>
-                            </div>
-                        </button>
-
-                        {/* HORIZONTAL GLOWING SEAM + OR PILL */}
-                        {!pickedSide && (
-                            <div style={{
-                                position: 'relative',
-                                height: '2px',
-                                background: 'linear-gradient(90deg, rgba(56,189,248,0.3), rgba(255,255,255,0.85), rgba(52,211,153,0.3))',
-                                zIndex: 15,
-                                flexShrink: 0
-                            }}>
-                                <span style={{
+                            <div
+                                className="hero-beat1-photo"
+                                style={{
                                     position: 'absolute',
-                                    top: '50%',
-                                    left: '50%',
-                                    transform: 'translate(-50%, -50%)',
-                                    background: '#050811',
-                                    border: '1px solid rgba(255,255,255,0.28)',
-                                    color: '#7dd3fc',
-                                    fontSize: '9.5px',
-                                    fontWeight: 900,
-                                    letterSpacing: '0.8px',
-                                    padding: '2px 9px',
-                                    borderRadius: '999px'
-                                }}>
-                                    OR
-                                </span>
-                            </div>
-                        )}
-
-                        {/* BOTTOM FRAME: LEAKE STREET ARCHES */}
-                        <button
-                            type="button"
-                            onClick={() => handleBeat1Pick('right')}
-                            style={{
-                                position: 'relative',
-                                flex: pickedSide ? (pickedSide === 'right' ? '1 1 100%' : '0 0 0%') : '1 1 50%',
-                                width: '100%',
-                                padding: 0,
-                                border: 'none',
-                                overflow: 'hidden',
-                                cursor: 'pointer',
-                                textAlign: 'left',
-                                background: '#070d19',
-                                opacity: pickedSide && pickedSide !== 'right' ? 0 : 1,
-                                transition: 'flex 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease'
-                            }}
-                        >
+                                    inset: 0,
+                                    backgroundImage: 'url(/media/southbank/tate-modern.jpg)',
+                                    backgroundSize: 'cover',
+                                    backgroundPosition: 'center',
+                                    transform: pickedSide === 'left' ? 'scale(1.04)' : undefined
+                                }}
+                            />
                             <div style={{
                                 position: 'absolute',
                                 inset: 0,
-                                backgroundImage: 'url(/media/southbank/pull-hidden-walls.jpg)',
-                                backgroundSize: 'cover',
-                                backgroundPosition: 'center',
-                                filter: 'contrast(1.06) saturate(1.12)',
-                                transform: pickedSide === 'right' ? 'scale(1.04)' : 'scale(1)',
-                                transition: 'transform 0.35s ease'
-                            }} />
-                            <div style={{
-                                position: 'absolute',
-                                inset: 0,
-                                background: 'linear-gradient(180deg, rgba(5,8,17,0.24) 0%, rgba(5,8,17,0.08) 38%, rgba(5,8,17,0.92) 100%)',
+                                background: 'linear-gradient(180deg, rgba(5,8,15,0.12) 0%, rgba(5,8,15,0.02) 42%, rgba(5,8,15,0.82) 100%)',
                                 pointerEvents: 'none'
                             }} />
                             <div style={{
@@ -278,24 +175,114 @@ const Hero = () => {
                             }}>
                                 <span style={{
                                     alignSelf: 'flex-start',
-                                    fontSize: '9.5px',
-                                    fontWeight: 900,
-                                    letterSpacing: '0.7px',
-                                    textTransform: 'uppercase',
-                                    color: '#fbbf24',
-                                    background: 'rgba(5, 11, 20, 0.82)',
-                                    border: '1px solid rgba(251, 191, 36, 0.48)',
-                                    padding: '3px 9px',
+                                    fontSize: '10px',
+                                    fontWeight: 600,
+                                    letterSpacing: '0.04em',
+                                    color: 'rgba(255, 255, 255, 0.92)',
+                                    background: 'rgba(8, 12, 20, 0.54)',
+                                    backdropFilter: 'blur(10px)',
+                                    WebkitBackdropFilter: 'blur(10px)',
+                                    border: '1px solid rgba(255, 255, 255, 0.14)',
+                                    padding: '4px 10px',
                                     borderRadius: '999px'
                                 }}>
-                                    CHANGES WEEKLY · 300M TUNNEL
+                                    Winter 2026 · Iconic Riverfront
                                 </span>
                                 <div>
-                                    <div style={{ fontSize: '18.5px', fontWeight: 900, color: '#ffffff', lineHeight: 1.12, textShadow: '0 2px 10px rgba(0,0,0,0.9)', marginBottom: '3px' }}>
+                                    <div style={{ fontSize: '18px', fontWeight: 700, color: '#ffffff', letterSpacing: '-0.015em', lineHeight: 1.18, textShadow: '0 2px 12px rgba(0,0,0,0.65)', marginBottom: '3px' }}>
+                                        Tate Modern &amp; Riverfront
+                                    </div>
+                                    <div style={{ fontSize: '12px', fontWeight: 400, color: 'rgba(241, 245, 249, 0.86)', lineHeight: 1.35, textShadow: '0 1px 8px rgba(0,0,0,0.75)' }}>
+                                        Turbine Hall exhibitions &amp; glowing St Paul’s views
+                                    </div>
+                                </div>
+                            </div>
+                        </button>
+
+                        {/* MINIMAL FROSTED GLASS "OR" BADGE */}
+                        {!pickedSide && (
+                            <span style={{
+                                position: 'absolute',
+                                top: '50%',
+                                left: '50%',
+                                transform: 'translate(-50%, -50%)',
+                                zIndex: 18,
+                                width: '30px',
+                                height: '30px',
+                                borderRadius: '50%',
+                                background: 'rgba(8, 13, 22, 0.9)',
+                                border: '1px solid rgba(255, 255, 255, 0.18)',
+                                color: 'rgba(255, 255, 255, 0.82)',
+                                fontSize: '10px',
+                                fontWeight: 600,
+                                letterSpacing: '0.03em',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                pointerEvents: 'none',
+                                boxShadow: '0 4px 14px rgba(0,0,0,0.5)'
+                            }}>
+                                or
+                            </span>
+                        )}
+
+                        {/* BOTTOM PLATE: LEAKE STREET ARCHES */}
+                        <button
+                            type="button"
+                            className="hero-beat1-plate"
+                            onClick={() => handleBeat1Pick('right')}
+                            style={{
+                                flex: pickedSide ? (pickedSide === 'right' ? '1 1 100%' : '0 0 0%') : '1 1 50%',
+                                opacity: pickedSide && pickedSide !== 'right' ? 0 : 1,
+                                transition: 'flex 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease'
+                            }}
+                        >
+                            <div
+                                className="hero-beat1-photo"
+                                style={{
+                                    position: 'absolute',
+                                    inset: 0,
+                                    backgroundImage: 'url(/media/southbank/pull-hidden-walls.jpg)',
+                                    backgroundSize: 'cover',
+                                    backgroundPosition: 'center',
+                                    transform: pickedSide === 'right' ? 'scale(1.04)' : undefined
+                                }}
+                            />
+                            <div style={{
+                                position: 'absolute',
+                                inset: 0,
+                                background: 'linear-gradient(180deg, rgba(5,8,15,0.12) 0%, rgba(5,8,15,0.02) 42%, rgba(5,8,15,0.84) 100%)',
+                                pointerEvents: 'none'
+                            }} />
+                            <div style={{
+                                position: 'absolute',
+                                inset: '12px 14px 14px 14px',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                justifyContent: 'space-between',
+                                pointerEvents: 'none'
+                            }}>
+                                <span style={{
+                                    alignSelf: 'flex-start',
+                                    fontSize: '10px',
+                                    fontWeight: 600,
+                                    letterSpacing: '0.04em',
+                                    color: 'rgba(255, 255, 255, 0.92)',
+                                    background: 'rgba(8, 12, 20, 0.54)',
+                                    backdropFilter: 'blur(10px)',
+                                    WebkitBackdropFilter: 'blur(10px)',
+                                    border: '1px solid rgba(255, 255, 255, 0.14)',
+                                    padding: '4px 10px',
+                                    borderRadius: '999px'
+                                }}>
+                                    Changes Weekly · 300m Tunnel
+                                </span>
+                                <div>
+                                    <div style={{ fontSize: '18px', fontWeight: 700, color: '#ffffff', letterSpacing: '-0.015em', lineHeight: 1.18, textShadow: '0 2px 12px rgba(0,0,0,0.65)', marginBottom: '3px' }}>
                                         Leake Street Arches
                                     </div>
-                                    <div style={{ fontSize: '11.5px', fontWeight: 600, color: '#e2e8f0', lineHeight: 1.35, textShadow: '0 1px 6px rgba(0,0,0,0.95)' }}>
-                                        Live spray-paint murals &amp; late-night vault bars under Waterloo
+                                    <div style={{ fontSize: '12px', fontWeight: 400, color: 'rgba(241, 245, 249, 0.86)', lineHeight: 1.35, textShadow: '0 1px 8px rgba(0,0,0,0.75)' }}>
+                                        Live street-art murals &amp; vault bars under Waterloo
                                     </div>
                                 </div>
                             </div>

@@ -582,14 +582,59 @@ export default function MobileVibePullChallenge({
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-    useEffect(() => {
-    if (screen === 'pull' && spotifyPlayer) {
-      spotifyPlayer.activateNeighbourhood(activeCityKey, { autoOpenDesktop: true });
+  const activateSpotifyHood = spotifyPlayer?.activateNeighbourhood;
+  const setSpotifyCardAnchor = spotifyPlayer?.setCardAnchorRect;
+
+  useEffect(() => {
+    if (screen === 'pull' && activateSpotifyHood) {
+      activateSpotifyHood(activeCityKey, { autoOpenDesktop: true });
     }
-  }, [screen, activeCityKey, spotifyPlayer]);
+  }, [screen, activeCityKey, activateSpotifyHood]);
 
   const isDesktopStandalone = !embeddedDesktopMode && isDesktopViewport;
   const isContainedFrame = embeddedDesktopMode || isDesktopStandalone;
+  const cardViewportRef = useRef(null);
+
+  // Publish exact bounding box of the 440px desktop VibeMatch container so PersistentSpotifyDock
+  // snaps flush inside the bottom of the card without ever unmounting across route transitions.
+  useEffect(() => {
+    if (!setSpotifyCardAnchor) return;
+    if (!isContainedFrame || !isDesktopViewport) {
+      setSpotifyCardAnchor(null);
+      return;
+    }
+
+    const updateRect = () => {
+      const el = cardViewportRef.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        setSpotifyCardAnchor({
+          left: r.left,
+          width: r.width,
+          bottom: r.bottom
+        });
+      }
+    };
+
+    updateRect();
+    const raf = requestAnimationFrame(updateRect);
+    let ro = null;
+    if (typeof ResizeObserver !== 'undefined' && cardViewportRef.current) {
+      ro = new ResizeObserver(updateRect);
+      ro.observe(cardViewportRef.current);
+    }
+    window.addEventListener('resize', updateRect);
+    window.addEventListener('scroll', updateRect, true);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      if (ro) ro.disconnect();
+      window.removeEventListener('resize', updateRect);
+      window.removeEventListener('scroll', updateRect, true);
+      setSpotifyCardAnchor(null);
+    };
+  }, [isContainedFrame, isDesktopViewport, screen, setSpotifyCardAnchor]);
 
   const navigate = useNavigate();
   const [liveHotelRates, setLiveHotelRates] = useState({});
@@ -598,7 +643,8 @@ export default function MobileVibePullChallenge({
   const proceedToCompletion = useCallback(() => {
     savePortableTripContext(tripContext);
     if (isDesktopStandalone || (activeCityKey !== 'southbank' && activeCityKey !== 'copenhagen')) {
-      navigate(returnBasePath);
+      const sep = returnBasePath.includes('?') ? '&' : '?';
+      navigate(`${returnBasePath}${sep}matched=1`);
       return;
     }
     setScreen('credit');
@@ -1050,8 +1096,14 @@ export default function MobileVibePullChallenge({
     ? 'https://www.travelvrse.com/media/copenhagen/nyhavn-dusk.jpg'
     : 'https://www.travelvrse.com/media/southbank/tate-modern.jpg';
 
+  const hasActiveSpotifyBar = Boolean(
+    spotifyPlayer && (spotifyPlayer.isDockVisible || spotifyPlayer.isPlaying || spotifyPlayer.hasStartedPlayback)
+  );
+  const spotifyBottomClearance = hasActiveSpotifyBar ? (spotifyPlayer.isDockOpen ? '122px' : '40px') : '0px';
+
   const challengeViewport = (
     <div
+      ref={cardViewportRef}
       style={{
         position: 'relative',
         width: '100%',
@@ -1194,7 +1246,7 @@ export default function MobileVibePullChallenge({
             display: 'flex',
             flexDirection: 'column',
             background: '#050811',
-            paddingBottom: (!isContainedFrame && spotifyPlayer?.isDockVisible) ? (spotifyPlayer?.isDockOpen ? '122px' : '42px') : '0px',
+            paddingBottom: spotifyBottomClearance,
             boxSizing: 'border-box',
             overflow: 'hidden',
             userSelect: 'none',
@@ -2127,7 +2179,9 @@ export default function MobileVibePullChallenge({
             height: isContainedFrame ? '100%' : '100dvh',
             width: '100%',
             background: 'radial-gradient(circle at 50% 15%, rgba(14, 165, 233, 0.2) 0%, #050811 65%)',
-            padding: '20px 18px 24px 18px',
+            padding: hasActiveSpotifyBar
+              ? (spotifyPlayer?.isDockOpen ? '16px 18px 130px 18px' : '20px 18px 54px 18px')
+              : '20px 18px 24px 18px',
             boxSizing: 'border-box',
             display: 'flex',
             flexDirection: 'column',
@@ -2450,7 +2504,7 @@ export default function MobileVibePullChallenge({
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: spotifyPlayer?.isDockOpen ? '16px 20px 132px 20px' : '20px 20px 56px 20px',
+          padding: '20px',
           boxSizing: 'border-box',
           fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, sans-serif'
         }}

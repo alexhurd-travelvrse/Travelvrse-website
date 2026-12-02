@@ -1,84 +1,322 @@
 // src/components/PersistentSpotifyDock.jsx
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Music, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react';
+import { Music, ExternalLink, ChevronDown, ChevronUp, Pause, Play, X } from 'lucide-react';
 import { useSpotifyPlayer } from '../context/SpotifyPlayerContext';
 import { triggerVibeHaptic } from '../services/vibeSoundtrackService';
 
 /**
  * Single persistent Spotify dock mounted at the root of App.jsx (outside <Routes>).
- * Because it never unmounts across Beat 1 -> Beat 4 -> Confirmation / Guide navigation,
- * Spotify audio plays continuously without stopping or reloading.
+ * - Never unmounts across Beat 1 -> Beat 4 -> Confirmation / Guide / Booking Confirm navigation.
+ * - Uses Spotify's official Embed iFrame API to detect when the user clicks Play, automatically
+ *   collapsing the 80px iframe into a slim 42px "Now Playing" mini-player ~0.65s after audio starts.
+ * - Automatically advances/loops into the full neighbourhood playlist if a 30s preview or single
+ *   track reaches its end so music never dies on the Confirmation page.
+ * - Snaps strictly inside the 1px border of the 440px VibeMatch card on desktop via `cardAnchorRect`.
  */
 export default function PersistentSpotifyDock() {
   const player = useSpotifyPlayer();
   const { pathname } = useLocation();
-
-  // Keep dock visible on Vibe Match, Pull, and London Guide routes (or if user explicitly opened it)
-  const isVibeRoute =
-    pathname.startsWith('/vibe-match') ||
-    pathname.startsWith('/pull') ||
-    pathname.startsWith('/destinations/london');
+  const embedMountRef = useRef(null);
+  const loadedUriRef = useRef(null);
+  const switchedToPlaylistRef = useRef(false);
+  const maxPositionMsRef = useRef(0);
+  const autoCollapseTimerRef = useRef(null);
+  const [isDesktop, setIsDesktop] = useState(() => (typeof window !== 'undefined' ? window.innerWidth > 768 : false));
+  const [viewportHeight, setViewportHeight] = useState(() => (typeof window !== 'undefined' ? window.innerHeight : 900));
 
   useEffect(() => {
-    if (!player) return;
-    if (!isVibeRoute && !player.isDockOpen) {
-      player.hideDock();
+    if (typeof window === 'undefined') return;
+    const handleResize = () => {
+      setIsDesktop(window.innerWidth > 768);
+      setViewportHeight(window.innerHeight);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const isVibeOrConfirmRoute =
+    pathname.startsWith('/vibe-match') ||
+    pathname.startsWith('/pull') ||
+    pathname.startsWith('/destinations/') ||
+    pathname.startsWith('/demo') ||
+    pathname.startsWith('/booking/confirm') ||
+    pathname.startsWith('/compare');
+
+  const hideDockFn = player?.hideDock;
+  const isDockOpenVal = Boolean(player?.isDockOpen);
+  const isPlayingVal = Boolean(player?.isPlaying);
+  const hasStartedVal = Boolean(player?.hasStartedPlayback);
+
+  useEffect(() => {
+    if (!hideDockFn) return;
+    if (!isVibeOrConfirmRoute && !isDockOpenVal && !isPlayingVal && !hasStartedVal) {
+      hideDockFn();
     }
-  }, [isVibeRoute, player]);
+  }, [isVibeOrConfirmRoute, isDockOpenVal, isPlayingVal, hasStartedVal, hideDockFn]);
 
-  if (!player || !player.isDockVisible || !player.soundtrack) return null;
+  const soundtrack = player?.soundtrack || null;
+  const targetUri = soundtrack?.spotifyUri || null;
 
-  const { soundtrack, isDockOpen, openDock, collapseDock } = player;
+  const latestRef = useRef({ player, soundtrack });
+  latestRef.current = { player, soundtrack };
+
+  // Mount & drive Spotify Embed iFrame Controller API once the dock becomes active
+  useEffect(() => {
+    if (!targetUri || !embedMountRef.current || typeof window === 'undefined') return;
+
+    const attachController = (IFrameAPI) => {
+      if (!embedMountRef.current) return;
+      const ctrlRef = latestRef.current.player?.controllerRef;
+
+      if (ctrlRef?.current) {
+        if (loadedUriRef.current !== targetUri) {
+          loadedUriRef.current = targetUri;
+          switchedToPlaylistRef.current = false;
+          maxPositionMsRef.current = 0;
+          try {
+            ctrlRef.current.loadUri(targetUri);
+            if (latestRef.current.player?.hasStartedPlayback && !latestRef.current.player?.userPausedRef?.current) {
+              setTimeout(() => {
+                try { ctrlRef.current?.play(); } catch (_) {}
+              }, 250);
+            }
+          } catch (_) {}
+        }
+        return;
+      }
+
+      embedMountRef.current.innerHTML = '';
+      const hostDiv = document.createElement('div');
+      embedMountRef.current.appendChild(hostDiv);
+
+      IFrameAPI.createController(
+        hostDiv,
+        { uri: targetUri, width: '100%', height: 80, theme: 'dark' },
+        (controller) => {
+          if (latestRef.current.player?.controllerRef) {
+            latestRef.current.player.controllerRef.current = controller;
+          }
+          loadedUriRef.current = targetUri;
+          switchedToPlaylistRef.current = false;
+          maxPositionMsRef.current = 0;
+
+          controller.addListener('playback_update', (event) => {
+            const data = event?.data || {};
+            const curPlayer = latestRef.current.player;
+            const curSoundtrack = latestRef.current.soundtrack;
+            if (!curPlayer) return;
+
+            const pos = Number(data.position) || 0;
+            const dur = Number(data.duration) || 0;
+            if (pos > maxPositionMsRef.current) {
+              maxPositionMsRef.current = pos;
+            }
+
+            if (data.isPaused === false) {
+              curPlayer.userPausedRef.current = false;
+              curPlayer.setIsPlaying(true);
+              curPlayer.setHasStartedPlayback(true);
+
+              // Auto-close the 80px Spotify embed ~0.65s after user starts playback
+              if (
+                pos > 450 &&
+                curPlayer.isDockOpen &&
+                !curPlayer.manualExpandWhilePlayingRef.current &&
+                !autoCollapseTimerRef.current
+              ) {
+                autoCollapseTimerRef.current = setTimeout(() => {
+                  autoCollapseTimerRef.current = null;
+                  if (!latestRef.current.player?.manualExpandWhilePlayingRef?.current) {
+                    latestRef.current.player?.collapseDock();
+                  }
+                }, 650);
+              }
+            } else if (data.isPaused === true) {
+              if (autoCollapseTimerRef.current) {
+                clearTimeout(autoCollapseTimerRef.current);
+                autoCollapseTimerRef.current = null;
+              }
+
+              // Detect natural end of 30s preview or single track -> seamlessly continue into full playlist!
+              const reachedTrackEnd =
+                dur > 0 &&
+                (pos >= dur - 1500 || (maxPositionMsRef.current >= dur - 2400 && pos <= 600));
+
+              if (
+                reachedTrackEnd &&
+                !curPlayer.userPausedRef.current &&
+                curSoundtrack
+              ) {
+                maxPositionMsRef.current = 0;
+                if (!switchedToPlaylistRef.current && curSoundtrack.playlistUri) {
+                  switchedToPlaylistRef.current = true;
+                  loadedUriRef.current = curSoundtrack.playlistUri;
+                  try {
+                    controller.loadUri(curSoundtrack.playlistUri);
+                    setTimeout(() => {
+                      try { controller.play(); } catch (_) {}
+                    }, 300);
+                    return;
+                  } catch (_) {}
+                }
+                try {
+                  if (typeof controller.seek === 'function') controller.seek(0);
+                  controller.play();
+                  return;
+                } catch (_) {}
+              }
+
+              curPlayer.setIsPlaying(false);
+            }
+          });
+        }
+      );
+    };
+
+    if (window.SpotifyIframeApi) {
+      attachController(window.SpotifyIframeApi);
+    } else {
+      if (!document.getElementById('spotify-iframe-api-script')) {
+        const script = document.createElement('script');
+        script.id = 'spotify-iframe-api-script';
+        script.src = 'https://open.spotify.com/embed/iframe-api/v1';
+        script.async = true;
+        document.body.appendChild(script);
+      }
+      const prevCallback = window.onSpotifyIframeApiReady;
+      window.onSpotifyIframeApiReady = (IFrameAPI) => {
+        window.SpotifyIframeApi = IFrameAPI;
+        if (typeof prevCallback === 'function') prevCallback(IFrameAPI);
+        attachController(IFrameAPI);
+      };
+    }
+  }, [targetUri]);
+
+  const shouldMount = Boolean(player && soundtrack && (player.isDockVisible || player.isPlaying || player.hasStartedPlayback));
+  if (!shouldMount) return null;
+
+  const {
+    isDockOpen,
+    isPlaying,
+    hasStartedPlayback,
+    cardAnchorRect,
+    openDock,
+    collapseDock,
+    hideDock,
+    togglePlay
+  } = player;
+
+  // Inset strictly by 1px inside the 440px VibeMatch card border so buttons & background never overlap the card outline
+  const isAnchoredToCard = Boolean(isDesktop && cardAnchorRect && cardAnchorRect.width > 0);
+
+  let outerStyle;
+  if (isAnchoredToCard) {
+    const bottomPx = Math.max(0, Math.round(viewportHeight - cardAnchorRect.bottom)) + 1;
+    outerStyle = {
+      position: 'fixed',
+      left: `${Math.round(cardAnchorRect.left) + 1}px`,
+      width: `${Math.max(240, Math.round(cardAnchorRect.width) - 2)}px`,
+      bottom: `${bottomPx}px`,
+      borderRadius: '0 0 23px 23px',
+      boxSizing: 'border-box',
+      zIndex: 100020,
+      background: 'rgba(7, 14, 26, 0.97)',
+      backdropFilter: 'blur(14px)',
+      borderTop: '1px solid rgba(30, 215, 96, 0.36)',
+      boxShadow: '0 -8px 24px rgba(0, 0, 0, 0.5)',
+      overflow: 'hidden',
+      fontFamily: 'Inter, system-ui, sans-serif'
+    };
+  } else if (isDesktop) {
+    outerStyle = {
+      position: 'fixed',
+      left: '50%',
+      transform: 'translateX(-50%)',
+      width: '440px',
+      maxWidth: '92vw',
+      bottom: '16px',
+      borderRadius: '999px',
+      ...(isDockOpen ? { borderRadius: '18px' } : {}),
+      boxSizing: 'border-box',
+      zIndex: 100020,
+      background: 'rgba(7, 14, 26, 0.96)',
+      backdropFilter: 'blur(14px)',
+      border: '1px solid rgba(30, 215, 96, 0.42)',
+      boxShadow: '0 14px 36px rgba(0, 0, 0, 0.65)',
+      overflow: 'hidden',
+      fontFamily: 'Inter, system-ui, sans-serif'
+    };
+  } else {
+    outerStyle = {
+      position: 'fixed',
+      left: 0,
+      right: 0,
+      bottom: 0,
+      boxSizing: 'border-box',
+      zIndex: 100020,
+      background: 'rgba(7, 14, 26, 0.96)',
+      backdropFilter: 'blur(14px)',
+      borderTop: '1px solid rgba(30, 215, 96, 0.38)',
+      boxShadow: '0 -10px 30px rgba(0, 0, 0, 0.55)',
+      fontFamily: 'Inter, system-ui, sans-serif'
+    };
+  }
 
   return (
-    <div
-      onClick={(e) => e.stopPropagation()}
-      style={{
-        position: 'fixed',
-        left: 0,
-        right: 0,
-        bottom: 0,
-        zIndex: 920,
-        background: 'rgba(7, 14, 26, 0.96)',
-        backdropFilter: 'blur(14px)',
-        borderTop: '1px solid rgba(30, 215, 96, 0.38)',
-        boxShadow: '0 -10px 30px rgba(0, 0, 0, 0.55)',
-        fontFamily: 'Inter, system-ui, sans-serif'
-      }}
-    >
-      <div style={{ maxWidth: '820px', margin: '0 auto', padding: isDockOpen ? '8px 14px 10px 14px' : '0 14px' }}>
-        {/* Header / Collapsed Slim Bar */}
+    <div onClick={(e) => e.stopPropagation()} style={outerStyle}>
+      <style>{`
+        @keyframes tvSpotifyEq1 { 0%, 100% { height: 4px; } 50% { height: 11px; } }
+        @keyframes tvSpotifyEq2 { 0%, 100% { height: 10px; } 50% { height: 4px; } }
+        @keyframes tvSpotifyEq3 { 0%, 100% { height: 5px; } 50% { height: 12px; } }
+      `}</style>
+      <div style={{
+        padding: isDockOpen ? '8px 16px 10px 16px' : '0 16px',
+        boxSizing: 'border-box',
+        width: '100%'
+      }}>
+        {/* Slim Header / Collapsed Mini-Player */}
         <div style={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: '10px',
-          minHeight: isDockOpen ? '30px' : '40px'
+          minHeight: isDockOpen ? '28px' : '42px',
+          width: '100%',
+          boxSizing: 'border-box'
         }}>
-          <button
-            type="button"
-            onClick={() => {
-              triggerVibeHaptic('tap');
-              if (isDockOpen) collapseDock();
-              else openDock();
-            }}
-            style={{
-              background: 'transparent',
-              border: 'none',
-              padding: 0,
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              minWidth: 0,
-              flex: 1,
-              textAlign: 'left',
-              cursor: 'pointer'
-            }}
-          >
+          {/* LEFT: Circular Play/Pause Button (when collapsed) or Music Badge (when expanded) */}
+          {!isDockOpen && hasStartedPlayback ? (
+            <button
+              type="button"
+              onClick={() => {
+                triggerVibeHaptic('tap');
+                togglePlay();
+              }}
+              aria-label={isPlaying ? 'Pause soundtrack' : 'Play soundtrack'}
+              title={isPlaying ? 'Pause' : 'Resume'}
+              style={{
+                width: '26px',
+                height: '26px',
+                borderRadius: '50%',
+                background: '#1ed760',
+                border: 'none',
+                color: '#04101d',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+                cursor: 'pointer',
+                padding: 0,
+                boxShadow: '0 2px 8px rgba(30, 215, 96, 0.35)'
+              }}
+            >
+              {isPlaying ? <Pause size={12} strokeWidth={2.8} /> : <Play size={12} strokeWidth={2.8} style={{ marginLeft: '1px' }} />}
+            </button>
+          ) : (
             <span style={{
-              width: '22px',
-              height: '22px',
+              width: '24px',
+              height: '24px',
               borderRadius: '50%',
               background: 'rgba(30, 215, 96, 0.18)',
               color: '#1ed760',
@@ -89,7 +327,37 @@ export default function PersistentSpotifyDock() {
             }}>
               <Music size={12} />
             </span>
-            <div style={{ minWidth: 0 }}>
+          )}
+
+          {/* MIDDLE: Track Title + Equaliser Bars */}
+          <button
+            type="button"
+            onClick={() => {
+              triggerVibeHaptic('tap');
+              if (isDockOpen) collapseDock();
+              else openDock({ manual: true });
+            }}
+            style={{
+              background: 'transparent',
+              border: 'none',
+              padding: 0,
+              display: 'flex',
+              alignItems: 'center',
+              gap: '7px',
+              minWidth: 0,
+              flex: 1,
+              textAlign: 'left',
+              cursor: 'pointer'
+            }}
+          >
+            {isPlaying && (
+              <span style={{ display: 'inline-flex', alignItems: 'flex-end', gap: '2px', height: '12px', flexShrink: 0 }}>
+                <span style={{ width: '2px', height: '7px', background: '#1ed760', borderRadius: '1px', animation: 'tvSpotifyEq1 0.7s ease-in-out infinite' }} />
+                <span style={{ width: '2px', height: '10px', background: '#1ed760', borderRadius: '1px', animation: 'tvSpotifyEq2 0.6s ease-in-out infinite' }} />
+                <span style={{ width: '2px', height: '5px', background: '#1ed760', borderRadius: '1px', animation: 'tvSpotifyEq3 0.8s ease-in-out infinite' }} />
+              </span>
+            )}
+            <div style={{ minWidth: 0, flex: 1 }}>
               <div style={{
                 fontSize: '11.5px',
                 fontWeight: 800,
@@ -100,7 +368,9 @@ export default function PersistentSpotifyDock() {
               }}>
                 {isDockOpen
                   ? soundtrack.title
-                  : `Play ${soundtrack.neighbourhoodName} (${soundtrack.postcode}) Soundtrack on Spotify`}
+                  : hasStartedPlayback
+                    ? soundtrack.title
+                    : `Play ${soundtrack.neighbourhoodName} (${soundtrack.postcode}) Soundtrack`}
               </div>
               {isDockOpen && (
                 <div style={{
@@ -110,76 +380,109 @@ export default function PersistentSpotifyDock() {
                   textOverflow: 'ellipsis',
                   whiteSpace: 'nowrap'
                 }}>
-                  {soundtrack.subtitle}
+                  {isPlaying ? 'Playing — auto-minimising…' : 'Tap Play on Spotify card below'}
                 </div>
               )}
             </div>
           </button>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+          {/* RIGHT: Clean Compact Icon Actions (Zero Overlap with Container Corners) */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
             <a
               href={soundtrack.playlistUrl || soundtrack.openUrl}
               target="_blank"
               rel="noopener noreferrer"
+              title="Open full playlist in Spotify"
+              aria-label="Open full playlist in Spotify"
               style={{
-                fontSize: '10.5px',
-                fontWeight: 700,
+                width: '26px',
+                height: '26px',
+                borderRadius: '50%',
+                background: 'rgba(30, 215, 96, 0.14)',
+                border: '1px solid rgba(30, 215, 96, 0.32)',
                 color: '#4ade80',
                 textDecoration: 'none',
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '3px'
+                justifyContent: 'center',
+                flexShrink: 0
               }}
             >
-              <span>Listen on Spotify</span>
-              <ExternalLink size={10} />
+              <ExternalLink size={11} />
             </a>
+
             <button
               type="button"
               onClick={() => {
                 triggerVibeHaptic('tap');
                 if (isDockOpen) collapseDock();
-                else openDock();
+                else openDock({ manual: true });
               }}
-              aria-label={isDockOpen ? 'Collapse Spotify player' : 'Expand Spotify player'}
+              aria-label={isDockOpen ? 'Minimise Spotify player' : 'Expand Spotify player'}
+              title={isDockOpen ? 'Minimise player' : 'Expand player'}
               style={{
-                height: '24px',
-                padding: '0 8px',
+                height: '26px',
+                padding: (!isDockOpen && !hasStartedPlayback) ? '0 9px' : '0',
+                width: (!isDockOpen && !hasStartedPlayback) ? 'auto' : '26px',
                 borderRadius: '999px',
                 background: 'rgba(255, 255, 255, 0.08)',
-                border: '1px solid rgba(255, 255, 255, 0.14)',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
                 color: '#cbd5e1',
                 fontSize: '10.5px',
                 fontWeight: 700,
                 display: 'inline-flex',
                 alignItems: 'center',
+                justifyContent: 'center',
                 gap: '3px',
-                cursor: 'pointer'
+                cursor: 'pointer',
+                flexShrink: 0
               }}
             >
-              <span>{isDockOpen ? 'Hide' : 'Play'}</span>
-              {isDockOpen ? <ChevronDown size={12} /> : <ChevronUp size={12} />}
+              {!isDockOpen && !hasStartedPlayback && <span>Play</span>}
+              {isDockOpen ? <ChevronDown size={13} /> : <ChevronUp size={13} />}
             </button>
+
+            {hasStartedPlayback && !isAnchoredToCard && !isDockOpen && (
+              <button
+                type="button"
+                onClick={() => {
+                  triggerVibeHaptic('tap');
+                  hideDock({ forceStop: true });
+                }}
+                aria-label="Stop and close soundtrack player"
+                title="Close player"
+                style={{
+                  width: '26px',
+                  height: '26px',
+                  borderRadius: '50%',
+                  background: 'rgba(255, 255, 255, 0.06)',
+                  border: '1px solid rgba(255, 255, 255, 0.12)',
+                  color: '#94a3b8',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  padding: 0,
+                  flexShrink: 0
+                }}
+              >
+                <X size={11} />
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Keep iframe mounted once opened (collapse via CSS height/display) so hiding never kills music! */}
+        {/* Keep Spotify controller mount permanently in DOM (collapse via height/opacity, NEVER display:none) */}
         <div style={{
           marginTop: isDockOpen ? '6px' : 0,
           height: isDockOpen ? '80px' : '0px',
+          opacity: isDockOpen ? 1 : 0,
+          pointerEvents: isDockOpen ? 'auto' : 'none',
           overflow: 'hidden',
-          transition: 'height 0.22s ease'
+          borderRadius: '10px',
+          transition: 'height 0.24s ease, opacity 0.2s ease'
         }}>
-          <iframe
-            key={soundtrack.embedUrl}
-            title={`${soundtrack.neighbourhoodName} Spotify Soundtrack`}
-            src={soundtrack.embedUrl}
-            width="100%"
-            height="80"
-            frameBorder="0"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            style={{ borderRadius: '10px', display: 'block' }}
-          />
+          <div ref={embedMountRef} style={{ width: '100%', height: '80px' }} />
         </div>
       </div>
     </div>

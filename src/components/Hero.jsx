@@ -21,7 +21,7 @@ const Hero = () => {
     return (
         <section className="hero-section">
             <Helmet>
-                <title>TravelVRSE | The Vibe-First Travel Guide — Feel the Place Before You Book It</title>
+                <title>TravelVRSE | The Vibe-First Travel Guide — Step Into the Vibe Before You Book</title>
                 <meta
                     name="description"
                     content="TravelVRSE is the Vibe-First Travel Guide, powered by Atmosvibe. See what's trending in London neighbourhoods right now, Vibe Match it to your mood in 20 seconds, and book with confidence with a Vibe Walk."
@@ -49,7 +49,7 @@ const Hero = () => {
                     </div>
 
                     <h1 className="hero-headline">
-                        Feel the place before you book it
+                        Step into the vibe before you book
                     </h1>
 
                     <p className="hero-subheadline">

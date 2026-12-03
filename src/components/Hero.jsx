@@ -86,19 +86,54 @@ const Hero = () => {
                         Step into the vibe before you book
                     </h1>
 
-                    <p className="hero-subheadline">
-                        See what’s trending in the neighbourhood right now, Vibe Match it to your mood in 20 seconds, then book with confidence with a Vibe Walk
-                    </p>
+                    <ul style={{
+                        listStyle: 'none',
+                        padding: 0,
+                        margin: '2px 0 4px 0',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '10px',
+                        maxWidth: '520px',
+                        textAlign: 'left'
+                    }}>
+                        {[
+                            { bold: 'See what’s trending', rest: 'in London’s best neighbourhoods right now' },
+                            { bold: 'Match it to your mood', rest: 'in 20 seconds — local gems, stays & soundtrack' },
+                            { bold: 'Walk it before you book', rest: 'with interactive street & hotel previews' }
+                        ].map((item, idx) => (
+                            <li key={idx} style={{
+                                display: 'flex',
+                                alignItems: 'flex-start',
+                                gap: '10px',
+                                fontSize: 'clamp(0.95rem, 1.15vw, 1.06rem)',
+                                lineHeight: 1.48,
+                                color: 'rgba(226, 232, 240, 0.86)'
+                            }}>
+                                <span style={{
+                                    width: '7px',
+                                    height: '7px',
+                                    borderRadius: '50%',
+                                    background: idx === 0 ? '#38bdf8' : idx === 1 ? '#34d399' : '#a78bfa',
+                                    marginTop: '8px',
+                                    flexShrink: 0,
+                                    boxShadow: '0 0 8px rgba(56, 189, 248, 0.5)'
+                                }} />
+                                <span>
+                                    <strong style={{ color: '#ffffff', fontWeight: 700 }}>{item.bold}</strong> {item.rest}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
 
                     <div className="hero-cta-row">
                         <Link to="/vibe-match/southbank?autostart=1&ref=home_cta" className="hero-search-btn">
                             <Sparkles size={16} />
-                            <span>Start 20s Vibe Match</span>
+                            <span>Start 20s Match</span>
                             <ArrowRight size={17} />
                         </Link>
 
                         <a href="#london-vibe-drops" className="hero-secondary-btn">
-                            <span>Explore London Vibes</span>
+                            <span>Explore London</span>
                             <ArrowDown size={15} color="#7dd3fc" />
                         </a>
                     </div>

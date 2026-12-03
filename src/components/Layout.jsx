@@ -1,12 +1,26 @@
 import React, { useState } from 'react';
-import { useLocation, Link } from 'react-router-dom';
+import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import './Layout.css';
 
 
 const Layout = ({ children }) => {
     const location = useLocation();
+    const navigate = useNavigate();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+    const handleExploreClick = (e) => {
+        e.preventDefault();
+        setIsMenuOpen(false);
+        if (location.pathname === '/') {
+            const el = document.getElementById('london-vibe-drops');
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                return;
+            }
+        }
+        navigate('/#london-vibe-drops');
+    };
 
     const isConsumerDirectoryRoute =
         location.pathname.startsWith('/destinations') ||
@@ -49,10 +63,10 @@ const Layout = ({ children }) => {
                     </button>
 
                     <nav className={`header-nav ${isMenuOpen ? 'open' : ''}`}>
-                        <Link to="/destinations/london/south-bank" className="nav-link" onClick={() => setIsMenuOpen(false)}>EXPLORE</Link>
-                        <Link to="/pull/southbank" className="nav-link" onClick={() => setIsMenuOpen(false)}>VIBE MATCH</Link>
+                        <a href="/#london-vibe-drops" className="nav-link" onClick={handleExploreClick}>EXPLORE</a>
                         <Link to="/creator" className="nav-link" onClick={() => setIsMenuOpen(false)}>CREATORS</Link>
                         <Link to="/partner" className="nav-link" onClick={() => setIsMenuOpen(false)}>FOR TRAVEL BRANDS &amp; DMOS</Link>
+                        <Link to="/about" className="nav-link" onClick={() => setIsMenuOpen(false)}>ABOUT</Link>
                     </nav>
                 </div>
             </header>

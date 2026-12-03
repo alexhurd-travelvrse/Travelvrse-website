@@ -6,6 +6,7 @@ import ConsumerHomeSections from './components/ConsumerHomeSections';
 import Footer from './components/Footer';
 import MarketplacePage from './pages/MarketplacePage';
 import PartnerPage from './pages/PartnerPage';
+import AboutPage from './pages/AboutPage';
 import CreatorPage from './pages/CreatorPage';
 import BarcelonaPage from './pages/BarcelonaPage';
 import PrivateDemoPage from './pages/PrivateDemoPage';
@@ -29,13 +30,23 @@ import RevenueSection from './components/RevenueSection';
 import { HelmetProvider } from 'react-helmet-async';
 import { Analytics } from '@vercel/analytics/react';
 
-// ScrollToTop component ensures we start at the top when navigating between pages
+// ScrollToTop component ensures we start at the top when navigating between pages (or scroll smoothly to a hash section)
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   React.useEffect(() => {
-    window.scrollTo(0, 0);
+    if (hash) {
+      const id = hash.replace('#', '');
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 60);
+    } else {
+      window.scrollTo(0, 0);
+    }
     trackAiSearchReferrer(pathname);
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 };
 
@@ -274,6 +285,7 @@ const App = () => {
             <Route path="/demo/joystick" element={<LightweightMobileChallengeDemo />} />
             <Route path="/marketplace" element={<MarketplacePage />} />
             <Route path="/partner" element={<PartnerPage />} />
+            <Route path="/about" element={<AboutPage />} />
             <Route path="/creator" element={<CreatorPage />} />
             <Route path="/creator-portal" element={<Navigate to="/" replace />} />
             <Route path="/barcelona" element={<BarcelonaPage />} />

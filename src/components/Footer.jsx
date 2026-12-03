@@ -79,6 +79,7 @@ const Footer = () => {
                     <div>
                         <div style={colTitleStyle}>Ecosystem &amp; Trust</div>
                         <div style={linkListStyle}>
+                            <Link to="/about" style={itemLinkStyle}>About Us &amp; Journal</Link>
                             <Link to="/creator" style={itemLinkStyle}>For Local Scouts &amp; Creators</Link>
                             <Link to="/partner" style={itemLinkStyle}>For Travel Brands &amp; DMOs</Link>
                             <Link to="/scouts/alex-hurd" style={itemLinkStyle}>Field Verification &amp; Scouts</Link>

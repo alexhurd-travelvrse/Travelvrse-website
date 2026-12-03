@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
-import BlogJournal from '../components/BlogJournal';
-import TeamSection from '../components/TeamSection';
 import Footer from '../components/Footer';
 import { Helmet } from 'react-helmet-async';
 import { ArrowRight, Check } from 'lucide-react';
@@ -424,7 +422,7 @@ const PartnerPage = () => {
                 >
                   <div style={{ position: 'relative', overflow: 'hidden' }}>
                     <img
-                      src="/media/southbank/southbank-morning-sunlit.jpg"
+                      src="/media/southbank/pull-misty-morning.jpg"
                       alt="Vibe Match Option A: Quiet sunlit riverside morning"
                       style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                     />
@@ -470,7 +468,7 @@ const PartnerPage = () => {
 
                   <div style={{ position: 'relative', overflow: 'hidden' }}>
                     <img
-                      src="/media/southbank/rooftop-12th-knot-dusk.jpg"
+                      src="/media/southbank/pull-rooftop-buzz.jpg"
                       alt="Vibe Match Option B: Candlelit rooftop dusk"
                       style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                     />
@@ -1177,8 +1175,6 @@ const PartnerPage = () => {
         </section>
       </div>
 
-      <BlogJournal />
-      <TeamSection />
       <Footer />
     </Layout>
   );

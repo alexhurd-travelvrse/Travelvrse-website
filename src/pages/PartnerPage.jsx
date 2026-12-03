@@ -205,14 +205,15 @@ const PartnerPage = () => {
 
             <p
               style={{
-                fontSize: 'clamp(1.02rem, 1.4vw, 1.18rem)',
+                fontSize: 'clamp(1.02rem, 1.4vw, 1.16rem)',
                 color: 'rgba(248, 247, 244, 0.74)',
                 lineHeight: 1.65,
                 maxWidth: '680px',
                 margin: '0 0 32px 0'
               }}
             >
-              Travelvrse helps hotels, tour and cruise operators and DMOs convert mobile browsers direct, win AI search visibility and unlock live local intent.
+              <strong style={{ color: '#f8f7f4', fontWeight: 600 }}>For hotels, cruise and tour brands:</strong> higher mobile conversion and AI visibility.{' '}
+              <strong style={{ color: '#6ee7b7', fontWeight: 600 }}>For DMOs:</strong> visitor dispersion and live destination data.
             </p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>

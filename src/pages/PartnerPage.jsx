@@ -1,148 +1,1187 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
 import BlogJournal from '../components/BlogJournal';
 import TeamSection from '../components/TeamSection';
 import Footer from '../components/Footer';
 import { Helmet } from 'react-helmet-async';
-import { ShieldCheck, TrendingUp, Users, ArrowRight } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
+
+const CHALLENGES = [
+  {
+    num: '01',
+    title: 'Low mobile conversion rates',
+    body: 'Over 60% of travel starts on mobile, yet direct conversion for non-OTA travel brands remains tiny compared to desktop.'
+  },
+  {
+    num: '02',
+    title: 'Neighbourhoods come before rooms',
+    body: 'Travellers research the neighbourhood and experiences they want to have first, then choose the hotel, cruise or tour that fits.'
+  },
+  {
+    num: '03',
+    title: 'AI goes to trusted brands first',
+    body: 'When guests ask AI assistants where to stay or visit, answers default to the most frequently cited brands unless your local atmosphere is structured and verified.'
+  },
+  {
+    num: '04',
+    title: 'Next-Gen expects interactivity',
+    body: 'Modern travellers scroll straight past static room grids and text lists. They expect fast, visual, interactive discovery built for a phone screen.'
+  }
+];
+
+const COMMERCIAL_OUTCOMES = [
+  {
+    num: '01',
+    title: 'Close the mobile conversion gap',
+    body: 'Turn short mobile visits into active two-way discovery instead of bounce traffic.'
+  },
+  {
+    num: '02',
+    title: 'Drive direct bookings',
+    body: 'Route matched guests straight into your own booking engine and reduce OTA commission drag.'
+  },
+  {
+    num: '03',
+    title: 'Upsell rooms, experiences and tours',
+    body: 'Recommend the right room category, dining table, spa slot or excursion based on each guest\'s Vibe Match.'
+  },
+  {
+    num: '04',
+    title: 'Showcase your strongest visuals dynamically',
+    body: 'Lead with the photography and scenes that match what each individual traveller cares about most.'
+  },
+  {
+    num: '05',
+    title: 'Anchor your property to the neighbourhood for SEO & GEO',
+    body: 'Position your hotel, cruise or tour as the verified gateway to the local area so search engines and AI assistants connect you to local intent.'
+  }
+];
+
+const BI_SIGNALS = [
+  {
+    title: 'Travel intent',
+    body: 'See which moods, trip styles and experience combinations travellers choose before they book.'
+  },
+  {
+    title: 'What\'s vibing locally',
+    body: 'Track which local gems, times of day and neighbourhood angles pull the strongest engagement.'
+  },
+  {
+    title: 'How you stack up',
+    body: 'Benchmark how your property\'s atmosphere and visual appeal perform against the wider neighbourhood.'
+  }
+];
 
 const PartnerPage = () => {
-    const [submitted, setSubmitted] = useState(false);
-    const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setLoading(true);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
 
-        const formData = new FormData(e.target);
-        
-        try {
-            const response = await fetch("https://formspree.io/f/xaqlrjor", {
-                method: "POST",
-                body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
-            });
+    const formData = new FormData(e.target);
 
-            if (response.ok) {
-                setSubmitted(true);
-            } else {
-                alert("Something went wrong. Please try again.");
-            }
-        } catch (error) {
-            alert("Connection error. Please try again later.");
-        } finally {
-            setLoading(false);
+    try {
+      const response = await fetch('https://formspree.io/f/xaqlrjor', {
+        method: 'POST',
+        body: formData,
+        headers: {
+          Accept: 'application/json'
         }
-    };
+      });
 
-    return (
-        <Layout>
-            <section className="section-padding" style={{ background: '#0b0d10', minHeight: '80vh', display: 'flex', alignItems: 'center' }}>
-                <div className="container">
-                    <Helmet>
-                        <title>TravelVRSE | For Travel Brands &amp; DMOs — The Vibe-First Travel Guide</title>
-                        <meta name="description" content="Partner with TravelVRSE, the Vibe-First Travel Guide powered by Atmosvibe. Hotels, cruise lines, tour operators and DMOs can claim Verified Vibe Signatures, license Vibe Matches and Vibe Walks, boost AI search visibility (GEO), and drive direct bookings." />
-                    </Helmet>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '50px', alignItems: 'center' }}>
-                         <div className="animate-fade-up">
-                            <div style={{ marginBottom: '1.15rem', display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-                                <span style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(248, 247, 244, 0.56)' }}>FOR TRAVEL BRANDS &amp; DMOS</span>
-                                <span style={{ color: 'rgba(248, 247, 244, 0.25)' }}>·</span>
-                                <a
-                                    href="https://atmosvibe.io"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(248, 247, 244, 0.85)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
-                                >
-                                    POWERED BY ATMOSVIBE ↗
-                                </a>
-                            </div>
+      if (response.ok) {
+        setSubmitted(true);
+      } else {
+        alert('Something went wrong. Please try again.');
+      }
+    } catch (error) {
+      alert('Connection error. Please try again later.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
-                            <h1 style={{ fontFamily: "var(--font-display)", fontSize: 'clamp(2.3rem, 3.9vw, 3.4rem)', fontWeight: 500, marginBottom: '1.25rem', lineHeight: '1.1', letterSpacing: '-0.02em', color: '#f8f7f4' }}>
-                                Turn Your Atmosphere Into <span className="text-gold">Direct Bookings &amp; AI Visibility</span>
-                            </h1>
-                            <p style={{ fontSize: '1.05rem', color: 'rgba(248, 247, 244, 0.76)', marginBottom: '2.5rem', maxWidth: '600px', lineHeight: '1.65' }}>
-                                TravelVRSE is the Vibe-First Travel Guide, powered by Atmosvibe. Claim your Verified Vibe Signature and license whitelabel Vibe Matches and Vibe Walks to win AI search recommendations (GEO) and convert guests directly.
-                            </p>
-                            
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
-                                <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                                    <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.14)', color: '#f8f7f4', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                                        <ShieldCheck size={19} />
-                                    </div>
-                                    <div>
-                                        <h4 style={{ fontFamily: 'var(--font-main)', color: '#f8f7f4', marginBottom: '4px', fontSize: '1.05rem', fontWeight: 600 }}>Verified Vibe Signature (SEO &amp; GEO)</h4>
-                                        <p style={{ color: 'rgba(248, 247, 244, 0.68)', fontSize: '0.94rem', lineHeight: 1.55, margin: 0 }}>Independent third-party sensory verification on TravelVRSE plus an on-domain JSON-LD badge so ChatGPT, Perplexity and Google recommend you for the right guests</p>
-                                    </div>
-                                </div>
-                                <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                                    <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.14)', color: '#f8f7f4', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                                        <TrendingUp size={19} />
-                                    </div>
-                                    <div>
-                                        <h4 style={{ fontFamily: 'var(--font-main)', color: '#f8f7f4', marginBottom: '4px', fontSize: '1.05rem', fontWeight: 600 }}>Whitelabel Vibe Match &amp; Vibe Walks</h4>
-                                        <p style={{ color: 'rgba(248, 247, 244, 0.68)', fontSize: '0.94rem', lineHeight: 1.55, margin: 0 }}>Let guests feel your neighbourhood and walk your property before booking direct — increasing dwell time and cutting OTA commission drag</p>
-                                    </div>
-                                </div>
-                                <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                                    <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.14)', color: '#f8f7f4', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                                        <Users size={19} />
-                                    </div>
-                                    <div>
-                                        <h4 style={{ fontFamily: 'var(--font-main)', color: '#f8f7f4', marginBottom: '4px', fontSize: '1.05rem', fontWeight: 600 }}>Live Pre-Stay Demand Intelligence</h4>
-                                        <p style={{ color: 'rgba(248, 247, 244, 0.68)', fontSize: '0.94rem', lineHeight: 1.55, margin: 0 }}>See what travellers actually want before they arrive — enabling smarter room upsells, seasonal offers and neighbourhood dispersion</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+  const inputStyle = {
+    width: '100%',
+    background: 'rgba(255, 255, 255, 0.04)',
+    border: '1px solid rgba(255, 255, 255, 0.14)',
+    padding: '13px 15px',
+    borderRadius: '10px',
+    color: '#f8f7f4',
+    fontSize: '0.94rem',
+    fontFamily: 'var(--font-main)'
+  };
 
-                        <div className="glass-card animate-fade-up delay-1" style={{ padding: '2.5rem', borderRadius: '22px' }}>
-                            {!submitted ? (
-                                <>
-                                    <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(248, 247, 244, 0.52)', marginBottom: '0.75rem' }}>
-                                        APPLICATIONS OPEN · BETA COHORT
-                                    </div>
-                                    <h3 style={{ fontFamily: "var(--font-display)", fontSize: '1.75rem', fontWeight: 500, marginBottom: '0.5rem', color: '#f8f7f4' }}>Become a Partner</h3>
-                                    <p style={{ color: 'rgba(248, 247, 244, 0.68)', marginBottom: '1.75rem', fontSize: '0.94rem' }}>Fill out the form below and our partnerships team will be in touch</p>
-                                        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '15px' }}>
-                                                <input type="text" name="firstName" placeholder="First Name" required className="form-input-premium" style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', padding: '12px 16px', borderRadius: '8px', color: 'white' }} />
-                                                <input type="text" name="lastName" placeholder="Last Name" required className="form-input-premium" style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', padding: '12px 16px', borderRadius: '8px', color: 'white' }} />
-                                            </div>
-                                            <input type="email" name="email" placeholder="Work Email" required style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', padding: '12px 16px', borderRadius: '8px', color: 'white' }} />
-                                            <input type="text" name="company" placeholder="Company Name" required style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', padding: '12px 16px', borderRadius: '8px', color: 'white' }} />
-                                            <select name="propertyType" required style={{ background: '#0a192f', border: '1px solid rgba(255,255,255,0.12)', padding: '12px 16px', borderRadius: '8px', color: 'white' }}>
-                                                <option value="">Property Type</option>
-                                                <option value="hotels">Hotels</option>
-                                                <option value="hostels">Hostels</option>
-                                                <option value="resorts">Resorts</option>
-                                                <option value="cruise">Cruise Operator</option>
-                                                <option value="landmark">Landmark</option>
-                                            </select>
-                                            <button className="hero-search-btn" type="submit" disabled={loading} style={{ marginTop: '10px', width: '100%', justifyContent: 'center' }}>
-                                                <span>{loading ? 'Sending...' : 'Register Interest'}</span>
-                                                <ArrowRight size={18} />
-                                            </button>
-                                        </form>
-                                </>
-                            ) : (
-                                <div style={{ textAlign: 'center', padding: '2rem 0' }}>
-                                    <div style={{ fontSize: '4rem', marginBottom: '1rem' }}>🎉</div>
-                                    <h3 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>Thank You!</h3>
-                                    <p style={{ color: 'rgba(255,255,255,0.6)' }}>Your lead has been captured. Our partnership team will reach out within 24 hours.</p>
-                                </div>
-                            )}
-                        </div>
-                    </div>
+  return (
+    <Layout>
+      <Helmet>
+        <title>For Travel Brands &amp; DMOs | White-Label Vibe Match &amp; Vibe Walk | TravelVRSE</title>
+        <meta
+          name="description"
+          content="TravelVRSE works with innovative hotels, tour and cruise operators and DMOs. License our white-label Vibe Match and Vibe Walk mobile journeys to lift direct mobile conversion, drive visitor dispersion and unlock live travel intent intelligence."
+        />
+      </Helmet>
+
+      <div
+        style={{
+          background: '#0b0d10',
+          color: '#f8f7f4',
+          fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
+        }}
+      >
+        {/* ============================================================
+            SECTION 1: EXECUTIVE HERO
+           ============================================================ */}
+        <section
+          style={{
+            padding: 'clamp(4.5rem, 8vw, 6.75rem) 20px clamp(3.5rem, 6vw, 5rem) 20px',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.07)'
+          }}
+        >
+          <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+                flexWrap: 'wrap',
+                marginBottom: '18px'
+              }}
+            >
+              <span
+                style={{
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  letterSpacing: '0.16em',
+                  textTransform: 'uppercase',
+                  color: 'rgba(248, 247, 244, 0.56)'
+                }}
+              >
+                For Travel Brands &amp; DMOs
+              </span>
+              <span style={{ color: 'rgba(248, 247, 244, 0.25)' }}>·</span>
+              <a
+                href="https://atmosvibe.io"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  letterSpacing: '0.12em',
+                  textTransform: 'uppercase',
+                  color: 'rgba(248, 247, 244, 0.84)',
+                  textDecoration: 'underline',
+                  textUnderlineOffset: '3px'
+                }}
+              >
+                Powered by Atmosvibe ↗
+              </a>
+            </div>
+
+            <h1
+              style={{
+                fontFamily: "'Playfair Display', Georgia, serif",
+                fontSize: 'clamp(2.5rem, 5.2vw, 4.25rem)',
+                fontWeight: 500,
+                lineHeight: 1.07,
+                letterSpacing: '-0.02em',
+                color: '#f8f7f4',
+                maxWidth: '860px',
+                margin: '0 0 22px 0'
+              }}
+            >
+              Turn mobile discovery into{' '}
+              <em style={{ fontStyle: 'italic' }}>direct bookings.</em>
+            </h1>
+
+            <p
+              style={{
+                fontSize: 'clamp(1.02rem, 1.4vw, 1.18rem)',
+                color: 'rgba(248, 247, 244, 0.74)',
+                lineHeight: 1.65,
+                maxWidth: '680px',
+                margin: '0 0 32px 0'
+              }}
+            >
+              TravelVRSE works with innovative hotels, tour and cruise operators and DMOs. Our white-label mobile platform turns how travellers already explore neighbourhoods into higher direct conversion, smarter upsells and live local intelligence.
+            </p>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+              <a
+                href="#partner-signup"
+                style={{
+                  background: '#ffffff',
+                  color: '#0b0d10',
+                  padding: '14px 26px',
+                  borderRadius: '999px',
+                  fontSize: '0.95rem',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px'
+                }}
+              >
+                <span>Become a Partner</span>
+                <ArrowRight size={16} />
+              </a>
+              <Link
+                to="/vibe-match/southbank?autostart=1&ref=partner_hero"
+                style={{
+                  background: 'transparent',
+                  border: '1px solid rgba(248, 247, 244, 0.24)',
+                  color: '#f8f7f4',
+                  padding: '14px 24px',
+                  borderRadius: '999px',
+                  fontSize: '0.95rem',
+                  fontWeight: 500,
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px'
+                }}
+              >
+                <span>Try Live South Bank Demo</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================
+            SECTION 2: THE 4 CHALLENGES FACING DIRECT TRAVEL BRANDS
+           ============================================================ */}
+        <section style={{ padding: 'clamp(3.75rem, 7vw, 5.5rem) 20px' }}>
+          <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
+            <div style={{ maxWidth: '720px', marginBottom: '36px' }}>
+              <span
+                style={{
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  letterSpacing: '0.16em',
+                  textTransform: 'uppercase',
+                  color: 'rgba(248, 247, 244, 0.52)',
+                  display: 'block',
+                  marginBottom: '10px'
+                }}
+              >
+                Why Direct Brands Lose Out
+              </span>
+              <h2
+                style={{
+                  fontFamily: "'Playfair Display', Georgia, serif",
+                  fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)',
+                  fontWeight: 500,
+                  lineHeight: 1.12,
+                  letterSpacing: '-0.02em',
+                  color: '#f8f7f4',
+                  margin: 0
+                }}
+              >
+                Four challenges facing travel brands{' '}
+                <em style={{ fontStyle: 'italic' }}>selling direct</em>
+              </h2>
+            </div>
+
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+                gap: '18px'
+              }}
+            >
+              {CHALLENGES.map((item) => (
+                <div
+                  key={item.num}
+                  style={{
+                    background: '#111419',
+                    border: '1px solid rgba(255, 255, 255, 0.09)',
+                    borderRadius: '20px',
+                    padding: '26px'
+                  }}
+                >
+                  <div
+                    style={{
+                      fontSize: '12px',
+                      fontWeight: 600,
+                      letterSpacing: '0.14em',
+                      color: 'rgba(248, 247, 244, 0.44)',
+                      marginBottom: '14px'
+                    }}
+                  >
+                    {item.num}
+                  </div>
+                  <h3
+                    style={{
+                      fontFamily: "'Playfair Display', Georgia, serif",
+                      fontSize: '1.3rem',
+                      fontWeight: 500,
+                      color: '#f8f7f4',
+                      margin: '0 0 10px 0',
+                      lineHeight: 1.25
+                    }}
+                  >
+                    {item.title}
+                  </h3>
+                  <p
+                    style={{
+                      fontSize: '0.92rem',
+                      color: 'rgba(248, 247, 244, 0.68)',
+                      lineHeight: 1.6,
+                      margin: 0
+                    }}
+                  >
+                    {item.body}
+                  </p>
                 </div>
-            </section>
-            <BlogJournal />
-            <TeamSection />
-            <Footer />
-        </Layout>
-    );
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================
+            SECTION 3: TWO WHITE-LABEL MOBILE JOURNEYS (WITH VISUALS)
+           ============================================================ */}
+        <section
+          style={{
+            padding: 'clamp(3.75rem, 7vw, 5.5rem) 20px',
+            borderTop: '1px solid rgba(255, 255, 255, 0.07)',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.07)'
+          }}
+        >
+          <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
+            <div style={{ maxWidth: '760px', marginBottom: '40px' }}>
+              <span
+                style={{
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  letterSpacing: '0.16em',
+                  textTransform: 'uppercase',
+                  color: 'rgba(248, 247, 244, 0.52)',
+                  display: 'block',
+                  marginBottom: '10px'
+                }}
+              >
+                White-Label Platform
+              </span>
+              <h2
+                style={{
+                  fontFamily: "'Playfair Display', Georgia, serif",
+                  fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)',
+                  fontWeight: 500,
+                  lineHeight: 1.12,
+                  letterSpacing: '-0.02em',
+                  color: '#f8f7f4',
+                  margin: '0 0 14px 0'
+                }}
+              >
+                License either of our two{' '}
+                <em style={{ fontStyle: 'italic' }}>mobile-first journeys</em>
+              </h2>
+              <p
+                style={{
+                  fontSize: '1rem',
+                  color: 'rgba(248, 247, 244, 0.7)',
+                  lineHeight: 1.6,
+                  margin: 0
+                }}
+              >
+                Deploy under your own brand across paid social, email, QR codes and your booking site. Become your own creator without building custom mobile tech from scratch.
+              </p>
+            </div>
+
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                gap: '24px'
+              }}
+            >
+              {/* JOURNEY 1: VIBE MATCH */}
+              <article
+                style={{
+                  background: '#111419',
+                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  borderRadius: '24px',
+                  overflow: 'hidden',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between'
+                }}
+              >
+                {/* Live Split Visual Preview */}
+                <div
+                  style={{
+                    position: 'relative',
+                    height: '290px',
+                    background: '#0b0d10',
+                    display: 'grid',
+                    gridTemplateRows: '1fr 1fr',
+                    gap: '2px'
+                  }}
+                >
+                  <div style={{ position: 'relative', overflow: 'hidden' }}>
+                    <img
+                      src="/media/southbank/southbank-morning-sunlit.jpg"
+                      alt="Vibe Match Option A: Quiet sunlit riverside morning"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    />
+                    <div
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        background: 'linear-gradient(180deg, rgba(11,13,16,0.45) 0%, rgba(11,13,16,0.2) 55%, rgba(11,13,16,0.72) 100%)'
+                      }}
+                    />
+                    <span
+                      style={{
+                        position: 'absolute',
+                        top: '14px',
+                        left: '14px',
+                        fontSize: '10px',
+                        fontWeight: 600,
+                        letterSpacing: '0.12em',
+                        textTransform: 'uppercase',
+                        color: 'rgba(248, 247, 244, 0.92)',
+                        background: 'rgba(11, 13, 16, 0.72)',
+                        border: '1px solid rgba(255, 255, 255, 0.18)',
+                        padding: '4px 10px',
+                        borderRadius: '999px',
+                        backdropFilter: 'blur(8px)'
+                      }}
+                    >
+                      WHITE-LABEL · 20s MATCH
+                    </span>
+                    <span
+                      style={{
+                        position: 'absolute',
+                        bottom: '12px',
+                        left: '16px',
+                        fontSize: '13px',
+                        fontWeight: 600,
+                        color: '#ffffff'
+                      }}
+                    >
+                      Sunlit 8:30am Riverside
+                    </span>
+                  </div>
+
+                  <div style={{ position: 'relative', overflow: 'hidden' }}>
+                    <img
+                      src="/media/southbank/rooftop-12th-knot-dusk.jpg"
+                      alt="Vibe Match Option B: Candlelit rooftop dusk"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    />
+                    <div
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        background: 'linear-gradient(180deg, rgba(11,13,16,0.25) 0%, rgba(11,13,16,0.72) 100%)'
+                      }}
+                    />
+                    <span
+                      style={{
+                        position: 'absolute',
+                        bottom: '12px',
+                        left: '16px',
+                        fontSize: '13px',
+                        fontWeight: 600,
+                        color: '#ffffff'
+                      }}
+                    >
+                      Golden Hour Roof &amp; Views
+                    </span>
+                  </div>
+
+                  {/* Centred VS Badge */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: '50%',
+                      left: '50%',
+                      transform: 'translate(-50%, -50%)',
+                      width: '38px',
+                      height: '38px',
+                      borderRadius: '50%',
+                      background: '#0b0d10',
+                      border: '1px solid rgba(255, 255, 255, 0.3)',
+                      color: '#f8f7f4',
+                      fontSize: '11px',
+                      fontWeight: 700,
+                      letterSpacing: '0.08em',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      boxShadow: '0 8px 20px rgba(0, 0, 0, 0.6)'
+                    }}
+                  >
+                    VS
+                  </div>
+                </div>
+
+                {/* Copy & CTA */}
+                <div style={{ padding: '26px', display: 'flex', flexDirection: 'column', gap: '16px', flex: 1, justifyContent: 'space-between' }}>
+                  <div>
+                    <span
+                      style={{
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        letterSpacing: '0.14em',
+                        textTransform: 'uppercase',
+                        color: 'rgba(248, 247, 244, 0.48)'
+                      }}
+                    >
+                      Journey 01
+                    </span>
+                    <h3
+                      style={{
+                        fontFamily: "'Playfair Display', Georgia, serif",
+                        fontSize: '1.75rem',
+                        fontWeight: 500,
+                        color: '#f8f7f4',
+                        margin: '6px 0 10px 0'
+                      }}
+                    >
+                      Vibe Match
+                    </h3>
+                    <p
+                      style={{
+                        fontSize: '0.94rem',
+                        color: 'rgba(248, 247, 244, 0.72)',
+                        lineHeight: 1.6,
+                        margin: 0
+                      }}
+                    >
+                      A 20-second visual duel built for mobile. Guests tap through real local trade-offs to reveal their ideal neighbourhood rhythm, matched room or suite, curated local gems and tailored upsells.
+                    </p>
+                  </div>
+
+                  <div style={{ paddingTop: '14px', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                    <Link
+                      to="/vibe-match/southbank?autostart=1&ref=partner_card"
+                      style={{
+                        fontSize: '0.9rem',
+                        fontWeight: 600,
+                        color: '#f8f7f4',
+                        textDecoration: 'none',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px'
+                      }}
+                    >
+                      <span>Experience Vibe Match live</span>
+                      <ArrowRight size={15} />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+
+              {/* JOURNEY 2: VIBE WALK */}
+              <article
+                style={{
+                  background: '#111419',
+                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  borderRadius: '24px',
+                  overflow: 'hidden',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between'
+                }}
+              >
+                {/* Live Vibe Walk Visual Preview */}
+                <div style={{ position: 'relative', height: '290px', background: '#0b0d10', overflow: 'hidden' }}>
+                  <img
+                    src="/media/southbank/teleport/sea-containers_experience_5_preview.jpg"
+                    alt="Vibe Walk interactive preview: Leake Street Arches and Sea Containers South Bank"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                  />
+                  <div
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      background: 'linear-gradient(180deg, rgba(11,13,16,0.45) 0%, rgba(11,13,16,0.12) 45%, rgba(11,13,16,0.88) 100%)'
+                    }}
+                  />
+                  <span
+                    style={{
+                      position: 'absolute',
+                      top: '14px',
+                      left: '14px',
+                      fontSize: '10px',
+                      fontWeight: 600,
+                      letterSpacing: '0.12em',
+                      textTransform: 'uppercase',
+                      color: 'rgba(248, 247, 244, 0.92)',
+                      background: 'rgba(11, 13, 16, 0.72)',
+                      border: '1px solid rgba(255, 255, 255, 0.18)',
+                      padding: '4px 10px',
+                      borderRadius: '999px',
+                      backdropFilter: 'blur(8px)'
+                    }}
+                  >
+                    WHITE-LABEL · INTERACTIVE WALK
+                  </span>
+
+                  {/* Mini Stop Strip Preview */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      bottom: '14px',
+                      left: '14px',
+                      right: '14px',
+                      display: 'flex',
+                      gap: '8px',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      background: 'rgba(11, 13, 16, 0.78)',
+                      border: '1px solid rgba(255, 255, 255, 0.16)',
+                      borderRadius: '14px',
+                      padding: '10px 12px',
+                      backdropFilter: 'blur(10px)'
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.1em', color: 'rgba(248, 247, 244, 0.56)', textTransform: 'uppercase' }}>
+                        5 Stops · Hotel + Street
+                      </div>
+                      <div style={{ fontSize: '13px', fontWeight: 600, color: '#f8f7f4', marginTop: '2px' }}>
+                        Sea Containers &amp; Leake Street Arches
+                      </div>
+                    </div>
+                    <span
+                      style={{
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        background: '#ffffff',
+                        color: '#0b0d10',
+                        padding: '5px 10px',
+                        borderRadius: '999px',
+                        whiteSpace: 'nowrap'
+                      }}
+                    >
+                      Explore ↗
+                    </span>
+                  </div>
+                </div>
+
+                {/* Copy & CTA */}
+                <div style={{ padding: '26px', display: 'flex', flexDirection: 'column', gap: '16px', flex: 1, justifyContent: 'space-between' }}>
+                  <div>
+                    <span
+                      style={{
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        letterSpacing: '0.14em',
+                        textTransform: 'uppercase',
+                        color: 'rgba(248, 247, 244, 0.48)'
+                      }}
+                    >
+                      Journey 02
+                    </span>
+                    <h3
+                      style={{
+                        fontFamily: "'Playfair Display', Georgia, serif",
+                        fontSize: '1.75rem',
+                        fontWeight: 500,
+                        color: '#f8f7f4',
+                        margin: '6px 0 10px 0'
+                      }}
+                    >
+                      Vibe Walk
+                    </h3>
+                    <p
+                      style={{
+                        fontSize: '0.94rem',
+                        color: 'rgba(248, 247, 244, 0.72)',
+                        lineHeight: 1.6,
+                        margin: 0
+                      }}
+                    >
+                      Let guests step inside your property, ship or surrounding neighbourhood before they book. Pair your standout rooms, lobbies and rooftops with real local stops to build pre-booking confidence.
+                    </p>
+                  </div>
+
+                  <div style={{ paddingTop: '14px', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                    <a
+                      href="/play/sea-containers"
+                      style={{
+                        fontSize: '0.9rem',
+                        fontWeight: 600,
+                        color: '#f8f7f4',
+                        textDecoration: 'none',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px'
+                      }}
+                    >
+                      <span>Experience Vibe Walk live</span>
+                      <ArrowRight size={15} />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================
+            SECTION 4: BECOME YOUR OWN CREATOR (5 COMMERCIAL OUTCOMES)
+           ============================================================ */}
+        <section style={{ padding: 'clamp(3.75rem, 7vw, 5.5rem) 20px' }}>
+          <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
+            <div style={{ maxWidth: '760px', marginBottom: '36px' }}>
+              <span
+                style={{
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  letterSpacing: '0.16em',
+                  textTransform: 'uppercase',
+                  color: 'rgba(248, 247, 244, 0.52)',
+                  display: 'block',
+                  marginBottom: '10px'
+                }}
+              >
+                Become Your Own Creator
+              </span>
+              <h2
+                style={{
+                  fontFamily: "'Playfair Display', Georgia, serif",
+                  fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)',
+                  fontWeight: 500,
+                  lineHeight: 1.12,
+                  letterSpacing: '-0.02em',
+                  color: '#f8f7f4',
+                  margin: 0
+                }}
+              >
+                Promote your brand across every channel{' '}
+                <em style={{ fontStyle: 'italic' }}>and convert direct</em>
+              </h2>
+            </div>
+
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                gap: '16px'
+              }}
+            >
+              {COMMERCIAL_OUTCOMES.map((item) => (
+                <div
+                  key={item.num}
+                  style={{
+                    background: '#111419',
+                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                    borderRadius: '18px',
+                    padding: '24px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '8px'
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <span
+                      style={{
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        letterSpacing: '0.12em',
+                        color: 'rgba(248, 247, 244, 0.44)'
+                      }}
+                    >
+                      {item.num}
+                    </span>
+                    <h3
+                      style={{
+                        fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif",
+                        fontSize: '1.05rem',
+                        fontWeight: 600,
+                        color: '#f8f7f4',
+                        margin: 0
+                      }}
+                    >
+                      {item.title}
+                    </h3>
+                  </div>
+                  <p
+                    style={{
+                      fontSize: '0.9rem',
+                      color: 'rgba(248, 247, 244, 0.68)',
+                      lineHeight: 1.6,
+                      margin: 0
+                    }}
+                  >
+                    {item.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================
+            SECTION 5: BUSINESS INTELLIGENCE + DEDICATED DMO TRACK
+           ============================================================ */}
+        <section
+          style={{
+            padding: 'clamp(3.75rem, 7vw, 5.5rem) 20px',
+            borderTop: '1px solid rgba(255, 255, 255, 0.07)',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.07)'
+          }}
+        >
+          <div
+            style={{
+              maxWidth: '1120px',
+              margin: '0 auto',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gap: '24px'
+            }}
+          >
+            {/* BUSINESS INTELLIGENCE */}
+            <div
+              style={{
+                background: '#111419',
+                border: '1px solid rgba(255, 255, 255, 0.09)',
+                borderRadius: '24px',
+                padding: 'clamp(26px, 4vw, 36px)'
+              }}
+            >
+              <span
+                style={{
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  letterSpacing: '0.16em',
+                  textTransform: 'uppercase',
+                  color: 'rgba(248, 247, 244, 0.52)',
+                  display: 'block',
+                  marginBottom: '10px'
+                }}
+              >
+                Atmosvibe Intelligence
+              </span>
+              <h2
+                style={{
+                  fontFamily: "'Playfair Display', Georgia, serif",
+                  fontSize: 'clamp(1.65rem, 2.8vw, 2.15rem)',
+                  fontWeight: 500,
+                  lineHeight: 1.15,
+                  color: '#f8f7f4',
+                  margin: '0 0 22px 0'
+                }}
+              >
+                Actionable business intelligence from every match
+              </h2>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+                {BI_SIGNALS.map((sig) => (
+                  <div
+                    key={sig.title}
+                    style={{
+                      paddingBottom: '16px',
+                      borderBottom: '1px solid rgba(255, 255, 255, 0.07)'
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontSize: '0.98rem',
+                        fontWeight: 600,
+                        color: '#f8f7f4',
+                        marginBottom: '4px'
+                      }}
+                    >
+                      {sig.title}
+                    </div>
+                    <p
+                      style={{
+                        fontSize: '0.9rem',
+                        color: 'rgba(248, 247, 244, 0.68)',
+                        lineHeight: 1.55,
+                        margin: 0
+                      }}
+                    >
+                      {sig.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* FOR DMOS: DISPERSION & DATA */}
+            <div
+              style={{
+                background: '#111419',
+                border: '1px solid rgba(255, 255, 255, 0.09)',
+                borderRadius: '24px',
+                padding: 'clamp(26px, 4vw, 36px)',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: '24px'
+              }}
+            >
+              <div>
+                <span
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    letterSpacing: '0.16em',
+                    textTransform: 'uppercase',
+                    color: 'rgba(248, 247, 244, 0.52)',
+                    display: 'block',
+                    marginBottom: '10px'
+                  }}
+                >
+                  For DMOs &amp; Tourism Boards
+                </span>
+                <h2
+                  style={{
+                    fontFamily: "'Playfair Display', Georgia, serif",
+                    fontSize: 'clamp(1.65rem, 2.8vw, 2.15rem)',
+                    fontWeight: 500,
+                    lineHeight: 1.15,
+                    color: '#f8f7f4',
+                    margin: '0 0 16px 0'
+                  }}
+                >
+                  Built for visitor dispersion{' '}
+                  <em style={{ fontStyle: 'italic' }}>and destination data</em>
+                </h2>
+                <p
+                  style={{
+                    fontSize: '0.94rem',
+                    color: 'rgba(248, 247, 244, 0.72)',
+                    lineHeight: 1.65,
+                    margin: '0 0 20px 0'
+                  }}
+                >
+                  Standard travel guides and AI answers funnel visitors into the same two crowded streets. TravelVRSE helps DMOs spread footfall into adjacent neighbourhoods and independent local businesses while capturing real pre-arrival demand data.
+                </p>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  {[
+                    'Guide visitors beyond bottleneck landmarks into emerging neighbourhoods and quieter times of day',
+                    'Showcase independent makers, pubs, galleries and boutique stays alongside flagship attractions',
+                    'Capture live first-party mood, pace and neighbourhood demand data to guide campaigns and funding bids'
+                  ].map((point) => (
+                    <div key={point} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+                      <Check size={16} style={{ color: '#f8f7f4', flexShrink: 0, marginTop: '3px', opacity: 0.78 }} />
+                      <span style={{ fontSize: '0.9rem', color: 'rgba(248, 247, 244, 0.76)', lineHeight: 1.55 }}>
+                        {point}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div style={{ paddingTop: '16px', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                <a
+                  href="#partner-signup"
+                  style={{
+                    fontSize: '0.9rem',
+                    fontWeight: 600,
+                    color: '#f8f7f4',
+                    textDecoration: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px'
+                  }}
+                >
+                  <span>Discuss a DMO pilot</span>
+                  <ArrowRight size={15} />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================
+            SECTION 6: PARTNER SIGN-UP FORM (BOTTOM CTA)
+           ============================================================ */}
+        <section id="partner-signup" style={{ padding: 'clamp(4rem, 7.5vw, 6rem) 20px' }}>
+          <div
+            style={{
+              maxWidth: '1120px',
+              margin: '0 auto',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gap: '44px',
+              alignItems: 'start'
+            }}
+          >
+            <div>
+              <span
+                style={{
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  letterSpacing: '0.16em',
+                  textTransform: 'uppercase',
+                  color: 'rgba(248, 247, 244, 0.52)',
+                  display: 'block',
+                  marginBottom: '10px'
+                }}
+              >
+                Partner With TravelVRSE
+              </span>
+              <h2
+                style={{
+                  fontFamily: "'Playfair Display', Georgia, serif",
+                  fontSize: 'clamp(2rem, 3.6vw, 2.9rem)',
+                  fontWeight: 500,
+                  lineHeight: 1.1,
+                  letterSpacing: '-0.02em',
+                  color: '#f8f7f4',
+                  margin: '0 0 18px 0'
+                }}
+              >
+                Sign up to become a{' '}
+                <em style={{ fontStyle: 'italic' }}>launch partner</em>
+              </h2>
+              <p
+                style={{
+                  fontSize: '0.98rem',
+                  color: 'rgba(248, 247, 244, 0.72)',
+                  lineHeight: 1.65,
+                  margin: '0 0 26px 0',
+                  maxWidth: '480px'
+                }}
+              >
+                Tell us a little about your hotel, tour or cruise brand or destination. Our partnerships team will reply within 24 hours with a tailored walkthrough and white-label preview.
+              </p>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                {[
+                  'White-label Vibe Match and Vibe Walk configured for your brand',
+                  'Direct booking and room or excursion upsell links built in',
+                  'Atmosvibe intent and neighbourhood benchmarking dashboard'
+                ].map((line) => (
+                  <div key={line} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <Check size={15} style={{ color: 'rgba(248, 247, 244, 0.78)', flexShrink: 0 }} />
+                    <span style={{ fontSize: '0.9rem', color: 'rgba(248, 247, 244, 0.76)' }}>{line}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div
+              style={{
+                background: '#111419',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                borderRadius: '24px',
+                padding: 'clamp(26px, 4vw, 38px)'
+              }}
+            >
+              {!submitted ? (
+                <>
+                  <div
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      letterSpacing: '0.16em',
+                      textTransform: 'uppercase',
+                      color: 'rgba(248, 247, 244, 0.5)',
+                      marginBottom: '8px'
+                    }}
+                  >
+                    Applications Open · Partner Cohort
+                  </div>
+                  <h3
+                    style={{
+                      fontFamily: "'Playfair Display', Georgia, serif",
+                      fontSize: '1.75rem',
+                      fontWeight: 500,
+                      color: '#f8f7f4',
+                      margin: '0 0 6px 0'
+                    }}
+                  >
+                    Become a Partner
+                  </h3>
+                  <p
+                    style={{
+                      fontSize: '0.9rem',
+                      color: 'rgba(248, 247, 244, 0.62)',
+                      margin: '0 0 22px 0'
+                    }}
+                  >
+                    Fill out the form below and our team will be in touch.
+                  </p>
+
+                  <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '12px' }}>
+                      <input type="text" name="firstName" placeholder="First Name" required style={inputStyle} />
+                      <input type="text" name="lastName" placeholder="Last Name" required style={inputStyle} />
+                    </div>
+                    <input type="email" name="email" placeholder="Work Email" required style={inputStyle} />
+                    <input type="text" name="company" placeholder="Brand, Hotel or Destination Name" required style={inputStyle} />
+                    <select name="propertyType" required style={{ ...inputStyle, background: '#171b22' }}>
+                      <option value="">Organisation Type</option>
+                      <option value="hotels">Hotel / Resort</option>
+                      <option value="tour-operator">Tour Operator</option>
+                      <option value="cruise">Cruise Line</option>
+                      <option value="dmo">DMO / Tourism Board</option>
+                      <option value="landmark">Attraction / Landmark</option>
+                    </select>
+                    <select name="journeyInterest" style={{ ...inputStyle, background: '#171b22' }}>
+                      <option value="">Interested In (Optional)</option>
+                      <option value="vibe-match">White-Label Vibe Match</option>
+                      <option value="vibe-walk">White-Label Vibe Walk</option>
+                      <option value="both-plus-bi">Both Journeys + Business Intelligence</option>
+                      <option value="dmo-dispersion">DMO Dispersion &amp; Data Pilot</option>
+                    </select>
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      style={{
+                        marginTop: '8px',
+                        width: '100%',
+                        background: '#ffffff',
+                        color: '#0b0d10',
+                        border: 'none',
+                        borderRadius: '999px',
+                        padding: '14px 22px',
+                        fontSize: '0.95rem',
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '8px'
+                      }}
+                    >
+                      <span>{loading ? 'Sending...' : 'Sign Up as Partner'}</span>
+                      <ArrowRight size={16} />
+                    </button>
+                  </form>
+                </>
+              ) : (
+                <div style={{ textAlign: 'center', padding: '2.5rem 0' }}>
+                  <h3
+                    style={{
+                      fontFamily: "'Playfair Display', Georgia, serif",
+                      fontSize: '1.9rem',
+                      fontWeight: 500,
+                      color: '#f8f7f4',
+                      marginBottom: '12px'
+                    }}
+                  >
+                    Thank you for registering
+                  </h3>
+                  <p style={{ color: 'rgba(248, 247, 244, 0.7)', fontSize: '0.95rem', lineHeight: 1.6, margin: 0 }}>
+                    Your enquiry has been received. Our partnerships team will be in touch within 24 hours.
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <BlogJournal />
+      <TeamSection />
+      <Footer />
+    </Layout>
+  );
 };
 
 export default PartnerPage;

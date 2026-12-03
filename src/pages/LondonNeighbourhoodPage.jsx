@@ -213,7 +213,72 @@ export default function LondonNeighbourhoodPage() {
           {/* 1. NON-BOOKABLE NEIGHBOURHOOD VIBE CHECKLIST (SEO/GEO ITEMLIST) */}
           <VibeChecklistCard neighbourhoodId={hood.id} neighbourhoodName={hood.cityName} />
 
-          {/* 2. LAYERED NATIVE <details> HOTEL COMPARISON TABLE */}
+          {/* 2. LAYERED NATIVE <details> LOCAL GEMS DIRECTORY (100% IN DOM FOR SEO/GEO) */}
+          {hood.gems?.length > 0 && (
+            <details
+              id="local-gems-directory"
+              style={{
+                background: '#111419',
+                border: '1px solid rgba(255, 255, 255, 0.09)',
+                borderRadius: '18px',
+                padding: '18px 22px'
+              }}
+            >
+              <summary
+                style={{
+                  cursor: 'pointer',
+                  listStyle: 'none',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '10px'
+                }}
+              >
+                <div>
+                  <div style={{ fontSize: '10.5px', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#6ee7b7', fontWeight: 600, marginBottom: '3px' }}>
+                    Field-Checked Local Gems · Tap to Expand
+                  </div>
+                  <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '20px', fontWeight: 500, margin: 0, color: '#f8f7f4' }}>
+                    All {hood.gems.length} Independent {hood.cityName} Local Gems
+                  </h2>
+                </div>
+                <span style={{ fontSize: '12px', color: 'rgba(248, 247, 244, 0.64)', fontWeight: 600 }}>
+                  {hood.gems.length} local spots ▾
+                </span>
+              </summary>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px', marginTop: '16px' }}>
+                {hood.gems.map((gem) => (
+                  <div
+                    key={gem.id || gem.name}
+                    style={{
+                      background: 'rgba(255, 255, 255, 0.025)',
+                      border: '1px solid rgba(255, 255, 255, 0.08)',
+                      borderRadius: '14px',
+                      padding: '14px 16px'
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px', marginBottom: '4px' }}>
+                      <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '17px', fontWeight: 500, margin: 0, color: '#f8f7f4' }}>
+                        {gem.name}
+                      </h3>
+                      {(gem.walkTime || gem.category) && (
+                        <span style={{ fontSize: '11px', color: '#6ee7b7', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                          {gem.walkTime || gem.category}
+                        </span>
+                      )}
+                    </div>
+                    <p style={{ margin: 0, fontSize: '12.5px', color: 'rgba(248, 247, 244, 0.72)', lineHeight: 1.55 }}>
+                      {gem.why || gem.tagline || gem.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </details>
+          )}
+
+          {/* 3. LAYERED NATIVE <details> HOTEL COMPARISON TABLE */}
           {hood.stays?.length > 0 && (
             <details
               id="hotel-compare-table"

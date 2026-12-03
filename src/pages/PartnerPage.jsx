@@ -21,8 +21,8 @@ const CHALLENGES = [
   {
     num: '03',
     accent: '#7dd3fc',
-    title: 'AI goes to trusted brands first',
-    body: 'When guests ask AI assistants where to stay or visit, answers default to the most frequently cited brands unless your local atmosphere is structured and verified.'
+    title: 'AI defaults to the biggest brands',
+    body: 'When travellers ask AI where to stay or visit, answers overwhelmingly repeat OTAs, major chains and the same crowded spots. Specific, trustworthy local content gives distinctive brands a way to be recommended for the right trips.'
   },
   {
     num: '04',
@@ -41,7 +41,7 @@ const COMMERCIAL_OUTCOMES = [
   {
     num: '02',
     title: 'Drive direct bookings',
-    body: 'Route matched guests straight into your own booking engine and reduce OTA commission drag.'
+    body: 'Deep-link matched guests straight from your white-label journey into your own booking page.'
   },
   {
     num: '03',

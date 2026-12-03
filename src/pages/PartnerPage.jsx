@@ -168,7 +168,7 @@ const PartnerPage = () => {
               >
                 For Travel Brands &amp; DMOs
               </span>
-              <span style={{ color: 'rgba(248, 247, 244, 0.25)' }}>Â·</span>
+              <span style={{ color: 'rgba(248, 247, 244, 0.25)' }}>·</span>
               <a
                 href="https://atmosvibe.io"
                 target="_blank"
@@ -183,7 +183,7 @@ const PartnerPage = () => {
                   textUnderlineOffset: '3px'
                 }}
               >
-                Powered by Atmosvibe â†—
+                Powered by Atmosvibe ↗
               </a>
             </div>
 
@@ -459,7 +459,7 @@ const PartnerPage = () => {
                         backdropFilter: 'blur(8px)'
                       }}
                     >
-                      WHITE-LABEL Â· 20s MATCH
+                      WHITE-LABEL · 20s MATCH
                     </span>
                     <span
                       style={{
@@ -628,7 +628,7 @@ const PartnerPage = () => {
                       backdropFilter: 'blur(8px)'
                     }}
                   >
-                    WHITE-LABEL Â· INTERACTIVE WALK
+                    WHITE-LABEL · INTERACTIVE WALK
                   </span>
 
                   {/* Mini Stop Strip Preview */}
@@ -651,7 +651,7 @@ const PartnerPage = () => {
                   >
                     <div>
                       <div style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.1em', color: 'rgba(248, 247, 244, 0.56)', textTransform: 'uppercase' }}>
-                        5 Stops Â· Hotel + Street
+                        5 Stops · Hotel + Street
                       </div>
                       <div style={{ fontSize: '13px', fontWeight: 600, color: '#f8f7f4', marginTop: '2px' }}>
                         Sea Containers &amp; Leake Street Arches
@@ -668,7 +668,7 @@ const PartnerPage = () => {
                         whiteSpace: 'nowrap'
                       }}
                     >
-                      Explore â†—
+                      Explore ↗
                     </span>
                   </div>
                 </div>
@@ -1095,7 +1095,7 @@ const PartnerPage = () => {
                       marginBottom: '8px'
                     }}
                   >
-                    Applications Open Â· Partner Cohort
+                    Applications Open · Partner Cohort
                   </div>
                   <h3
                     style={{

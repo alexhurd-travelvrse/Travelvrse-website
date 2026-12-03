@@ -47,7 +47,7 @@ const Footer = () => {
                             rel="noopener noreferrer"
                             style={{ fontSize: '12.5px', fontWeight: 600, color: 'rgba(248, 247, 244, 0.85)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
                         >
-                            Powered by Atmosvibe â†—
+                            Powered by Atmosvibe ↗
                         </a>
                     </div>
 

@@ -18,13 +18,13 @@ const LONDON_DROPS = [
     id: 'south-bank',
     name: 'South Bank',
     postcode: 'London SE1',
-    badge: 'LIVE Â· WINTER 2026',
+    badge: 'LIVE · WINTER 2026',
     isLive: true,
     photo: '/media/southbank/southbank-hero-sunlit.jpg',
     moods: ['Riverside', 'Culture & Art'],
-    tagline: 'Misty Tate mornings, Gabrielâ€™s Wharf makers & golden-hour Thames views.',
+    tagline: 'Misty Tate mornings, Gabriel’s Wharf makers & golden-hour Thames views.',
     scout: 'Atmosvibe Verified',
-    stats: '4 Curated Stays Â· Vibe Walk',
+    stats: '4 Curated Stays · Vibe Walk',
     matchUrl: '/vibe-match/southbank?autostart=1&ref=home_card',
     guideUrl: '/destinations/london/south-bank',
     previewBeats: [
@@ -38,13 +38,13 @@ const LONDON_DROPS = [
     id: 'richmond',
     name: 'Richmond',
     postcode: 'London TW9',
-    badge: 'LIVE Â· RIVERSIDE VILLAGE',
+    badge: 'LIVE · RIVERSIDE VILLAGE',
     isLive: true,
     photo: '/media/london/richmond.jpg',
     moods: ['Riverside', 'Village & Green'],
     tagline: 'Deer-park dawn walks, towpath pubs, Georgian lanes & slow Sunday terraces.',
     scout: 'Atmosvibe Verified',
-    stats: '3 Curated Stays Â· 20s Match',
+    stats: '3 Curated Stays · 20s Match',
     matchUrl: '/vibe-match/richmond?autostart=1&ref=home_card',
     guideUrl: '/destinations/london/richmond',
     previewBeats: [
@@ -57,14 +57,14 @@ const LONDON_DROPS = [
   {
     id: 'fulham-putney',
     name: 'Fulham Pier & Putney',
-    postcode: 'London SW6 Â· SW15',
-    badge: 'LIVE Â· THAMES LIFESTYLE',
+    postcode: 'London SW6 · SW15',
+    badge: 'LIVE · THAMES LIFESTYLE',
     isLive: true,
     photo: '/media/london/fulham-putney.jpg',
     moods: ['Riverside', 'Food & Markets'],
     tagline: 'Rowing-club mornings, riverside dining piers, bridge sunsets & local wine bars.',
     scout: 'Atmosvibe Verified',
-    stats: '2 Curated Stays Â· 20s Match',
+    stats: '2 Curated Stays · 20s Match',
     matchUrl: '/vibe-match/fulham-putney?autostart=1&ref=home_card',
     guideUrl: '/destinations/london/fulham-putney',
     previewBeats: [
@@ -78,13 +78,13 @@ const LONDON_DROPS = [
     id: 'borough-bermondsey',
     name: 'Borough & Bermondsey',
     postcode: 'London SE1',
-    badge: 'LIVE Â· MAKERS & MARKETS',
+    badge: 'LIVE · MAKERS & MARKETS',
     isLive: true,
     photo: '/media/london/borough-bermondsey.jpg',
     moods: ['Food & Markets', 'Culture & Art'],
     tagline: 'Railway-arch roasters, Borough Market buzz, Bermondsey Street galleries & craft beer mile.',
     scout: 'Atmosvibe Verified',
-    stats: '2 Curated Stays Â· 20s Match',
+    stats: '2 Curated Stays · 20s Match',
     matchUrl: '/vibe-match/borough-bermondsey?autostart=1&ref=home_card',
     guideUrl: '/destinations/london/borough-bermondsey',
     previewBeats: [
@@ -98,13 +98,13 @@ const LONDON_DROPS = [
     id: 'soho',
     name: 'Soho',
     postcode: 'London W1',
-    badge: 'LIVE Â· NEON & SOUND',
+    badge: 'LIVE · NEON & SOUND',
     isLive: true,
     photo: '/media/london/soho.jpg',
     moods: ['Late Night', 'Culture & Art'],
     tagline: 'Vinyl basements, late-night jazz bars, tucked-away courtyards & West End theatre energy.',
     scout: 'Atmosvibe Verified',
-    stats: '2 Curated Stays Â· 20s Match',
+    stats: '2 Curated Stays · 20s Match',
     matchUrl: '/vibe-match/soho?autostart=1&ref=home_card',
     guideUrl: '/destinations/london/soho',
     previewBeats: [
@@ -117,14 +117,14 @@ const LONDON_DROPS = [
   {
     id: 'shoreditch',
     name: 'Shoreditch',
-    postcode: 'London E1 Â· E2',
-    badge: 'LIVE Â· STREET & STUDIO',
+    postcode: 'London E1 · E2',
+    badge: 'LIVE · STREET & STUDIO',
     isLive: true,
     photo: '/media/london/shoreditch.jpg',
     moods: ['Culture & Art', 'Late Night', 'Food & Markets'],
     tagline: 'Street-art alleys, indie concept stores, rooftop decks & Brick Lane spice nights.',
     scout: 'Atmosvibe Verified',
-    stats: '2 Curated Stays Â· 20s Match',
+    stats: '2 Curated Stays · 20s Match',
     matchUrl: '/vibe-match/shoreditch?autostart=1&ref=home_card',
     guideUrl: '/destinations/london/shoreditch',
     previewBeats: [
@@ -385,7 +385,7 @@ export default function ConsumerHomeSections() {
                         {drop.name}
                       </h3>
                       <span style={{ fontSize: '11px', fontWeight: 500, color: 'rgba(248, 247, 244, 0.48)', whiteSpace: 'nowrap' }}>
-                        {drop.stats.split('Â·')[0].trim()}
+                        {drop.stats.split('·')[0].trim()}
                       </span>
                     </div>
 
@@ -475,7 +475,7 @@ export default function ConsumerHomeSections() {
               color: 'rgba(248, 247, 244, 0.58)',
               marginBottom: '12px'
             }}>
-              South Bank Vibe Walk Â· Live Flagship
+              South Bank Vibe Walk · Live Flagship
             </span>
 
             <h2 style={{
@@ -487,11 +487,11 @@ export default function ConsumerHomeSections() {
               letterSpacing: '-0.02em',
               color: '#f8f7f4'
             }}>
-              Donâ€™t just scroll photos. <em style={{ fontStyle: 'italic' }}>Walk the hotel &amp; street.</em>
+              Don’t just scroll photos. <em style={{ fontStyle: 'italic' }}>Walk the hotel &amp; street.</em>
             </h2>
 
             <p style={{ fontSize: '14.5px', color: 'rgba(248, 247, 244, 0.74)', lineHeight: 1.6, margin: 0, maxWidth: '640px' }}>
-              Step inside the <strong style={{ color: '#f8f7f4', fontWeight: 600 }}>South Bank neighbourhood</strong> and actually see whatâ€™s trending â€” explore <strong style={{ color: '#f8f7f4', fontWeight: 600 }}>Sea Containers London</strong> and 5 real stops along the river before you book.
+              Step inside the <strong style={{ color: '#f8f7f4', fontWeight: 600 }}>South Bank neighbourhood</strong> and actually see what’s trending — explore <strong style={{ color: '#f8f7f4', fontWeight: 600 }}>Sea Containers London</strong> and 5 real stops along the river before you book.
             </p>
           </div>
 
@@ -704,7 +704,7 @@ export default function ConsumerHomeSections() {
                   padding: '4px 10px',
                   borderRadius: '999px'
                 }}>
-                  {previewDrop.postcode} Â· {previewDrop.badge}
+                  {previewDrop.postcode} · {previewDrop.badge}
                 </span>
                 <button
                   type="button"
@@ -786,7 +786,7 @@ export default function ConsumerHomeSections() {
                     cursor: 'pointer'
                   }}
                 >
-                  {savedIds.includes(previewDrop.id) ? 'â™¥ Saved to My Drops' : 'â™¡ Save This Drop'}
+                  {savedIds.includes(previewDrop.id) ? '♥ Saved to My Drops' : '♡ Save This Drop'}
                 </button>
                 <Link
                   to="/vibe-match/southbank"
@@ -803,7 +803,7 @@ export default function ConsumerHomeSections() {
                     textAlign: 'center'
                   }}
                 >
-                  Try South Bank Live â†’
+                  Try South Bank Live →
                 </Link>
               </div>
             </div>

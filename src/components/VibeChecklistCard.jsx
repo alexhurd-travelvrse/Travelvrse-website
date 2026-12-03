@@ -54,10 +54,10 @@ export default function VibeChecklistCard({
     const chosen = visibleItems.filter((item) => checkedIds.includes(item.id));
     const listToShare = chosen.length > 0 ? chosen : visibleItems;
     const lines = [
-      `My ${neighbourhoodName} Vibe Checklist (Travelvrse Â· Powered by Atmosvibe)`,
+      `My ${neighbourhoodName} Vibe Checklist (Travelvrse · Powered by Atmosvibe)`,
       '',
       ...listToShare.map(
-        (item, idx) => `${idx + 1}. [${checkedIds.includes(item.id) ? 'x' : ' '}] ${item.title} (${item.timeWindow} Â· ${item.walkFromAnchor})\n   ${item.why}`
+        (item, idx) => `${idx + 1}. [${checkedIds.includes(item.id) ? 'x' : ' '}] ${item.title} (${item.timeWindow} · ${item.walkFromAnchor})\n   ${item.why}`
       ),
       '',
       `Full guide: https://www.travelvrse.com/destinations/london/${neighbourhoodId === 'southbank' ? 'south-bank' : neighbourhoodId}`
@@ -102,7 +102,7 @@ export default function VibeChecklistCard({
             color: '#34d399',
             marginBottom: '4px'
           }}>
-            <Sparkles size={12} /> Free &amp; Non-Bookable Moments Â· Not On Any OTA
+            <Sparkles size={12} /> Free &amp; Non-Bookable Moments · Not On Any OTA
           </span>
           <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 900, color: '#ffffff' }}>
             Your {neighbourhoodName} Vibe Checklist ({tickedCount}/{visibleItems.length} saved)
@@ -150,7 +150,7 @@ export default function VibeChecklistCard({
             }}
           >
             <Copy size={13} />
-            <span>{copied ? 'Copied for Notes / WhatsApp âœ“' : 'Copy to Notes / WhatsApp'}</span>
+            <span>{copied ? 'Copied for Notes / WhatsApp ✓' : 'Copy to Notes / WhatsApp'}</span>
           </button>
         </div>
       </div>
@@ -211,7 +211,7 @@ export default function VibeChecklistCard({
                     padding: '2px 7px',
                     borderRadius: '999px'
                   }}>
-                    {item.slot} Â· Free
+                    {item.slot} · Free
                   </span>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: '#7dd3fc', fontWeight: 700 }}>
                     <Clock size={11} /> {item.timeWindow}
@@ -226,7 +226,7 @@ export default function VibeChecklistCard({
                 </div>
                 <p style={{ margin: 0, fontSize: '12.5px', color: '#cbd5e1', lineHeight: 1.45 }}>
                   {item.why}{' '}
-                  <span style={{ color: '#64748b', fontSize: '11px', fontWeight: 700 }}>Â· Scout {item.nominatedBy}</span>
+                  <span style={{ color: '#64748b', fontSize: '11px', fontWeight: 700 }}>· Scout {item.nominatedBy}</span>
                 </p>
               </div>
             </div>

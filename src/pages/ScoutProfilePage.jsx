@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 
 export default function ScoutProfilePage() {
-  const pageTitle = `${SCOUT_ALEX_HURD.name} (${SCOUT_ALEX_HURD.handle}) Ã¢â‚¬â€ Verified London South Bank Scout | Travelvrse`;
+  const pageTitle = `${SCOUT_ALEX_HURD.name} (${SCOUT_ALEX_HURD.handle}) â€” Verified London South Bank Scout | Travelvrse`;
   const pageDesc = SCOUT_ALEX_HURD.bio;
   const jsonLd = buildScoutProfileJsonLd();
 
@@ -156,7 +156,7 @@ export default function ScoutProfilePage() {
                       <td style={{ padding: '12px 10px', color: '#cbd5e1', lineHeight: 1.5, verticalAlign: 'top' }}>{audit.observation}</td>
                       <td style={{ padding: '12px 10px', color: '#94a3b8', whiteSpace: 'nowrap', verticalAlign: 'top' }}>{audit.observedAt}</td>
                       <td style={{ padding: '12px 10px', color: '#34d399', whiteSpace: 'nowrap', verticalAlign: 'top', fontWeight: 600 }}>
-                        {audit.confidence} Ã‚Â· {audit.reviewAfterDays}d
+                        {audit.confidence} Â· {audit.reviewAfterDays}d
                       </td>
                     </tr>
                   ))}

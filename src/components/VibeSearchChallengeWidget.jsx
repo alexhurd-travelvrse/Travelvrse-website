@@ -23,14 +23,14 @@ import MobileVibeConfirmDeck from './MobileVibeConfirmDeck';
 const DESTINATION_DATABASE = {
   'london-southbank': {
     id: 'london-southbank',
-    name: 'London â€¢ South Bank',
+    name: 'London • South Bank',
     tagline: 'Brutalist Architecture, Under-Arch Culture & Riverfront Sanctuaries',
     borough: 'Lambeth / Southwark',
     liveTrend: {
-      activity: 'Golden hour riverwalk reaching peak reflection over St Paulâ€™s Cathedral',
-      peakHours: '17:00 â€“ 19:30',
+      activity: 'Golden hour riverwalk reaching peak reflection over St Paul’s Cathedral',
+      peakHours: '17:00 – 19:30',
       activeExplorers: 184,
-      crowdState: 'Vibrant River Promenade â€¢ Peaceful Inland Courtyards',
+      crowdState: 'Vibrant River Promenade • Peaceful Inland Courtyards',
     },
     // The Destination's 3 Defining Vibe Identities
     topVibes: [
@@ -47,7 +47,7 @@ const DESTINATION_DATABASE = {
         id: 'hidden-arches',
         title: 'Under-Arch Markets & Zero-Chain Courtyards',
         category: 'Independent Makers',
-        tag: 'Gabrielâ€™s Wharf & Lower Marsh',
+        tag: 'Gabriel’s Wharf & Lower Marsh',
         desc: 'Artisan leatherworkers, independent printmakers, and vintage bookstalls sheltered under historic brick railway and bridge arches.',
         icon: 'MapPin',
         vibeMatchTag: 'Zero-Chain Indie'
@@ -56,7 +56,7 @@ const DESTINATION_DATABASE = {
         id: 'river-skyline',
         title: 'Riverfront Golden Hour & Sunset Banter',
         category: 'Thames Skyline',
-        tag: 'St Paulâ€™s Skyline',
+        tag: 'St Paul’s Skyline',
         desc: 'Panoramic amber light bouncing off the water with open-air terrace dining, riverside buskers, and panoramic skyline vistas.',
         icon: 'Sun',
         vibeMatchTag: 'Skyline Sunset'
@@ -115,31 +115,31 @@ const DESTINATION_DATABASE = {
         id: 'southbank-cultural-trail',
         name: 'Secret Arches & Brutalist Riverfront Walk',
         category: 'Curator Audio Trail',
-        duration: '75 mins â€¢ Self-Guided',
+        duration: '75 mins • Self-Guided',
         price: 16,
         discountPrice: 14,
         badge: 'Most Popular',
-        loveThisIf: 'You want an unhurried audio stroll linking Tate Modernâ€™s turbine views, Waterloo antique book stalls, and hidden maker courtyards.',
-        curatorNote: 'Created by @AlexCulture â€¢ Includes synced Spotify soundtrack',
+        loveThisIf: 'You want an unhurried audio stroll linking Tate Modern’s turbine views, Waterloo antique book stalls, and hidden maker courtyards.',
+        curatorNote: 'Created by @AlexCulture • Includes synced Spotify soundtrack',
         image: '/media/southbank/tate-modern.jpg'
       },
       {
         id: 'leake-street-underground',
         name: 'Leake Street Graffiti Vaults & Craft Cocktails',
         category: 'Evening Culture Tour',
-        duration: '2 hrs â€¢ Small Group (Max 8)',
+        duration: '2 hrs • Small Group (Max 8)',
         price: 42,
         discountPrice: 38,
         badge: 'After Dark',
         loveThisIf: 'You love raw street art, local artist stories inside the 300m legal tunnel, and finishing at a hidden subterranean cocktail bar.',
-        curatorNote: 'Led by local muralist â€¢ Includes 1 welcome botanical cocktail',
+        curatorNote: 'Led by local muralist • Includes 1 welcome botanical cocktail',
         image: '/media/southbank/leake-street.jpg'
       },
       {
         id: 'gabriels-wharf-makers',
-        name: 'Gabrielâ€™s Wharf & Lower Marsh Artisan Studio Pass',
+        name: 'Gabriel’s Wharf & Lower Marsh Artisan Studio Pass',
         category: 'Independent Makers',
-        duration: '90 mins â€¢ Morning Slot',
+        duration: '90 mins • Morning Slot',
         price: 28,
         discountPrice: 25,
         badge: 'Zero-Chain Charter',
@@ -154,12 +154,12 @@ const DESTINATION_DATABASE = {
         id: 'sea-containers',
         nuiteeHotelId: 'lp73eb3',
         name: 'Sea Containers London',
-        walkability: '2 min walk to Gabrielâ€™s Wharf â€¢ 4 min to Tate Modern',
+        walkability: '2 min walk to Gabriel’s Wharf • 4 min to Tate Modern',
         vibeAlignment: 'Design Luxury & Riverfront Sunset',
         vibeMatchBase: 96,
         highlight: 'Tom Dixon nautical copper design, 12th Knot rooftop, and Curzon boutique cinema on-site.',
-        loveThisIf: 'You want iconic Tom Dixon copper interiors, St Paulâ€™s golden-hour rooftop cocktails at 12th Knot, and a private 56-seat Curzon cinema downstairs.',
-        avoidThisIf: 'The lobby and Lyaness cocktail bar have a lively weekend buzz â€” ask for an upper-floor acoustically glazed room if you want deep quiet.',
+        loveThisIf: 'You want iconic Tom Dixon copper interiors, St Paul’s golden-hour rooftop cocktails at 12th Knot, and a private 56-seat Curzon cinema downstairs.',
+        avoidThisIf: 'The lobby and Lyaness cocktail bar have a lively weekend buzz — ask for an upper-floor acoustically glazed room if you want deep quiet.',
         quietFeature: 'Upper-floor acoustic glazing dampens Thames river hum to peaceful calm.',
         fallbackRetail: 247,
         fallbackCredit: 25,
@@ -170,10 +170,10 @@ const DESTINATION_DATABASE = {
         url: '/demo/southbank',
         roomDetails: {
           roomType: 'Superior River View Sanctuary Room',
-          size: '32 mÂ² (345 sq ft)',
-          bed: 'Custom King Bed â€¢ Egyptian Cotton',
-          view: 'Panoramic Thames & St Paulâ€™s Skyline',
-          checkIn: '15:00 Check-in â€¢ 12:00 Late Checkout',
+          size: '32 m² (345 sq ft)',
+          bed: 'Custom King Bed • Egyptian Cotton',
+          view: 'Panoramic Thames & St Paul’s Skyline',
+          checkIn: '15:00 Check-in • 12:00 Late Checkout',
           cancellation: 'Free cancellation up to 48h prior',
           highlights: [
             'Floor-to-ceiling acoustically glazed river windows',
@@ -189,7 +189,7 @@ const DESTINATION_DATABASE = {
             vibeTag: 'sunset_glow',
             url: 'https://static.cupid.travel/hotels/570881905.jpg',
             title: '12th Knot Rooftop Terrace',
-            caption: 'Panoramic Thames views overlooking St Paulâ€™s Cathedral at golden hour.'
+            caption: 'Panoramic Thames views overlooking St Paul’s Cathedral at golden hour.'
           },
           {
             id: 'sc-room',
@@ -213,7 +213,7 @@ const DESTINATION_DATABASE = {
             vibeTag: 'social_terrace',
             url: 'https://static.cupid.travel/hotels/37483636.jpg',
             title: 'Lyaness Cocktail Bar',
-            caption: 'World-acclaimed botanical mixology right on the riverâ€™s edge.'
+            caption: 'World-acclaimed botanical mixology right on the river’s edge.'
           },
           {
             id: 'sc-restaurant',
@@ -237,7 +237,7 @@ const DESTINATION_DATABASE = {
         id: 'bankside-hotel',
         nuiteeHotelId: 'lpfc870',
         name: 'Bankside Hotel, Autograph Collection',
-        walkability: '3 min walk to Tate Modern â€¢ 2 min to Blackfriars',
+        walkability: '3 min walk to Tate Modern • 2 min to Blackfriars',
         vibeAlignment: 'Artisan Makers & Contemporary Art',
         vibeMatchBase: 92,
         highlight: 'Live artist-in-residence studio on the ground floor with peaceful interior dining courtyard.',
@@ -250,10 +250,10 @@ const DESTINATION_DATABASE = {
         url: '/demo/southbank',
         roomDetails: {
           roomType: 'Boutique King Art Studio',
-          size: '29 mÂ² (312 sq ft)',
-          bed: 'Plush King Bed â€¢ Locally Woven Throws',
+          size: '29 m² (312 sq ft)',
+          bed: 'Plush King Bed • Locally Woven Throws',
           view: 'Peaceful Cultural Courtyard & Tree-Lined Mews',
-          checkIn: '15:00 Check-in â€¢ 12:00 Checkout',
+          checkIn: '15:00 Check-in • 12:00 Checkout',
           cancellation: 'Free cancellation up to 24h prior',
           highlights: [
             'Original commissioned artwork by local South Bank artists',
@@ -309,12 +309,12 @@ const DESTINATION_DATABASE = {
         id: 'hoxton-southwark',
         nuiteeHotelId: 'lp20e425',
         name: 'The Hoxton, Southwark',
-        walkability: '5 min walk to Tate Modern â€¢ 4 min to Blackfriars',
+        walkability: '5 min walk to Tate Modern • 4 min to Blackfriars',
         vibeAlignment: 'Creative Social & Rooftop Seafood',
         vibeMatchBase: 91,
         highlight: 'Industrial-chic rooms, buzzing ground-floor workspace lobby, and Seabird 14th-floor rooftop oyster bar.',
         loveThisIf: 'You love a lively, design-led neighbourhood hangout with Seabird rooftop views across London, great coffee downstairs, and easy walks to Borough & Tate Modern.',
-        avoidThisIf: 'Rooms follow Hoxtonâ€™s compact "Snug / Cosy" urban footprint and the ground-floor lobby is a popular social hub all day.',
+        avoidThisIf: 'Rooms follow Hoxton’s compact "Snug / Cosy" urban footprint and the ground-floor lobby is a popular social hub all day.',
         quietFeature: 'Double-glazed crittall-style windows keep Blackfriars Road traffic hush inside bedrooms.',
         fallbackRetail: 233,
         fallbackCredit: 23,
@@ -322,14 +322,14 @@ const DESTINATION_DATABASE = {
         url: '/destinations/london/south-bank',
         roomDetails: {
           roomType: 'Cosy King Industrial Room',
-          size: '22 mÂ² (237 sq ft)',
-          bed: 'King Bed â€¢ Industrial Crittall Windows',
+          size: '22 m² (237 sq ft)',
+          bed: 'King Bed • Industrial Crittall Windows',
           view: 'Southwark & City Skyline',
-          checkIn: '14:00 Check-in â€¢ 12:00 Checkout',
+          checkIn: '14:00 Check-in • 12:00 Checkout',
           cancellation: 'Free cancellation up to 24h prior',
           highlights: [
             '14th-floor Seabird rooftop restaurant & terrace',
-            'Albie all-day lobby cafÃ© & neighbourhood bar',
+            'Albie all-day lobby café & neighbourhood bar',
             'Signature Hoxton breakfast bag option delivered to your door',
             '5-minute walk to Tate Modern, South Bank & Borough Market'
           ]
@@ -357,12 +357,12 @@ const DESTINATION_DATABASE = {
         id: 'citizenm-bankside',
         nuiteeHotelId: 'lp70f2e',
         name: 'citizenM London Bankside',
-        walkability: '2 min walk to Tate Modern â€¢ 4 min to Borough Market',
+        walkability: '2 min walk to Tate Modern • 4 min to Borough Market',
         vibeAlignment: 'Smart Design & Art-Lover Value',
         vibeMatchBase: 90,
         highlight: 'Vitra-furnished living-room lobby, wall-to-wall XL king beds, and iPad-controlled mood lighting 2 minutes from Tate Modern.',
         loveThisIf: 'You want unbeatable 2-minute proximity to Tate Modern & Borough Market with punchy modern art, fast Wi-Fi, and smart-tech rooms at a sharper price point.',
-        avoidThisIf: 'All rooms share one compact smart-cabin layout (built for 1â€“2 guests) with glass-enclosed rain showers rather than large traditional suites.',
+        avoidThisIf: 'All rooms share one compact smart-cabin layout (built for 1–2 guests) with glass-enclosed rain showers rather than large traditional suites.',
         quietFeature: 'Soundproofed modular cabins with blackout blinds controlled from bedside iPad.',
         fallbackRetail: 170,
         fallbackCredit: 17,
@@ -370,10 +370,10 @@ const DESTINATION_DATABASE = {
         url: '/destinations/london/south-bank',
         roomDetails: {
           roomType: 'XL King Smart Cabin',
-          size: '16 mÂ² (172 sq ft)',
-          bed: 'Wall-to-Wall XL King Bed â€¢ Blackout Blinds',
+          size: '16 m² (172 sq ft)',
+          bed: 'Wall-to-Wall XL King Bed • Blackout Blinds',
           view: 'Bankside Cultural Quarter',
-          checkIn: '14:00 Check-in â€¢ 11:00 Checkout',
+          checkIn: '14:00 Check-in • 11:00 Checkout',
           cancellation: 'Flexible cancellation available',
           highlights: [
             '2-minute walk to Tate Modern & Millennium Bridge',
@@ -389,7 +389,7 @@ const DESTINATION_DATABASE = {
             vibeTag: 'indie_makers',
             url: 'https://static.cupid.travel/hotels/463631777.jpg',
             title: 'Vitra Living Room & Art Lobby',
-            caption: 'Colourful contemporary art, bookshelves, and 24/7 cafÃ© bar.'
+            caption: 'Colourful contemporary art, bookshelves, and 24/7 café bar.'
           },
           {
             id: 'cm-room',
@@ -426,18 +426,18 @@ const DESTINATION_DATABASE = {
         title: '1. Cultural Pacing & Architecture',
         subtitle: 'What kind of cultural immersion pulls you in first?',
         creatorPick: 'brutalist_film',
-        creatorReason: 'â€œTate Modernâ€™s Turbine Hall and the BFI Mediatheque are world-class cultural institutions that cost nothing to explore.â€',
+        creatorReason: '“Tate Modern’s Turbine Hall and the BFI Mediatheque are world-class cultural institutions that cost nothing to explore.”',
         optionA: {
           id: 'brutalist_film',
           label: 'Brutalist Art & Avant-Garde Cinema',
-          desc: 'Tate Modernâ€™s monumental industrial turbine hall, free BFI mediatheque archives, and raw concrete river architecture.',
+          desc: 'Tate Modern’s monumental industrial turbine hall, free BFI mediatheque archives, and raw concrete river architecture.',
           icon: 'Building',
           tag: 'Monumental Culture'
         },
         optionB: {
           id: 'street_arches',
           label: 'Underground Street Art & Hidden Arches',
-          desc: 'Leake Streetâ€™s 300m graffiti tunnel, Waterloo Bridge vintage booksellers, and secret subterranean performance vaults.',
+          desc: 'Leake Street’s 300m graffiti tunnel, Waterloo Bridge vintage booksellers, and secret subterranean performance vaults.',
           icon: 'Palette',
           tag: 'Subterranean Indie'
         }
@@ -447,18 +447,18 @@ const DESTINATION_DATABASE = {
         title: '2. The South Bank Riverfront Rhythm',
         subtitle: 'When does the Thames riverfront feel most magical to you?',
         creatorPick: 'sunset_glow',
-        creatorReason: 'â€œWatching the sun set over St Paulâ€™s Cathedral from an open-air river terrace is Londonâ€™s definitive golden hour.â€',
+        creatorReason: '“Watching the sun set over St Paul’s Cathedral from an open-air river terrace is London’s definitive golden hour.”',
         optionA: {
           id: 'morning_mist',
           label: 'Morning River Mist & Artisan Espresso',
           desc: '08:30 on the quiet riverside footpaths before crowds arrive, watching rowers glide past with a single-origin coffee.',
           icon: 'Coffee',
-          tag: 'Early FlÃ¢neur'
+          tag: 'Early Flâneur'
         },
         optionB: {
           id: 'sunset_glow',
           label: 'Golden Hour Skyline & Riverfront Aperitivo',
-          desc: '18:00 as the sky turns amber against St Paulâ€™s dome, open-air river terraces buzz, and acoustic buskers play.',
+          desc: '18:00 as the sky turns amber against St Paul’s dome, open-air river terraces buzz, and acoustic buskers play.',
           icon: 'Sun',
           tag: 'Golden Hour'
         }
@@ -468,18 +468,18 @@ const DESTINATION_DATABASE = {
         title: '3. Neighborhood Exploration & Spending',
         subtitle: 'Where do you wander when you need to escape the tourist crowds?',
         creatorPick: 'indie_makers',
-        creatorReason: 'â€œWalk 120 seconds inland to Gabrielâ€™s Wharf or Lower Marsh to support independent local makers.â€',
+        creatorReason: '“Walk 120 seconds inland to Gabriel’s Wharf or Lower Marsh to support independent local makers.”',
         optionA: {
           id: 'indie_makers',
           label: 'Zero-Chain Artisan Courtyards (Inland)',
-          desc: 'Gabrielâ€™s Wharf and Lower Marsh: independent leather crafters, local printmakers, and zero corporate franchises.',
+          desc: 'Gabriel’s Wharf and Lower Marsh: independent leather crafters, local printmakers, and zero corporate franchises.',
           icon: 'MapPin',
           tag: '100% Local Maker'
         },
         optionB: {
           id: 'river_promenade',
           label: 'The Active Riverfront Promenade',
-          desc: 'Strolling directly along Queenâ€™s Walk, soaking up street performers, public skate parks, and festival pop-ups.',
+          desc: 'Strolling directly along Queen’s Walk, soaking up street performers, public skate parks, and festival pop-ups.',
           icon: 'Flame',
           tag: 'Riverfront Energy'
         }
@@ -489,7 +489,7 @@ const DESTINATION_DATABASE = {
         title: '4. Your Neighborhood Stay Style',
         subtitle: 'How do you want your South Bank basecamp to feel when night falls?',
         creatorPick: 'courtyard_quiet',
-        creatorReason: 'â€œSouth Bank is exhilarating by day, but when you return to your room, you need deep, soundproof sanctuary.â€',
+        creatorReason: '“South Bank is exhilarating by day, but when you return to your room, you need deep, soundproof sanctuary.”',
         optionA: {
           id: 'courtyard_quiet',
           label: 'Soundproof Sanctuary Suite',
@@ -509,14 +509,14 @@ const DESTINATION_DATABASE = {
   },
   'copenhagen-indre-by': {
     id: 'copenhagen-indre-by',
-    name: 'Copenhagen â€¢ Indre By',
+    name: 'Copenhagen • Indre By',
     tagline: 'Historic Cobblestone Courtyards, Nordic Bakeries & Design Ateliers',
     borough: 'Indre By (Old Town)',
     liveTrend: {
       activity: 'Afternoon coffee and bicycle flow around Rundetaarn',
-      peakHours: '15:30 â€“ 18:00',
+      peakHours: '15:30 – 18:00',
       activeExplorers: 112,
-      crowdState: 'Quiet Cobblestones â€¢ Cozy Cafes',
+      crowdState: 'Quiet Cobblestones • Cozy Cafes',
     },
     topVibes: [
       {
@@ -542,7 +542,7 @@ const DESTINATION_DATABASE = {
         title: 'Artisan Food Culture & Markets',
         category: 'Culinary Heritage',
         tag: 'TorvehallerneKBH',
-        desc: 'Fresh smÃ¸rrebrÃ¸d, organic Nordic produce, and craft micro-distilleries funding independent Danish producers.',
+        desc: 'Fresh smørrebrød, organic Nordic produce, and craft micro-distilleries funding independent Danish producers.',
         icon: 'Flame',
         vibeMatchTag: 'Nordic Culinary'
       }
@@ -551,10 +551,10 @@ const DESTINATION_DATABASE = {
       {
         id: 'torvehallerne',
         name: "TorvehallerneKBH Food Hall",
-        corridor: "NÃ¸rreport Border",
+        corridor: "Nørreport Border",
         category: "Artisan Culinary",
         walkTime: "6 min walk (450m)",
-        desc: "Over 60 independent stalls: fresh Danish pastries, smÃ¸rrebrÃ¸d and coffee directly funding local food producers.",
+        desc: "Over 60 independent stalls: fresh Danish pastries, smørrebrød and coffee directly funding local food producers.",
         badge: "Culinary Gem",
         impactTag: "Directly funds independent Danish producers",
         image: "/media/copenhagen/torvehallerne.jpg"
@@ -562,7 +562,7 @@ const DESTINATION_DATABASE = {
       {
         id: 'rundetaarn',
         name: "Rundetaarn (Round Tower)",
-        corridor: "KÃ¸bmagergade",
+        corridor: "Købmagergade",
         category: "Astronomical Heritage",
         walkTime: "1 min walk (90m)",
         desc: "17th-century equestrian spiral ramp with 360-degree panoramic views over Copenhagen's copper steeples.",
@@ -573,7 +573,7 @@ const DESTINATION_DATABASE = {
       {
         id: 'indreby-design',
         name: "Danish Stoneware Studio",
-        corridor: "LÃ¦derstrÃ¦de",
+        corridor: "Læderstræde",
         category: "Handmade Ceramics",
         walkTime: "3 min walk (210m)",
         desc: "Independent local ceramists hand-throwing stoneware tableware in open-view workshops.",
@@ -587,24 +587,24 @@ const DESTINATION_DATABASE = {
         id: 'cph-latin-quarter-walk',
         name: 'Latin Quarter Courtyard & Bakery Trail',
         category: 'Curator Audio Trail',
-        duration: '65 mins â€¢ Self-Guided',
+        duration: '65 mins • Self-Guided',
         price: 15,
         discountPrice: 13,
         badge: 'Morning Ritual',
         loveThisIf: 'You want to uncover 18th-century cobblestone courtyards, warm cardamom buns, and ceramic studios before midday crowds.',
-        curatorNote: 'Curated by @FrejaCph â€¢ Includes bakery tasting map',
+        curatorNote: 'Curated by @FrejaCph • Includes bakery tasting map',
         image: '/media/copenhagen/latin-quarter.jpg'
       },
       {
         id: 'cph-canal-wine-stroll',
         name: 'Indre By Natural Wine & Canal Architecture Walk',
         category: 'Evening Discovery',
-        duration: '2 hrs â€¢ Small Group',
+        duration: '2 hrs • Small Group',
         price: 45,
         discountPrice: 40,
         badge: 'Golden Hour',
         loveThisIf: 'You enjoy Nordic architectural storytelling paired with two pours at independent canal-side natural wine cellars.',
-        curatorNote: 'Hosted by local architect â€¢ Max 8 guests',
+        curatorNote: 'Hosted by local architect • Max 8 guests',
         image: '/media/copenhagen/nyhavn-dusk.jpg'
       }
     ],
@@ -613,7 +613,7 @@ const DESTINATION_DATABASE = {
         id: '25hours-copenhagen',
         nuiteeHotelId: 'lp73eb3_cph',
         name: '25hours Hotel Indre By',
-        walkability: '1 min walk to Rundetaarn â€¢ 6 min to TorvehallerneKBH',
+        walkability: '1 min walk to Rundetaarn • 6 min to TorvehallerneKBH',
         vibeAlignment: 'Nordic Creative & Courtyard Hygge',
         vibeMatchBase: 97,
         highlight: '19th-century porcelain factory with vinyl listening room, NENI glasshouse dining, and outdoor Nordic sauna.',
@@ -629,10 +629,10 @@ const DESTINATION_DATABASE = {
         url: '/play/25-hours',
         roomDetails: {
           roomType: 'Medium Passion / Knowledge Room',
-          size: '27 mÂ² (290 sq ft)',
-          bed: 'King Bed â€¢ Schindelhauer Bike Loan Included',
+          size: '27 m² (290 sq ft)',
+          bed: 'King Bed • Schindelhauer Bike Loan Included',
           view: 'Quiet Porcelain Courtyard or Cobblestone Lane',
-          checkIn: '15:00 Check-in â€¢ 12:00 Checkout',
+          checkIn: '15:00 Check-in • 12:00 Checkout',
           cancellation: 'Free cancellation up to 48h prior',
           highlights: [
             'Access to the Vinyl Listening Room & Love Library',
@@ -672,7 +672,7 @@ const DESTINATION_DATABASE = {
             vibeTag: 'morning_mist',
             url: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&q=80&w=900',
             title: 'Secret Courtyard & Outdoor Sauna',
-            caption: 'Peaceful Nordic outdoor lounge steps from historic PilestrÃ¦de.'
+            caption: 'Peaceful Nordic outdoor lounge steps from historic Pilestræde.'
           }
         ]
       }
@@ -700,7 +700,7 @@ const DESTINATION_DATABASE = {
         title: '1. Exploration Philosophy',
         subtitle: 'What pace defines your time in Copenhagen?',
         creatorPick: 'brutalist_film',
-        creatorReason: 'â€œExploring design studios and historic landmarks like Rundetaarn gives you a true sense of Danish craft.â€',
+        creatorReason: '“Exploring design studios and historic landmarks like Rundetaarn gives you a true sense of Danish craft.”',
         optionA: {
           id: 'brutalist_film',
           label: 'Historic Towers & Design Galleries',
@@ -721,7 +721,7 @@ const DESTINATION_DATABASE = {
         title: '2. Daily Copenhagen Ritual',
         subtitle: 'When does the city feel most authentic to you?',
         creatorPick: 'morning_mist',
-        creatorReason: 'â€œ08:30 with warm cardamom buns from an artisan bakery and quiet canals before cyclists take over.â€',
+        creatorReason: '“08:30 with warm cardamom buns from an artisan bakery and quiet canals before cyclists take over.”',
         optionA: {
           id: 'morning_mist',
           label: 'Early Morning Bakery & Canal Walk',
@@ -742,7 +742,7 @@ const DESTINATION_DATABASE = {
         title: '3. Local Maker Support',
         subtitle: 'Where does your afternoon exploration lead?',
         creatorPick: 'indie_makers',
-        creatorReason: 'â€œTorvehallerne small producers and independent ceramicists keep Copenhagenâ€™s creative spirit alive.â€',
+        creatorReason: '“Torvehallerne small producers and independent ceramicists keep Copenhagen’s creative spirit alive.”',
         optionA: {
           id: 'indie_makers',
           label: 'Artisan Food Halls & Ceramic Studios',
@@ -763,7 +763,7 @@ const DESTINATION_DATABASE = {
         title: '4. The Nordic Basecamp',
         subtitle: 'How do you want to rest at the end of the day?',
         creatorPick: 'courtyard_quiet',
-        creatorReason: 'â€œInterior courtyards block all city noise so you wake up refreshed to birdsong.â€',
+        creatorReason: '“Interior courtyards block all city noise so you wake up refreshed to birdsong.”',
         optionA: {
           id: 'courtyard_quiet',
           label: 'Interior Courtyard Peace',
@@ -793,7 +793,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
   // Portable Vibe Profile hydration from Mobile "The Pull"
   const [hydratedFromMobilePull] = useState(() => Boolean(loadPortableVibeProfile()?.desktopAnswers));
 
-  // Shared Trip Context (Date, Nights, Party Size) â€” track whether user explicitly entered dates
+  // Shared Trip Context (Date, Nights, Party Size) — track whether user explicitly entered dates
   const [tripContext, setTripContext] = useState(() => loadPortableVibeProfile()?.tripContext || getDefaultTripContext());
   const [datesUserEntered, setDatesUserEntered] = useState(() => Boolean(loadPortableVibeProfile()?.tripContext?.travelWindow === 'custom'));
 
@@ -808,7 +808,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
     });
   };
 
-  // User Pull Answers â€” hydrate from Portable Vibe Profile or ?vibe= URL param (zero pre-completed fake stats)
+  // User Pull Answers — hydrate from Portable Vibe Profile or ?vibe= URL param (zero pre-completed fake stats)
   const [userAnswers, setUserAnswers] = useState(() => {
     if (typeof window !== 'undefined') {
       const vibeParam = new URLSearchParams(window.location.search).get('vibe');
@@ -1080,7 +1080,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
     }
   }, []);
 
-  // Curate & filter real live NuitÃ©e hotelImages (removing pools, bathrooms, meeting rooms, gyms)
+  // Curate & filter real live Nuitée hotelImages (removing pools, bathrooms, meeting rooms, gyms)
   const curateLiveNuiteePhotos = (rawHotelDetail, fallbackPhotos = []) => {
     const imgs = rawHotelDetail?.hotelImages;
     if (!Array.isArray(imgs) || imgs.length === 0) return fallbackPhotos;
@@ -1194,7 +1194,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
     }
   };
 
-  // Atmosvibe 3-Layer Photo Ranking Engine (prefers live NuitÃ©e feed photos)
+  // Atmosvibe 3-Layer Photo Ranking Engine (prefers live Nuitée feed photos)
   // Final Score = 0.50 * UserIntent + 0.30 * HotelSignature + 0.20 * DestinationSignature
   const getFilteredHotelPhotos = (stay, filterOverride = null) => {
     const liveFeedPhotos = nuiteeRates.hotels[stay.id]?.livePhotos;
@@ -1232,7 +1232,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
       if (photo.vibeTag === userAnswers.culturePace) intentScore += 16;
       if (photo.vibeTag === userAnswers.dispersion) intentScore += 12;
 
-      // Cross-category Pull boosts so choices visibly re-order live NuitÃ©e photos
+      // Cross-category Pull boosts so choices visibly re-order live Nuitée photos
       if (userAnswers.sanctuary === 'courtyard_quiet' && cat === 'rooms') intentScore += 18;
       if (userAnswers.sanctuary === 'social_terrace' && (cat === 'dining' || /roof|bar|terrace/i.test(text))) intentScore += 18;
       if (userAnswers.diurnalRhythm === 'sunset_glow' && (cat === 'views' || /roof|terrace|bar|restaurant/i.test(text))) intentScore += 14;
@@ -1245,7 +1245,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
       if (party === 'friends' && (cat === 'dining' || /bar|lounge|roof/i.test(text))) intentScore += 10;
       intentScore = Math.min(100, intentScore);
 
-      // Weighted 3-layer composite (50% User Intent Â· 30% Hotel Signature Â· 20% Destination Signature)
+      // Weighted 3-layer composite (50% User Intent · 30% Hotel Signature · 20% Destination Signature)
       const atmosScore = Math.round(
         0.50 * intentScore +
         0.30 * hotelScore +
@@ -1260,7 +1260,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
           hotel: Math.round(hotelScore),
           destination: Math.round(destScore)
         },
-        rankingLabel: `Your Vibe Â· ${hotelSig.label} Â· ${destSig.label}`,
+        rankingLabel: `Your Vibe · ${hotelSig.label} · ${destSig.label}`,
         originalIdx
       };
     });
@@ -1276,7 +1276,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
     return categoryMatches.length > 0 ? categoryMatches : atmosOrdered;
   };
 
-  // Live NuitÃ©e Rates State
+  // Live Nuitée Rates State
   const [nuiteeRates, setNuiteeRates] = useState({
     loading: true,
     isLive: false,
@@ -1313,7 +1313,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
   const [personalVoucher, setPersonalVoucher] = useState(null);
   const [voucherCopied, setVoucherCopied] = useState(false);
 
-  // Mint a unique single-use NuitÃ©e voucher server-side when user completes Stage 01
+  // Mint a unique single-use Nuitée voucher server-side when user completes Stage 01
   useEffect(() => {
     if (!hasUserPulled && !pullCompleted) return;
     let cancelled = false;
@@ -1391,7 +1391,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
     }
   });
 
-  // Fetch Live NuitÃ©e Rates & Inventory
+  // Fetch Live Nuitée Rates & Inventory
   useEffect(() => {
     let isMounted = true;
     setNuiteeRates(prev => ({ ...prev, loading: true }));
@@ -1503,7 +1503,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
     }
   };
 
-  // Instant Live NuitÃ©e Prebook Booking Flow (usePaymentSdk: true + optional voucherCode)
+  // Instant Live Nuitée Prebook Booking Flow (usePaymentSdk: true + optional voucherCode)
   const handleInitiateBooking = async (stay, customVoucher = '') => {
     trackCoreFunnelEvent('hotel_booking_clicked', { hotelId: stay.id, hotelName: stay.name, city: selectedLocKey, hasVibeProfile: hasUserPulled });
     setIsPrebooking(true);
@@ -1573,9 +1573,9 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
       });
       if (updated.status === 'READY_FOR_PAYMENT') {
         setPrebookSession({ ...updated, stayRef: prebookSession.stayRef });
-        setVoucherStatusMsg(`âœ“ Voucher "${code}" applied to live NuitÃ©e total.`);
+        setVoucherStatusMsg(`✓ Voucher "${code}" applied to live Nuitée total.`);
       } else {
-        setVoucherStatusMsg(updated.error || `Voucher "${code}" is not active in NuitÃ©e yet.`);
+        setVoucherStatusMsg(updated.error || `Voucher "${code}" is not active in Nuitée yet.`);
       }
     } finally {
       setIsApplyingVoucher(false);
@@ -1589,7 +1589,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
       return [
         {
           url: 'https://static.cupid.travel/hotels/209880755.jpg',
-          title: 'NuitÃ©e Raw OTA Slot #1',
+          title: 'Nuitée Raw OTA Slot #1',
           tag: 'RAW OTA DEFAULT',
           caption: 'Standard bed close-up (Arbitrary default image order on Booking.com / Expedia)'
         },
@@ -1603,7 +1603,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
           url: 'https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&q=80&w=600',
           title: 'Basement Meeting Room',
           tag: 'OTA CLUTTER #3',
-          caption: 'Corporate boardroom chairs (Buries the hotelâ€™s true atmosphere)'
+          caption: 'Corporate boardroom chairs (Buries the hotel’s true atmosphere)'
         },
         {
           url: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&q=80&w=600',
@@ -1621,7 +1621,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
           url: 'https://static.cupid.travel/hotels/570881905.jpg',
           title: '12th Knot Rooftop Terrace',
           tag: 'PROMOTED TO #1: SUNSET & SKYLINE MATCH',
-          caption: 'Open-air glass terrace directly framing St Paulâ€™s Cathedral at golden hour'
+          caption: 'Open-air glass terrace directly framing St Paul’s Cathedral at golden hour'
         },
         {
           url: 'https://static.cupid.travel/hotels/37483636.jpg',
@@ -1662,7 +1662,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
           url: 'https://static.cupid.travel/hotels/570881905.jpg',
           title: '12th Knot Rooftop Terrace',
           tag: 'SLOT #3: GOLDEN HOUR APERITIVO',
-          caption: 'Open-air terrace facing St Paulâ€™s Cathedral'
+          caption: 'Open-air terrace facing St Paul’s Cathedral'
         },
         {
           url: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&q=80&w=600',
@@ -1685,7 +1685,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
         url: 'https://static.cupid.travel/hotels/570881905.jpg',
         title: '12th Knot Rooftop Terrace',
         tag: 'SLOT #2: SKYLINE VIEWS',
-        caption: 'Direct views over the Thames towards St Paulâ€™s Cathedral'
+        caption: 'Direct views over the Thames towards St Paul’s Cathedral'
       },
       {
         url: 'https://static.cupid.travel/rooms-large-pictures/818800426.jpg',
@@ -1774,9 +1774,9 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
 
     // Default: London South Bank Destination Level
     if (userAnswers.culturePace === 'brutalist_film' || !userAnswers.culturePace) {
-      points.push("Tate Modernâ€™s Turbine Hall and BFI Mediathequeâ€™s free private viewing booths (10,000+ archived British films) sit right along your walking route.");
+      points.push("Tate Modern’s Turbine Hall and BFI Mediatheque’s free private viewing booths (10,000+ archived British films) sit right along your walking route.");
     } else {
-      points.push("Leake Streetâ€™s 300m legal street-art tunnel and Waterloo Bridgeâ€™s vintage book stalls offer independent discovery minutes inland.");
+      points.push("Leake Street’s 300m legal street-art tunnel and Waterloo Bridge’s vintage book stalls offer independent discovery minutes inland.");
     }
 
     if (userAnswers.diurnalRhythm === 'sunset_glow' || !userAnswers.diurnalRhythm) {
@@ -1786,7 +1786,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
     }
 
     if (userAnswers.dispersion === 'indie_makers' || !userAnswers.dispersion) {
-      points.push("Gabrielâ€™s Wharf (Zero-Chain Charter) and Lower Marsh support independent local makers just 2â€“5 minutes inland.");
+      points.push("Gabriel’s Wharf (Zero-Chain Charter) and Lower Marsh support independent local makers just 2–5 minutes inland.");
     } else {
       points.push("The Queen's Walk cultural promenade connects Shakespeare's Globe, riverside performances, and open-air terraces.");
     }
@@ -1818,7 +1818,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
     } else if (userAnswers.diurnalRhythm === 'sunset_glow') {
       return {
         pct: 26,
-        archetype: 'The Skyline Sunset FlÃ¢neur',
+        archetype: 'The Skyline Sunset Flâneur',
         desc: 'Top 26% of travellers prioritizing world-class architecture, river views, and golden hour dining',
         dmoImpact: 'Drives high-value evening spend into local riverside cultural institutions'
       };
@@ -1916,7 +1916,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
           </div>
         </div>
 
-        {/* Location Switcher (Demo Only â€” hidden on live South Bank page) */}
+        {/* Location Switcher (Demo Only — hidden on live South Bank page) */}
         {isPrivateDemo && (
           <div style={{ display: 'flex', gap: '6px', background: 'rgba(255, 255, 255, 0.04)', padding: '4px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
             {Object.keys(DESTINATION_DATABASE).map(key => {
@@ -1943,7 +1943,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                     transition: 'all 0.2s ease'
                   }}
                 >
-                  {loc.name.split('â€¢')[1]?.trim() || loc.name}
+                  {loc.name.split('•')[1]?.trim() || loc.name}
                 </button>
               );
             })}
@@ -2014,14 +2014,14 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
 
         // Dynamic 2-sentence "Your South Bank Story" built directly from their 4 picks
         const openingClause = wantsHiddenWalls
-          ? 'starts off the main riverfront among Leake Streetâ€™s changing street-art vaults'
+          ? 'starts off the main riverfront among Leake Street’s changing street-art vaults'
           : 'begins with Turbine Hall-scale art at Tate Modern right on the Thames';
         const lightClause = wantsFirstLight
           ? 'catches the river at first light while the walkways are still half asleep'
           : 'follows the winter dusk as London lights itself up along the water';
         const detourClause = wantsHiddenLanes
-          ? 'slips inland to Gabrielâ€™s Wharfâ€™s independent makers'
-          : 'lingers among the warm chalets along Queenâ€™s Walk';
+          ? 'slips inland to Gabriel’s Wharf’s independent makers'
+          : 'lingers among the warm chalets along Queen’s Walk';
         const nightClause = wantsQuiet
           ? 'and winds down in a quiet, acoustic riverside sanctuary.'
           : 'and finishes over a proper pour in a low-lit riverside bar.';
@@ -2037,8 +2037,8 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
         const topStayImg = topStayPhotos[0]?.url || '/media/southbank/pull-golden-hour.jpg';
         const topStayMatchPct = Math.min(99, (topStay.vibeMatchBase || 95) + (matchCalculation.matchCount >= 3 ? 2 : 0));
         const topStayWhy = topStay.id === 'sea-containers'
-          ? `Chosen for your ${pickedLabels[0]} and ${pickedLabels[1]} instincts â€” Tom Dixon riverfront design 4 min from Tate Modern, with 12th Knot views and quiet upper rooms.`
-          : `Chosen for your ${pickedLabels[2]} and ${pickedLabels[3]} instincts â€” art-led boutique calm tucked off the main river crowd, 3 min from Tate Modern.`;
+          ? `Chosen for your ${pickedLabels[0]} and ${pickedLabels[1]} instincts — Tom Dixon riverfront design 4 min from Tate Modern, with 12th Knot views and quiet upper rooms.`
+          : `Chosen for your ${pickedLabels[2]} and ${pickedLabels[3]} instincts — art-led boutique calm tucked off the main river crowd, 3 min from Tate Modern.`;
 
         // #1 Matched Tour
         const toursList = location.tours || [];
@@ -2046,10 +2046,10 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
           || (wantsHiddenLanes && toursList.find(t => t.id === 'gabriels-wharf-makers'))
           || toursList[0];
         const topTourWhy = topTour?.id === 'leake-street-underground'
-          ? `Matched to your ${pickedLabels[0]} instinct â€” explores the 300m legal street-art vaults and a tucked-away cocktail bar.`
+          ? `Matched to your ${pickedLabels[0]} instinct — explores the 300m legal street-art vaults and a tucked-away cocktail bar.`
           : topTour?.id === 'gabriels-wharf-makers'
-            ? `Matched to your ${pickedLabels[2]} choice â€” early morning studio access to independent makers before the riverside gets busy.`
-            : `Matched to your ${pickedLabels[0]} and ${pickedLabels[1]} choices â€” an unhurried audio trail linking Tate Modern, antique books and quiet arches.`;
+            ? `Matched to your ${pickedLabels[2]} choice — early morning studio access to independent makers before the riverside gets busy.`
+            : `Matched to your ${pickedLabels[0]} and ${pickedLabels[1]} choices — an unhurried audio trail linking Tate Modern, antique books and quiet arches.`;
 
         // #1 Matched Local Gem
         const gemsList = location.gems || [];
@@ -2057,10 +2057,10 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
           || (wantsQuiet && gemsList.find(g => g.id === 'bfi-mediatheque'))
           || gemsList[0];
         const topGemWhy = topGem?.id === 'leake-street'
-          ? `Matches your ${pickedLabels[0]} choice â€” Londonâ€™s 300m legal graffiti tunnel and indie underground lounges, 6 min off the main strip.`
+          ? `Matches your ${pickedLabels[0]} choice — London’s 300m legal graffiti tunnel and indie underground lounges, 6 min off the main strip.`
           : topGem?.id === 'bfi-mediatheque'
-            ? `Matches your ${pickedLabels[3]} mood â€” calm, sound-dampened private film booths 4 min from Tate Modern (free entry).`
-            : `Matches your ${pickedLabels[2]} choice â€” a courtyard of independent makers and local cafÃ©s just 2 min inland.`;
+            ? `Matches your ${pickedLabels[3]} mood — calm, sound-dampened private film booths 4 min from Tate Modern (free entry).`
+            : `Matches your ${pickedLabels[2]} choice — a courtyard of independent makers and local cafés just 2 min inland.`;
 
         const jumpToSection = (tabId) => {
           setDiscoveryTab(tabId);
@@ -2072,7 +2072,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
 
         return (
           <div id="southbank-vibe-confirmation" style={{ marginBottom: '26px', scrollMarginTop: '24px' }}>
-            {/* 1. YOUR SOUTH BANK STORY (EMOTIONAL PAYOFF FIRST â€” ZERO COUPON CLUTTER) */}
+            {/* 1. YOUR SOUTH BANK STORY (EMOTIONAL PAYOFF FIRST — ZERO COUPON CLUTTER) */}
             <div style={{
               background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(10, 26, 46, 0.96) 100%)',
               border: '1px solid rgba(56, 189, 248, 0.3)',
@@ -2092,7 +2092,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                   <span style={{ fontSize: '11px', fontWeight: '800', letterSpacing: '0.9px', textTransform: 'uppercase', color: '#7dd3fc' }}>
                     Your South Bank Story
                   </span>
-                  <span style={{ color: 'rgba(255,255,255,0.25)' }}>Â·</span>
+                  <span style={{ color: 'rgba(255,255,255,0.25)' }}>·</span>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: '700', color: '#cbd5e1' }}>
                     <img
                       src={activeCurator.avatar}
@@ -2156,14 +2156,14 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
               </div>
             </div>
 
-            {/* 2. YOUR 3 HAND-PICKED DISCOVERIES (1 HOTEL Â· 1 TOUR Â· 1 LOCAL GEM) */}
+            {/* 2. YOUR 3 HAND-PICKED DISCOVERIES (1 HOTEL · 1 TOUR · 1 LOCAL GEM) */}
             <div style={{ marginBottom: '18px' }}>
               <div style={{ marginBottom: '12px' }}>
                 <span style={{ fontSize: '11px', fontWeight: '800', letterSpacing: '0.9px', textTransform: 'uppercase', color: '#7dd3fc' }}>
                   Your Three Hand-Picked Discoveries
                 </span>
                 <h3 style={{ margin: '3px 0 0 0', fontSize: isMobileViewport ? '19px' : '22px', fontWeight: '900', color: '#ffffff' }}>
-                  Recommended for your vibe â€” and why
+                  Recommended for your vibe — and why
                 </h3>
               </div>
 
@@ -2234,7 +2234,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                       </div>
 
                       <div style={{ fontSize: '12px', color: '#94a3b8' }}>
-                        Indicative nightly rate from <strong style={{ color: '#ffffff', fontSize: '14px' }}>Â£{topStayRate.retailRate}/nt</strong>
+                        Indicative nightly rate from <strong style={{ color: '#ffffff', fontSize: '14px' }}>£{topStayRate.retailRate}/nt</strong>
                       </div>
                     </div>
                   </div>
@@ -2308,7 +2308,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                             #1 LOCAL TOUR
                           </span>
                           <span style={{ fontSize: '11px', fontWeight: '800', background: 'rgba(5, 11, 20, 0.8)', border: '1px solid rgba(255, 255, 255, 0.2)', color: '#ffffff', padding: '4px 9px', borderRadius: '999px' }}>
-                            Â£{topTour.price} Â· {topTour.duration.split('â€¢')[0].trim()}
+                            £{topTour.price} · {topTour.duration.split('•')[0].trim()}
                           </span>
                         </div>
                         <div>
@@ -2354,7 +2354,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                           cursor: 'pointer'
                         }}
                       >
-                        Explore Tour &amp; {Math.max(0, toursList.length - 1)} More â†’
+                        Explore Tour &amp; {Math.max(0, toursList.length - 1)} More →
                       </button>
                     </div>
                   </article>
@@ -2436,7 +2436,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                           cursor: 'pointer'
                         }}
                       >
-                        See All {gemsList.length} Local Gems â†’
+                        See All {gemsList.length} Local Gems →
                       </button>
                     </div>
                   </article>
@@ -2444,7 +2444,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
               </div>
             </div>
 
-            {/* 3. CLEAN 3D VIBE WALK CONFIDENCE UPGRADE STRIP (BELOW THE MATCHES â€” NO COUPON CLUTTER) */}
+            {/* 3. CLEAN 3D VIBE WALK CONFIDENCE UPGRADE STRIP (BELOW THE MATCHES — NO COUPON CLUTTER) */}
             <div style={{
               background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(14, 165, 233, 0.14))',
               border: '1px solid rgba(167, 139, 250, 0.35)',
@@ -2459,7 +2459,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
             }}>
               <div>
                 <div style={{ fontSize: '13.5px', fontWeight: '900', color: '#ffffff', marginBottom: '2px' }}>
-                  Want to see where youâ€™ll be staying?
+                  Want to see where you’ll be staying?
                 </div>
                 <div style={{ fontSize: '12.5px', color: '#cbd5e1' }}>
                   Take a 3D Vibe Walk through Sea Containers and its South Bank neighbourhood before you book.
@@ -2523,7 +2523,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                       cursor: 'pointer'
                     }}
                   >
-                    {opt.label} â†“
+                    {opt.label} ↓
                   </button>
                 ))}
               </div>
@@ -2567,11 +2567,11 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                 padding: '3px 9px',
                 borderRadius: '999px'
               }}>
-                20-Second Vibe Match Â· 4 Taps
+                20-Second Vibe Match · 4 Taps
               </span>
             </div>
             <h2 style={{ fontSize: isMobileViewport ? '19px' : '22px', fontWeight: '900', color: '#ffffff', margin: '0 0 5px 0', lineHeight: 1.2 }}>
-              Match {location.name.split('â€¢')[1]?.trim() || location.name} to your mood
+              Match {location.name.split('•')[1]?.trim() || location.name} to your mood
             </h2>
             <p style={{ fontSize: '13px', color: '#cbd5e1', margin: 0, lineHeight: 1.45 }}>
               4 quick visual trade-offs to compare your taste with {activeCurator.handle}, reorder the hotels below, and unlock a single-use stay credit.
@@ -2616,9 +2616,9 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
         </div>
       )}
 
-      {/* STAGE 03 Â· FIND YOUR STAY (UNIFIED HOTELS | TOURS | LOCAL GEMS) */}
+      {/* STAGE 03 · FIND YOUR STAY (UNIFIED HOTELS | TOURS | LOCAL GEMS) */}
 
-      {/* STAGE 04 Â· CHOOSE: UNIFIED DISCOVERY TABS (HOTELS | TOURS | LOCAL GEMS) */}
+      {/* STAGE 04 · CHOOSE: UNIFIED DISCOVERY TABS (HOTELS | TOURS | LOCAL GEMS) */}
       <div id="curated-discovery" style={{ marginBottom: '24px' }}>
         {/* Clean 3-Tab Switcher Header */}
         <div style={{
@@ -2693,7 +2693,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
         {/* TAB 1: HOTELS (HORIZONTAL EDITORIAL-OTA CARDS + ATMOSVIBE & USER PHOTO FILTERS) */}
         {discoveryTab === 'hotels' && (
           <div>
-            {/* Compact 1-Line Live Trip Bar (Dates Â· Nights Â· Group Size -> Live Rates) */}
+            {/* Compact 1-Line Live Trip Bar (Dates · Nights · Group Size -> Live Rates) */}
             <div style={{
               display: 'flex',
               flexWrap: 'wrap',
@@ -2771,7 +2771,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                   >
                     <option value="solo" style={{ background: '#0f172a' }}>Solo (1)</option>
                     <option value="couple" style={{ background: '#0f172a' }}>Couple (2)</option>
-                    <option value="friends" style={{ background: '#0f172a' }}>Friends (3â€“4)</option>
+                    <option value="friends" style={{ background: '#0f172a' }}>Friends (3–4)</option>
                     <option value="family" style={{ background: '#0f172a' }}>Family</option>
                   </select>
                 </label>
@@ -2779,8 +2779,8 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
 
               <div style={{ fontSize: '11.5px', color: nuiteeRates.loading ? '#fbbf24' : '#34d399', fontWeight: 700 }}>
                 {nuiteeRates.loading
-                  ? 'â— Refreshing live ratesâ€¦'
-                  : `â— Live rates for ${tripContext.nights} nt${tripContext.nights > 1 ? 's' : ''} Â· ${tripContext.guests} guest${tripContext.guests > 1 ? 's' : ''}`}
+                  ? '● Refreshing live rates…'
+                  : `● Live rates for ${tripContext.nights} nt${tripContext.nights > 1 ? 's' : ''} · ${tripContext.guests} guest${tripContext.guests > 1 ? 's' : ''}`}
               </div>
             </div>
 
@@ -2796,11 +2796,11 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                 fontWeight: 700
               }}>
                 <span>{location.stayAnchors.length} curated South Bank stays</span>
-                <span style={{ color: '#7dd3fc' }}>Swipe cards â†’</span>
+                <span style={{ color: '#7dd3fc' }}>Swipe cards →</span>
               </div>
             )}
 
-            {/* Hotel Cards: Horizontal Swipeable Snap-Scroll Deck on Mobile Â· Editorial Stack on Desktop */}
+            {/* Hotel Cards: Horizontal Swipeable Snap-Scroll Deck on Mobile · Editorial Stack on Desktop */}
             <div style={isMobileViewport ? {
               display: 'flex',
               flexWrap: 'nowrap',
@@ -3007,7 +3007,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                         alignItems: 'center'
                       }}>
                         {[
-                          { id: 'for_your_vibe', label: 'âœ¨ Vibe' },
+                          { id: 'for_your_vibe', label: '✨ Vibe' },
                           { id: 'rooms', label: 'Rooms' },
                           { id: 'views', label: 'Views' },
                           { id: 'dining', label: 'Dining' },
@@ -3136,7 +3136,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                                   boxShadow: '0 4px 12px rgba(14, 165, 233, 0.35)'
                                 }}
                               >
-                                Start 3D Vibe Walk â†’
+                                Start 3D Vibe Walk →
                               </a>
                             </div>
                             {Array.isArray(stay.stepInsideScenes) && stay.stepInsideScenes.length > 0 && (
@@ -3200,7 +3200,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                               textUnderlineOffset: '3px'
                             }}
                           >
-                            Room Details â†’
+                            Room Details →
                           </button>
                           <button
                             type="button"
@@ -3251,7 +3251,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
 
                         <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px' }}>
                           <span style={{ fontSize: '30px', fontWeight: '900', color: '#ffffff', lineHeight: 1 }}>
-                            Â£{rateData.retailRate}
+                            £{rateData.retailRate}
                           </span>
                           <span style={{ fontSize: '12px', color: '#94a3b8' }}>/ night</span>
                         </div>
@@ -3324,13 +3324,13 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
           </div>
         )}
 
-        {/* TAB 2: TOURS & CURATOR TRAILS (HORIZONTAL SNAP DECK ON MOBILE Â· GRID ON DESKTOP) */}
+        {/* TAB 2: TOURS & CURATOR TRAILS (HORIZONTAL SNAP DECK ON MOBILE · GRID ON DESKTOP) */}
         {discoveryTab === 'tours' && (
           <div>
             {isMobileViewport && (
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', fontSize: '11.5px', color: '#94a3b8', fontWeight: 700 }}>
                 <span>{(location.tours || []).length} curated neighbourhood trails</span>
-                <span style={{ color: '#7dd3fc' }}>Swipe tours â†’</span>
+                <span style={{ color: '#7dd3fc' }}>Swipe tours →</span>
               </div>
             )}
             <div style={isMobileViewport ? {
@@ -3386,7 +3386,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
 
                   <div style={{ padding: '16px 18px' }}>
                     <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: '700', marginBottom: '4px' }}>
-                      {tour.category} â€¢ {tour.duration}
+                      {tour.category} • {tour.duration}
                     </div>
                     <h4 style={{ fontSize: '15.5px', fontWeight: '800', color: '#ffffff', margin: '0 0 10px 0' }}>
                       {tour.name}
@@ -3411,17 +3411,17 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                 }}>
                   <div>
                     <span style={{ fontSize: '11.5px', color: '#64748b', textDecoration: 'line-through', marginRight: '6px' }}>
-                      Â£{tour.price}
+                      £{tour.price}
                     </span>
                     <span style={{ fontSize: '18px', fontWeight: '900', color: '#34d399' }}>
-                      Â£{tour.discountPrice}
+                      £{tour.discountPrice}
                     </span>
                     <span style={{ fontSize: '11px', color: '#94a3b8' }}> / pass</span>
                   </div>
 
                   <button
                     type="button"
-                    onClick={() => alert(`10% Finisher Credit applied to "${tour.name}" (Â£${tour.discountPrice}). Ready for checkout.`)}
+                    onClick={() => alert(`10% Finisher Credit applied to "${tour.name}" (£${tour.discountPrice}). Ready for checkout.`)}
                     style={{
                       background: 'rgba(56, 189, 248, 0.15)',
                       border: '1px solid rgba(56, 189, 248, 0.4)',
@@ -3442,13 +3442,13 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
           </div>
         )}
 
-        {/* TAB 3: LOCAL GEMS (HORIZONTAL SNAP DECK ON MOBILE Â· GRID ON DESKTOP) */}
+        {/* TAB 3: LOCAL GEMS (HORIZONTAL SNAP DECK ON MOBILE · GRID ON DESKTOP) */}
         {discoveryTab === 'gems' && (
           <div>
             {isMobileViewport && (
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', fontSize: '11.5px', color: '#94a3b8', fontWeight: 700 }}>
                 <span>{location.gems.length} zero-chain local gems</span>
-                <span style={{ color: '#7dd3fc' }}>Swipe gems â†’</span>
+                <span style={{ color: '#7dd3fc' }}>Swipe gems →</span>
               </div>
             )}
             <div style={isMobileViewport ? {
@@ -3506,7 +3506,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
 
                     <div style={{ padding: '15px 16px' }}>
                       <div style={{ fontSize: '11px', color: '#38bdf8', fontWeight: '700', marginBottom: '4px' }}>
-                        {gem.badge} â€¢ {gem.category}
+                        {gem.badge} • {gem.category}
                       </div>
                       <h4 style={{ fontSize: '15px', fontWeight: '800', color: '#ffffff', margin: '0 0 8px 0' }}>
                         {gem.name}
@@ -3515,7 +3515,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                         {gem.desc}
                       </p>
                       <div style={{ fontSize: '11px', color: '#34d399', fontWeight: '600' }}>
-                        âœ“ {gem.impactTag}
+                        ✓ {gem.impactTag}
                       </div>
                     </div>
                   </div>
@@ -3551,13 +3551,13 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
           </div>
         )}
 
-        {/* TAB 4: AREA GUIDE (HORIZONTAL SNAP DECK ON MOBILE Â· GRID ON DESKTOP) */}
+        {/* TAB 4: AREA GUIDE (HORIZONTAL SNAP DECK ON MOBILE · GRID ON DESKTOP) */}
         {discoveryTab === 'guide' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {isMobileViewport && (
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '-6px', fontSize: '11.5px', color: '#94a3b8', fontWeight: 700 }}>
                 <span>3 South Bank vibe signatures</span>
-                <span style={{ color: '#7dd3fc' }}>Swipe vibes â†’</span>
+                <span style={{ color: '#7dd3fc' }}>Swipe vibes →</span>
               </div>
             )}
             <div style={isMobileViewport ? {
@@ -3675,7 +3675,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
             {/* Modal Filter Pills */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '18px' }}>
               {[
-                { id: 'for_your_vibe', label: 'âœ¨ For Your Vibe (Atmosvibe Order)' },
+                { id: 'for_your_vibe', label: '✨ For Your Vibe (Atmosvibe Order)' },
                 { id: 'rooms', label: 'Rooms' },
                 { id: 'views', label: 'Views & Terraces' },
                 { id: 'dining', label: 'Dining & Bars' },
@@ -3732,7 +3732,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                         padding: '3px 8px',
                         borderRadius: '999px'
                       }}>
-                        âœ¨ #1 Match for Your Vibe
+                        ✨ #1 Match for Your Vibe
                       </span>
                     )}
                   </div>
@@ -3809,7 +3809,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
               {roomModalHotel.roomDetails?.roomType || 'Curated Room'}
             </h3>
             <div style={{ fontSize: '13px', color: '#94a3b8', marginBottom: '16px' }}>
-              {roomModalHotel.name} â€¢ {roomModalHotel.walkability}
+              {roomModalHotel.name} • {roomModalHotel.walkability}
             </div>
 
             <div style={{
@@ -3897,7 +3897,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
         </div>
       )}
 
-      {/* MODAL 3: LIVE TRANSACTIONAL NUITÃ‰E CHECKOUT MODAL (LITEAPI PAYMENT SDK) */}
+      {/* MODAL 3: LIVE TRANSACTIONAL NUITÉE CHECKOUT MODAL (LITEAPI PAYMENT SDK) */}
       {prebookSession && (
         <div
           onClick={() => setPrebookSession(null)}
@@ -3983,14 +3983,14 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
             ) : (
               <div>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(52, 211, 153, 0.15)', color: '#34d399', padding: '4px 10px', borderRadius: '999px', fontSize: '11px', fontWeight: '800', marginBottom: '10px' }}>
-                  <ShieldCheck size={13} /> SECURE NUITÃ‰E CHECKOUT Â· {checkoutStep === 'guest' ? 'STEP 1 OF 2' : 'STEP 2 OF 2'}
+                  <ShieldCheck size={13} /> SECURE NUITÉE CHECKOUT · {checkoutStep === 'guest' ? 'STEP 1 OF 2' : 'STEP 2 OF 2'}
                 </div>
 
                 <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#ffffff', margin: '0 0 4px 0' }}>
                   {prebookSession.hotelName}
                 </h3>
                 <p style={{ fontSize: '12.5px', color: '#38bdf8', fontWeight: '600', margin: '0 0 14px 0' }}>
-                  {prebookSession.roomName} Â· {prebookSession.checkin} â†’ {prebookSession.checkout} ({prebookSession.nights || 2} nights)
+                  {prebookSession.roomName} · {prebookSession.checkin} → {prebookSession.checkout} ({prebookSession.nights || 2} nights)
                 </p>
 
                 <div style={{
@@ -4008,12 +4008,12 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                     <span style={{ color: '#94a3b8' }}>Live Total ({prebookSession.currency || 'GBP'}):</span>
                     {prebookSession.voucherApplied && (
                       <div style={{ fontSize: '11px', color: '#34d399', fontWeight: '700', marginTop: '2px' }}>
-                        âœ“ Voucher {prebookSession.voucherApplied} applied
+                        ✓ Voucher {prebookSession.voucherApplied} applied
                       </div>
                     )}
                   </div>
                   <strong style={{ color: '#34d399', fontSize: '17px' }}>
-                    {prebookSession.currency === 'GBP' ? 'Â£' : `${prebookSession.currency} `}
+                    {prebookSession.currency === 'GBP' ? '£' : `${prebookSession.currency} `}
                     {Number(prebookSession.totalPrice || 0).toFixed(2)}
                   </strong>
                 </div>
@@ -4027,7 +4027,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                     marginBottom: '14px'
                   }}>
                     <div style={{ fontSize: '11px', fontWeight: '700', color: '#7dd3fc', marginBottom: '6px' }}>
-                      Vibe / Creator Stay Credit Code (NuitÃ©e Voucher)
+                      Vibe / Creator Stay Credit Code (Nuitée Voucher)
                     </div>
                     <div style={{ display: 'flex', gap: '8px' }}>
                       <input
@@ -4062,11 +4062,11 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                           whiteSpace: 'nowrap'
                         }}
                       >
-                        {isApplyingVoucher ? 'Checkingâ€¦' : 'Apply'}
+                        {isApplyingVoucher ? 'Checking…' : 'Apply'}
                       </button>
                     </div>
                     {voucherStatusMsg && (
-                      <div style={{ fontSize: '11.5px', marginTop: '6px', color: voucherStatusMsg.startsWith('âœ“') ? '#34d399' : '#fbbf24' }}>
+                      <div style={{ fontSize: '11.5px', marginTop: '6px', color: voucherStatusMsg.startsWith('✓') ? '#34d399' : '#fbbf24' }}>
                         {voucherStatusMsg}
                       </div>
                     )}
@@ -4137,7 +4137,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                         cursor: 'pointer'
                       }}
                     >
-                      Continue to Secure Payment â†’
+                      Continue to Secure Payment →
                     </button>
                   </form>
                 ) : (
@@ -4170,7 +4170,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                         padding: 0
                       }}
                     >
-                      â† Edit Guest Details
+                      ← Edit Guest Details
                     </button>
                   </div>
                 )}

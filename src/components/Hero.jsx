@@ -55,7 +55,7 @@ const Hero = () => {
     return (
         <section className="hero-section hero-theme-1">
             <Helmet>
-                <title>Travelvrse | The Vibe-First Travel Guide â€” Step Into the Vibe Before You Book</title>
+                <title>Travelvrse | The Vibe-First Travel Guide — Step Into the Vibe Before You Book</title>
                 <meta
                     name="description"
                     content="Travelvrse is the Vibe-First Travel Guide, powered by Atmosvibe. See what's trending in London neighbourhoods right now, Vibe Match it to your mood in 20 seconds, and book with confidence with a Vibe Walk."
@@ -96,8 +96,8 @@ const Hero = () => {
                         textAlign: 'left'
                     }}>
                         {[
-                            { num: '01', bold: 'See whatâ€™s trending', rest: 'in Londonâ€™s best neighbourhoods right now' },
-                            { num: '02', bold: 'Match it to your mood', rest: 'in 20 seconds â€” local gems, stays & soundtrack' },
+                            { num: '01', bold: 'See what’s trending', rest: 'in London’s best neighbourhoods right now' },
+                            { num: '02', bold: 'Match it to your mood', rest: 'in 20 seconds — local gems, stays & soundtrack' },
                             { num: '03', bold: 'Walk it before you book', rest: 'with interactive street & hotel previews' }
                         ].map((item) => (
                             <li key={item.num} style={{
@@ -148,13 +148,13 @@ const Hero = () => {
                             >
                                 Atmosvibe
                             </a>{' '}
-                            Â·
+                            ·
                         </span>
                         <Link
                             to="/partner"
                             style={{ color: 'rgba(248, 247, 244, 0.78)', fontWeight: 500, textDecoration: 'none' }}
                         >
-                            For Travel Brands &amp; DMOs â†’
+                            For Travel Brands &amp; DMOs →
                         </Link>
                     </div>
                 </div>
@@ -368,7 +368,7 @@ const Hero = () => {
                                                 borderRadius: '999px',
                                                 backdropFilter: 'blur(10px)'
                                             }}>
-                                                South Bank Â· SE1
+                                                South Bank · SE1
                                             </span>
                                         </div>
 
@@ -465,7 +465,7 @@ const Hero = () => {
                                                 alignItems: 'center',
                                                 gap: '3px'
                                             }}>
-                                                <span style={{ fontSize: '9.5px' }}>ðŸ”’</span>
+                                                <span style={{ fontSize: '9.5px' }}>🔒</span>
                                                 <span style={{ color: '#fbbf24', fontSize: '9.5px', fontWeight: 800, fontFamily: "'Outfit', sans-serif" }}>VIBE</span>
                                             </div>
                                         </div>
@@ -486,13 +486,13 @@ const Hero = () => {
                                             <div style={{ position: 'absolute', inset: '10px 12px 12px 12px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', pointerEvents: 'none' }}>
                                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                                     <span style={{ fontSize: '9.5px', fontWeight: 600, color: '#fff', background: 'rgba(8,12,20,0.58)', border: '1px solid rgba(255,255,255,0.14)', padding: '3px 8px', borderRadius: '999px', backdropFilter: 'blur(8px)' }}>
-                                                        Winter 2026 Â· Riverfront
+                                                        Winter 2026 · Riverfront
                                                     </span>
-                                                    <span className="hero-pick-cue" style={{ fontSize: '10px', fontWeight: 700, color: '#04101d', background: '#fff', padding: '2px 8px', borderRadius: '999px' }}>Pick â†’</span>
+                                                    <span className="hero-pick-cue" style={{ fontSize: '10px', fontWeight: 700, color: '#04101d', background: '#fff', padding: '2px 8px', borderRadius: '999px' }}>Pick →</span>
                                                 </div>
                                                 <div>
                                                     <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: '17px', fontWeight: 700, color: '#fff', lineHeight: 1.15 }}>Tate Modern &amp; Riverfront</div>
-                                                    <div style={{ fontSize: '11px', color: 'rgba(241,245,249,0.85)' }}>Turbine Hall art &amp; glowing St Paulâ€™s views</div>
+                                                    <div style={{ fontSize: '11px', color: 'rgba(241,245,249,0.85)' }}>Turbine Hall art &amp; glowing St Paul’s views</div>
                                                 </div>
                                             </div>
                                         </button>
@@ -532,9 +532,9 @@ const Hero = () => {
                                             <div style={{ position: 'absolute', inset: '10px 12px 12px 12px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', pointerEvents: 'none' }}>
                                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                                     <span style={{ fontSize: '9.5px', fontWeight: 600, color: '#fff', background: 'rgba(8,12,20,0.58)', border: '1px solid rgba(255,255,255,0.14)', padding: '3px 8px', borderRadius: '999px', backdropFilter: 'blur(8px)' }}>
-                                                        Changes Weekly Â· 300m
+                                                        Changes Weekly · 300m
                                                     </span>
-                                                    <span className="hero-pick-cue" style={{ fontSize: '10px', fontWeight: 700, color: '#04101d', background: '#fff', padding: '2px 8px', borderRadius: '999px' }}>Pick â†’</span>
+                                                    <span className="hero-pick-cue" style={{ fontSize: '10px', fontWeight: 700, color: '#04101d', background: '#fff', padding: '2px 8px', borderRadius: '999px' }}>Pick →</span>
                                                 </div>
                                                 <div>
                                                     <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: '17px', fontWeight: 700, color: '#fff', lineHeight: 1.15 }}>Leake Street Arches</div>
@@ -547,7 +547,7 @@ const Hero = () => {
                             )}
 
                             {/* ========================================================
-                                SCREEN 3 OF 4: VIBE WALK â€” LEAKE STREET ARCHES + GAMIFICATION
+                                SCREEN 3 OF 4: VIBE WALK — LEAKE STREET ARCHES + GAMIFICATION
                                ======================================================== */}
                             {heroStage === 2 && (
                                 <div
@@ -600,7 +600,7 @@ const Hero = () => {
                                                 backdropFilter: 'blur(10px)'
                                             }}>
                                                 <Compass size={11} />
-                                                <span>Vibe Walk Â· Stop 5</span>
+                                                <span>Vibe Walk · Stop 5</span>
                                             </span>
 
                                             <div style={{
@@ -613,7 +613,7 @@ const Hero = () => {
                                                 alignItems: 'center',
                                                 gap: '5px'
                                             }}>
-                                                <span style={{ fontSize: '11px' }}>{walkBeaconScouted ? 'ðŸ”“' : 'ðŸ”’'}</span>
+                                                <span style={{ fontSize: '11px' }}>{walkBeaconScouted ? '🔓' : '🔒'}</span>
                                                 <span style={{
                                                     color: walkBeaconScouted ? '#34d399' : '#fbbf24',
                                                     fontSize: '10px',
@@ -656,8 +656,8 @@ const Hero = () => {
                                                     gap: '7px'
                                                 }}
                                             >
-                                                <span>{walkBeaconScouted ? 'âœ“' : 'â—‰'}</span>
-                                                <span>{walkBeaconScouted ? 'Mural Scouted Â· Stop 5' : 'Tap Hotspot Â· Scout Mural'}</span>
+                                                <span>{walkBeaconScouted ? '✓' : '◉'}</span>
+                                                <span>{walkBeaconScouted ? 'Mural Scouted · Stop 5' : 'Tap Hotspot · Scout Mural'}</span>
                                             </button>
                                             <span style={{
                                                 fontSize: '10.5px',
@@ -677,7 +677,7 @@ const Hero = () => {
                                                 Leake Street Arches
                                             </div>
                                             <p style={{ margin: '0 0 12px 0', fontSize: '12px', color: 'rgba(226,232,240,0.86)', lineHeight: 1.4 }}>
-                                                Step inside Londonâ€™s 300m legal street-art tunnel and feel the atmosphere before you book.
+                                                Step inside London’s 300m legal street-art tunnel and feel the atmosphere before you book.
                                             </p>
                                             <a
                                                 href="https://ted-lasso-vibe-challenge.vercel.app/play/sea-containers"
@@ -722,7 +722,7 @@ const Hero = () => {
                                         background: '#050b14'
                                     }}
                                 >
-                                    {/* Sticky 4-Tab Segmented Pill Bar â€” 1. Vibe Active! */}
+                                    {/* Sticky 4-Tab Segmented Pill Bar — 1. Vibe Active! */}
                                     <div style={{ padding: '0 12px 10px 12px', flexShrink: 0 }}>
                                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '7px' }}>
                                             <span style={{ fontSize: '12px', fontWeight: 800, color: '#ffffff' }}>South Bank (SE1)</span>
@@ -799,7 +799,7 @@ const Hero = () => {
                                                     padding: '3px 8px',
                                                     borderRadius: '999px'
                                                 }}>
-                                                    LOCAL GEM Â· #1 MATCH
+                                                    LOCAL GEM · #1 MATCH
                                                 </span>
                                                 <button
                                                     type="button"
@@ -835,7 +835,7 @@ const Hero = () => {
                                             <div style={{ flex: 1, padding: '11px 12px 12px 12px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                                                 <div>
                                                     <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: '17px', fontWeight: 800, color: '#ffffff', lineHeight: 1.18 }}>
-                                                        Gabrielâ€™s Wharf Makers
+                                                        Gabriel’s Wharf Makers
                                                     </div>
                                                     <div style={{
                                                         fontSize: '11.5px',
@@ -846,10 +846,10 @@ const Hero = () => {
                                                         paddingLeft: '8px',
                                                         margin: '6px 0 7px 0'
                                                     }}>
-                                                        Chosen for your Hidden Lanes + Quiet Morning picks â€” independent printmakers &amp; cafÃ©s 2 min off the strip.
+                                                        Chosen for your Hidden Lanes + Quiet Morning picks — independent printmakers &amp; cafés 2 min off the strip.
                                                     </div>
                                                     <div style={{ fontSize: '11.5px', color: '#94a3b8' }}>
-                                                        Zero-chain courtyard Â· <strong style={{ color: '#ffffff' }}>Local gem</strong>
+                                                        Zero-chain courtyard · <strong style={{ color: '#ffffff' }}>Local gem</strong>
                                                     </div>
                                                 </div>
 
@@ -899,13 +899,13 @@ const Hero = () => {
                                                         }}
                                                     >
                                                         <Heart size={12} fill={stayHearted ? '#ffffff' : '#070d19'} />
-                                                        <span>{stayHearted ? 'Liked Â· Saved' : 'Like this Vibe'}</span>
+                                                        <span>{stayHearted ? 'Liked · Saved' : 'Like this Vibe'}</span>
                                                     </button>
                                                 </div>
                                             </div>
                                         </div>
 
-                                        {/* Right-hand Peek of Card 2 (Stay â€” 12th Knot Rooftop Scene, not a bedroom) */}
+                                        {/* Right-hand Peek of Card 2 (Stay — 12th Knot Rooftop Scene, not a bedroom) */}
                                         <div style={{
                                             flex: '0 0 22%',
                                             background: '#0b1322',
@@ -934,7 +934,7 @@ const Hero = () => {
                                             </div>
                                             <div style={{ padding: '10px 8px' }}>
                                                 <div style={{ fontSize: '12px', fontWeight: 800, color: '#ffffff', whiteSpace: 'nowrap' }}>12th Knot</div>
-                                                <div style={{ fontSize: '10px', color: '#94a3b8', whiteSpace: 'nowrap' }}>Sea Contâ€¦</div>
+                                                <div style={{ fontSize: '10px', color: '#94a3b8', whiteSpace: 'nowrap' }}>Sea Cont…</div>
                                             </div>
                                         </div>
                                     </div>

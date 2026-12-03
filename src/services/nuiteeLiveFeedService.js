@@ -1,12 +1,12 @@
 /**
- * Live NuitÃ©e (LiteAPI v3.0) Content, Photo Re-Ranker & Rate Feed Service
+ * Live Nuitée (LiteAPI v3.0) Content, Photo Re-Ranker & Rate Feed Service
  * Powered by Sandbox Key: sand_71a1ef1d-0412-402f-9585-2e1d190eebb7
  *
  * Connects the South Bank V2 Demo (/demo & /demo/southbank) directly to:
- * 1. GET  https://api.liteapi.travel/v3.0/data/hotel?hotelId=... (Live NuitÃ©e hotelImages & room photos + OTA Clutter Filter)
+ * 1. GET  https://api.liteapi.travel/v3.0/data/hotel?hotelId=... (Live Nuitée hotelImages & room photos + OTA Clutter Filter)
  * 2. POST https://api.liteapi.travel/v3.0/hotels/rates          (Live GBP retail rates, SSP, offerIds & CUG Finisher Stay Credits)
- * 3. POST https://api.liteapi.travel/v3.0/rates/prebook         (Live NuitÃ©e prebook session & prebookId generation)
- * 4. GET  https://api.liteapi.travel/v3.0/data/places           (Live NuitÃ©e South Bank SE1 place & geo entity resolution)
+ * 3. POST https://api.liteapi.travel/v3.0/rates/prebook         (Live Nuitée prebook session & prebookId generation)
+ * 4. GET  https://api.liteapi.travel/v3.0/data/places           (Live Nuitée South Bank SE1 place & geo entity resolution)
  */
 
 const LITEAPI_BASE_URL = 'https://api.liteapi.travel/v3.0';
@@ -76,7 +76,7 @@ async function callNuiteeApi(endpoint, { method = 'GET', query = {}, body = null
 }
 
 /**
- * Canonical mapping between Travelvrse South Bank Demo Hotel IDs and real NuitÃ©e LiteAPI v3.0 hotelIds
+ * Canonical mapping between Travelvrse South Bank Demo Hotel IDs and real Nuitée LiteAPI v3.0 hotelIds
  */
 export const SOUTHBANK_NUITEE_HOTEL_MAP = {
     'sea-containers': 'lp73eb3',
@@ -107,7 +107,7 @@ export function getDefaultSouthBankDates(daysAhead = 28, nights = 2) {
 }
 
 /**
- * Analyze raw NuitÃ©e `/v3.0/data/hotel` `hotelImages` array to count & filter out OTA clutter
+ * Analyze raw Nuitée `/v3.0/data/hotel` `hotelImages` array to count & filter out OTA clutter
  * (bathrooms, meeting rooms, conference tables, banquet halls, elevators) and promote Vibe Hero shots.
  */
 export function analyzeNuiteePhotoFeed(hotelId, hotelData, fallbackNuiteeImages) {
@@ -155,7 +155,7 @@ export function analyzeNuiteePhotoFeed(hotelId, hotelData, fallbackNuiteeImages)
 }
 
 /**
- * Fetch live NuitÃ©e hotel content (`/v3.0/data/hotel`), live rates (`/v3.0/hotels/rates`),
+ * Fetch live Nuitée hotel content (`/v3.0/data/hotel`), live rates (`/v3.0/hotels/rates`),
  * and live South Bank places (`/v3.0/data/places`) for all 4 South Bank demo properties.
  */
 export async function fetchLiveSouthBankNuiteeFeeds(customDates = null, guestNationality = 'GB') {
@@ -261,7 +261,7 @@ export async function fetchLiveSouthBankNuiteeFeeds(customDates = null, guestNat
 
                 roomOptionsByPreference = {
                     standard_entry: formatOffer(chosenOffer, 'Lowest Entry Rate'),
-                    quiet_sanctuary: formatOffer(quietOrBreakfast, 'Matched to Sleep â‰¤36dB / Morning Sanctuary Profile'),
+                    quiet_sanctuary: formatOffer(quietOrBreakfast, 'Matched to Sleep ≤36dB / Morning Sanctuary Profile'),
                     design_studio: formatOffer(studioOrDesign, 'Matched to Tate / Cultural Design Profile'),
                     social_view: formatOffer(viewOrRiver, 'Matched to Rooftop / After-Dark Pulse Profile'),
                     long_haul_comfort: formatOffer(studioOrDesign || viewOrRiver, 'Matched to Long-Haul King / Space Priority')
@@ -399,7 +399,7 @@ export async function executeSouthBankLivePrebook({
             return {
                 status: 'PREBOOK_ERROR',
                 isLiveApi: false,
-                error: json?.error?.message || (cleanVoucher ? `Voucher "${cleanVoucher}" was not accepted by NuitÃ©e â€” check code or continue without a voucher.` : 'Rate expired or unavailable â€” please refresh dates and try again.'),
+                error: json?.error?.message || (cleanVoucher ? `Voucher "${cleanVoucher}" was not accepted by Nuitée — check code or continue without a voucher.` : 'Rate expired or unavailable — please refresh dates and try again.'),
                 hotelName,
                 roomName,
                 retailRate,
@@ -428,7 +428,7 @@ export async function executeSouthBankLivePrebook({
     return {
         status: 'PREBOOK_ERROR',
         isLiveApi: false,
-        error: 'Live NuitÃ©e rate is still loading â€” please wait a moment and click Reserve Stay again.',
+        error: 'Live Nuitée rate is still loading — please wait a moment and click Reserve Stay again.',
         hotelName,
         roomName,
         retailRate,
@@ -438,7 +438,7 @@ export async function executeSouthBankLivePrebook({
 }
 
 /**
- * Mint a unique, single-use, 7-day NuitÃ©e voucher server-side (`POST /api/nuitee?endpoint=vouchers/mint`)
+ * Mint a unique, single-use, 7-day Nuitée voucher server-side (`POST /api/nuitee?endpoint=vouchers/mint`)
  * Cached in localStorage so the same user doesn't mint duplicate codes on replay.
  */
 export async function mintPersonalVibeVoucher() {
@@ -476,7 +476,7 @@ export async function mintPersonalVibeVoucher() {
         }
     }
 
-    // Local preview fallback (single-use preview format â€” live minting runs server-side on Vercel)
+    // Local preview fallback (single-use preview format — live minting runs server-side on Vercel)
     const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     let suffix = '';
     for (let i = 0; i < 6; i++) {
@@ -502,7 +502,7 @@ export async function mintPersonalVibeVoucher() {
 }
 
 /**
- * Finalize a real NuitÃ©e booking after LiteAPI Payment SDK succeeds (`POST /v3.0/rates/book`)
+ * Finalize a real Nuitée booking after LiteAPI Payment SDK succeeds (`POST /v3.0/rates/book`)
  */
 export async function completeSouthBankLiveBooking({
     prebookId,
@@ -544,12 +544,12 @@ export async function completeSouthBankLiveBooking({
 
     return {
         ok: false,
-        error: json?.error?.message || json?.error?.description || 'Could not finalize booking with NuitÃ©e.'
+        error: json?.error?.message || json?.error?.description || 'Could not finalize booking with Nuitée.'
     };
 }
 
 /**
- * Generic Live NuitÃ©e Photo & Rate Feed Fetcher for ANY London Neighbourhood's curated stays.
+ * Generic Live Nuitée Photo & Rate Feed Fetcher for ANY London Neighbourhood's curated stays.
  * Uses the exact same `/v3.0/data/hotel` (clutter-filtered real hotel images) and `/v3.0/hotels/rates`
  * endpoints as South Bank so all 6 London neighbourhoods share 1 unified live hotel experience.
  */
@@ -627,7 +627,7 @@ export async function fetchLiveLondonNuiteeFeeds(stays = [], { checkin, checkout
         };
     }
 
-    // 2. Attach live GBP nightly rates from NuitÃ©e
+    // 2. Attach live GBP nightly rates from Nuitée
     const rateList = Array.isArray(ratesRes?.json?.data) ? ratesRes.json.data : [];
     for (const hRate of rateList) {
         const stay = idToStay[hRate.hotelId];

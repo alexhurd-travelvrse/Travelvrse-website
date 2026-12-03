@@ -19,7 +19,7 @@ export default function PhotoCreditsPage() {
       <div style={{ background: '#0b0d10', color: '#f8fafc', minHeight: '100vh', padding: '32px 20px 80px 20px', fontFamily: 'Inter, system-ui, sans-serif' }}>
         <div style={{ maxWidth: '1040px', margin: '0 auto' }}>
           <div style={{ marginBottom: '24px' }}>
-            <Link to="/" style={{ fontSize: '12px', fontWeight: 700, color: '#7dd3fc', textDecoration: 'none' }}>Ã¢â€ Â Back to Travelvrse</Link>
+            <Link to="/" style={{ fontSize: '12px', fontWeight: 700, color: '#7dd3fc', textDecoration: 'none' }}>â† Back to Travelvrse</Link>
             <h1 style={{ fontSize: 'clamp(24px, 3.2vw, 34px)', fontWeight: 900, margin: '10px 0 8px 0' }}>
               Photo Credits &amp; Open Licences
             </h1>
@@ -68,7 +68,7 @@ export default function PhotoCreditsPage() {
                           rel="noopener noreferrer"
                           style={{ color: '#7dd3fc', textDecoration: 'underline', fontWeight: 600 }}
                         >
-                          Source Ã¢â€ â€”
+                          Source â†—
                         </a>
                       </td>
                     </tr>

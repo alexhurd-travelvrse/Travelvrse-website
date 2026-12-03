@@ -67,7 +67,7 @@ export default function PrivateDemoPage() {
             gap: '4px'
           }}>
             <ShieldAlert size={12} />
-            <span>CONFIDENTIAL PARTNER PREVIEW â€¢ NOINDEX</span>
+            <span>CONFIDENTIAL PARTNER PREVIEW • NOINDEX</span>
           </span>
         </div>
 

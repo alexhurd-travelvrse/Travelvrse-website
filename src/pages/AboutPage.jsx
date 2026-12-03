@@ -11,7 +11,7 @@ const AboutPage = () => {
   return (
     <Layout>
       <Helmet>
-        <title>About Us &amp; Journal | Travelvrse â€” The Vibe-First Travel Guide</title>
+        <title>About Us &amp; Journal | Travelvrse — The Vibe-First Travel Guide</title>
         <meta
           name="description"
           content="Meet the team behind Travelvrse and Atmosvibe, and read our latest Vibe Insights journal on neighbourhood discovery, mobile travel conversion and AI search."
@@ -53,7 +53,7 @@ const AboutPage = () => {
               >
                 About Travelvrse
               </span>
-              <span style={{ color: 'rgba(248, 247, 244, 0.25)' }}>Â·</span>
+              <span style={{ color: 'rgba(248, 247, 244, 0.25)' }}>·</span>
               <a
                 href="https://atmosvibe.io"
                 target="_blank"
@@ -68,7 +68,7 @@ const AboutPage = () => {
                   textUnderlineOffset: '3px'
                 }}
               >
-                Powered by Atmosvibe â†—
+                Powered by Atmosvibe ↗
               </a>
             </div>
 

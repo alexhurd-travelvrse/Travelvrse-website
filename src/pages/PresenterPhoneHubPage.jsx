@@ -8,28 +8,28 @@ const DESTINATIONS = [
     name: 'Sea Containers London',
     playUrl: 'https://www.travelvrse.com/play/sea-containers',
     confirmationUrl: 'https://www.travelvrse.com/play/sea-containers/completion',
-    badge: '34 dB Quiet â€¢ South Bank Anchor',
+    badge: '34 dB Quiet • South Bank Anchor',
     color: '#00e5ff'
   },
   {
     name: '25hours Hotel Copenhagen',
     playUrl: 'https://www.travelvrse.com/play/25-hours',
     confirmationUrl: 'https://www.travelvrse.com/play/25-hours/completion',
-    badge: 'Vinyl Lounge â€¢ Indre By',
+    badge: 'Vinyl Lounge • Indre By',
     color: '#34d399'
   },
   {
     name: 'Ted Lasso Richmond',
     playUrl: 'https://www.travelvrse.com/play/ted-lasso',
     confirmationUrl: 'https://www.travelvrse.com/play/ted-lasso/completion',
-    badge: 'The Prince\'s Head â€¢ Green Trail',
+    badge: 'The Prince\'s Head • Green Trail',
     color: '#f59e0b'
   },
   {
     name: 'Virgin Hotel Las Vegas',
     playUrl: 'https://www.travelvrse.com/play/virgin-vegas',
     confirmationUrl: 'https://www.travelvrse.com/play/virgin-vegas/completion',
-    badge: 'Ruby Lounge â€¢ East of Strip',
+    badge: 'Ruby Lounge • East of Strip',
     color: '#ec4899'
   },
   {
@@ -77,7 +77,7 @@ const PresenterPhoneHubPage = () => {
               marginBottom: '10px'
             }}
           >
-            âš¡ï¸ Executive Presenter Fast-Track
+            ⚡️ Executive Presenter Fast-Track
           </div>
           <h1 style={{ fontSize: '24px', fontWeight: 800, margin: '0 0 6px 0' }}>
             Travelvrse Live Demo Hub
@@ -155,7 +155,7 @@ const PresenterPhoneHubPage = () => {
                     boxShadow: '0 2px 10px rgba(245, 158, 11, 0.35)'
                   }}
                 >
-                  <Award size={13} color="#051b11" /> âš¡ï¸ Confirmation
+                  <Award size={13} color="#051b11" /> ⚡️ Confirmation
                 </a>
               </div>
             </div>

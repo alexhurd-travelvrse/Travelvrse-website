@@ -16,9 +16,9 @@ export const CANONICAL_URLS = {
 export const EDITORIAL_DISCLOSURE = {
   title: 'Editorial Independence & Commercial Disclosure',
   summary:
-    'Travelvrse editorial verdicts â€” including our "Love this if / Good to know" hotel fit notes â€” are written independently by named local scouts and verified against Atmosvibe field methodology. Hotels cannot pay to alter an editorial verdict or suppress a trade-off.',
+    'Travelvrse editorial verdicts — including our "Love this if / Good to know" hotel fit notes — are written independently by named local scouts and verified against Atmosvibe field methodology. Hotels cannot pay to alter an editorial verdict or suppress a trade-off.',
   affiliateNote:
-    'When you book a stay via live member rates on Travelvrse (powered by NuitÃ©e), we may earn a booking commission at no extra cost to you. Commercial relationships never influence our verified neighbourhood facts or honest-fit assessments, in line with UK CMA / DMCC Act transparency standards.',
+    'When you book a stay via live member rates on Travelvrse (powered by Nuitée), we may earn a booking commission at no extra cost to you. Commercial relationships never influence our verified neighbourhood facts or honest-fit assessments, in line with UK CMA / DMCC Act transparency standards.',
   lastReviewed: '2026-11-21'
 };
 
@@ -33,7 +33,7 @@ export const SCOUT_ALEX_HURD = {
   avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200',
   bio: 'Founder of Travelvrse and London architectural & neighbourhood scout verifying South Bank hotels, timed walking corridors, morning vs. golden-hour light, evening acoustic conditions, and independent local makers on-site.',
   methodologyNote:
-    'Every walk time is timed on foot from hotel reception to venue entrance. Acoustic and light notes reflect physical on-site visits across morning (08:30â€“10:30) and evening (17:00â€“21:00) windows.',
+    'Every walk time is timed on foot from hotel reception to venue entrance. Acoustic and light notes reflect physical on-site visits across morning (08:30–10:30) and evening (17:00–21:00) windows.',
   sameAs: [
     'https://www.travelvrse.com/scouts/alex-hurd'
   ],
@@ -48,7 +48,7 @@ export const SCOUT_ALEX_HURD = {
       reviewAfterDays: 90
     },
     {
-      entity: 'Bankside Hotel, Autograph Collection (2â€“8 Great Suffolk St, SE1 0UG)',
+      entity: 'Bankside Hotel, Autograph Collection (2–8 Great Suffolk St, SE1 0UG)',
       signal: 'Street noise & courtyard calm',
       observation: 'Tucked off main river thoroughfares in a calm tree-lined cultural mews; minimal street noise after 22:00.',
       method: 'Physical on-site visit',
@@ -98,17 +98,17 @@ export const SOUTHBANK_HOTELS_CANONICAL = [
       'https://www.seacontainerslondon.com/',
       'https://en.wikipedia.org/wiki/Sea_Containers_House'
     ],
-    bestFor: 'St Paulâ€™s golden-hour rooftop views, Tom Dixon copper design & on-site Curzon cinema',
+    bestFor: 'St Paul’s golden-hour rooftop views, Tom Dixon copper design & on-site Curzon cinema',
     walkToTate: '4 min walk (320m)',
     walkToGabrielsWharf: '2 min walk (120m)',
-    acousticProfile: 'Lively lobby & Lyaness bar on Friâ€“Sat evenings; quiet upper-floor rooms with acoustic glazing.',
-    lightProfile: 'Direct north/east Thames reflections; peak golden hour at 12th Knot rooftop (17:00â€“19:30).',
-    loveThisIf: 'You want iconic Tom Dixon nautical copper interiors, panoramic Thames & St Paulâ€™s sunset views from 12th Knot, and a private 56-seat Curzon cinema downstairs.',
-    avoidThisIf: 'The lobby and Lyaness cocktail bar have a lively weekend buzz â€” request an upper-floor acoustically glazed room if you want deep quiet.',
-    indicativeRate: 'From Â£247 / nt',
+    acousticProfile: 'Lively lobby & Lyaness bar on Fri–Sat evenings; quiet upper-floor rooms with acoustic glazing.',
+    lightProfile: 'Direct north/east Thames reflections; peak golden hour at 12th Knot rooftop (17:00–19:30).',
+    loveThisIf: 'You want iconic Tom Dixon nautical copper interiors, panoramic Thames & St Paul’s sunset views from 12th Knot, and a private 56-seat Curzon cinema downstairs.',
+    avoidThisIf: 'The lobby and Lyaness cocktail bar have a lively weekend buzz — request an upper-floor acoustically glazed room if you want deep quiet.',
+    indicativeRate: 'From £247 / nt',
     rateCheckedDate: 'Nov 2026',
     amenities: [
-      '12th Knot Rooftop Bar (Thames & St Paulâ€™s skyline views)',
+      '12th Knot Rooftop Bar (Thames & St Paul’s skyline views)',
       'Lyaness Cocktail Bar',
       '56-seat Curzon Boutique Cinema',
       'Acoustically glazed upper-floor river rooms'
@@ -118,7 +118,7 @@ export const SOUTHBANK_HOTELS_CANONICAL = [
     id: 'bankside-hotel',
     entityId: `${SITE_ORIGIN}/destinations/london/south-bank/hotels/bankside-hotel#hotel`,
     name: 'Bankside Hotel, Autograph Collection',
-    address: '2â€“8 Great Suffolk St, London SE1 0UG',
+    address: '2–8 Great Suffolk St, London SE1 0UG',
     postcode: 'SE1 0UG',
     officialUrl: 'https://www.banksidehotel.com/',
     sameAs: [
@@ -129,9 +129,9 @@ export const SOUTHBANK_HOTELS_CANONICAL = [
     walkToGabrielsWharf: '5 min walk (380m)',
     acousticProfile: 'Noticeably quieter after 22:00; tucked off the riverfront promenade on a calm cultural side street.',
     lightProfile: 'Warm morning light across the ground-floor Art Yard atrium and calm interior mezzanine.',
-    loveThisIf: 'You want a creative, art-filled boutique stay with a live Makers Studio, complimentary Pashley bicycles, and a genuinely calm nightâ€™s sleep steps from Tate Modern.',
+    loveThisIf: 'You want a creative, art-filled boutique stay with a live Makers Studio, complimentary Pashley bicycles, and a genuinely calm night’s sleep steps from Tate Modern.',
     avoidThisIf: 'Tucked in a quiet cultural mews 3 minutes from Tate Modern, so bedrooms overlook peaceful tree-lined streets rather than direct Thames riverfront.',
-    indicativeRate: 'From Â£292 / nt',
+    indicativeRate: 'From £292 / nt',
     rateCheckedDate: 'Nov 2026',
     amenities: [
       'Live Makers Studio (artist-in-residence)',
@@ -156,12 +156,12 @@ export const SOUTHBANK_HOTELS_CANONICAL = [
     acousticProfile: 'Buzzing all-day lobby workspace & Albie bar; double-glazed crittall bedroom windows keep street noise out.',
     lightProfile: 'Panoramic city views from the 14th-floor Seabird rooftop terrace.',
     loveThisIf: 'You love a lively, design-led neighbourhood hangout with Seabird rooftop views across London and easy walks to Borough & Tate Modern.',
-    avoidThisIf: 'Rooms follow Hoxtonâ€™s compact "Snug / Cosy" urban footprint and the ground-floor lobby is a popular social hub all day.',
-    indicativeRate: 'From Â£233 / nt',
+    avoidThisIf: 'Rooms follow Hoxton’s compact "Snug / Cosy" urban footprint and the ground-floor lobby is a popular social hub all day.',
+    indicativeRate: 'From £233 / nt',
     rateCheckedDate: 'Nov 2026',
     amenities: [
       'Seabird 14th-Floor Rooftop Restaurant',
-      'Albie All-Day Lobby CafÃ© & Bar',
+      'Albie All-Day Lobby Café & Bar',
       'Crittall-window industrial rooms'
     ]
   },
@@ -181,8 +181,8 @@ export const SOUTHBANK_HOTELS_CANONICAL = [
     acousticProfile: 'Soundproofed modular cabins with blackout blinds controlled from bedside iPad.',
     lightProfile: 'Bright, playful Vitra-furnished living room lobby with curated modern art.',
     loveThisIf: 'You want unbeatable 2-minute proximity to Tate Modern & Borough Market with punchy modern art and smart-tech rooms at a sharper price point.',
-    avoidThisIf: 'All rooms share one compact smart-cabin layout (built for 1â€“2 guests) rather than large traditional suites.',
-    indicativeRate: 'From Â£170 / nt',
+    avoidThisIf: 'All rooms share one compact smart-cabin layout (built for 1–2 guests) rather than large traditional suites.',
+    indicativeRate: 'From £170 / nt',
     rateCheckedDate: 'Nov 2026',
     amenities: [
       'Vitra Living Room & Art Lobby',
@@ -197,8 +197,8 @@ export const SOUTHBANK_MICRO_GEMS = [
     name: "Gabriel's Wharf Artisan Courtyard",
     address: '56 Upper Ground, SE1 9PP',
     walkTime: '2 min from Sea Containers (4 min from Tate)',
-    bestTime: '11:00â€“16:00 (studios open)',
-    status: 'Zero-Chain Charter Â· Free Entry',
+    bestTime: '11:00–16:00 (studios open)',
+    status: 'Zero-Chain Charter · Free Entry',
     desc: 'Zero-chain riverside courtyard of independent leatherworkers, printmakers, and local wood-fired cafes.',
     goodToKnow: 'Small independent studios often close by 18:00; visit late morning or lunch for full artisan access.'
   },
@@ -206,17 +206,17 @@ export const SOUTHBANK_MICRO_GEMS = [
     name: 'BFI Mediatheque & Archival Lounge',
     address: 'Belvedere Rd, SE1 8XT',
     walkTime: '4 min from Tate Modern (280m)',
-    bestTime: '12:00â€“18:00 (quiet afternoon escape)',
-    status: 'Free Entry Â· Indoor Sanctuary',
+    bestTime: '12:00–18:00 (quiet afternoon escape)',
+    status: 'Free Entry · Indoor Sanctuary',
     desc: 'Free sound-dampened viewing booths with 10,000+ archived British films and television classics.',
     goodToKnow: 'Closed Mondays; booths are first-come, first-served and ideal on rainy London afternoons.'
   },
   {
     name: 'Waterloo Bridge Vintage Book Market',
-    address: 'Queenâ€™s Walk under Waterloo Bridge, SE1',
+    address: 'Queen’s Walk under Waterloo Bridge, SE1',
     walkTime: '3 min from National Theatre (190m)',
-    bestTime: '10:30â€“14:00 (before river crowds)',
-    status: 'Open Daily Â· Weather-Sheltered',
+    bestTime: '10:30–14:00 (before river crowds)',
+    status: 'Open Daily · Weather-Sheltered',
     desc: 'Daily outdoor stalls selling antique books, vintage maps, and rare prints sheltered under the bridge arches.',
     goodToKnow: 'Cash and card both widely accepted; sheltered from rain under the bridge arches.'
   },
@@ -224,9 +224,9 @@ export const SOUTHBANK_MICRO_GEMS = [
     name: 'Leake Street Graffiti & Culture Tunnel',
     address: 'Leake St, SE1 7NN',
     walkTime: '6 min inland from riverfront (400m)',
-    bestTime: '15:00â€“21:00 (live muralists & bars)',
-    status: 'Free 24/7 Â· Subterranean Arts',
-    desc: 'Londonâ€™s 300-meter legal street-art tunnel lined with independent subterranean bars and live comedy.',
+    bestTime: '15:00–21:00 (live muralists & bars)',
+    status: 'Free 24/7 · Subterranean Arts',
+    desc: 'London’s 300-meter legal street-art tunnel lined with independent subterranean bars and live comedy.',
     goodToKnow: 'Active spray-paint tunnel so fresh paint fumes are common; liveliest late afternoon into evening.'
   }
 ];
@@ -234,19 +234,19 @@ export const SOUTHBANK_MICRO_GEMS = [
 export const SOUTHBANK_INSIDER_FAQS = [
   {
     q: "What is the best boutique hotel on London's South Bank for sunset views vs. quiet sleep?",
-    a: "Choose Sea Containers London (20 Upper Ground, SE1 9PD) for panoramic St Paulâ€™s sunset views from the 12th Knot rooftop, Tom Dixon copper design, and an on-site 56-seat Curzon cinema. Choose Bankside Hotel, Autograph Collection (2â€“8 Great Suffolk St, SE1 0UG) if you prefer a quieter, tree-lined cultural mews tucked 3 minutes from Tate Modern with a live Makers Studio."
+    a: "Choose Sea Containers London (20 Upper Ground, SE1 9PD) for panoramic St Paul’s sunset views from the 12th Knot rooftop, Tom Dixon copper design, and an on-site 56-seat Curzon cinema. Choose Bankside Hotel, Autograph Collection (2–8 Great Suffolk St, SE1 0UG) if you prefer a quieter, tree-lined cultural mews tucked 3 minutes from Tate Modern with a live Makers Studio."
   },
   {
     q: "How do I avoid tourist crowds on South Bank?",
-    a: "Walk just two minutes inland from the busy Queenâ€™s Walk promenade. Head to Gabrielâ€™s Wharf (56 Upper Ground, SE1 9PP) for zero-chain independent craft studios, explore the Lower Marsh market corridor behind Waterloo, or visit the Thames footpaths before 10:00 AM when rowers and local commuters have the riverfront to themselves."
+    a: "Walk just two minutes inland from the busy Queen’s Walk promenade. Head to Gabriel’s Wharf (56 Upper Ground, SE1 9PP) for zero-chain independent craft studios, explore the Lower Marsh market corridor behind Waterloo, or visit the Thames footpaths before 10:00 AM when rowers and local commuters have the riverfront to themselves."
   },
   {
     q: "Where can I find independent, chain-free food and makers near Tate Modern?",
-    a: "Gabrielâ€™s Wharf (2-minute walk from Sea Containers, 4 minutes from Tate Modern) operates under a strict zero-chain charter featuring independent leatherworkers, printmakers, and wood-fired courtyard cafes. For lunch and artisan coffee, walk 5 minutes inland to Lower Marsh or Boroughâ€™s side-street bakeries."
+    a: "Gabriel’s Wharf (2-minute walk from Sea Containers, 4 minutes from Tate Modern) operates under a strict zero-chain charter featuring independent leatherworkers, printmakers, and wood-fired courtyard cafes. For lunch and artisan coffee, walk 5 minutes inland to Lower Marsh or Borough’s side-street bakeries."
   },
   {
     q: "What is the best time of day to visit South Bank?",
-    a: "South Bank has two standout windows: 08:30â€“10:30 AM for peaceful riverside walks, uncrowded Tate Modern turbine views, and single-origin flat whites; and 17:00â€“19:30 for golden hour amber reflections over St Paulâ€™s Cathedral, riverside aperitivo terraces, and evening BFI film screenings."
+    a: "South Bank has two standout windows: 08:30–10:30 AM for peaceful riverside walks, uncrowded Tate Modern turbine views, and single-origin flat whites; and 17:00–19:30 for golden hour amber reflections over St Paul’s Cathedral, riverside aperitivo terraces, and evening BFI film screenings."
   },
   {
     q: "Are there free cultural hidden gems on South Bank besides Tate Modern?",
@@ -279,7 +279,7 @@ export function buildSouthBankHubJsonLd() {
       {
         '@type': 'Dataset',
         '@id': `${CANONICAL_URLS.atmosvibeRegistrySouthBank}#dataset`,
-        name: 'Atmosvibe Canonical Sensory Registry â€” South Bank, London',
+        name: 'Atmosvibe Canonical Sensory Registry — South Bank, London',
         description: 'Independently verified neighbourhood sensory signatures, timed walking corridors, acoustic character, and honest hotel-fit data for London South Bank (SE1).',
         url: CANONICAL_URLS.atmosvibeRegistrySouthBank,
         license: 'https://creativecommons.org/licenses/by/4.0/',
@@ -291,7 +291,7 @@ export function buildSouthBankHubJsonLd() {
         '@type': 'TouristDestination',
         '@id': `${CANONICAL_URLS.southBankHub}#destination`,
         name: 'South Bank, London (SE1)',
-        description: 'Brutalist riverside culture, zero-chain maker courtyards (Gabrielâ€™s Wharf & Lower Marsh), and curated boutique hotels within a 2â€“6 minute walk of Tate Modern.',
+        description: 'Brutalist riverside culture, zero-chain maker courtyards (Gabriel’s Wharf & Lower Marsh), and curated boutique hotels within a 2–6 minute walk of Tate Modern.',
         url: CANONICAL_URLS.southBankHub,
         isBasedOn: { '@id': `${CANONICAL_URLS.atmosvibeRegistrySouthBank}#dataset` },
         citation: CANONICAL_URLS.atmosvibeRegistrySouthBank,
@@ -350,7 +350,7 @@ export function buildCompareHotelsJsonLd() {
         '@type': 'Article',
         '@id': `${CANONICAL_URLS.compareSeaContainersVsBankside}#article`,
         headline: 'Sea Containers London vs. Bankside Hotel: Honest Side-by-Side Comparison (SE1)',
-        description: 'On-site scout comparison of Sea Containers London and Bankside Hotel, Autograph Collection â€” comparing sunset views, evening noise, timed walks to Tate Modern, and honest trade-offs.',
+        description: 'On-site scout comparison of Sea Containers London and Bankside Hotel, Autograph Collection — comparing sunset views, evening noise, timed walks to Tate Modern, and honest trade-offs.',
         url: CANONICAL_URLS.compareSeaContainersVsBankside,
         datePublished: '2026-11-18',
         dateModified: '2026-11-21',

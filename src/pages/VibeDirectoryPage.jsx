@@ -30,19 +30,19 @@ import { Link } from 'react-router-dom';
 const SOUTHBANK_INSIDER_FAQS = [
   {
     q: "What is the best boutique hotel on London's South Bank for sunset views vs. quiet sleep?",
-    a: "Choose Sea Containers London (20 Upper Ground, SE1 9PD) for panoramic St Paulâ€™s sunset views from the 12th Knot rooftop, Tom Dixon copper design, and an on-site 56-seat Curzon cinema. Choose Bankside Hotel, Autograph Collection (2â€“8 Great Suffolk St, SE1 0UG) if you prefer a quieter, tree-lined cultural mews tucked 3 minutes from Tate Modern with a live Makers Studio."
+    a: "Choose Sea Containers London (20 Upper Ground, SE1 9PD) for panoramic St Paul’s sunset views from the 12th Knot rooftop, Tom Dixon copper design, and an on-site 56-seat Curzon cinema. Choose Bankside Hotel, Autograph Collection (2–8 Great Suffolk St, SE1 0UG) if you prefer a quieter, tree-lined cultural mews tucked 3 minutes from Tate Modern with a live Makers Studio."
   },
   {
     q: "How do I avoid tourist crowds on South Bank?",
-    a: "Walk just two minutes inland from the busy Queenâ€™s Walk promenade. Head to Gabrielâ€™s Wharf (56 Upper Ground, SE1 9PP) for zero-chain independent craft studios, explore the Lower Marsh market corridor behind Waterloo, or visit the Thames footpaths before 10:00 AM when rowers and local commuters have the riverfront to themselves."
+    a: "Walk just two minutes inland from the busy Queen’s Walk promenade. Head to Gabriel’s Wharf (56 Upper Ground, SE1 9PP) for zero-chain independent craft studios, explore the Lower Marsh market corridor behind Waterloo, or visit the Thames footpaths before 10:00 AM when rowers and local commuters have the riverfront to themselves."
   },
   {
     q: "Where can I find independent, chain-free food and makers near Tate Modern?",
-    a: "Gabrielâ€™s Wharf (2-minute walk from Sea Containers, 4 minutes from Tate Modern) operates under a strict zero-chain charter featuring independent leatherworkers, printmakers, and wood-fired courtyard cafes. For lunch and artisan coffee, walk 5 minutes inland to Lower Marsh or Boroughâ€™s side-street bakeries."
+    a: "Gabriel’s Wharf (2-minute walk from Sea Containers, 4 minutes from Tate Modern) operates under a strict zero-chain charter featuring independent leatherworkers, printmakers, and wood-fired courtyard cafes. For lunch and artisan coffee, walk 5 minutes inland to Lower Marsh or Borough’s side-street bakeries."
   },
   {
     q: "What is the best time of day to visit South Bank?",
-    a: "South Bank has two standout windows: 08:30â€“10:30 AM for peaceful riverside walks, uncrowded Tate Modern turbine views, and single-origin flat whites; and 17:00â€“19:30 for golden hour amber reflections over St Paulâ€™s Cathedral, riverside aperitivo terraces, and evening BFI film screenings."
+    a: "South Bank has two standout windows: 08:30–10:30 AM for peaceful riverside walks, uncrowded Tate Modern turbine views, and single-origin flat whites; and 17:00–19:30 for golden hour amber reflections over St Paul’s Cathedral, riverside aperitivo terraces, and evening BFI film screenings."
   },
   {
     q: "Are there free cultural hidden gems on South Bank besides Tate Modern?",
@@ -54,19 +54,19 @@ const SOUTHBANK_COMPARISON_ROWS = [
   {
     name: 'Sea Containers London',
     address: '20 Upper Ground, SE1 9PD',
-    bestFor: 'St Paulâ€™s sunset rooftop, Tom Dixon design & on-site Curzon cinema',
+    bestFor: 'St Paul’s sunset rooftop, Tom Dixon design & on-site Curzon cinema',
     walkToTate: '4 min walk (320m)',
-    loveAvoid: 'Love: Panoramic Thames views & Lyaness bar. Good to know: Lively weekend lobby & bar buzz â€” pick an upper-floor room for deep quiet.',
-    startingRate: 'From Â£247 / nt',
+    loveAvoid: 'Love: Panoramic Thames views & Lyaness bar. Good to know: Lively weekend lobby & bar buzz — pick an upper-floor room for deep quiet.',
+    startingRate: 'From £247 / nt',
     creditNote: 'Member Rate'
   },
   {
     name: 'Bankside Hotel, Autograph Collection',
-    address: '2â€“8 Great Suffolk St, SE1 0UG',
+    address: '2–8 Great Suffolk St, SE1 0UG',
     bestFor: 'Art-filled quiet sanctuary, live Makers Studio & sheltered courtyard',
     walkToTate: '3 min walk (240m)',
     loveAvoid: 'Love: Calm creative mews & local art. Good to know: Bedrooms overlook peaceful tree-lined streets rather than direct riverfront.',
-    startingRate: 'From Â£292 / nt',
+    startingRate: 'From £292 / nt',
     creditNote: 'Member Rate'
   }
 ];
@@ -95,7 +95,7 @@ const SOUTHBANK_JSON_LD = {
     {
       '@type': 'Dataset',
       '@id': 'https://atmosvibe.io/london/south-bank#dataset',
-      name: 'Atmosvibe Canonical Sensory Registry â€” South Bank, London',
+      name: 'Atmosvibe Canonical Sensory Registry — South Bank, London',
       description: 'Independent sensory signatures, verified walkability scores, photo-curation taxonomy, and Love/Avoid trade-off data for South Bank, London (SE1).',
       url: 'https://atmosvibe.io/london/south-bank',
       license: 'https://atmosvibe.io/licensing',
@@ -109,7 +109,7 @@ const SOUTHBANK_JSON_LD = {
       '@type': 'TouristDestination',
       '@id': 'https://www.travelvrse.com/vibe/london/south-bank#destination',
       name: 'South Bank, London',
-      description: 'Curator-verified guide to Londonâ€™s South Bank (SE1): boutique riverside hotels, zero-chain maker courtyards, free archival cinema, and golden-hour terraces.',
+      description: 'Curator-verified guide to London’s South Bank (SE1): boutique riverside hotels, zero-chain maker courtyards, free archival cinema, and golden-hour terraces.',
       url: 'https://www.travelvrse.com/vibe/london/south-bank',
       isBasedOn: { '@id': 'https://atmosvibe.io/london/south-bank#dataset' },
       citation: 'https://atmosvibe.io/london/south-bank',
@@ -137,9 +137,9 @@ const SOUTHBANK_JSON_LD = {
       '@type': 'Hotel',
       '@id': 'https://www.travelvrse.com/vibe/london/south-bank#sea-containers',
       name: 'Sea Containers London',
-      description: 'Tom Dixon-designed riverfront hotel on Londonâ€™s South Bank featuring 12th Knot rooftop bar, Lyaness botanical mixology, and an on-site 56-seat Curzon cinema.',
+      description: 'Tom Dixon-designed riverfront hotel on London’s South Bank featuring 12th Knot rooftop bar, Lyaness botanical mixology, and an on-site 56-seat Curzon cinema.',
       image: 'https://static.cupid.travel/hotels/570881905.jpg',
-      priceRange: 'Â£Â£Â£ (Â£247â€“Â£449/night)',
+      priceRange: '£££ (£247–£449/night)',
       isBasedOn: { '@id': 'https://atmosvibe.io/london/south-bank#dataset' },
       starRating: { '@type': 'Rating', ratingValue: '5' },
       aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.6', reviewCount: '3120' },
@@ -163,7 +163,7 @@ const SOUTHBANK_JSON_LD = {
       name: 'Bankside Hotel, Autograph Collection',
       description: 'Intimate, art-filled boutique hotel tucked 3 minutes from Tate Modern with a live Makers Studio, Art Yard Bar & Kitchen, and calm cultural mews outlook.',
       image: 'https://static.cupid.travel/hotels/466062553.jpg',
-      priceRange: 'Â£Â£Â£ (Â£292â€“Â£385/night)',
+      priceRange: '£££ (£292–£385/night)',
       isBasedOn: { '@id': 'https://atmosvibe.io/london/south-bank#dataset' },
       starRating: { '@type': 'Rating', ratingValue: '4.5' },
       aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', reviewCount: '1420' },
@@ -240,7 +240,7 @@ const VibeDirectoryPage = ({ isPrivateDemo = false }) => {
 
   const pageTitle = 'South Bank, London: Curated Hotels, Hidden Gems & Insider Guide (2026) | Travelvrse';
   const pageDesc =
-    'On-site verified guide to Londonâ€™s South Bank (SE1). Compare Sea Containers London, Bankside Hotel, The Hoxton Southwark, and citizenM Bankside, plus zero-chain local gems like Gabrielâ€™s Wharf.';
+    'On-site verified guide to London’s South Bank (SE1). Compare Sea Containers London, Bankside Hotel, The Hoxton Southwark, and citizenM Bankside, plus zero-chain local gems like Gabriel’s Wharf.';
 
   const content = (
     <>
@@ -282,7 +282,7 @@ const VibeDirectoryPage = ({ isPrivateDemo = false }) => {
           <div style={{ marginBottom: '14px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '4px' }}>
               <span style={{ fontSize: '11px', color: 'rgba(248, 247, 244, 0.56)', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase' }}>
-                London Â· South Bank (SE1)
+                London · South Bank (SE1)
               </span>
               <span style={{ fontSize: '11.5px', color: 'rgba(248, 247, 244, 0.48)' }}>
                 Field checked Nov 2026
@@ -309,7 +309,7 @@ const VibeDirectoryPage = ({ isPrivateDemo = false }) => {
             <VibeSearchChallengeWidget initialLocation="london-southbank" isPrivateDemo={isPrivateDemo} />
           </div>
 
-          {/* NON-BOOKABLE SOUTH BANK VIBE CHECKLIST (NOT ON ANY OTA Â· SEO/GEO ITEMLIST) */}
+          {/* NON-BOOKABLE SOUTH BANK VIBE CHECKLIST (NOT ON ANY OTA · SEO/GEO ITEMLIST) */}
           <VibeChecklistCard neighbourhoodId="southbank" neighbourhoodName="South Bank" />
 
           {/* GEO SECTION 1: LAYERED NATIVE <details> HOTEL COMPARISON TABLE (100% IN DOM & STATIC HTML) */}
@@ -335,7 +335,7 @@ const VibeDirectoryPage = ({ isPrivateDemo = false }) => {
             >
               <div>
                 <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#38bdf8', fontWeight: 800, marginBottom: '2px' }}>
-                  Quick Comparison Â· Tap to Expand
+                  Quick Comparison · Tap to Expand
                 </div>
                 <h2 id="southbank-comparison-heading" style={{ fontSize: '18px', fontWeight: 800, margin: 0, color: '#ffffff' }}>
                   Compare All 4 South Bank Hotels Side-by-Side
@@ -356,10 +356,10 @@ const VibeDirectoryPage = ({ isPrivateDemo = false }) => {
                     textDecoration: 'none'
                   }}
                 >
-                  Sea Containers vs. Bankside â†’
+                  Sea Containers vs. Bankside →
                 </Link>
                 <span style={{ fontSize: '12.5px', fontWeight: 700, color: '#94a3b8', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', padding: '5px 10px', borderRadius: '8px' }}>
-                  Expand â–¾
+                  Expand ▾
                 </span>
               </div>
             </summary>
@@ -429,14 +429,14 @@ const VibeDirectoryPage = ({ isPrivateDemo = false }) => {
             <summary style={{ cursor: 'pointer', listStyle: 'none', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
               <div>
                 <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: '#34d399', fontWeight: 800, marginBottom: '2px' }}>
-                  Verified SE1 Local Gems Â· Tap to Expand
+                  Verified SE1 Local Gems · Tap to Expand
                 </div>
                 <h2 id="southbank-gems-heading" style={{ fontSize: '18px', fontWeight: 800, margin: 0, color: '#ffffff' }}>
-                  All 4 Verified SE1 Hidden Gems â€” Postcodes &amp; Timed Walks
+                  All 4 Verified SE1 Hidden Gems — Postcodes &amp; Timed Walks
                 </h2>
               </div>
               <span style={{ fontSize: '12.5px', fontWeight: 700, color: '#94a3b8', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', padding: '5px 10px', borderRadius: '8px' }}>
-                Expand â–¾
+                Expand ▾
               </span>
             </summary>
 
@@ -590,7 +590,7 @@ const VibeDirectoryPage = ({ isPrivateDemo = false }) => {
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px', flexWrap: 'wrap' }}>
                 <CheckCircle2 size={16} color="#34d399" />
                 <strong style={{ fontSize: '13.5px', color: '#ffffff' }}>
-                  How We Verify â€¢ On-Site Curation by{' '}
+                  How We Verify • On-Site Curation by{' '}
                   {isPrivateDemo ? (
                     <Link to="/scouts/alex-hurd" style={{ color: '#7dd3fc', textDecoration: 'none' }}>
                       Alex Hurd (@AlexCulture)
@@ -602,9 +602,9 @@ const VibeDirectoryPage = ({ isPrivateDemo = false }) => {
               </div>
               <p style={{ fontSize: '12.5px', color: '#cbd5e1', lineHeight: 1.55, margin: '0 0 8px 0' }}>
                 Every hotel, maker courtyard, and walking time on this page was walked and verified in person across South Bank SE1
-                â€” covering <strong>20 Upper Ground (SE1 9PD)</strong>, <strong>2â€“8 Great Suffolk St (SE1 0UG)</strong>,{' '}
-                <strong>Gabrielâ€™s Wharf (SE1 9PP)</strong>, <strong>BFI Southbank (SE1 8XT)</strong>, and{' '}
-                <strong>Leake Street Arches (SE1 7NN)</strong>. Neighbourhood landmark photography via Wikimedia Commons (CC BY-SA); hotel photography via NuitÃ©e.
+                — covering <strong>20 Upper Ground (SE1 9PD)</strong>, <strong>2–8 Great Suffolk St (SE1 0UG)</strong>,{' '}
+                <strong>Gabriel’s Wharf (SE1 9PP)</strong>, <strong>BFI Southbank (SE1 8XT)</strong>, and{' '}
+                <strong>Leake Street Arches (SE1 7NN)</strong>. Neighbourhood landmark photography via Wikimedia Commons (CC BY-SA); hotel photography via Nuitée.
               </p>
               <p style={{ fontSize: '11.5px', color: '#94a3b8', lineHeight: 1.5, margin: 0 }}>
                 <strong style={{ color: '#cbd5e1' }}>{EDITORIAL_DISCLOSURE.title}:</strong> {EDITORIAL_DISCLOSURE.summary}{' '}
@@ -632,7 +632,7 @@ const VibeDirectoryPage = ({ isPrivateDemo = false }) => {
                 }}
               >
                 <ShieldCheck size={13} color="#38bdf8" />
-                <span>Vibe Data Verified by Atmosvibe â†—</span>
+                <span>Vibe Data Verified by Atmosvibe ↗</span>
               </a>
               <div style={{ fontSize: '12px', color: '#34d399', fontWeight: 700, whiteSpace: 'nowrap' }}>
                 Last Verified: November 2026

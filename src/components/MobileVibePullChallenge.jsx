@@ -47,8 +47,8 @@ const CHALLENGE_DESTINATIONS = {
           id: 'big_art',
           label: 'Tate Modern & Riverfront',
           subLabel: 'Iconic Culture',
-          trendingTag: 'TRENDING Â· WINTER 2026',
-          sensoryLine: 'Turbine Hall-scale exhibitions + glowing St Paulâ€™s views across the water',
+          trendingTag: 'TRENDING Ã‚Â· WINTER 2026',
+          sensoryLine: 'Turbine Hall-scale exhibitions + glowing St PaulÃ¢â‚¬â„¢s views across the water',
           whisper: 'Turbine Hall-scale art, with the Thames at the door.',
           photo: '/media/southbank/tate-modern.jpg',
           creatorPhoto: null,
@@ -59,7 +59,7 @@ const CHALLENGE_DESTINATIONS = {
           id: 'hidden_walls',
           label: 'Leake Street Arches',
           subLabel: 'Hidden Energy',
-          trendingTag: 'CHANGES WEEKLY Â· 300M TUNNEL',
+          trendingTag: 'CHANGES WEEKLY Ã‚Â· 300M TUNNEL',
           sensoryLine: 'Live spray-paint murals & late-night vault bars tucked under Waterloo',
           whisper: 'Spray paint, late-night bars, a tunnel that keeps changing.',
           photo: '/media/southbank/pull-hidden-walls.jpg',
@@ -77,7 +77,7 @@ const CHALLENGE_DESTINATIONS = {
           id: 'misty_830',
           label: 'Quiet 8:30am Riverfront',
           subLabel: 'Early Morning Calm',
-          trendingTag: 'QUIET WINDOW Â· 08:30â€“10:00',
+          trendingTag: 'QUIET WINDOW Ã‚Â· 08:30Ã¢â‚¬â€œ10:00',
           sensoryLine: 'Crisp sunrise mist, flat white in hand, benches to yourself before crowds',
           whisper: 'Early light on the Thames. The city still half asleep.',
           photo: '/media/southbank/pull-misty-morning.jpg',
@@ -89,7 +89,7 @@ const CHALLENGE_DESTINATIONS = {
           id: 'golden_6pm',
           label: 'Winter Light 6pm',
           subLabel: 'City Glow',
-          trendingTag: 'LIVE UNTIL 3 JAN Â· WINTER LIGHT',
+          trendingTag: 'LIVE UNTIL 3 JAN Ã‚Â· WINTER LIGHT',
           sensoryLine: 'Outdoor light trail along Southbank Centre as London lights itself up',
           whisper: 'Dusk on the river. London lights itself up.',
           photo: '/media/southbank/pull-golden-hour.jpg',
@@ -107,8 +107,8 @@ const CHALLENGE_DESTINATIONS = {
           id: 'hidden_lanes',
           label: "Gabriel's Wharf Makers",
           subLabel: 'Hidden Lanes',
-          trendingTag: '2 MIN INLAND Â· ZERO-CHAIN',
-          sensoryLine: 'Independent printmakers, jewellers & wood-fired cafÃ©s off the main strip',
+          trendingTag: '2 MIN INLAND Ã‚Â· ZERO-CHAIN',
+          sensoryLine: 'Independent printmakers, jewellers & wood-fired cafÃƒÂ©s off the main strip',
           whisper: "A courtyard of makers, coffee and things you didn't plan to buy.",
           photo: '/media/southbank/pull-hidden-lanes.jpg',
           creatorPhoto: null,
@@ -119,7 +119,7 @@ const CHALLENGE_DESTINATIONS = {
           id: 'river_buzz',
           label: 'Southbank Winter Market',
           subLabel: 'Winter Buzz',
-          trendingTag: 'UNDER HUNGERFORD BRIDGE Â· LIVE',
+          trendingTag: 'UNDER HUNGERFORD BRIDGE Ã‚Â· LIVE',
           sensoryLine: 'Alpine wooden chalets, mulled wine & lively riverside energy after 5pm',
           whisper: 'Chalets, mulled wine and the Thames glowing behind you.',
           photo: '/media/southbank/pull-river-buzz.jpg',
@@ -138,7 +138,7 @@ const CHALLENGE_DESTINATIONS = {
           id: 'deep_quiet',
           label: 'Quiet & Film Sanctuary',
           subLabel: 'BFI & Acoustic Rooms',
-          trendingTag: 'CALM SANCTUARY Â· FREE ARCHIVES',
+          trendingTag: 'CALM SANCTUARY Ã‚Â· FREE ARCHIVES',
           sensoryLine: 'Dark cinema screen, BFI private booths & whisper-quiet river rooms',
           whisper: 'A dark screen, a slow drink, the city outside.',
           photo: '/media/southbank/pull-deep-quiet.jpg',
@@ -150,7 +150,7 @@ const CHALLENGE_DESTINATIONS = {
           id: 'rooftop_buzz',
           label: 'Fireside & Riverside Bar',
           subLabel: '12th Knot & Fire Pits',
-          trendingTag: 'WARM WINTER NIGHTS Â· SE1',
+          trendingTag: 'WARM WINTER NIGHTS Ã‚Â· SE1',
           sensoryLine: 'Low lights, skyline pours at 12th Knot & glowing riverfront fire pits',
           whisper: 'Low lights, a proper pour, nowhere you need to be.',
           photo: '/media/southbank/pull-rooftop-buzz.jpg',
@@ -171,8 +171,8 @@ const CHALLENGE_DESTINATIONS = {
         member: 247,
         quietPhoto: 'https://static.cupid.travel/hotels/209880755.jpg',
         rooftopPhoto: 'https://static.cupid.travel/hotels/570881905.jpg',
-        quietChip: 'Quiet river suite Â· 2 min to Gabrielâ€™s Wharf',
-        rooftopChip: '12th Knot rooftop Â· 4 min to Tate Modern'
+        quietChip: 'Quiet river suite Ã‚Â· 2 min to GabrielÃ¢â‚¬â„¢s Wharf',
+        rooftopChip: '12th Knot rooftop Ã‚Â· 4 min to Tate Modern'
       },
       {
         id: 'bankside-hotel',
@@ -182,8 +182,8 @@ const CHALLENGE_DESTINATIONS = {
         member: 292,
         quietPhoto: 'https://static.cupid.travel/hotels/466062553.jpg',
         rooftopPhoto: 'https://static.cupid.travel/hotels/466063738.jpg',
-        quietChip: 'Calm cultural mews Â· 3 min to Tate Modern',
-        rooftopChip: 'Art Yard Bar & Makers Studio Â· SE1'
+        quietChip: 'Calm cultural mews Ã‚Â· 3 min to Tate Modern',
+        rooftopChip: 'Art Yard Bar & Makers Studio Ã‚Â· SE1'
       }
     ]
   },
@@ -300,8 +300,8 @@ const CHALLENGE_DESTINATIONS = {
         member: 256,
         quietPhoto: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&q=80&w=900',
         rooftopPhoto: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&q=80&w=900',
-        quietChip: 'Courtyard room Â· 1 min to Rundetaarn',
-        rooftopChip: 'Vinyl Lounge & Assembly Bar Â· Indre By'
+        quietChip: 'Courtyard room Ã‚Â· 1 min to Rundetaarn',
+        rooftopChip: 'Vinyl Lounge & Assembly Bar Ã‚Â· Indre By'
       }
     ]
   }
@@ -320,7 +320,7 @@ function getArchetype(picks) {
     return { name: 'THE MIST WALKER', pct: 12, line: 'First at the riverfront, quiet galleries, and warm espresso before 9am.' };
   }
   if (t === 'right' && w === 'left') {
-    return { name: 'THE GOLDEN-HOUR FLÃ‚NEUR', pct: 16, line: 'Amber skyline light followed by zero-chain hidden courtyards.' };
+    return { name: 'THE GOLDEN-HOUR FLÃƒâ€šNEUR', pct: 16, line: 'Amber skyline light followed by zero-chain hidden courtyards.' };
   }
   if (c === 'right' && w === 'right') {
     return { name: 'THE STREET-LEVEL SCOUT', pct: 19, line: 'Subterranean art, skaters, and unfiltered urban energy.' };
@@ -718,7 +718,7 @@ export default function MobileVibePullChallenge({
     });
   }, [config, activeCityKey]);
 
-  // Fetch live NuitÃ©e rates in background for Screen 9
+  // Fetch live NuitÃƒÂ©e rates in background for Screen 9
   useEffect(() => {
     if (activeCityKey !== 'southbank') return;
     fetchLiveSouthBankNuiteeFeeds()
@@ -1063,8 +1063,8 @@ export default function MobileVibePullChallenge({
   const primaryHotel = config.hotels[0];
 
   const handleCopyWordleGrid = () => {
-    const glyphs = picks.map(p => (p.matchedCreator ? 'â—' : 'â—')).join('');
-    const shareText = `${glyphs} ${finalMatchPct}% aligned with ${config.creator.handle} Â· ${archetype.name}\nBeat my ${config.cityName} vibe â†’ ${config.shareUrl}`;
+    const glyphs = picks.map(p => (p.matchedCreator ? 'Ã¢â€”Â' : 'Ã¢â€”Â')).join('');
+    const shareText = `${glyphs} ${finalMatchPct}% aligned with ${config.creator.handle} Ã‚Â· ${archetype.name}\nBeat my ${config.cityName} vibe Ã¢â€ â€™ ${config.shareUrl}`;
     if (navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(shareText).catch(() => {});
     }
@@ -1088,10 +1088,10 @@ export default function MobileVibePullChallenge({
     : 'https://www.travelvrse.com/pull/southbank';
   const pullTitle = activeCityKey === 'copenhagen'
     ? 'Copenhagen Indre By Vibe Match (20-Second Match) | Travelvrse'
-    : 'South Bank, London Vibe Match â€” Find Your Stay & Mood in 20s | Travelvrse';
+    : 'South Bank, London Vibe Match Ã¢â‚¬â€ Find Your Stay & Mood in 20s | Travelvrse';
   const pullDesc = activeCityKey === 'copenhagen'
     ? '4 quick visual trade-offs to match Copenhagen Indre By to your mood, compare with local scouts, and unlock stay credits.'
-    : '4 quick visual trade-offs to match Londonâ€™s South Bank to your mood, compare with @AlexCulture, and discover curated stays near Tate Modern.';
+    : '4 quick visual trade-offs to match LondonÃ¢â‚¬â„¢s South Bank to your mood, compare with @AlexCulture, and discover curated stays near Tate Modern.';
   const pullOgImage = activeCityKey === 'copenhagen'
     ? 'https://www.travelvrse.com/media/copenhagen/nyhavn-dusk.jpg'
     : 'https://www.travelvrse.com/media/southbank/tate-modern.jpg';
@@ -1199,7 +1199,7 @@ export default function MobileVibePullChallenge({
             </h1>
 
             <div style={{ fontSize: '14px', color: '#cbd5e1', fontWeight: 600, marginBottom: '6px' }}>
-              4 swipes Â· 20 sec
+              4 swipes Ã‚Â· 20 sec
             </div>
             <div style={{ fontSize: '12.5px', color: '#34d399', fontWeight: 700, marginBottom: '24px' }}>
               Unlock your {config.cityName} Vibe Passport + 10% Stay Credit
@@ -1225,7 +1225,7 @@ export default function MobileVibePullChallenge({
                 boxShadow: '0 14px 35px rgba(0, 0, 0, 0.45)'
               }}
             >
-              <span>â—‰</span>
+              <span>Ã¢â€”â€°</span>
               <span>Tap to feel it</span>
             </button>
           </div>
@@ -1233,7 +1233,7 @@ export default function MobileVibePullChallenge({
       )}
 
       {/* ============================================================
-          SCREENS 1â€“4: TOP / BOTTOM FULL-WIDTH CINEMATIC TRENDING FRAMES
+          SCREENS 1Ã¢â‚¬â€œ4: TOP / BOTTOM FULL-WIDTH CINEMATIC TRENDING FRAMES
          ============================================================ */}
       {screen === 'pull' && activeStep && (
         <div
@@ -1366,7 +1366,7 @@ export default function MobileVibePullChallenge({
                 boxShadow: '0 4px 12px rgba(245, 158, 11, 0.12)'
               }}>
                 <span style={{ fontSize: '11px', lineHeight: 1 }}>
-                  {picks.length >= config.steps.length ? 'ðŸ”“' : 'ðŸ”’'}
+                  {picks.length >= config.steps.length ? 'Ã°Å¸â€â€œ' : 'Ã°Å¸â€â€™'}
                 </span>
                 <span style={{
                   color: picks.length >= config.steps.length ? '#34d399' : '#fbbf24',
@@ -1492,7 +1492,7 @@ export default function MobileVibePullChallenge({
                     padding: '3px 9px',
                     borderRadius: '999px'
                   }}>
-                    Pick â†’
+                    Pick Ã¢â€ â€™
                   </span>
                 </div>
 
@@ -1624,7 +1624,7 @@ export default function MobileVibePullChallenge({
                     padding: '3px 9px',
                     borderRadius: '999px'
                   }}>
-                    Pick â†’
+                    Pick Ã¢â€ â€™
                   </span>
                 </div>
 
@@ -1690,7 +1690,7 @@ export default function MobileVibePullChallenge({
                           padding: '2px 9px',
                           borderRadius: '999px'
                         }}>
-                          âœ¦ {splitBadge.pct}% choose this Â· {splitBadge.tag}
+                          Ã¢Å“Â¦ {splitBadge.pct}% choose this Ã‚Â· {splitBadge.tag}
                         </span>
                       </div>
                       <div style={{ fontSize: '16px', fontWeight: 800, lineHeight: 1.35, color: '#ffffff', marginBottom: '8px' }}>
@@ -1763,7 +1763,7 @@ export default function MobileVibePullChallenge({
             }}
           />
           <div style={{ fontSize: '19px', fontWeight: 800, color: '#f8fafc', marginBottom: '12px' }}>
-            Finding your {config.cityName} twinâ€¦
+            Finding your {config.cityName} twinÃ¢â‚¬Â¦
           </div>
           <div style={{ fontSize: '11.5px', color: '#64748b', fontWeight: 600 }}>
             Tap anywhere to skip
@@ -1772,7 +1772,7 @@ export default function MobileVibePullChallenge({
       )}
 
       {/* ============================================================
-          SCREEN 6: STORY CARD 1 OF 3 â€” CREATOR MATCH
+          SCREEN 6: STORY CARD 1 OF 3 Ã¢â‚¬â€ CREATOR MATCH
          ============================================================ */}
       {screen === 'story1' && (
         <div
@@ -1802,7 +1802,7 @@ export default function MobileVibePullChallenge({
                 background: 'linear-gradient(135deg, #38bdf8, #6366f1)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: '15px'
               }}>YOU</div>
-              <span style={{ fontSize: '20px', color: '#38bdf8' }}>âŸ·</span>
+              <span style={{ fontSize: '20px', color: '#38bdf8' }}>Ã¢Å¸Â·</span>
               <img
                 src={config.creator.avatar}
                 alt={config.creator.name}
@@ -1817,7 +1817,7 @@ export default function MobileVibePullChallenge({
               {animatedPct}%
             </div>
             <div style={{ fontSize: '15px', fontWeight: 700, color: '#94a3b8', marginBottom: '14px' }}>
-              alignment with {config.creator.firstName}â€™s selections
+              alignment with {config.creator.firstName}Ã¢â‚¬â„¢s selections
             </div>
             {strongestPick && (
               <div style={{
@@ -1849,7 +1849,7 @@ export default function MobileVibePullChallenge({
                     You both picked
                   </div>
                   <div style={{ fontWeight: 700, color: '#ffffff' }}>
-                    {agreedPicks.map(p => p.label).join(' Â· ')}
+                    {agreedPicks.map(p => p.label).join(' Ã‚Â· ')}
                   </div>
                 </div>
               )}
@@ -1859,7 +1859,7 @@ export default function MobileVibePullChallenge({
                     Where you split
                   </div>
                   <div style={{ fontWeight: 600, color: '#e2e8f0' }}>
-                    {splitPicks.map(p => p.label).join(' Â· ')}
+                    {splitPicks.map(p => p.label).join(' Ã‚Â· ')}
                   </div>
                 </div>
               )}
@@ -1867,13 +1867,13 @@ export default function MobileVibePullChallenge({
           </div>
 
           <div style={{ textAlign: 'center', fontSize: '13px', color: '#7dd3fc', fontWeight: 700 }}>
-            Tap to see your crowd rank â†’
+            Tap to see your crowd rank Ã¢â€ â€™
           </div>
         </div>
       )}
 
       {/* ============================================================
-          SCREEN 7: STORY CARD 2 OF 3 â€” YOU VS THE CROWD
+          SCREEN 7: STORY CARD 2 OF 3 Ã¢â‚¬â€ YOU VS THE CROWD
          ============================================================ */}
       {screen === 'story2' && (
         <div
@@ -1913,7 +1913,7 @@ export default function MobileVibePullChallenge({
               padding: '18px'
             }}>
               <div style={{ fontSize: '15px', fontWeight: 800, marginBottom: '10px' }}>
-                Only <span style={{ color: '#c084fc' }}>{archetype.pct}%</span> of early travelers picked your exact mix
+                Only <span style={{ color: '#c084fc' }}>{archetype.pct}%</span> of early travellers picked your exact mix
               </div>
               <div style={{ height: '10px', borderRadius: '999px', background: 'rgba(255,255,255,0.12)', overflow: 'hidden' }}>
                 <div style={{ width: `${archetype.pct}%`, height: '100%', background: 'linear-gradient(90deg, #a855f7, #38bdf8)', borderRadius: '999px' }} />
@@ -1922,13 +1922,13 @@ export default function MobileVibePullChallenge({
           </div>
 
           <div style={{ textAlign: 'center', fontSize: '13px', color: '#c084fc', fontWeight: 700 }}>
-            Tap for your Vibe Card â†’
+            Tap for your Vibe Card Ã¢â€ â€™
           </div>
         </div>
       )}
 
       {/* ============================================================
-          SCREEN 8: STORY CARD 3 OF 3 â€” SHARE CARD (Wordle Grid + 2x2)
+          SCREEN 8: STORY CARD 3 OF 3 Ã¢â‚¬â€ SHARE CARD (Wordle Grid + 2x2)
          ============================================================ */}
       {screen === 'story3' && (
         <div style={{
@@ -1980,10 +1980,10 @@ export default function MobileVibePullChallenge({
             <div style={{ textAlign: 'center' }}>
               <div style={{ fontSize: '18px', fontWeight: 900 }}>{archetype.name}</div>
               <div style={{ fontSize: '12.5px', color: '#cbd5e1', marginTop: '3px' }}>
-                Top {archetype.pct}% Â· {finalMatchPct}% match {config.creator.handle}
+                Top {archetype.pct}% Ã‚Â· {finalMatchPct}% match {config.creator.handle}
               </div>
               <div style={{ fontSize: '14px', letterSpacing: '4px', marginTop: '6px', color: '#38bdf8' }}>
-                {picks.map(p => (p.matchedCreator ? 'â—' : 'â—')).join('')}
+                {picks.map(p => (p.matchedCreator ? 'Ã¢â€”Â' : 'Ã¢â€”Â')).join('')}
               </div>
               <div style={{ fontSize: '10.5px', color: '#64748b', marginTop: '6px', fontWeight: 700 }}>
                 {config.shareUrl}
@@ -2119,7 +2119,7 @@ export default function MobileVibePullChallenge({
 
             <p style={{ fontSize: '14px', color: '#e2e8f0', lineHeight: 1.5, margin: '0 0 18px 0' }}>
               You chose <strong>{picks[3]?.label || 'DEEP QUIET'}</strong> &amp; <strong>{picks[1]?.label || 'GOLDEN 6PM'}</strong>.{' '}
-              Hereâ€™s why <strong>{primaryHotel.name}</strong> suits your exact rhythm.
+              HereÃ¢â‚¬â„¢s why <strong>{primaryHotel.name}</strong> suits your exact rhythm.
             </p>
 
             {/* 2-Tap Trip Context Chips (Zero typing, powers live rates & B2B intent) */}
@@ -2144,8 +2144,8 @@ export default function MobileVibePullChallenge({
                 {[
                   { id: 'this_weekend', label: 'This Weekend' },
                   { id: 'next_month', label: 'Next Month' },
-                  { id: 'in_2_months', label: '2â€“3 Months' },
-                  { id: 'custom', label: 'Pick Date ðŸ“…' }
+                  { id: 'in_2_months', label: '2Ã¢â‚¬â€œ3 Months' },
+                  { id: 'custom', label: 'Pick Date Ã°Å¸â€œâ€¦' }
                 ].map(w => {
                   const active = tripContext.travelWindow === w.id;
                   return (
@@ -2194,7 +2194,7 @@ export default function MobileVibePullChallenge({
               {/* Row 2: Who + Nights */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '7px' }}>
                 <span style={{ fontSize: '11px', fontWeight: 800, color: '#7dd3fc', textTransform: 'uppercase', letterSpacing: '0.6px' }}>
-                  Whoâ€™s going?
+                  WhoÃ¢â‚¬â„¢s going?
                 </span>
                 <div style={{ display: 'flex', gap: '4px' }}>
                   {[1, 2, 3].map(n => (
@@ -2487,7 +2487,7 @@ export default function MobileVibePullChallenge({
               }}
             >
               {copiedGrid ? <Check size={13} /> : <Share2 size={13} />}
-              <span>{copiedGrid ? 'Vibe Grid Copied âœ“' : 'Share My Vibe'}</span>
+              <span>{copiedGrid ? 'Vibe Grid Copied Ã¢Å“â€œ' : 'Share My Vibe'}</span>
             </button>
           </div>
 
@@ -2536,8 +2536,8 @@ export default function MobileVibePullChallenge({
 
             <div style={{ textAlign: 'center', fontSize: '11.5px', color: '#94a3b8', marginTop: '8px', fontWeight: 600 }}>
               {revealPaused
-                ? 'Paused â€” tap above whenever youâ€™re ready'
-                : `Opening automatically in ${Math.max(1, Math.ceil((100 - revealProgressPct) / 25))}s Â· tap screen to pause`}
+                ? 'Paused Ã¢â‚¬â€ tap above whenever youÃ¢â‚¬â„¢re ready'
+                : `Opening automatically in ${Math.max(1, Math.ceil((100 - revealProgressPct) / 25))}s Ã‚Â· tap screen to pause`}
             </div>
           </div>
         </div>
@@ -2653,7 +2653,7 @@ export default function MobileVibePullChallenge({
               textTransform: 'uppercase'
             }}
           >
-            Travelvrse Â· {config.cityName}
+            Travelvrse Ã‚Â· {config.cityName}
           </a>
         </div>
 

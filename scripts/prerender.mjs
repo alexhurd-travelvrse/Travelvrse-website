@@ -31,16 +31,16 @@ function injectIntoTemplate(baseHtml, { title, description, canonicalUrl, ogImag
   let html = baseHtml;
 
   // Replace <title> with data-rh="true" so react-helmet-async updates it in place instead of duplicating it on hydration
-  if (/<title>[\s\S]*?<\/title>/i.test(html)) {
-    html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title data-rh="true">${esc(title)}</title>`);
+  if (/<title[^>]*>[\s\S]*?<\/title>/i.test(html)) {
+    html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/i, `<title data-rh="true">${esc(title)}</title>`);
   }
 
   // Strip base B2B homepage meta, OG, Twitter, keywords, canonical & JSON-LD so public routes have zero duplicates
-  html = html.replace(/<meta\s+name=["'](description|keywords|robots|googlebot)["'][^>]*>/gi, '');
-  html = html.replace(/<meta\s+property=["']og:[^"']+["'][^>]*>/gi, '');
-  html = html.replace(/<meta\s+name=["']twitter:[^"']+["'][^>]*>/gi, '');
-  html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/gi, '');
-  html = html.replace(/<script\s+type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, '');
+  html = html.replace(/<meta\s+(?:data-rh=["']true["']\s+)?name=["'](description|keywords|robots|googlebot)["'][^>]*>/gi, '');
+  html = html.replace(/<meta\s+(?:data-rh=["']true["']\s+)?property=["']og:[^"']+["'][^>]*>/gi, '');
+  html = html.replace(/<meta\s+(?:data-rh=["']true["']\s+)?name=["']twitter:[^"']+["'][^>]*>/gi, '');
+  html = html.replace(/<link\s+(?:data-rh=["']true["']\s+)?rel=["']canonical["'][^>]*>/gi, '');
+  html = html.replace(/<script\s+(?:data-rh=["']true["']\s+)?type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, '');
 
   const headInject = [
     `<meta data-rh="true" name="description" content="${esc(description)}" />`,

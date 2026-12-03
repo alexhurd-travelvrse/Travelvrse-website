@@ -3,25 +3,31 @@
   <!-- Core Brand & Commercial Pages -->
   <url>
     <loc>https://www.travelvrse.com/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.travelvrse.com/marketplace</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.travelvrse.com/partner</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.travelvrse.com/about</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://www.travelvrse.com/creator</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -29,75 +35,75 @@
   <!-- Canonical Public Destination Hubs, Comparisons & Verified Scouts (Prerendered Static HTML) -->
   <url>
     <loc>https://www.travelvrse.com/destinations/london/south-bank</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://www.travelvrse.com/destinations/london/richmond</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://www.travelvrse.com/destinations/london/fulham-putney</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://www.travelvrse.com/destinations/london/borough-bermondsey</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://www.travelvrse.com/destinations/london/soho</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://www.travelvrse.com/destinations/london/shoreditch</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://www.travelvrse.com/compare/sea-containers-vs-bankside-hotel</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://www.travelvrse.com/scouts/alex-hurd</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
 
-  <!-- Public Interactive Vibe Match & 3D Vibe Walk Experiences -->
+  <!-- Public Interactive Vibe Match & Vibe Walk Experiences -->
   <url>
     <loc>https://www.travelvrse.com/pull/southbank</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://www.travelvrse.com/play/sea-containers</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.travelvrse.com/play/25-hours</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.travelvrse.com/play/ted-lasso</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>

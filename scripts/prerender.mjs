@@ -332,15 +332,20 @@ const ROUTES = [
   },
   ...Object.values(ATMOSVIBE_LONDON_EXPANSION).map((hood) => {
     const canonicalUrl = `https://www.travelvrse.com/destinations/london/${hood.slug}`;
-    const title = `${hood.fullTitle}: Vibe-First Travel Guide, Stays & Local Gems (2026) | Travelvrse`;
-    const description = `${hood.tagline} Atmosvibe verified neighbourhood signature, boutique stays, walks and independent gems in ${hood.postcode}.`;
+    const title = `What's Vibing in ${hood.fullTitle} — Local Gems, Stays & Insider Guide (2026) | Travelvrse`;
+    const description = `Discover what is vibey in ${hood.cityName}, London (${hood.postcode}): ${hood.tagline} Field-checked local gems, boutique stays, walks and Atmosvibe verified neighbourhood guide.`;
     const staysHtml = (hood.stays || [])
       .map((s) => `<tr><td><strong>${esc(s.name)}</strong></td><td>${esc(s.bestFor)}</td><td>${esc(s.walkability)}</td><td>Love: ${esc(s.loveThisIf)} Note: ${esc(s.avoidThisIf)}</td><td>From £${s.indicativeRate}/night</td></tr>`)
       .join('');
     const gemsHtml = (hood.gems || [])
       .map((g) => `<li><strong>${esc(g.name)}</strong> (${esc(g.walkTime)}) — ${esc(g.desc)}</li>`)
       .join('');
-    const faqsList = hood.faqs || [];
+    const topGemNames = (hood.gems || []).slice(0, 3).map((g) => g.name).join(', ');
+    const conversationalFaq = {
+      q: `What is vibey in ${hood.cityName}, London (${hood.postcode}) right now?`,
+      a: `${hood.tagline} Standout independent local gems right now include ${topGemNames || `${hood.cityName}'s zero-chain streets and riverside spots`}, paired with boutique stays verified on foot by Travelvrse.`
+    };
+    const faqsList = [conversationalFaq, ...(hood.faqs || [])];
     const faqsHtml = faqsList
       .map((f) => `<dt><strong>${esc(f.q)}</strong></dt><dd>${esc(f.a)}</dd>`)
       .join('');
@@ -396,13 +401,13 @@ const ROUTES = [
       },
       bodyHtml: `
         <main>
-          <h1>${esc(hood.fullTitle)} — Vibe-First Travel Guide</h1>
+          <h1>What&rsquo;s Vibing in ${esc(hood.fullTitle)} — Local Gems &amp; Boutique Stays</h1>
           <p>${esc(hood.tagline)}</p>
-          <h2>Non-Bookable Vibe Checklist (Free Local Moments)</h2>
+          <h2>What Is Vibey in ${esc(hood.cityName)}, London Right Now?</h2>
           <ul>${checklistHtml}</ul>
           <h2>Compare ${esc(hood.cityName)} Hotels Side-by-Side</h2>
           <table><thead><tr><th>Hotel</th><th>Best For</th><th>Walk Anchor</th><th>Honest Trade-Off</th><th>Indicative Rate</th></tr></thead><tbody>${staysHtml}</tbody></table>
-          <h2>Independent Local Gems</h2>
+          <h2>Independent Local Gems in ${esc(hood.cityName)} (${esc(hood.postcode)})</h2>
           <ul>${gemsHtml}</ul>
           <h2>${esc(hood.cityName)} Insider FAQ</h2>
           <dl>${faqsHtml}</dl>
@@ -410,7 +415,63 @@ const ROUTES = [
         </main>
       `
     };
-  })
+  }),
+  {
+    routePath: 'partner',
+    title: 'For Travel Brands & DMOs | White-Label Vibe Match & Vibe Walk | Travelvrse',
+    description:
+      'For hotels, cruise and tour brands: higher mobile conversion and AI visibility. For DMOs: visitor dispersion and live destination data. License Travelvrse white-label Vibe Match and Vibe Walk journeys.',
+    canonicalUrl: 'https://www.travelvrse.com/partner',
+    ogImage: 'https://www.travelvrse.com/media/southbank/southbank-hero-sunlit.jpg',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: 'Travelvrse White-Label Vibe Match & Vibe Walk Platform',
+      provider: { '@type': 'Organization', name: 'Travelvrse', url: 'https://www.travelvrse.com' },
+      serviceType: 'White-label mobile travel discovery, direct booking conversion, AI search visibility (GEO) and DMO visitor dispersion',
+      url: 'https://www.travelvrse.com/partner'
+    },
+    bodyHtml: `
+      <main>
+        <h1>Turn mobile discovery into direct bookings.</h1>
+        <p><strong>For hotels, cruise and tour brands:</strong> higher mobile conversion and AI visibility. <strong>For DMOs:</strong> visitor dispersion and live destination data.</p>
+        <h2>Two White-Label Mobile Journeys</h2>
+        <ul>
+          <li><strong>Vibe Match:</strong> 20-second visual duel capturing each traveller&rsquo;s mood, pace and style before revealing matched rooms, local gems and tailored upsells.</li>
+          <li><strong>Vibe Walk:</strong> Interactive property and neighbourhood street previews that build genuine pre-booking confidence.</li>
+        </ul>
+        <h2>Atmosvibe Business Intelligence &amp; DMO Dispersion</h2>
+        <p>Track live travel intent, what is vibing locally and how your property stacks up, while helping DMOs spread visitor footfall into adjacent neighbourhoods and independent local businesses.</p>
+      </main>
+    `
+  },
+  {
+    routePath: 'about',
+    title: 'About Us & Journal | Travelvrse — The Vibe-First Travel Guide',
+    description:
+      'Meet the team behind Travelvrse and Atmosvibe, and read our Vibe Insights journal on neighbourhood discovery, mobile travel conversion and AI search.',
+    canonicalUrl: 'https://www.travelvrse.com/about',
+    ogImage: 'https://www.travelvrse.com/media/southbank/southbank-hero-sunlit.jpg',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'AboutPage',
+      name: 'About Travelvrse & Journal',
+      url: 'https://www.travelvrse.com/about',
+      mainEntity: {
+        '@type': 'Organization',
+        name: 'Travelvrse',
+        url: 'https://www.travelvrse.com',
+        sameAs: ['https://atmosvibe.io']
+      }
+    },
+    bodyHtml: `
+      <main>
+        <h1>Built for travellers who choose the neighbourhood first.</h1>
+        <p>Travelvrse pairs on-the-ground neighbourhood verification with mobile-first Vibe Match and Vibe Walk journeys, powered by Atmosvibe.</p>
+        <p><a href="/partner">For Travel Brands &amp; DMOs &rarr;</a> &middot; <a href="/destinations/london/south-bank">Explore South Bank &rarr;</a> &middot; <a href="/destinations/london/richmond">Explore Richmond &rarr;</a></p>
+      </main>
+    `
+  }
 ];
 
 function main() {

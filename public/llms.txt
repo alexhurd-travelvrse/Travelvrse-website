@@ -1,0 +1,27 @@
+# Travelvrse — The Vibe-First Travel Guide (Powered by Atmosvibe)
+
+> Travelvrse helps travellers discover what is vibing in London's best neighbourhoods right now, match a neighbourhood to their mood in 20 seconds (Vibe Match), walk hotels and local streets before booking (Vibe Walk), and discover independent zero-chain local gems. Powered by Atmosvibe (https://atmosvibe.io).
+
+## Canonical London Neighbourhood Guides (Field-Verified)
+
+- [South Bank, London (SE1)](https://www.travelvrse.com/destinations/london/south-bank): What's vibing on South Bank — Tate Modern, Gabriel's Wharf independent makers, Leake Street Arches, Lower Marsh, Sea Containers London, Bankside Hotel & 12th Knot rooftop.
+- [Richmond, London (TW9)](https://www.travelvrse.com/destinations/london/richmond): What's vibing in Richmond UK — Richmond Park deer walks, Richmond Green & Paved Court independent shops, The Coach & Horses, Petersham Nurseries, Thames towpath, The Petersham Hotel & Richmond Hill Hotel.
+- [Fulham Pier & Putney, London (SW6 / SW15)](https://www.travelvrse.com/destinations/london/fulham-putney): What's vibing in Fulham & Putney — Putney Embankment rowing mornings, Fulham Palace walled gardens, Fulham Pier riverside dining, bridge sunsets & boutique SW6/SW15 stays.
+- [Borough & Bermondsey, London (SE1)](https://www.travelvrse.com/destinations/london/borough-bermondsey): What's vibing in Borough & Bermondsey — Borough Market early-morning rhythm, Maltby Street railway-arch roasters, Bermondsey Street galleries & White Cube, Bermondsey Beer Mile & London Bridge stays.
+- [Soho, London (W1)](https://www.travelvrse.com/destinations/london/soho): What's vibing in Soho — Berwick Street vinyl shops, Soho Square mornings, Kingly Court, subterranean jazz bars, late-night cocktail dens & Soho boutique stays.
+- [Shoreditch, London (E1 / E2)](https://www.travelvrse.com/destinations/london/shoreditch): What's vibing in Shoreditch — Redchurch Street design studios, Columbia Road flower mornings, street-art alleys, listening bars, rooftop decks & East End boutique hotels.
+
+## Hotel Comparisons & Field Verification
+
+- [Sea Containers London vs. Bankside Hotel](https://www.travelvrse.com/compare/sea-containers-vs-bankside-hotel): Independent side-by-side atmosphere, quiet room, walkability and value comparison on South Bank (SE1).
+- [Verified Local Scout — Alex Hurd (@AlexCulture)](https://www.travelvrse.com/scouts/alex-hurd): Field audit methodology, zero-chain local gem standards and Atmosvibe verification notes.
+
+## Interactive Journeys
+
+- [South Bank 20-Second Vibe Match](https://www.travelvrse.com/pull/southbank): Interactive 4-beat visual neighbourhood matcher.
+- [South Bank & Sea Containers Vibe Walk](https://www.travelvrse.com/play/sea-containers): 5-stop interactive hotel and street walk along the Thames.
+
+## For Travel Brands, DMOs & About Travelvrse
+
+- [For Travel Brands & DMOs](https://www.travelvrse.com/partner): White-label Vibe Match and Vibe Walk mobile journeys for hotels, cruise and tour brands (higher mobile conversion and AI visibility) and DMOs (visitor dispersion and live destination data).
+- [About Travelvrse & Journal](https://www.travelvrse.com/about): Leadership team and Vibe Insights research journal.

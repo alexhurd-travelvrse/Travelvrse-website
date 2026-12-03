@@ -59,12 +59,48 @@
       "destination": "/destinations/london/south-bank/index.html"
     },
     {
+      "source": "/destinations/london/richmond",
+      "destination": "/destinations/london/richmond/index.html"
+    },
+    {
+      "source": "/destinations/london/fulham-putney",
+      "destination": "/destinations/london/fulham-putney/index.html"
+    },
+    {
+      "source": "/destinations/london/borough-bermondsey",
+      "destination": "/destinations/london/borough-bermondsey/index.html"
+    },
+    {
+      "source": "/destinations/london/soho",
+      "destination": "/destinations/london/soho/index.html"
+    },
+    {
+      "source": "/destinations/london/shoreditch",
+      "destination": "/destinations/london/shoreditch/index.html"
+    },
+    {
       "source": "/compare/sea-containers-vs-bankside-hotel",
       "destination": "/compare/sea-containers-vs-bankside-hotel/index.html"
     },
     {
       "source": "/scouts/alex-hurd",
       "destination": "/scouts/alex-hurd/index.html"
+    },
+    {
+      "source": "/pull/southbank",
+      "destination": "/pull/southbank/index.html"
+    },
+    {
+      "source": "/pull/copenhagen",
+      "destination": "/pull/copenhagen/index.html"
+    },
+    {
+      "source": "/partner",
+      "destination": "/partner/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about/index.html"
     },
     {
       "source": "/(.*)",

@@ -212,7 +212,7 @@ const PartnerPage = () => {
                 margin: '0 0 32px 0'
               }}
             >
-              Travelvrse works with innovative hotels, tour and cruise operators and DMOs. Our white-label mobile platform turns how travellers already explore neighbourhoods into higher direct conversion, smarter upsells and live local intelligence.
+              Travelvrse helps hotels, tour and cruise operators and DMOs convert mobile browsers direct, win AI search visibility and unlock live local intent.
             </p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>

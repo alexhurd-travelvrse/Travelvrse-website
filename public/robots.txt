@@ -1,4 +1,4 @@
-# TravelVRSE Crawler Rules — Clean Public SEO/GEO Hubs & AI Search Access
+# Travelvrse Crawler Rules — Clean Public SEO/GEO Hubs & AI Search Access
 # Note: Only canonical, indexable routes are allowed; private demos and simulator tools remain disallowed.
 
 User-agent: *
@@ -8,6 +8,7 @@ Allow: /compare/
 Allow: /scouts/
 Allow: /marketplace
 Allow: /partner
+Allow: /about
 Allow: /creator
 Allow: /play/
 Disallow: /api/

@@ -17,7 +17,7 @@ import {
 import { loadPortableVibeProfile, savePortableTripContext, computeTripDates, getDefaultTripContext } from '../services/vibeProfileStore';
 import { trackCoreFunnelEvent } from '../services/vibeIntentTelemetry';
 import MobileVibePullChallenge from './MobileVibePullChallenge';
-import MobileVibeConfirmDeck from './MobileVibeConfirmDeck';
+import VibeConfirmationBoard from './VibeConfirmationBoard';
 
 // Comprehensive DESTINATION-LEVEL Database (Focusing on the neighborhood, not a single hotel)
 const DESTINATION_DATABASE = {
@@ -1963,7 +1963,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
           };
         });
 
-        if (isMobileViewport) {
+        {
           const sbLiveHotels = {};
           (location.stayAnchors || []).forEach((s) => {
             const rateInfo = nuiteeRates?.hotels?.[s.id] || {};
@@ -1975,32 +1975,29 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
             };
           });
           return (
-            <div style={{ margin: '0 -16px' }}>
-              <MobileVibeConfirmDeck
-                slug="south-bank"
-                cityKey="southbank"
-                cityName="South Bank"
-                postcode="SE1"
-                matchSlug="southbank"
-                picks={southBankPicks}
-                gems={location.gems || []}
-                stays={location.stayAnchors || []}
-                tours={location.tours || []}
-                faqs={[]}
-                heroPhoto="/media/southbank/pull-golden-hour.jpg"
-                liveHotelsById={sbLiveHotels}
-                tripContext={tripContext}
-                loadingRates={false}
-                onUpdateTrip={(patch) => {
-                  const nextNights = patch.nights ?? tripContext.nights;
-                  const nextCheckin = patch.checkin ?? tripContext.checkin;
-                  const { checkin, checkout, nights } = computeTripDates('custom', nextNights, nextCheckin);
-                  const updated = { ...tripContext, ...patch, checkin, checkout, nights };
-                  setTripContext(updated);
-                  savePortableTripContext(updated);
-                }}
-              />
-            </div>
+            <VibeConfirmationBoard
+              slug="south-bank"
+              cityKey="southbank"
+              cityName="South Bank"
+              postcode="SE1"
+              matchSlug="southbank"
+              picks={southBankPicks}
+              gems={location.gems || []}
+              stays={location.stayAnchors || []}
+              tours={location.tours || []}
+              heroPhoto="/media/southbank/southbank-hero-sunlit.jpg"
+              liveHotelsById={sbLiveHotels}
+              tripContext={tripContext}
+              loadingRates={false}
+              onUpdateTrip={(patch) => {
+                const nextNights = patch.nights ?? tripContext.nights;
+                const nextCheckin = patch.checkin ?? tripContext.checkin;
+                const { checkin, checkout, nights } = computeTripDates('custom', nextNights, nextCheckin);
+                const updated = { ...tripContext, ...patch, checkin, checkout, nights };
+                setTripContext(updated);
+                savePortableTripContext(updated);
+              }}
+            />
           );
         }
 

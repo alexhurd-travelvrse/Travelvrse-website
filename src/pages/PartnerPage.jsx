@@ -22,7 +22,7 @@ const CHALLENGES = [
     num: '03',
     accent: '#7dd3fc',
     title: 'AI defaults to the biggest brands',
-    body: 'When travellers ask AI where to stay or visit, answers overwhelmingly repeat OTAs, major chains and the same crowded spots. Specific, trustworthy local content gives distinctive brands a way to be recommended for the right trips.'
+    body: 'AI answers repeat OTAs, big chains and crowded spots. Specific local content helps distinctive brands stand out for the right trips.'
   },
   {
     num: '04',
@@ -55,8 +55,8 @@ const COMMERCIAL_OUTCOMES = [
   },
   {
     num: '05',
-    title: 'Anchor your property to the neighbourhood for SEO & GEO',
-    body: 'Position your hotel, cruise or tour as the verified gateway to the local area so search engines and AI assistants connect you to local intent.'
+    title: 'Get found in local search & AI',
+    body: 'Anchor your brand as the local gateway for search and AI recommendations.'
   }
 ];
 

@@ -1,0 +1,1275 @@
+// src/components/VibeConfirmationBoard.jsx
+// Unified 6-Slot Responsive Confirmation Board across ALL 6 London Neighbourhoods:
+//   a) Vibe - Local Gem
+//   b) Upgraded Stay (champagne highlight + Photos & Room Details + Add Dates)
+//   c) Normal Stay (Photos & Room Details + Add Dates)
+//   d) Hotel Onsite Attractions (rooftops, bars, spas & lounges)
+//   e) Tour (local walks & experiences)
+//   f) Music (neighbourhood Spotify soundtrack with inline Play/Pause)
+//
+// Responsive 3-Breakpoint Hybrid:
+//   - Mobile (< 768px): 1-Column vertical stack (a -> f), horizontal touch-swipe inside each card + bottom sheets
+//   - Tablet Portrait (768px - 1023px): 2-Column x 3-Row touch grid + bottom sheets
+//   - Tablet Landscape & Desktop (>= 1024px): 3-Column x 2-Row Trip Board + right slide-over drawer + Sticky Trip Bar
+
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  Heart,
+  ChevronLeft,
+  ChevronRight,
+  Calendar,
+  Images,
+  Play,
+  Pause,
+  ExternalLink,
+  X,
+  Box,
+  Sparkles,
+  Check,
+  MapPin,
+  Music,
+  RefreshCw
+} from 'lucide-react';
+import { useSpotifyPlayer } from '../context/SpotifyPlayerContext';
+import { resolveVibeSoundtrack, triggerVibeHaptic } from '../services/vibeSoundtrackService';
+import { rankPhotosByVibe } from '../services/nuiteeLiveFeedService';
+import { trackCoreFunnelEvent } from '../services/vibeIntentTelemetry';
+import { writeAtmosvibeIntent } from '../services/atmosvibeIntentService';
+import './VibeConfirmationBoard.css';
+
+// Authentic Hotel Onsite Attractions catalog per London neighbourhood (Slot d)
+const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
+  southbank: [
+    {
+      id: '12th-knot-rooftop',
+      name: '12th Knot Rooftop Bar',
+      hotel: 'Sea Containers London',
+      tag: 'Rooftop & Views',
+      note: 'Candlelit Thames skyline cocktails on the 12th floor with live vinyl sets and wrap-around river terrace.',
+      photo: '/media/southbank/pull-rooftop-buzz.jpg',
+      vibeWalkUrl: '/play/sea-containers'
+    },
+    {
+      id: 'agua-spa-se1',
+      name: 'Agua Spa Sanctuary',
+      hotel: 'Sea Containers London',
+      tag: 'Wellness & Calm',
+      note: 'Quiet subterranean Tom Dixon sanctuary with steam rooms, botanical treatments and serene relaxation pods.',
+      photo: '/media/southbank/teleport/sea-containers_experience_4_preview.jpg',
+      vibeWalkUrl: '/play/sea-containers'
+    },
+    {
+      id: 'sea-containers-lobby-bar',
+      name: 'Nautical Lobby & Lyaness Bar',
+      hotel: 'Sea Containers London',
+      tag: 'Design & Cocktails',
+      note: 'Copper-hull lobby leading into Ryan Chetiyawardana\'s world-renowned riverfront cocktail bar.',
+      photo: '/media/southbank/teleport/sea-containers_experience_2_preview.jpg',
+      vibeWalkUrl: '/play/sea-containers'
+    }
+  ],
+  richmond: [
+    {
+      id: 'petersham-river-terrace',
+      name: 'The Petersham River Terrace',
+      hotel: 'The Petersham Hotel',
+      tag: 'Thames Panorama',
+      note: 'Iconic dining room and sweeping balcony overlooking the exact bend of the Thames painted by Turner.',
+      photo: '/media/london/richmond.jpg'
+    },
+    {
+      id: 'richmond-hill-conservatory',
+      name: '144 On The Hill & Snug Bar',
+      hotel: 'Richmond Hill Hotel',
+      tag: 'Georgian Lounge',
+      note: 'Warm fireside lounge, afternoon tea conservatory and craft cocktails steps from Richmond Park gates.',
+      photo: '/media/london/richmond-green-golden.jpg'
+    }
+  ],
+  'fulham-putney': [
+    {
+      id: 'fulham-pier-terrace',
+      name: 'Riverside Pier & Sunset Deck',
+      hotel: 'Fulham Pier & SW6 Stays',
+      tag: 'Waterfront Dining',
+      note: 'Open-air Thameside dining terrace catching golden hour reflections across Putney Bridge.',
+      photo: '/media/london/fulham-putney.jpg'
+    },
+    {
+      id: 'putney-boathouse-bar',
+      name: 'Embankment Boathouse Bar',
+      hotel: 'Putney Riverside Stays',
+      tag: 'Morning Espresso & Evening Wine',
+      note: 'Early-morning rowers\' coffee window that shifts into a relaxed riverside wine bar at dusk.',
+      photo: '/media/london/putney-sunrise-rowers.jpg'
+    }
+  ],
+  'borough-bermondsey': [
+    {
+      id: 'bermondsey-roastery-lounge',
+      name: 'The Roastery & Arch Lounge',
+      hotel: 'Bermondsey Boutique Stays',
+      tag: 'Craft Coffee & Natural Wine',
+      note: 'Small-batch coffee counter by morning and low-lit natural wine lounge once the market shutters drop.',
+      photo: '/media/london/bermondsey-roastery.jpg'
+    },
+    {
+      id: 'shard-skyline-terrace',
+      name: 'Skyline Dusk Cocktail Lounge',
+      hotel: 'London Bridge Stays',
+      tag: 'Twilight Views',
+      note: 'Intimate evening terrace framing The Shard and illuminated railway arches.',
+      photo: '/media/london/bermondsey-shard-dusk.jpg'
+    }
+  ],
+  soho: [
+    {
+      id: 'soho-vinyl-listening-bar',
+      name: 'Subterranean Listening Lounge',
+      hotel: 'Soho Boutique Stays',
+      tag: 'Vinyl & Cocktails',
+      note: 'Warm wood acoustics, curated Berwick Street vinyl shelves and late-night aperitifs.',
+      photo: '/media/london/soho-vinyl.jpg'
+    },
+    {
+      id: 'soho-courtyard-terrace',
+      name: 'Tucked-Away Courtyard Bar',
+      hotel: 'Soho W1 Stays',
+      tag: 'Hidden Oasis',
+      note: 'Quiet lantern-lit courtyard sanctuary just off Old Compton Street.',
+      photo: '/media/london/soho.jpg'
+    }
+  ],
+  shoreditch: [
+    {
+      id: 'shoreditch-rooftop-deck',
+      name: 'East End Rooftop Deck',
+      hotel: 'Shoreditch Boutique Stays',
+      tag: 'Skyline & Sundowners',
+      note: 'Heated rooftop terrace with City skyline views, indie DJs and craft spritzes.',
+      photo: '/media/london/shoreditch-dusk.jpg'
+    },
+    {
+      id: 'redchurch-design-lobby',
+      name: 'Redchurch Living Room & Bar',
+      hotel: 'Redchurch Street Stays',
+      tag: 'Creative Hangout',
+      note: 'Design-led lobby bar filled with local studio creatives, espresso by day and negronis by night.',
+      photo: '/media/london/shoreditch-redchurch.jpg'
+    }
+  ]
+};
+
+function getDeviceBucket() {
+  if (typeof window === 'undefined') return 'desktop';
+  const w = window.innerWidth;
+  if (w < 768) return 'mobile';
+  if (w < 1024) return 'tablet_portrait';
+  return 'desktop';
+}
+
+function getLikesKey(slug) {
+  return `travelvrse_vcb_likes_v1_${slug}`;
+}
+
+function formatShortDate(iso) {
+  if (!iso) return '';
+  try {
+    const d = new Date(`${iso}T12:00:00`);
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  } catch {
+    return iso;
+  }
+}
+
+export default function VibeConfirmationBoard({
+  slug = 'south-bank',
+  cityKey = 'southbank',
+  cityName = 'South Bank',
+  postcode = 'SE1',
+  matchSlug = 'southbank',
+  picks = [],
+  gems = [],
+  stays = [],
+  tours = [],
+  heroPhoto = '/media/southbank/southbank-hero-sunlit.jpg',
+  liveHotelsById = {},
+  tripContext = { checkin: '', checkout: '', nights: 2, guests: 2 },
+  loadingRates = false,
+  onUpdateTrip
+}) {
+  const spotifyPlayer = useSpotifyPlayer();
+
+  // Swappable index per slot (a -> f) + swap counters for BI telemetry
+  const [slotIdx, setSlotIdx] = useState({
+    vibe_gem: 0,
+    upgraded_stay: 0,
+    normal_stay: stays.length > 1 ? 1 : 0,
+    hotel_onsite: 0,
+    tour: 0,
+    music: 0
+  });
+  const [swapCounts, setSwapCounts] = useState({
+    vibe_gem: 0,
+    upgraded_stay: 0,
+    normal_stay: 0,
+    hotel_onsite: 0,
+    tour: 0,
+    music: 0
+  });
+
+  // Reset indices when switching neighbourhood
+  useEffect(() => {
+    setSlotIdx({
+      vibe_gem: 0,
+      upgraded_stay: 0,
+      normal_stay: stays.length > 1 ? 1 : 0,
+      hotel_onsite: 0,
+      tour: 0,
+      music: 0
+    });
+  }, [slug, stays.length]);
+
+  // Persistent Like state across all 6 cards
+  const [likedMap, setLikedMap] = useState(() => {
+    if (typeof window === 'undefined') return {};
+    try {
+      const raw = window.localStorage.getItem(getLikesKey(slug));
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const raw = window.localStorage.getItem(getLikesKey(slug));
+      setLikedMap(raw ? JSON.parse(raw) : {});
+    } catch {
+      setLikedMap({});
+    }
+  }, [slug]);
+
+  // Selected stay tier for Sticky Trip Bar ('upgraded' | 'normal')
+  const [selectedTier, setSelectedTier] = useState('upgraded');
+
+  // Interactive Drawers / Sheets
+  const [hotelDrawer, setHotelDrawer] = useState(null); // { tier: 'upgraded' | 'normal', photoIdx: 0 }
+  const [showDatesSheet, setShowDatesSheet] = useState(false);
+
+  // Touch swipe tracker per card (horizontal swap inside card without blocking vertical scroll)
+  const touchStartRef = useRef({ x: 0, y: 0 });
+
+  // Normalise all 6 slot arrays cleanly
+  const gemItems = useMemo(() => {
+    if (Array.isArray(gems) && gems.length > 0) return gems;
+    return [
+      {
+        id: `${slug}-local-gem`,
+        name: `${cityName} Local Makers & Lanes`,
+        tagline: `Independent zero-chain stops 2 minutes off the main strip in ${cityName}.`,
+        photo: heroPhoto,
+        walkTime: '2 min walk'
+      }
+    ];
+  }, [gems, slug, cityName, heroPhoto]);
+
+  const stayItems = useMemo(() => {
+    if (Array.isArray(stays) && stays.length > 0) return stays;
+    return [];
+  }, [stays]);
+
+  const onsiteItems = useMemo(() => {
+    const key = HOTEL_ONSITE_BY_NEIGHBOURHOOD[cityKey]
+      ? cityKey
+      : HOTEL_ONSITE_BY_NEIGHBOURHOOD[slug]
+        ? slug
+        : 'southbank';
+    return HOTEL_ONSITE_BY_NEIGHBOURHOOD[key];
+  }, [cityKey, slug]);
+
+  const tourItems = useMemo(() => {
+    if (Array.isArray(tours) && tours.length > 0) return tours;
+    return [
+      {
+        id: `${slug}-walking-tour`,
+        name: `${cityName} Insider Architecture & Food Walk`,
+        duration: '2.5 hrs · Small Group',
+        price: 38,
+        summary: `Explore hidden alleys, independent makers and local stories with a verified ${cityName} guide.`,
+        photo: heroPhoto
+      }
+    ];
+  }, [tours, slug, cityName, heroPhoto]);
+
+  const musicItems = useMemo(() => {
+    const calmTrack = resolveVibeSoundtrack(cityKey, 'calm');
+    const buzzTrack = resolveVibeSoundtrack(cityKey, 'buzz');
+    return [
+      {
+        id: `${cityKey}-calm`,
+        moodKey: 'calm',
+        title: calmTrack?.title || `${cityName} (${postcode}) · Morning Calm`,
+        subtitle: calmTrack?.subtitle || `Soundtrack curated for quiet morning walks in ${cityName}.`,
+        moodLabel: calmTrack?.moodLabel || `${postcode} Calm`,
+        playlistUrl: calmTrack?.playlistUrl || 'https://open.spotify.com',
+        photo: heroPhoto
+      },
+      {
+        id: `${cityKey}-buzz`,
+        moodKey: 'buzz',
+        title: buzzTrack?.title || `${cityName} (${postcode}) · Golden Hour & Dusk`,
+        subtitle: buzzTrack?.subtitle || `Evening rhythm curated for rooftops and late-night spots in ${cityName}.`,
+        moodLabel: buzzTrack?.moodLabel || `${postcode} After-Dark`,
+        playlistUrl: buzzTrack?.playlistUrl || 'https://open.spotify.com',
+        photo: onsiteItems[0]?.photo || heroPhoto
+      }
+    ];
+  }, [cityKey, cityName, postcode, heroPhoto, onsiteItems]);
+
+  // Helper to resolve stay visuals, live Nuitée rate, and tier details
+  const resolveStayCard = (stay, tier) => {
+    if (!stay) return null;
+    const live = liveHotelsById[stay.id] || {};
+    const rawPhotos = (live.photos && live.photos.length > 0)
+      ? live.photos
+      : (stay.photos && stay.photos.length > 0)
+        ? stay.photos
+        : [{ url: stay.photo || heroPhoto, caption: stay.name }];
+    const rankedPhotos = rankPhotosByVibe ? rankPhotosByVibe(rawPhotos, picks) : rawPhotos;
+    const baseRate = Number(live.liveRate || live.retailRate || stay.fallbackRetail || stay.nightlyRate || 245);
+    const isUpgraded = tier === 'upgraded';
+    const nightlyRate = isUpgraded ? Math.round(baseRate * 1.28) : baseRate;
+    const roomTitle = isUpgraded
+      ? (stay.upgradedRoomName || 'River / City View Balcony Suite')
+      : (live.roomName || stay.roomDetails?.roomType || stay.bestFor || 'Signature Boutique Double');
+    const perks = isUpgraded
+      ? ['Upper-floor panoramic view', 'Late 1pm check-out & welcome pour', 'Priority rooftop / lounge seating']
+      : ['Verified acoustic quiet room', 'Flexible cancellation available', 'Steps from top local gems'];
+
+    return {
+      ...stay,
+      tier,
+      nightlyRate,
+      totalRate: nightlyRate * (tripContext.nights || 2),
+      isLiveRate: Boolean(live.isLiveRate || live.liveRate || live.retailRate),
+      roomTitle,
+      perks,
+      photos: rankedPhotos,
+      heroImg: rankedPhotos[isUpgraded && rankedPhotos.length > 1 ? 1 : 0]?.url || rankedPhotos[0]?.url || heroPhoto
+    };
+  };
+
+  // Active item for each of the 6 slots (a -> f)
+  const activeGem = gemItems[slotIdx.vibe_gem % gemItems.length];
+  const activeUpgradedStay = resolveStayCard(stayItems[slotIdx.upgraded_stay % Math.max(1, stayItems.length)], 'upgraded');
+  const activeNormalStay = resolveStayCard(stayItems[slotIdx.normal_stay % Math.max(1, stayItems.length)], 'normal');
+  const activeOnsite = onsiteItems[slotIdx.hotel_onsite % onsiteItems.length];
+  const activeTour = tourItems[slotIdx.tour % tourItems.length];
+  const activeMusic = musicItems[slotIdx.music % musicItems.length];
+
+  const handleSwap = (slot, total, dir) => {
+    if (total <= 1) return;
+    triggerVibeHaptic('tap');
+    setSlotIdx((prev) => ({
+      ...prev,
+      [slot]: (prev[slot] + dir + total) % total
+    }));
+    setSwapCounts((prev) => ({
+      ...prev,
+      [slot]: (prev[slot] || 0) + 1
+    }));
+    trackCoreFunnelEvent('vcb_card_swap', {
+      neighbourhood: slug,
+      slot,
+      direction: dir > 0 ? 'next' : 'prev',
+      device: getDeviceBucket()
+    });
+  };
+
+  const handleToggleLike = (slot, itemId, itemName) => {
+    triggerVibeHaptic('tap');
+    const compositeKey = `${slot}:${itemId}`;
+    const nextLiked = !likedMap[compositeKey];
+    const nextMap = { ...likedMap, [compositeKey]: nextLiked };
+    setLikedMap(nextMap);
+    try {
+      window.localStorage.setItem(getLikesKey(slug), JSON.stringify(nextMap));
+    } catch {}
+
+    const telemetryPayload = {
+      neighbourhood: slug,
+      slot,
+      item_id: itemId,
+      item_name: itemName,
+      liked: nextLiked,
+      swap_count: swapCounts[slot] || 0,
+      device: getDeviceBucket()
+    };
+    trackCoreFunnelEvent('vcb_card_like', telemetryPayload);
+    try {
+      writeAtmosvibeIntent({
+        eventType: 'confirm_board_like',
+        cityKey,
+        neighbourhoodSlug: slug,
+        ...telemetryPayload
+      });
+    } catch {}
+  };
+
+  const makeSwipeHandlers = (slot, total) => ({
+    onTouchStart: (e) => {
+      const t = e.touches[0];
+      touchStartRef.current = { x: t.clientX, y: t.clientY };
+    },
+    onTouchEnd: (e) => {
+      if (total <= 1) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - touchStartRef.current.x;
+      const dy = t.clientY - touchStartRef.current.y;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        handleSwap(slot, total, dx < 0 ? 1 : -1);
+      }
+    }
+  });
+
+  const handlePlayMusic = () => {
+    triggerVibeHaptic('tap');
+    if (!spotifyPlayer) return;
+    if (spotifyPlayer.activeCityKey === cityKey && spotifyPlayer.hasStartedPlayback) {
+      spotifyPlayer.togglePlay();
+    } else {
+      spotifyPlayer.activateNeighbourhood(cityKey, { mood: activeMusic.moodKey, autoOpenDesktop: true });
+      spotifyPlayer.openDock({ manual: true });
+    }
+  };
+
+  const totalLikedCount = Object.values(likedMap).filter(Boolean).length;
+  const stickyStay = selectedTier === 'upgraded' ? activeUpgradedStay : activeNormalStay;
+  const drawerStay = hotelDrawer
+    ? (hotelDrawer.tier === 'upgraded' ? activeUpgradedStay : activeNormalStay)
+    : null;
+
+  const isMusicPlaying = Boolean(spotifyPlayer?.isPlaying && spotifyPlayer?.activeCityKey === cityKey);
+
+  // Reusable Swap Footer (always visible on Mobile, Tablet & Desktop)
+  const renderSwapBar = (slot, idx, total, label) => (
+    <div className="vcb-swap-bar">
+      <span style={{ fontSize: '11px', fontWeight: 600, color: 'rgba(248, 247, 244, 0.56)', letterSpacing: '0.04em' }}>
+        {label} · {(idx % Math.max(1, total)) + 1}/{Math.max(1, total)}
+      </span>
+      <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+        <button
+          type="button"
+          className="vcb-swap-btn"
+          aria-label={`Previous ${label}`}
+          disabled={total <= 1}
+          onClick={() => handleSwap(slot, total, -1)}
+          style={{ opacity: total <= 1 ? 0.35 : 1 }}
+        >
+          <ChevronLeft size={16} />
+        </button>
+        <button
+          type="button"
+          className="vcb-swap-btn"
+          aria-label={`Next ${label}`}
+          disabled={total <= 1}
+          onClick={() => handleSwap(slot, total, 1)}
+          style={{ opacity: total <= 1 ? 0.35 : 1 }}
+        >
+          <ChevronRight size={16} />
+        </button>
+      </div>
+    </div>
+  );
+
+  // Reusable Hotel Card Renderer for Slot b (Upgraded) and Slot c (Normal)
+  const renderStayCard = (stay, tier, slotKey, letter) => {
+    if (!stay) return null;
+    const isUpgraded = tier === 'upgraded';
+    const isLiked = Boolean(likedMap[`${slotKey}:${stay.id}`]);
+    const isSelected = selectedTier === tier;
+
+    return (
+      <article
+        className={`vcb-card ${isUpgraded ? 'vcb-card-upgraded' : ''}`}
+        {...makeSwipeHandlers(slotKey, stayItems.length)}
+      >
+        <div>
+          <div className="vcb-photo-stage">
+            <img src={stay.heroImg} alt={`${stay.name} — ${stay.roomTitle}`} />
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'linear-gradient(180deg, rgba(11,13,16,0.42) 0%, rgba(11,13,16,0.06) 45%, rgba(17,20,25,0.92) 100%)',
+                pointerEvents: 'none'
+              }}
+            />
+            <span
+              style={{
+                position: 'absolute',
+                top: '12px',
+                left: '12px',
+                fontSize: '10px',
+                fontWeight: 700,
+                letterSpacing: '0.1em',
+                textTransform: 'uppercase',
+                background: isUpgraded ? '#e6c587' : 'rgba(11, 13, 16, 0.78)',
+                color: isUpgraded ? '#0b0d10' : '#f8f7f4',
+                border: isUpgraded ? 'none' : '1px solid rgba(255, 255, 255, 0.18)',
+                padding: '4px 10px',
+                borderRadius: '999px'
+              }}
+            >
+              {letter} · {isUpgraded ? 'Upgraded Stay' : 'Normal Stay'}
+            </span>
+
+            <button
+              type="button"
+              className={`vcb-like-btn ${isLiked ? 'is-liked' : ''}`}
+              aria-label={`Like ${stay.name}`}
+              onClick={() => handleToggleLike(slotKey, stay.id, `${stay.name} (${tier})`)}
+            >
+              <Heart size={16} fill={isLiked ? '#ffffff' : 'none'} />
+            </button>
+
+            <div style={{ position: 'absolute', bottom: '12px', left: '14px', right: '14px', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '8px' }}>
+              <div>
+                <div style={{ fontSize: '11px', fontWeight: 600, color: isUpgraded ? '#e6c587' : 'rgba(248, 247, 244, 0.72)' }}>
+                  {stay.roomTitle}
+                </div>
+                <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 500, color: '#f8f7f4', margin: '2px 0 0 0', lineHeight: 1.15 }}>
+                  {stay.name}
+                </h3>
+              </div>
+              <div style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                <div style={{ fontSize: '16px', fontWeight: 700, color: '#f8f7f4' }}>
+                  {loadingRates ? '…' : `£${stay.nightlyRate}/nt`}
+                </div>
+                <div style={{ fontSize: '10px', color: 'rgba(248, 247, 244, 0.56)' }}>
+                  {stay.isLiveRate ? 'Live rate' : 'Est. rate'}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style={{ padding: '14px 16px 14px 16px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: 'rgba(248, 247, 244, 0.6)', marginBottom: '8px' }}>
+              <MapPin size={12} />
+              <span>{stay.walkability || `${cityName} · ${postcode}`}</span>
+            </div>
+            <p style={{ fontSize: '13px', color: 'rgba(248, 247, 244, 0.76)', lineHeight: 1.5, margin: '0 0 14px 0' }}>
+              {stay.loveThisIf || stay.vibeAlignment || `Curated ${cityName} stay matched to your vibe profile.`}
+            </p>
+
+            {/* Hotel Action Row: Photos & Room Details + Add Dates */}
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+              <button
+                type="button"
+                onClick={() => {
+                  triggerVibeHaptic('tap');
+                  setSelectedTier(tier);
+                  setHotelDrawer({ tier, photoIdx: 0 });
+                }}
+                style={{
+                  minHeight: '42px',
+                  padding: '8px 10px',
+                  borderRadius: '999px',
+                  background: isUpgraded ? '#ffffff' : 'rgba(255, 255, 255, 0.08)',
+                  border: isUpgraded ? 'none' : '1px solid rgba(255, 255, 255, 0.18)',
+                  color: isUpgraded ? '#0b0d10' : '#f8f7f4',
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px'
+                }}
+              >
+                <Images size={13} />
+                <span>Photos &amp; Room</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  triggerVibeHaptic('tap');
+                  setSelectedTier(tier);
+                  setShowDatesSheet(true);
+                }}
+                style={{
+                  minHeight: '42px',
+                  padding: '8px 10px',
+                  borderRadius: '999px',
+                  background: 'rgba(255, 255, 255, 0.04)',
+                  border: '1px solid rgba(255, 255, 255, 0.18)',
+                  color: '#f8f7f4',
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px'
+                }}
+              >
+                <Calendar size={13} />
+                <span>Add Dates</span>
+              </button>
+            </div>
+
+            {isSelected && (
+              <div style={{ marginTop: '9px', fontSize: '11px', color: isUpgraded ? '#e6c587' : '#6ee7b7', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                <Check size={12} /> Selected in your trip bar
+              </div>
+            )}
+          </div>
+        </div>
+
+        {renderSwapBar(slotKey, slotIdx[slotKey], stayItems.length, isUpgraded ? 'Swap Upgrade' : 'Swap Stay')}
+      </article>
+    );
+  };
+
+  return (
+    <div className="vcb-shell">
+      {/* TOP COMPACT VIBE HEADER + SYNCED DATES PILL */}
+      <div className="vcb-header">
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '6px' }}>
+            <span style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#e6c587' }}>
+              {cityName} · {postcode}
+            </span>
+            <span style={{ color: 'rgba(248, 247, 244, 0.28)' }}>·</span>
+            <Link
+              to={`/vibe-match/${matchSlug}?autostart=1`}
+              style={{ fontSize: '11.5px', fontWeight: 600, color: 'rgba(248, 247, 244, 0.72)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+            >
+              <RefreshCw size={11} />
+              <span>Retake 20s Match</span>
+            </Link>
+          </div>
+          <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(26px, 3.6vw, 38px)', fontWeight: 500, margin: 0, lineHeight: 1.1, letterSpacing: '-0.02em', color: '#f8f7f4' }}>
+            Your curated {cityName} <em style={{ fontStyle: 'italic', color: '#e6c587' }}>trip board</em>
+          </h1>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setShowDatesSheet(true)}
+          style={{
+            minHeight: '42px',
+            padding: '8px 16px',
+            borderRadius: '999px',
+            background: '#111419',
+            border: '1px solid rgba(255, 255, 255, 0.16)',
+            color: '#f8f7f4',
+            fontSize: '12.5px',
+            fontWeight: 600,
+            cursor: 'pointer',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px'
+          }}
+        >
+          <Calendar size={14} style={{ color: '#e6c587' }} />
+          <span>
+            {tripContext.checkin ? `${formatShortDate(tripContext.checkin)} · ` : ''}
+            {tripContext.nights || 2} nts · {tripContext.guests || 2} guests
+          </span>
+        </button>
+      </div>
+
+      {/* 6-CARD RESPONSIVE GRID (a -> f) */}
+      <div className="vcb-grid">
+        {/* a) VIBE - LOCAL GEM */}
+        <article className="vcb-card" {...makeSwipeHandlers('vibe_gem', gemItems.length)}>
+          <div>
+            <div className="vcb-photo-stage">
+              <img src={activeGem.photo || activeGem.image || heroPhoto} alt={activeGem.name} />
+              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,13,16,0.4) 0%, rgba(11,13,16,0.06) 45%, rgba(17,20,25,0.92) 100%)', pointerEvents: 'none' }} />
+              <span style={{ position: 'absolute', top: '12px', left: '12px', fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', background: 'rgba(11, 13, 16, 0.78)', border: '1px solid rgba(110, 231, 183, 0.45)', color: '#6ee7b7', padding: '4px 10px', borderRadius: '999px' }}>
+                a · Vibe · Local Gem
+              </span>
+              <button
+                type="button"
+                className={`vcb-like-btn ${likedMap[`vibe_gem:${activeGem.id || activeGem.name}`] ? 'is-liked' : ''}`}
+                aria-label={`Like ${activeGem.name}`}
+                onClick={() => handleToggleLike('vibe_gem', activeGem.id || activeGem.name, activeGem.name)}
+              >
+                <Heart size={16} fill={likedMap[`vibe_gem:${activeGem.id || activeGem.name}`] ? '#ffffff' : 'none'} />
+              </button>
+              <div style={{ position: 'absolute', bottom: '12px', left: '14px', right: '14px' }}>
+                <div style={{ fontSize: '11px', fontWeight: 600, color: '#6ee7b7' }}>
+                  {activeGem.category || activeGem.walkTime || 'Local Neighbourhood Pick'}
+                </div>
+                <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 500, color: '#f8f7f4', margin: '2px 0 0 0', lineHeight: 1.15 }}>
+                  {activeGem.name}
+                </h3>
+              </div>
+            </div>
+            <div style={{ padding: '14px 16px' }}>
+              <p style={{ fontSize: '13px', color: 'rgba(248, 247, 244, 0.78)', lineHeight: 1.55, margin: 0 }}>
+                {activeGem.why || activeGem.tagline || activeGem.description || `Independent local gem in ${cityName}, field-checked by Travelvrse.`}
+              </p>
+            </div>
+          </div>
+          {renderSwapBar('vibe_gem', slotIdx.vibe_gem, gemItems.length, 'Swap Local Gem')}
+        </article>
+
+        {/* b) UPGRADED STAY */}
+        {renderStayCard(activeUpgradedStay, 'upgraded', 'upgraded_stay', 'b')}
+
+        {/* c) NORMAL STAY */}
+        {renderStayCard(activeNormalStay, 'normal', 'normal_stay', 'c')}
+
+        {/* d) HOTEL ONSITE ATTRACTIONS */}
+        <article className="vcb-card" {...makeSwipeHandlers('hotel_onsite', onsiteItems.length)}>
+          <div>
+            <div className="vcb-photo-stage">
+              <img src={activeOnsite.photo || heroPhoto} alt={activeOnsite.name} />
+              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,13,16,0.4) 0%, rgba(11,13,16,0.06) 45%, rgba(17,20,25,0.92) 100%)', pointerEvents: 'none' }} />
+              <span style={{ position: 'absolute', top: '12px', left: '12px', fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', background: 'rgba(11, 13, 16, 0.78)', border: '1px solid rgba(255, 255, 255, 0.18)', color: '#f8f7f4', padding: '4px 10px', borderRadius: '999px' }}>
+                d · Hotel Onsite
+              </span>
+              <button
+                type="button"
+                className={`vcb-like-btn ${likedMap[`hotel_onsite:${activeOnsite.id}`] ? 'is-liked' : ''}`}
+                aria-label={`Like ${activeOnsite.name}`}
+                onClick={() => handleToggleLike('hotel_onsite', activeOnsite.id, activeOnsite.name)}
+              >
+                <Heart size={16} fill={likedMap[`hotel_onsite:${activeOnsite.id}`] ? '#ffffff' : 'none'} />
+              </button>
+              <div style={{ position: 'absolute', bottom: '12px', left: '14px', right: '14px' }}>
+                <div style={{ fontSize: '11px', fontWeight: 600, color: '#e6c587' }}>
+                  {activeOnsite.hotel} · {activeOnsite.tag}
+                </div>
+                <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 500, color: '#f8f7f4', margin: '2px 0 0 0', lineHeight: 1.15 }}>
+                  {activeOnsite.name}
+                </h3>
+              </div>
+            </div>
+            <div style={{ padding: '14px 16px' }}>
+              <p style={{ fontSize: '13px', color: 'rgba(248, 247, 244, 0.78)', lineHeight: 1.55, margin: '0 0 12px 0' }}>
+                {activeOnsite.note}
+              </p>
+              {activeOnsite.vibeWalkUrl && (
+                <a
+                  href={activeOnsite.vibeWalkUrl}
+                  style={{
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    color: '#f8f7f4',
+                    textDecoration: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '6px 12px',
+                    borderRadius: '999px',
+                    background: 'rgba(255, 255, 255, 0.06)',
+                    border: '1px solid rgba(255, 255, 255, 0.16)'
+                  }}
+                >
+                  <Box size={13} />
+                  <span>Preview in Vibe Walk</span>
+                </a>
+              )}
+            </div>
+          </div>
+          {renderSwapBar('hotel_onsite', slotIdx.hotel_onsite, onsiteItems.length, 'Swap Onsite Spot')}
+        </article>
+
+        {/* e) TOUR */}
+        <article className="vcb-card" {...makeSwipeHandlers('tour', tourItems.length)}>
+          <div>
+            <div className="vcb-photo-stage">
+              <img src={activeTour.photo || activeTour.image || heroPhoto} alt={activeTour.name || activeTour.title} />
+              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,13,16,0.4) 0%, rgba(11,13,16,0.06) 45%, rgba(17,20,25,0.92) 100%)', pointerEvents: 'none' }} />
+              <span style={{ position: 'absolute', top: '12px', left: '12px', fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', background: 'rgba(11, 13, 16, 0.78)', border: '1px solid rgba(125, 211, 252, 0.4)', color: '#7dd3fc', padding: '4px 10px', borderRadius: '999px' }}>
+                e · Local Tour
+              </span>
+              <button
+                type="button"
+                className={`vcb-like-btn ${likedMap[`tour:${activeTour.id || activeTour.name || activeTour.title}`] ? 'is-liked' : ''}`}
+                aria-label={`Like ${activeTour.name || activeTour.title}`}
+                onClick={() => handleToggleLike('tour', activeTour.id || activeTour.name || activeTour.title, activeTour.name || activeTour.title)}
+              >
+                <Heart size={16} fill={likedMap[`tour:${activeTour.id || activeTour.name || activeTour.title}`] ? '#ffffff' : 'none'} />
+              </button>
+              <div style={{ position: 'absolute', bottom: '12px', left: '14px', right: '14px', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '8px' }}>
+                <div>
+                  <div style={{ fontSize: '11px', fontWeight: 600, color: '#7dd3fc' }}>
+                    {activeTour.duration || 'Guided Experience'}
+                  </div>
+                  <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '20px', fontWeight: 500, color: '#f8f7f4', margin: '2px 0 0 0', lineHeight: 1.15 }}>
+                    {activeTour.name || activeTour.title}
+                  </h3>
+                </div>
+                {activeTour.price && (
+                  <span style={{ fontSize: '14px', fontWeight: 700, color: '#f8f7f4', whiteSpace: 'nowrap' }}>
+                    £{activeTour.price}
+                  </span>
+                )}
+              </div>
+            </div>
+            <div style={{ padding: '14px 16px' }}>
+              <p style={{ fontSize: '13px', color: 'rgba(248, 247, 244, 0.78)', lineHeight: 1.55, margin: 0 }}>
+                {activeTour.summary || activeTour.description || activeTour.tagline || `Curated small-group experience exploring ${cityName}.`}
+              </p>
+            </div>
+          </div>
+          {renderSwapBar('tour', slotIdx.tour, tourItems.length, 'Swap Tour')}
+        </article>
+
+        {/* f) MUSIC (SPOTIFY SOUNDTRACK) */}
+        <article className="vcb-card" {...makeSwipeHandlers('music', musicItems.length)}>
+          <div>
+            <div className="vcb-photo-stage">
+              <img src={activeMusic.photo || heroPhoto} alt={activeMusic.title} />
+              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,13,16,0.45) 0%, rgba(11,13,16,0.2) 45%, rgba(17,20,25,0.95) 100%)', pointerEvents: 'none' }} />
+              <span style={{ position: 'absolute', top: '12px', left: '12px', fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', background: 'rgba(11, 13, 16, 0.78)', border: '1px solid rgba(30, 215, 96, 0.45)', color: '#1ed760', padding: '4px 10px', borderRadius: '999px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                <Music size={10} /> f · Music
+              </span>
+              <button
+                type="button"
+                className={`vcb-like-btn ${likedMap[`music:${activeMusic.id}`] ? 'is-liked' : ''}`}
+                aria-label={`Like ${activeMusic.title}`}
+                onClick={() => handleToggleLike('music', activeMusic.id, activeMusic.title)}
+              >
+                <Heart size={16} fill={likedMap[`music:${activeMusic.id}`] ? '#ffffff' : 'none'} />
+              </button>
+              <div style={{ position: 'absolute', bottom: '12px', left: '14px', right: '14px' }}>
+                <div style={{ fontSize: '11px', fontWeight: 600, color: '#1ed760' }}>
+                  {activeMusic.moodLabel} · Spotify
+                </div>
+                <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '20px', fontWeight: 500, color: '#f8f7f4', margin: '2px 0 0 0', lineHeight: 1.15 }}>
+                  {activeMusic.title}
+                </h3>
+              </div>
+            </div>
+            <div style={{ padding: '14px 16px' }}>
+              <p style={{ fontSize: '13px', color: 'rgba(248, 247, 244, 0.76)', lineHeight: 1.5, margin: '0 0 14px 0' }}>
+                {activeMusic.subtitle}
+              </p>
+              <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                <button
+                  type="button"
+                  onClick={handlePlayMusic}
+                  style={{
+                    flex: 1,
+                    minHeight: '42px',
+                    padding: '8px 14px',
+                    borderRadius: '999px',
+                    background: '#1ed760',
+                    border: 'none',
+                    color: '#04101d',
+                    fontSize: '12.5px',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '6px'
+                  }}
+                >
+                  {isMusicPlaying ? <Pause size={14} /> : <Play size={14} />}
+                  <span>{isMusicPlaying ? 'Pause Track' : 'Play Soundtrack'}</span>
+                </button>
+                <a
+                  href={activeMusic.playlistUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open playlist in Spotify"
+                  style={{
+                    width: '42px',
+                    height: '42px',
+                    minWidth: '42px',
+                    minHeight: '42px',
+                    borderRadius: '50%',
+                    border: '1px solid rgba(255, 255, 255, 0.18)',
+                    background: 'rgba(255, 255, 255, 0.05)',
+                    color: '#f8f7f4',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    textDecoration: 'none'
+                  }}
+                >
+                  <ExternalLink size={14} />
+                </a>
+              </div>
+            </div>
+          </div>
+          {renderSwapBar('music', slotIdx.music, musicItems.length, 'Swap Mood')}
+        </article>
+      </div>
+
+      {/* STICKY BOTTOM "YOUR TRIP" BAR */}
+      {stickyStay && (
+        <div className="vcb-sticky-bar">
+          <div className="vcb-sticky-inner">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
+              <div>
+                <div style={{ fontSize: '10.5px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: selectedTier === 'upgraded' ? '#e6c587' : 'rgba(248, 247, 244, 0.56)' }}>
+                  {selectedTier === 'upgraded' ? 'Upgraded Stay Selected' : 'Normal Stay Selected'}
+                </div>
+                <div style={{ fontSize: '14px', fontWeight: 600, color: '#f8f7f4' }}>
+                  {stickyStay.name} · <strong>£{stickyStay.nightlyRate}/nt</strong>
+                </div>
+              </div>
+
+              <div style={{ display: 'inline-flex', gap: '6px', background: 'rgba(255,255,255,0.05)', padding: '3px', borderRadius: '999px', border: '1px solid rgba(255,255,255,0.1)' }}>
+                {['upgraded', 'normal'].map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => setSelectedTier(t)}
+                    style={{
+                      minHeight: 0,
+                      padding: '5px 11px',
+                      borderRadius: '999px',
+                      border: 'none',
+                      background: selectedTier === t ? '#ffffff' : 'transparent',
+                      color: selectedTier === t ? '#0b0d10' : 'rgba(248, 247, 244, 0.72)',
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    {t === 'upgraded' ? 'Upgraded' : 'Normal'}
+                  </button>
+                ))}
+              </div>
+
+              <span style={{ fontSize: '12px', color: 'rgba(248, 247, 244, 0.64)' }}>
+                ♥ {totalLikedCount} liked
+              </span>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <button
+                type="button"
+                onClick={() => setShowDatesSheet(true)}
+                style={{
+                  minHeight: '42px',
+                  padding: '8px 14px',
+                  borderRadius: '999px',
+                  background: 'transparent',
+                  border: '1px solid rgba(255, 255, 255, 0.2)',
+                  color: '#f8f7f4',
+                  fontSize: '12.5px',
+                  fontWeight: 600,
+                  cursor: 'pointer'
+                }}
+              >
+                {tripContext.nights || 2} nts · {tripContext.guests || 2}p
+              </button>
+              <button
+                type="button"
+                onClick={() => setHotelDrawer({ tier: selectedTier, photoIdx: 0 })}
+                style={{
+                  minHeight: '42px',
+                  padding: '9px 20px',
+                  borderRadius: '999px',
+                  background: '#ffffff',
+                  border: 'none',
+                  color: '#0b0d10',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  cursor: 'pointer'
+                }}
+              >
+                Check Availability →
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* PHOTOS & ROOM DETAILS DRAWER (RIGHT SLIDE-OVER ON DESKTOP, BOTTOM SHEET ON MOBILE/TABLET) */}
+      {hotelDrawer && drawerStay && (
+        <div
+          className="vcb-overlay vcb-overlay-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${drawerStay.name} Photos and Room Details`}
+          onClick={() => setHotelDrawer(null)}
+        >
+          <div className="vcb-sheet" onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
+              <div>
+                <div style={{ fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: hotelDrawer.tier === 'upgraded' ? '#e6c587' : 'rgba(248, 247, 244, 0.56)' }}>
+                  {hotelDrawer.tier === 'upgraded' ? 'Upgraded Stay Tier' : 'Normal Stay Tier'}
+                </div>
+                <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '24px', fontWeight: 500, margin: '2px 0 0 0', color: '#f8f7f4' }}>
+                  {drawerStay.name}
+                </h3>
+              </div>
+              <button
+                type="button"
+                aria-label="Close room details"
+                onClick={() => setHotelDrawer(null)}
+                style={{
+                  width: '38px',
+                  height: '38px',
+                  minWidth: '38px',
+                  minHeight: '38px',
+                  padding: 0,
+                  borderRadius: '50%',
+                  background: 'rgba(255, 255, 255, 0.08)',
+                  border: '1px solid rgba(255, 255, 255, 0.16)',
+                  color: '#f8f7f4',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer'
+                }}
+              >
+                <X size={17} />
+              </button>
+            </div>
+
+            {/* 1-Click Toggle: Compare Upgraded vs Normal */}
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '16px' }}>
+              {['upgraded', 'normal'].map((tierOpt) => (
+                <button
+                  key={tierOpt}
+                  type="button"
+                  onClick={() => {
+                    setSelectedTier(tierOpt);
+                    setHotelDrawer({ tier: tierOpt, photoIdx: 0 });
+                  }}
+                  style={{
+                    minHeight: '40px',
+                    borderRadius: '10px',
+                    border: hotelDrawer.tier === tierOpt
+                      ? (tierOpt === 'upgraded' ? '1px solid #e6c587' : '1px solid #ffffff')
+                      : '1px solid rgba(255, 255, 255, 0.14)',
+                    background: hotelDrawer.tier === tierOpt ? 'rgba(255, 255, 255, 0.1)' : 'rgba(255, 255, 255, 0.03)',
+                    color: '#f8f7f4',
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    cursor: 'pointer'
+                  }}
+                >
+                  {tierOpt === 'upgraded'
+                    ? `Upgraded · £${activeUpgradedStay?.nightlyRate || 0}/nt`
+                    : `Normal · £${activeNormalStay?.nightlyRate || 0}/nt`}
+                </button>
+              ))}
+            </div>
+
+            {/* Large Photo Stage */}
+            <div style={{ position: 'relative', height: '240px', borderRadius: '16px', overflow: 'hidden', marginBottom: '10px', background: '#0b0d10' }}>
+              <img
+                src={drawerStay.photos[hotelDrawer.photoIdx % drawerStay.photos.length]?.url || drawerStay.heroImg}
+                alt={drawerStay.name}
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+              {drawerStay.photos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Previous photo"
+                    onClick={() => setHotelDrawer((prev) => ({ ...prev, photoIdx: (prev.photoIdx - 1 + drawerStay.photos.length) % drawerStay.photos.length }))}
+                    style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', width: '36px', height: '36px', minHeight: 0, minWidth: 0, padding: 0, borderRadius: '50%', background: 'rgba(11,13,16,0.75)', border: '1px solid rgba(255,255,255,0.22)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+                  >
+                    <ChevronLeft size={16} />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next photo"
+                    onClick={() => setHotelDrawer((prev) => ({ ...prev, photoIdx: (prev.photoIdx + 1) % drawerStay.photos.length }))}
+                    style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', width: '36px', height: '36px', minHeight: 0, minWidth: 0, padding: 0, borderRadius: '50%', background: 'rgba(11,13,16,0.75)', border: '1px solid rgba(255,255,255,0.22)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+                  >
+                    <ChevronRight size={16} />
+                  </button>
+                </>
+              )}
+            </div>
+
+            {/* Thumbnail Strip */}
+            {drawerStay.photos.length > 1 && (
+              <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '6px', marginBottom: '16px' }}>
+                {drawerStay.photos.slice(0, 8).map((p, idx) => (
+                  <button
+                    key={p.url + idx}
+                    type="button"
+                    onClick={() => setHotelDrawer((prev) => ({ ...prev, photoIdx: idx }))}
+                    style={{
+                      width: '68px',
+                      height: '48px',
+                      minHeight: 0,
+                      minWidth: '68px',
+                      padding: 0,
+                      borderRadius: '8px',
+                      overflow: 'hidden',
+                      border: idx === (hotelDrawer.photoIdx % drawerStay.photos.length) ? '2px solid #e6c587' : '1px solid rgba(255,255,255,0.16)',
+                      cursor: 'pointer',
+                      flexShrink: 0
+                    }}
+                  >
+                    <img src={p.url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Room Details & Perks */}
+            <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.09)', borderRadius: '14px', padding: '16px', marginBottom: '18px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '10px' }}>
+                <div style={{ fontSize: '15px', fontWeight: 600, color: '#f8f7f4' }}>{drawerStay.roomTitle}</div>
+                <div style={{ fontSize: '16px', fontWeight: 700, color: '#e6c587' }}>
+                  £{drawerStay.nightlyRate}/nt
+                </div>
+              </div>
+              <div style={{ fontSize: '12.5px', color: 'rgba(248, 247, 244, 0.62)', marginBottom: '12px' }}>
+                Est. £{drawerStay.totalRate} total for {tripContext.nights || 2} nights · {tripContext.guests || 2} guests
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                {drawerStay.perks.map((perk) => (
+                  <div key={perk} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'rgba(248, 247, 244, 0.84)' }}>
+                    <Check size={14} style={{ color: '#6ee7b7', flexShrink: 0 }} />
+                    <span>{perk}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <button
+                type="button"
+                onClick={() => {
+                  setHotelDrawer(null);
+                  setShowDatesSheet(true);
+                }}
+                style={{
+                  flex: 1,
+                  minHeight: '44px',
+                  borderRadius: '999px',
+                  background: 'rgba(255, 255, 255, 0.06)',
+                  border: '1px solid rgba(255, 255, 255, 0.2)',
+                  color: '#f8f7f4',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  cursor: 'pointer'
+                }}
+              >
+                Change Dates
+              </button>
+              <Link
+                to={`/booking/confirm?hotel=${encodeURIComponent(drawerStay.id || drawerStay.name)}&tier=${hotelDrawer.tier}&checkin=${encodeURIComponent(tripContext.checkin || '')}&nights=${tripContext.nights || 2}&guests=${tripContext.guests || 2}`}
+                style={{
+                  flex: 1.3,
+                  minHeight: '44px',
+                  borderRadius: '999px',
+                  background: '#ffffff',
+                  color: '#0b0d10',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
+                }}
+              >
+                Continue to Book →
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* SYNCED ADD DATES / GUESTS SHEET (UPDATES BOTH UPGRADED & NORMAL STAYS) */}
+      {showDatesSheet && (
+        <div
+          className="vcb-overlay vcb-overlay-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Select trip dates and guests"
+          onClick={() => setShowDatesSheet(false)}
+        >
+          <div className="vcb-sheet" onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+              <div>
+                <div style={{ fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#e6c587' }}>
+                  Synced Across Both Stay Cards
+                </div>
+                <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '22px', fontWeight: 500, margin: '2px 0 0 0', color: '#f8f7f4' }}>
+                  Add your {cityName} dates
+                </h3>
+              </div>
+              <button
+                type="button"
+                aria-label="Close dates picker"
+                onClick={() => setShowDatesSheet(false)}
+                style={{
+                  width: '36px',
+                  height: '36px',
+                  minWidth: '36px',
+                  minHeight: '36px',
+                  padding: 0,
+                  borderRadius: '50%',
+                  background: 'rgba(255, 255, 255, 0.08)',
+                  border: '1px solid rgba(255, 255, 255, 0.16)',
+                  color: '#f8f7f4',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer'
+                }}
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr auto auto', gap: '10px', marginBottom: '18px' }}>
+              <input
+                type="date"
+                value={tripContext.checkin || ''}
+                onChange={(e) => onUpdateTrip?.({ checkin: e.target.value })}
+                style={{ background: '#0b0d10', border: '1px solid rgba(255,255,255,0.18)', borderRadius: '10px', color: '#f8f7f4', padding: '11px', fontSize: '13.5px', fontWeight: 600 }}
+              />
+              <select
+                value={tripContext.nights || 2}
+                onChange={(e) => onUpdateTrip?.({ nights: Number(e.target.value) })}
+                style={{ background: '#0b0d10', border: '1px solid rgba(255,255,255,0.18)', borderRadius: '10px', color: '#f8f7f4', padding: '11px', fontSize: '13.5px', fontWeight: 600 }}
+              >
+                {[1, 2, 3, 4, 5, 7].map((n) => <option key={n} value={n}>{n} nt{n > 1 ? 's' : ''}</option>)}
+              </select>
+              <select
+                value={tripContext.guests || 2}
+                onChange={(e) => onUpdateTrip?.({ guests: Number(e.target.value) })}
+                style={{ background: '#0b0d10', border: '1px solid rgba(255,255,255,0.18)', borderRadius: '10px', color: '#f8f7f4', padding: '11px', fontSize: '13.5px', fontWeight: 600 }}
+              >
+                {[1, 2, 3, 4].map((g) => <option key={g} value={g}>{g}p</option>)}
+              </select>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowDatesSheet(false)}
+              style={{
+                width: '100%',
+                minHeight: '44px',
+                borderRadius: '999px',
+                background: '#ffffff',
+                border: 'none',
+                color: '#0b0d10',
+                fontSize: '13.5px',
+                fontWeight: 600,
+                cursor: 'pointer'
+              }}
+            >
+              Update Live Rates
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

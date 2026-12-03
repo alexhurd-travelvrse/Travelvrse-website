@@ -84,7 +84,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Richmond Hill Hotel',
       tag: 'Georgian Lounge',
       note: 'Warm fireside lounge, afternoon tea conservatory and craft cocktails steps from Richmond Park gates.',
-      photo: '/media/london/richmond-green-golden.jpg'
+      photo: '/media/london/richmond/b1-right.jpg'
     }
   ],
   'fulham-putney': [
@@ -102,7 +102,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Putney Riverside Stays',
       tag: 'Morning Espresso & Evening Wine',
       note: 'Early-morning rowers\' coffee window that shifts into a relaxed riverside wine bar at dusk.',
-      photo: '/media/london/putney-sunrise-rowers.jpg'
+      photo: '/media/london/fulham-putney/b1-left.jpg'
     }
   ],
   'borough-bermondsey': [
@@ -112,7 +112,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Bermondsey Boutique Stays',
       tag: 'Craft Coffee & Natural Wine',
       note: 'Small-batch coffee counter by morning and low-lit natural wine lounge once the market shutters drop.',
-      photo: '/media/london/bermondsey-roastery.jpg'
+      photo: '/media/london/borough-bermondsey/b2-left.jpg'
     },
     {
       id: 'shard-skyline-terrace',
@@ -120,7 +120,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'London Bridge Stays',
       tag: 'Twilight Views',
       note: 'Intimate evening terrace framing The Shard and illuminated railway arches.',
-      photo: '/media/london/bermondsey-shard-dusk.jpg'
+      photo: '/media/london/borough-bermondsey/b2-right.jpg'
     }
   ],
   soho: [
@@ -130,7 +130,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Soho Boutique Stays',
       tag: 'Vinyl & Cocktails',
       note: 'Warm wood acoustics, curated Berwick Street vinyl shelves and late-night aperitifs.',
-      photo: '/media/london/soho-vinyl.jpg'
+      photo: '/media/london/soho/b1-left.jpg'
     },
     {
       id: 'soho-courtyard-terrace',
@@ -148,7 +148,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Shoreditch Boutique Stays',
       tag: 'Skyline & Sundowners',
       note: 'Heated rooftop terrace with City skyline views, indie DJs and craft spritzes.',
-      photo: '/media/london/shoreditch-dusk.jpg'
+      photo: '/media/london/shoreditch/b2-right.jpg'
     },
     {
       id: 'redchurch-design-lobby',
@@ -156,7 +156,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Redchurch Street Stays',
       tag: 'Creative Hangout',
       note: 'Design-led lobby bar filled with local studio creatives, espresso by day and negronis by night.',
-      photo: '/media/london/shoreditch-redchurch.jpg'
+      photo: '/media/london/shoreditch/b1-right.jpg'
     }
   ]
 };

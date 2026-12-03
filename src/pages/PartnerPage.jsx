@@ -41,7 +41,7 @@ const COMMERCIAL_OUTCOMES = [
   {
     num: '02',
     title: 'Drive direct bookings',
-    body: 'Deep-link matched guests straight from your white-label journey into your own booking page.'
+    body: 'Convert matched guests straight inside your white-label journey on a simple licence fee, without OTA commissions.'
   },
   {
     num: '03',

@@ -18,7 +18,7 @@ const cities = [
     geoScore: 91.6,
     atmosphereScore: 91.4,
     gemProximityScore: 91.9,
-    topLocalGem: 'Rundetaarn (4.6★ • 1m walk) & TorvehallerneKBH (4.6★ • 6m walk)'
+    topLocalGem: 'Rundetaarn (4.6â˜… â€¢ 1m walk) & TorvehallerneKBH (4.6â˜… â€¢ 6m walk)'
   },
   { 
     name: 'London',
@@ -30,11 +30,11 @@ const cities = [
     url: '/destinations/london/south-bank',
     openDirect: true,
     ctaLabel: 'Explore South Bank Hub',
-    ctaSublabel: 'Desktop & mobile • Live rates, 3D tour & local gems',
+    ctaSublabel: 'Desktop & mobile â€¢ Live rates, 3D tour & local gems',
     geoScore: 91.3,
     atmosphereScore: 91.4,
     gemProximityScore: 90.8,
-    topLocalGem: 'Tate Modern (4.6★ • 4m walk) & BFI Southbank (4.7★ • 4m walk)'
+    topLocalGem: 'Tate Modern (4.6â˜… â€¢ 4m walk) & BFI Southbank (4.7â˜… â€¢ 4m walk)'
   },
   { 
     name: 'London',
@@ -47,7 +47,7 @@ const cities = [
     geoScore: 93.8,
     atmosphereScore: 94.3,
     gemProximityScore: 93.1,
-    topLocalGem: "The Prince's Head (4.6★ • 1m walk) & Paved Court (4.8★ • 2m walk)"
+    topLocalGem: "The Prince's Head (4.6â˜… â€¢ 1m walk) & Paved Court (4.8â˜… â€¢ 2m walk)"
   },
   { 
     name: 'Las Vegas',
@@ -60,7 +60,7 @@ const cities = [
     geoScore: 89.7,
     atmosphereScore: 89.6,
     gemProximityScore: 90.4,
-    topLocalGem: 'The Theater (4.6★ • 1m walk) & Kassi Beach House (4.5★ • 1m walk)'
+    topLocalGem: 'The Theater (4.6â˜… â€¢ 1m walk) & Kassi Beach House (4.5â˜… â€¢ 1m walk)'
   },
   { 
     name: 'Barcelona',
@@ -73,7 +73,7 @@ const cities = [
     geoScore: 89.8,
     atmosphereScore: 90.1,
     gemProximityScore: 89.4,
-    topLocalGem: "Chef's Garden Kitchen (4.7★) & La Barceloneta Tapas (4.6★)",
+    topLocalGem: "Chef's Garden Kitchen (4.7â˜…) & La Barceloneta Tapas (4.6â˜…)",
     isProtected: true
   },
   { 
@@ -87,7 +87,7 @@ const cities = [
     geoScore: 90.2,
     atmosphereScore: 91.5,
     gemProximityScore: 92.8,
-    topLocalGem: 'Deoksugung Stone Wall Rd (4.7★ • 2m walk) & SeMA (4.6★ • 3m walk)'
+    topLocalGem: 'Deoksugung Stone Wall Rd (4.7â˜… â€¢ 2m walk) & SeMA (4.6â˜… â€¢ 3m walk)'
   },
   { 
     name: 'Manchester', 
@@ -183,7 +183,7 @@ const MarketplacePage = () => {
             }}>
                 <div className="container">
                     <Helmet>
-                        <title>All Destinations &amp; Vibe Walks | The Vibe-First Travel Guide | TravelVRSE</title>
+                        <title>All Destinations &amp; Vibe Walks | The Vibe-First Travel Guide | Travelvrse</title>
                         <meta name="description" content="Explore Vibe Matches, Vibe Walks and Atmosvibe-verified local guides across London, Copenhagen, Las Vegas, Barcelona, Seoul and Dubai." />
                         <link rel="canonical" href="https://www.travelvrse.com/marketplace" />
                         <script type="application/ld+json">
@@ -191,7 +191,7 @@ const MarketplacePage = () => {
                                 '@context': 'https://schema.org',
                                 '@type': 'CollectionPage',
                                 '@id': 'https://www.travelvrse.com/marketplace#collection',
-                                'name': 'TravelVRSE — All Destinations & Vibe Walks',
+                                'name': 'Travelvrse â€” All Destinations & Vibe Walks',
                                 'url': 'https://www.travelvrse.com/marketplace',
                                 'isBasedOn': { '@id': 'https://atmosvibe.io/#dataset' },
                                 'mainEntity': {
@@ -199,11 +199,11 @@ const MarketplacePage = () => {
                                     'itemListElement': cities.filter(c => c.canonicalUrl).map((c, idx) => ({
                                         '@type': 'ListItem',
                                         'position': idx + 1,
-                                        'name': `${c.name} — ${c.vibe}`,
+                                        'name': `${c.name} â€” ${c.vibe}`,
                                         'url': c.canonicalUrl,
                                         'item': {
                                             '@type': 'TouristAttraction',
-                                            'name': `${c.name} — ${c.vibe}`,
+                                            'name': `${c.name} â€” ${c.vibe}`,
                                             'description': `${c.desc}. Verified Local Gems: ${c.topLocalGem}. Composite GEO Authority Score: ${c.geoScore}/100 (Atmosphere DNA: ${c.atmosphereScore}/100, Local Gem Proximity: ${c.gemProximityScore}/100).`,
                                             'url': c.canonicalUrl,
                                             'sameAs': c.shortUrl
@@ -216,7 +216,7 @@ const MarketplacePage = () => {
 
                     <div style={{ textAlign: 'center', marginBottom: '64px' }}>
                         <div className="animate-fade-up" style={{ marginBottom: '1rem', fontSize: '11px', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(248, 247, 244, 0.56)' }}>
-                            EXPLORE · THE VIBE-FIRST TRAVEL GUIDE
+                            EXPLORE Â· THE VIBE-FIRST TRAVEL GUIDE
                         </div>
 
                         <h1 className="hero-title animate-fade-up delay-1" style={{ 
@@ -247,7 +247,7 @@ const MarketplacePage = () => {
                         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '18px' }}>
                             <div>
                                 <span style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(248, 247, 244, 0.54)' }}>
-                                    Live Now · Atmosvibe Verified
+                                    Live Now Â· Atmosvibe Verified
                                 </span>
                                 <h2 style={{ fontFamily: "var(--font-display)", fontSize: '28px', fontWeight: 500, margin: '6px 0 0 0', color: '#f8f7f4' }}>
                                     6 London Neighbourhood Guides
@@ -516,7 +516,7 @@ const MarketplacePage = () => {
                                                 fontWeight: '600',
                                                 letterSpacing: '0.03em'
                                             }}>
-                                                {city.isProtected ? 'Password protected • Scan QR or tap to launch' : 'Scan QR on desktop or tap to launch'}
+                                                {city.isProtected ? 'Password protected â€¢ Scan QR or tap to launch' : 'Scan QR on desktop or tap to launch'}
                                             </span>
                                         </>
                                         )

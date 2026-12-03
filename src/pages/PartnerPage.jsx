@@ -120,10 +120,10 @@ const PartnerPage = () => {
   return (
     <Layout>
       <Helmet>
-        <title>For Travel Brands &amp; DMOs | White-Label Vibe Match &amp; Vibe Walk | TravelVRSE</title>
+        <title>For Travel Brands &amp; DMOs | White-Label Vibe Match &amp; Vibe Walk | Travelvrse</title>
         <meta
           name="description"
-          content="TravelVRSE works with innovative hotels, tour and cruise operators and DMOs. License our white-label Vibe Match and Vibe Walk mobile journeys to lift direct mobile conversion, drive visitor dispersion and unlock live travel intent intelligence."
+          content="Travelvrse works with innovative hotels, tour and cruise operators and DMOs. License our white-label Vibe Match and Vibe Walk mobile journeys to lift direct mobile conversion, drive visitor dispersion and unlock live travel intent intelligence."
         />
       </Helmet>
 
@@ -168,7 +168,7 @@ const PartnerPage = () => {
               >
                 For Travel Brands &amp; DMOs
               </span>
-              <span style={{ color: 'rgba(248, 247, 244, 0.25)' }}>·</span>
+              <span style={{ color: 'rgba(248, 247, 244, 0.25)' }}>Â·</span>
               <a
                 href="https://atmosvibe.io"
                 target="_blank"
@@ -183,7 +183,7 @@ const PartnerPage = () => {
                   textUnderlineOffset: '3px'
                 }}
               >
-                Powered by Atmosvibe ↗
+                Powered by Atmosvibe â†—
               </a>
             </div>
 
@@ -212,7 +212,7 @@ const PartnerPage = () => {
                 margin: '0 0 32px 0'
               }}
             >
-              TravelVRSE works with innovative hotels, tour and cruise operators and DMOs. Our white-label mobile platform turns how travellers already explore neighbourhoods into higher direct conversion, smarter upsells and live local intelligence.
+              Travelvrse works with innovative hotels, tour and cruise operators and DMOs. Our white-label mobile platform turns how travellers already explore neighbourhoods into higher direct conversion, smarter upsells and live local intelligence.
             </p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
@@ -459,7 +459,7 @@ const PartnerPage = () => {
                         backdropFilter: 'blur(8px)'
                       }}
                     >
-                      WHITE-LABEL · 20s MATCH
+                      WHITE-LABEL Â· 20s MATCH
                     </span>
                     <span
                       style={{
@@ -628,7 +628,7 @@ const PartnerPage = () => {
                       backdropFilter: 'blur(8px)'
                     }}
                   >
-                    WHITE-LABEL · INTERACTIVE WALK
+                    WHITE-LABEL Â· INTERACTIVE WALK
                   </span>
 
                   {/* Mini Stop Strip Preview */}
@@ -651,7 +651,7 @@ const PartnerPage = () => {
                   >
                     <div>
                       <div style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.1em', color: 'rgba(248, 247, 244, 0.56)', textTransform: 'uppercase' }}>
-                        5 Stops · Hotel + Street
+                        5 Stops Â· Hotel + Street
                       </div>
                       <div style={{ fontSize: '13px', fontWeight: 600, color: '#f8f7f4', marginTop: '2px' }}>
                         Sea Containers &amp; Leake Street Arches
@@ -668,7 +668,7 @@ const PartnerPage = () => {
                         whiteSpace: 'nowrap'
                       }}
                     >
-                      Explore ↗
+                      Explore â†—
                     </span>
                   </div>
                 </div>
@@ -965,7 +965,7 @@ const PartnerPage = () => {
                     margin: '0 0 20px 0'
                   }}
                 >
-                  Standard travel guides and AI answers funnel visitors into the same two crowded streets. TravelVRSE helps DMOs spread footfall into adjacent neighbourhoods and independent local businesses while capturing real pre-arrival demand data.
+                  Standard travel guides and AI answers funnel visitors into the same two crowded streets. Travelvrse helps DMOs spread footfall into adjacent neighbourhoods and independent local businesses while capturing real pre-arrival demand data.
                 </p>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -1031,7 +1031,7 @@ const PartnerPage = () => {
                   marginBottom: '10px'
                 }}
               >
-                Partner With TravelVRSE
+                Partner With Travelvrse
               </span>
               <h2
                 style={{
@@ -1095,7 +1095,7 @@ const PartnerPage = () => {
                       marginBottom: '8px'
                     }}
                   >
-                    Applications Open · Partner Cohort
+                    Applications Open Â· Partner Cohort
                   </div>
                   <h3
                     style={{

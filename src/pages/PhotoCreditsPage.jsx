@@ -11,20 +11,20 @@ export default function PhotoCreditsPage() {
   return (
     <Layout>
       <Helmet>
-        <title>Photo Credits &amp; Open Licences | TravelVRSE</title>
-        <meta name="description" content="Creative Commons and editorial photography attribution for TravelVRSE London neighbourhood guides and Vibe Match experiences." />
+        <title>Photo Credits &amp; Open Licences | Travelvrse</title>
+        <meta name="description" content="Creative Commons and editorial photography attribution for Travelvrse London neighbourhood guides and Vibe Match experiences." />
         <link rel="canonical" href="https://www.travelvrse.com/credits" />
       </Helmet>
 
       <div style={{ background: '#0b0d10', color: '#f8fafc', minHeight: '100vh', padding: '32px 20px 80px 20px', fontFamily: 'Inter, system-ui, sans-serif' }}>
         <div style={{ maxWidth: '1040px', margin: '0 auto' }}>
           <div style={{ marginBottom: '24px' }}>
-            <Link to="/" style={{ fontSize: '12px', fontWeight: 700, color: '#7dd3fc', textDecoration: 'none' }}>â† Back to TravelVRSE</Link>
+            <Link to="/" style={{ fontSize: '12px', fontWeight: 700, color: '#7dd3fc', textDecoration: 'none' }}>Ã¢â€ Â Back to Travelvrse</Link>
             <h1 style={{ fontSize: 'clamp(24px, 3.2vw, 34px)', fontWeight: 900, margin: '10px 0 8px 0' }}>
               Photo Credits &amp; Open Licences
             </h1>
             <p style={{ margin: 0, fontSize: '14px', color: '#94a3b8', lineHeight: 1.6, maxWidth: '720px' }}>
-              TravelVRSE uses real neighbourhood photography licensed under Creative Commons (via Wikimedia Commons / Geograph) and Unsplash editorial licences. All photographers and source licences are credited below.
+              Travelvrse uses real neighbourhood photography licensed under Creative Commons (via Wikimedia Commons / Geograph) and Unsplash editorial licences. All photographers and source licences are credited below.
             </p>
           </div>
 
@@ -68,7 +68,7 @@ export default function PhotoCreditsPage() {
                           rel="noopener noreferrer"
                           style={{ color: '#7dd3fc', textDecoration: 'underline', fontWeight: 600 }}
                         >
-                          Source â†—
+                          Source Ã¢â€ â€”
                         </a>
                       </td>
                     </tr>
@@ -89,7 +89,7 @@ export default function PhotoCreditsPage() {
               Music &amp; Neighbourhood Soundtracks
             </div>
             <p style={{ margin: 0, fontSize: '12.5px', color: '#cbd5e1', lineHeight: 1.55 }}>
-              Neighbourhood soundtracks in TravelVRSE are streamed via official Spotify Embeds. All track and playlist rights remain with their respective artists, labels, and Spotify. TravelVRSE is not affiliated with, sponsored by, or endorsed by Spotify.
+              Neighbourhood soundtracks in Travelvrse are streamed via official Spotify Embeds. All track and playlist rights remain with their respective artists, labels, and Spotify. Travelvrse is not affiliated with, sponsored by, or endorsed by Spotify.
             </p>
           </div>
         </div>

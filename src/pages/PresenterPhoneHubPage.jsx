@@ -8,28 +8,28 @@ const DESTINATIONS = [
     name: 'Sea Containers London',
     playUrl: 'https://www.travelvrse.com/play/sea-containers',
     confirmationUrl: 'https://www.travelvrse.com/play/sea-containers/completion',
-    badge: '34 dB Quiet • South Bank Anchor',
+    badge: '34 dB Quiet â€¢ South Bank Anchor',
     color: '#00e5ff'
   },
   {
     name: '25hours Hotel Copenhagen',
     playUrl: 'https://www.travelvrse.com/play/25-hours',
     confirmationUrl: 'https://www.travelvrse.com/play/25-hours/completion',
-    badge: 'Vinyl Lounge • Indre By',
+    badge: 'Vinyl Lounge â€¢ Indre By',
     color: '#34d399'
   },
   {
     name: 'Ted Lasso Richmond',
     playUrl: 'https://www.travelvrse.com/play/ted-lasso',
     confirmationUrl: 'https://www.travelvrse.com/play/ted-lasso/completion',
-    badge: 'The Prince\'s Head • Green Trail',
+    badge: 'The Prince\'s Head â€¢ Green Trail',
     color: '#f59e0b'
   },
   {
     name: 'Virgin Hotel Las Vegas',
     playUrl: 'https://www.travelvrse.com/play/virgin-vegas',
     confirmationUrl: 'https://www.travelvrse.com/play/virgin-vegas/completion',
-    badge: 'Ruby Lounge • East of Strip',
+    badge: 'Ruby Lounge â€¢ East of Strip',
     color: '#ec4899'
   },
   {
@@ -53,7 +53,7 @@ const PresenterPhoneHubPage = () => {
       }}
     >
       <Helmet>
-        <title>TravelVRSE Demo Hub (Internal)</title>
+        <title>Travelvrse Demo Hub (Internal)</title>
         <meta name="robots" content="noindex, nofollow, noarchive" />
         <meta name="googlebot" content="noindex, nofollow, noarchive" />
       </Helmet>
@@ -77,10 +77,10 @@ const PresenterPhoneHubPage = () => {
               marginBottom: '10px'
             }}
           >
-            ⚡️ Executive Presenter Fast-Track
+            âš¡ï¸ Executive Presenter Fast-Track
           </div>
           <h1 style={{ fontSize: '24px', fontWeight: 800, margin: '0 0 6px 0' }}>
-            TravelVRSE Live Demo Hub
+            Travelvrse Live Demo Hub
           </h1>
           <p style={{ fontSize: '13px', color: '#94a3b8', margin: 0 }}>
             Instant mobile shortcuts for client pitches. Jump straight to the 10% confirmation screen without playing.
@@ -155,7 +155,7 @@ const PresenterPhoneHubPage = () => {
                     boxShadow: '0 2px 10px rgba(245, 158, 11, 0.35)'
                   }}
                 >
-                  <Award size={13} color="#051b11" /> ⚡️ Confirmation
+                  <Award size={13} color="#051b11" /> âš¡ï¸ Confirmation
                 </a>
               </div>
             </div>

@@ -6,14 +6,14 @@ import { Helmet } from 'react-helmet-async';
 const LIVE_PRESETS = [
   {
     id: 'southbank-pull',
-    name: '✨ South Bank — "The Pull" Mobile Vibe Challenge',
+    name: 'âœ¨ South Bank â€” "The Pull" Mobile Vibe Challenge',
     url: '/pull/southbank',
     completionUrl: 'https://ted-lasso-vibe-challenge.vercel.app/play/sea-containers/completion',
     desc: 'New mobile-first crossfade drag duel, Scrub the Sun, sound crossfade & Spotify Wrapped reveal.'
   },
   {
     id: 'copenhagen-pull',
-    name: '✨ Copenhagen — "The Pull" Mobile Vibe Challenge',
+    name: 'âœ¨ Copenhagen â€” "The Pull" Mobile Vibe Challenge',
     url: '/pull/copenhagen',
     completionUrl: 'https://ted-lasso-vibe-challenge.vercel.app/play/25-hours/completion',
     desc: 'Copenhagen Indre By re-skin proving one gesture, four skins.'
@@ -135,7 +135,7 @@ const LiveMobileSimulatorPage = () => {
       }}
     >
       <Helmet>
-        <title>TravelVRSE Presenter Simulator (Internal)</title>
+        <title>Travelvrse Presenter Simulator (Internal)</title>
         <meta name="robots" content="noindex, nofollow, noarchive" />
         <meta name="googlebot" content="noindex, nofollow, noarchive" />
       </Helmet>
@@ -161,13 +161,13 @@ const LiveMobileSimulatorPage = () => {
       >
         {/* Title */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span style={{ fontSize: '20px' }}>📱</span>
+          <span style={{ fontSize: '20px' }}>ðŸ“±</span>
           <div>
             <div style={{ fontSize: '13px', fontWeight: 800, color: '#38bdf8' }}>
               Live Mobile Simulator
             </div>
             <div style={{ fontSize: '11px', color: '#94a3b8' }}>
-              {isShowingConfirmation ? '🏆 Live Confirmation Screen' : '🕹️ Live 3D + Virtual Joystick'}
+              {isShowingConfirmation ? 'ðŸ† Live Confirmation Screen' : 'ðŸ•¹ï¸ Live 3D + Virtual Joystick'}
             </div>
           </div>
         </div>
@@ -242,11 +242,11 @@ const LiveMobileSimulatorPage = () => {
         >
           {isShowingConfirmation ? (
             <>
-              <Play size={14} /> 🎮 Back to 3D Challenge
+              <Play size={14} /> ðŸŽ® Back to 3D Challenge
             </>
           ) : (
             <>
-              <Award size={14} /> ⚡️ Skip to Confirmation Page
+              <Award size={14} /> âš¡ï¸ Skip to Confirmation Page
             </>
           )}
         </button>
@@ -449,7 +449,7 @@ const LiveMobileSimulatorPage = () => {
             key={iframeKey}
             src={activeUrl}
             onLoad={() => setIsIframeLoading(false)}
-            title="Live Mobile TravelVRSE Simulation"
+            title="Live Mobile Travelvrse Simulation"
             style={{
               width: '100%',
               height: '100%',

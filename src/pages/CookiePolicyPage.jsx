@@ -40,10 +40,10 @@ const CookiePolicyPage = () => {
   return (
     <Layout>
       <Helmet>
-        <title>Cookie Policy | TravelVRSE</title>
+        <title>Cookie Policy | Travelvrse</title>
         <meta
           name="description"
-          content="Learn about how TravelVRSE uses cookies, local storage, and anonymous telemetry to enhance your pre-trip discovery and protect your privacy."
+          content="Learn about how Travelvrse uses cookies, local storage, and anonymous telemetry to enhance your pre-trip discovery and protect your privacy."
         />
         <meta name="robots" content="index, follow" />
       </Helmet>
@@ -98,7 +98,7 @@ const CookiePolicyPage = () => {
               <Cookie size={16} /> Compliance &amp; Privacy Transparency
             </div>
             <h1 style={{ fontSize: '38px', fontWeight: 800, letterSpacing: '-0.02em', margin: '0 0 12px 0' }}>
-              TravelVRSE Cookie Policy
+              Travelvrse Cookie Policy
             </h1>
             <p style={{ color: '#94a3b8', fontSize: '15px', margin: 0 }}>
               Last updated: November 2026 &bull; Compliant with UK PECR, UK GDPR &amp; EU ePrivacy Directive
@@ -206,7 +206,7 @@ const CookiePolicyPage = () => {
               tokens safely on your local device.
             </p>
             <p>
-              TravelVRSE ("we", "our", or "us") respects your privacy. We strictly minimize the data we store on your
+              Travelvrse ("we", "our", or "us") respects your privacy. We strictly minimize the data we store on your
               device and do not use invasive third-party cross-site advertising cookies.
             </p>
           </div>
@@ -214,7 +214,7 @@ const CookiePolicyPage = () => {
           {/* Section 2: Categories */}
           <div style={{ marginBottom: '40px', lineHeight: 1.7, fontSize: '15px', color: '#cbd5e1' }}>
             <h2 style={{ fontSize: '24px', fontWeight: 700, color: '#f8fafc', marginBottom: '14px' }}>
-              2. How TravelVRSE Uses Storage Technologies
+              2. How Travelvrse Uses Storage Technologies
             </h2>
             <p>We classify the storage mechanisms used on this site into the following categories:</p>
 
@@ -314,28 +314,28 @@ const CookiePolicyPage = () => {
                 <tbody>
                   <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                     <td style={{ padding: '14px 16px', fontFamily: 'monospace', color: '#38bdf8' }}>travelvrse_authorized</td>
-                    <td style={{ padding: '14px 16px' }}>TravelVRSE</td>
+                    <td style={{ padding: '14px 16px' }}>Travelvrse</td>
                     <td style={{ padding: '14px 16px' }}>Strictly Necessary</td>
                     <td style={{ padding: '14px 16px', color: '#94a3b8' }}>Maintains session state when accessing password-gated demo hubs.</td>
                     <td style={{ padding: '14px 16px' }}>Session (Cleared on browser close)</td>
                   </tr>
                   <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                     <td style={{ padding: '14px 16px', fontFamily: 'monospace', color: '#38bdf8' }}>travelvrse_cookie_consent</td>
-                    <td style={{ padding: '14px 16px' }}>TravelVRSE</td>
+                    <td style={{ padding: '14px 16px' }}>Travelvrse</td>
                     <td style={{ padding: '14px 16px' }}>Preferences</td>
                     <td style={{ padding: '14px 16px', color: '#94a3b8' }}>Stores your acceptance or rejection of analytics cookies.</td>
                     <td style={{ padding: '14px 16px' }}>1 Year (LocalStorage)</td>
                   </tr>
                   <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                     <td style={{ padding: '14px 16px', fontFamily: 'monospace', color: '#38bdf8' }}>ignore_analytics</td>
-                    <td style={{ padding: '14px 16px' }}>TravelVRSE</td>
+                    <td style={{ padding: '14px 16px' }}>Travelvrse</td>
                     <td style={{ padding: '14px 16px' }}>Preferences</td>
                     <td style={{ padding: '14px 16px', color: '#94a3b8' }}>Allows developers and testers to permanently block self-traffic from telemetry.</td>
                     <td style={{ padding: '14px 16px' }}>10 Years (Cookie &amp; LocalStorage)</td>
                   </tr>
                   <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                     <td style={{ padding: '14px 16px', fontFamily: 'monospace', color: '#38bdf8' }}>travelvrse_vibe_intent_telemetry_v1</td>
-                    <td style={{ padding: '14px 16px' }}>TravelVRSE</td>
+                    <td style={{ padding: '14px 16px' }}>Travelvrse</td>
                     <td style={{ padding: '14px 16px' }}>Functionality</td>
                     <td style={{ padding: '14px 16px', color: '#94a3b8' }}>Anonymous local storage recording vibe selections to tune local gem recommendations.</td>
                     <td style={{ padding: '14px 16px' }}>Persistent (LocalStorage)</td>
@@ -423,7 +423,7 @@ const CookiePolicyPage = () => {
               If you have any questions regarding this Cookie Policy or our data handling practices, please contact:
             </p>
             <p style={{ margin: 0, color: '#cbd5e1' }}>
-              <strong style={{ color: '#f8fafc' }}>TravelVRSE Data Privacy Officer</strong><br />
+              <strong style={{ color: '#f8fafc' }}>Travelvrse Data Privacy Officer</strong><br />
               Email:{' '}
               <a href="mailto:privacy@travelvrse.com" style={{ color: '#38bdf8', textDecoration: 'none' }}>
                 privacy@travelvrse.com

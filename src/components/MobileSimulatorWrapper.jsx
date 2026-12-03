@@ -82,7 +82,7 @@ const MobileSimulatorWrapper = ({ children }) => {
             onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
             title="Switch to Mobile Simulator View for Zoom / Client Presentations"
           >
-            <Smartphone size={16} /> 📱 Present in Mobile Simulator
+            <Smartphone size={16} /> ðŸ“± Present in Mobile Simulator
           </button>
         )}
       </>
@@ -126,10 +126,10 @@ const MobileSimulatorWrapper = ({ children }) => {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <span style={{ fontSize: '18px' }}>📱</span>
+          <span style={{ fontSize: '18px' }}>ðŸ“±</span>
           <div>
             <div style={{ fontSize: '13px', fontWeight: 800, color: '#38bdf8' }}>
-              TravelVRSE Mobile Simulator
+              Travelvrse Mobile Simulator
             </div>
             <div style={{ fontSize: '11px', color: '#94a3b8' }}>
               iPhone 16 Pro &bull; Touch &bull; Native Viewport
@@ -178,7 +178,7 @@ const MobileSimulatorWrapper = ({ children }) => {
               boxShadow: '0 2px 8px rgba(2, 132, 199, 0.4)'
             }}
           >
-            <Gamepad2 size={14} /> 🕹️ Joystick 3D
+            <Gamepad2 size={14} /> ðŸ•¹ï¸ Joystick 3D
           </Link>
 
           <button

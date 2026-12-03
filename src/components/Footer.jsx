@@ -36,7 +36,7 @@ const Footer = () => {
                     {/* Col 1: Brand */}
                     <div>
                         <div style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 500, color: '#f8f7f4', marginBottom: '10px', letterSpacing: '-0.02em' }}>
-                            TravelVRSE
+                            Travelvrse
                         </div>
                         <p style={{ margin: '0 0 14px 0', fontSize: '13px', color: 'rgba(248, 247, 244, 0.58)', lineHeight: 1.6 }}>
                             The Vibe-First Travel Guide. Feel the neighbourhood in 20 seconds, walk it before you book, and discover independent local spots.
@@ -47,7 +47,7 @@ const Footer = () => {
                             rel="noopener noreferrer"
                             style={{ fontSize: '12.5px', fontWeight: 600, color: 'rgba(248, 247, 244, 0.85)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
                         >
-                            Powered by Atmosvibe ↗
+                            Powered by Atmosvibe â†—
                         </a>
                     </div>
 
@@ -100,7 +100,7 @@ const Footer = () => {
                     fontSize: '12px',
                     color: '#64748b'
                 }}>
-                    <span>&copy; {new Date().getFullYear()} TravelVRSE. All rights reserved.</span>
+                    <span>&copy; {new Date().getFullYear()} Travelvrse. All rights reserved.</span>
                     <span>Independent field audits &amp; Verified Vibe Signatures by Atmosvibe</span>
                 </div>
             </div>

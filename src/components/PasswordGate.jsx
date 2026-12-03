@@ -16,7 +16,7 @@ export default function PasswordGate({
   children,
   title = 'Private Demo & Vibe Directory',
   subtitle = 'This prototype directory and sensory vibe challenge are restricted to authorized partners, DMOs, and clients.',
-  badgeText = 'CONFIDENTIAL • NOINDEX',
+  badgeText = 'CONFIDENTIAL â€¢ NOINDEX',
   buttonText = 'Unlock Demo Access'
 }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -151,7 +151,7 @@ export default function PasswordGate({
       color: '#f8fafc'
     }}>
       <Helmet>
-        <title>Private Demo Access | TravelVRSE</title>
+        <title>Private Demo Access | Travelvrse</title>
         <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
         <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
       </Helmet>

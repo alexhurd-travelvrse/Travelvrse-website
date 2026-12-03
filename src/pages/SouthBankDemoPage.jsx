@@ -62,15 +62,15 @@ export const ATMOSPHERIC_DIALS = [
         id: 'sleep',
         label: 'Sleep Quality',
         shortLabel: 'Sleep Quality',
-        targetLabel: '≤36 dB Sanctuary',
+        targetLabel: 'â‰¤36 dB Sanctuary',
         icon: Moon,
         accentColor: '#38bdf8',
-        description: 'Verified acoustic noise floor ≤36 dB & courtyard quiet floor'
+        description: 'Verified acoustic noise floor â‰¤36 dB & courtyard quiet floor'
     },
     {
         id: 'diurnal',
         label: 'Day to Night',
-        shortLabel: 'Day ➔ Night',
+        shortLabel: 'Day âž” Night',
         targetLabel: 'Diurnal Pulse',
         icon: Sun,
         accentColor: '#fbbf24',
@@ -80,7 +80,7 @@ export const ATMOSPHERIC_DIALS = [
         id: 'gems',
         label: 'Local Gems',
         shortLabel: 'Local Gems',
-        targetLabel: '≤5m to ≥4.5★',
+        targetLabel: 'â‰¤5m to â‰¥4.5â˜…',
         icon: MapPin,
         accentColor: '#34d399',
         description: 'Within a 5-minute walk of verified independent, non-tourist-trap spots'
@@ -117,7 +117,7 @@ export const SOUTHBANK_DESTINATION_DATA = {
         dwellLift: '+1.6 hrs vs standard OTA benchmark',
         eveningRetention: '68.2%',
         eveningRetentionSubtext: 'Retained past 19:30 for local dining & mixology',
-        creatorBountiesGbp: '£1,450',
+        creatorBountiesGbp: 'Â£1,450',
         creatorBountiesSubtext: 'Paid to 6 local 3D capture & decibel scouts',
         topGems: [
             { name: "Gabriel's Wharf Independent Artisans", routed: 1240, lift: '+34%', vibe: 'Design & Craft' },
@@ -126,9 +126,9 @@ export const SOUTHBANK_DESTINATION_DATA = {
             { name: 'Tate Modern & BFI Cultural Path', routed: 2180, lift: '+12%', vibe: 'Cultural Core' }
         ],
         diurnalFlow: [
-            { window: 'Morning Calm (07:30–11:00)', db: '58 dB', share: '24%', focus: 'Thames riverside runs, artisan espresso, Gabriel’s Wharf' },
-            { window: 'Cultural Core (11:30–18:00)', db: '71 dB', share: '36%', focus: 'Tate Modern exhibitions, BFI Southbank screenings, Globe Theatre' },
-            { window: 'After-Dark Pulse (18:30–00:30)', db: '84 dB', share: '40%', focus: '12th Knot Rooftop, Seabird raw bar, Lyaness World Top-50 mixology' }
+            { window: 'Morning Calm (07:30â€“11:00)', db: '58 dB', share: '24%', focus: 'Thames riverside runs, artisan espresso, Gabrielâ€™s Wharf' },
+            { window: 'Cultural Core (11:30â€“18:00)', db: '71 dB', share: '36%', focus: 'Tate Modern exhibitions, BFI Southbank screenings, Globe Theatre' },
+            { window: 'After-Dark Pulse (18:30â€“00:30)', db: '84 dB', share: '40%', focus: '12th Knot Rooftop, Seabird raw bar, Lyaness World Top-50 mixology' }
         ],
         validatorMesh: [
             { handle: '@studiolondon_3d', role: '3D Spatial & Decibel Calibration', certified: 'Sea Containers & River Corridor (36 dB floor)' },
@@ -139,16 +139,16 @@ export const SOUTHBANK_DESTINATION_DATA = {
     },
     atmosvibeMetrics: {
         totalInteractions: 14280,
-        directBookingValueGbp: '£68,400',
-        otaCommissionsSavedGbp: '£10,260',
-        visualConversionLift: '3.24×',
+        directBookingValueGbp: 'Â£68,400',
+        otaCommissionsSavedGbp: 'Â£10,260',
+        visualConversionLift: '3.24Ã—',
         visualConversionLiftSubtext: 'Vibe Hero curation vs raw OTA bedspread defaults',
         clutterPhotosFiltered: 53,
         clutterPhotosSubtext: 'Sterile bathroom sink, corridor & meeting room shots hidden',
         demandIndex: [
-            { dial: 'Sleep Quality (≤36 dB)', share: '41.2%', count: 524, note: 'Travelers demand verified acoustic sanctuary' },
+            { dial: 'Sleep Quality (â‰¤36 dB)', share: '41.2%', count: 524, note: 'Travelers demand verified acoustic sanctuary' },
             { dial: 'Day to Night Transition', share: '34.8%', count: 462, note: 'Seek morning calm transitioning to evening nightlife' },
-            { dial: 'Walkable Local Gems (≤5m)', share: '52.4%', count: 398, note: 'Insist on walkable independent culture' },
+            { dial: 'Walkable Local Gems (â‰¤5m)', share: '52.4%', count: 398, note: 'Insist on walkable independent culture' },
             { dial: 'Local Crowd Ratio (>50%)', share: '28.5%', count: 268, note: 'Avoid tourist-heavy generic dining' },
             { dial: 'Trending Now (World Top-50)', share: '38.1%', count: 190, note: 'Driven by viral rooftops & award-winning bars' }
         ],
@@ -167,11 +167,11 @@ const INITIAL_SOUTHBANK_HOTELS = [
         nuiteeRating: 9.1,
         nuiteeReviewCount: 2886,
         liveRoomTypesCount: 189,
-        liveRoomName: 'Superior, Queen, Patio (Nuitée Live)',
+        liveRoomName: 'Superior, Queen, Patio (NuitÃ©e Live)',
         liveBoardName: 'Room Only',
         liveOfferId: null,
         name: 'Sea Containers London',
-        neighbourhood: 'South Bank • 20 Upper Ground (SE1 9PD)',
+        neighbourhood: 'South Bank â€¢ 20 Upper Ground (SE1 9PD)',
         distanceFromAnchor: 'Anchor Property (0m)',
         tier: 'scanned_working', // 'unscanned' | 'scanned_working' | 'claimed_direct'
         scanCreator: '@studiolondon_3d',
@@ -185,29 +185,29 @@ const INITIAL_SOUTHBANK_HOTELS = [
             filteredCategories: '6 Bathroom Shots, 5 Meeting Rooms, 1 Banquet Hall',
             rawDefaultOta: {
                 url: 'https://static.cupid.travel/hotels/209880755.jpg',
-                caption: 'Nuitée Raw #13 (lp73eb3 caption: "room"): Standard Double Bed Close-Up',
+                caption: 'NuitÃ©e Raw #13 (lp73eb3 caption: "room"): Standard Double Bed Close-Up',
                 tag: 'RAW OTA DEFAULT #1'
             },
             curatedSlots: [
                 {
                     id: 'social',
                     tabLabel: '1. Vibe Hero: Rooftop & River',
-                    caption: '12th Knot Rooftop Lounge & Panoramic Thames Dusk View (Promoted from Nuitée lp73eb3 caption: "roof" → #1)',
-                    vibeMatch: '84 dB Evening Social Pulse • Lyaness & 12th Knot',
+                    caption: '12th Knot Rooftop Lounge & Panoramic Thames Dusk View (Promoted from NuitÃ©e lp73eb3 caption: "roof" â†’ #1)',
+                    vibeMatch: '84 dB Evening Social Pulse â€¢ Lyaness & 12th Knot',
                     url: 'https://static.cupid.travel/hotels/570881905.jpg'
                 },
                 {
                     id: 'design',
                     tabLabel: '2. Design & Mixology',
-                    caption: 'Tom Dixon Transatlantic Copper Hull & Lyaness Cocktail Bar (Promoted from Nuitée lp73eb3 #19 caption: "bar" → #2)',
-                    vibeMatch: '1920s Ocean Liner Architecture • World Top-50 Bar',
+                    caption: 'Tom Dixon Transatlantic Copper Hull & Lyaness Cocktail Bar (Promoted from NuitÃ©e lp73eb3 #19 caption: "bar" â†’ #2)',
+                    vibeMatch: '1920s Ocean Liner Architecture â€¢ World Top-50 Bar',
                     url: 'https://static.cupid.travel/hotels/37483636.jpg'
                 },
                 {
                     id: 'sleep',
                     tabLabel: '3. Sleep Sanctuary (36 dB)',
-                    caption: 'Triple-Glazed Riverview Studio Suite (Nuitée lp73eb3 Room ID 5212653 • Paired with 36 dB Acoustic Floor)',
-                    vibeMatch: '36 dB Verified Nighttime Floor • Sleep Score 91/100',
+                    caption: 'Triple-Glazed Riverview Studio Suite (NuitÃ©e lp73eb3 Room ID 5212653 â€¢ Paired with 36 dB Acoustic Floor)',
+                    vibeMatch: '36 dB Verified Nighttime Floor â€¢ Sleep Score 91/100',
                     url: 'https://static.cupid.travel/rooms-large-pictures/818800426.jpg'
                 }
             ]
@@ -217,7 +217,7 @@ const INITIAL_SOUTHBANK_HOTELS = [
         nuiteeDiscountPct: 8,
         nuiteeChallengeRate: 413,
         finisherCreditGbp: 36,
-        directPerk: '£36 Direct Finisher Credit + 2 Complimentary Cocktails at 12th Knot Rooftop',
+        directPerk: 'Â£36 Direct Finisher Credit + 2 Complimentary Cocktails at 12th Knot Rooftop',
         geoScore: 91.3,
         atmosphereScore: 91.4,
         gemProximityScore: 90.8,
@@ -229,11 +229,11 @@ const INITIAL_SOUTHBANK_HOTELS = [
             completionRate: '68%',
             discountsUnlocked: 312,
             nuiteeBookings: 42,
-            estimatedOtaRevenue: '£29,480',
+            estimatedOtaRevenue: 'Â£29,480',
             aiQueriesRanked: 14
         },
         youWillLoveIf: [
-            'You want Tom Dixon mid-century ship design with panoramic Thames & St Paul’s views.',
+            'You want Tom Dixon mid-century ship design with panoramic Thames & St Paulâ€™s views.',
             'You love transitioning from sunset river walks into high-energy cocktails at 12th Knot or world-class mixology at Lyaness.',
             'You want to step out the front door directly onto the South Bank riverfront path (4m walk to Tate Modern & BFI).'
         ],
@@ -244,17 +244,17 @@ const INITIAL_SOUTHBANK_HOTELS = [
         verificationData: {
             sleepAcousticDb: '36 dB',
             sleepSanctuaryNote: 'Triple-glazed river & courtyard rooms (Sleep Sanctuary Score: 91/100)',
-            socialPeakWindow: '19:30 – 00:30 (84 dB at 12th Knot / 68 dB at Lyaness)',
-            crowdRatio: '62% Design & Cultural Travelers • 38% Local Londoners',
+            socialPeakWindow: '19:30 â€“ 00:30 (84 dB at 12th Knot / 68 dB at Lyaness)',
+            crowdRatio: '62% Design & Cultural Travelers â€¢ 38% Local Londoners',
             onsiteSpaces: [
-                { name: '12th Knot Rooftop Lounge', tag: '12th Floor • 84 dB Skyline Bar' },
-                { name: 'Lyaness Cocktail Bar', tag: 'Ground Floor • World Top-50 Mixology' },
+                { name: '12th Knot Rooftop Lounge', tag: '12th Floor â€¢ 84 dB Skyline Bar' },
+                { name: 'Lyaness Cocktail Bar', tag: 'Ground Floor â€¢ World Top-50 Mixology' },
                 { name: 'agua London Spa & Sea Containers Restaurant', tag: 'Lower Ground & River Terrace' }
             ],
             localGems: [
-                { name: 'Tate Modern', rating: '4.6★', walk: '4m walk' },
-                { name: 'BFI Southbank', rating: '4.7★', walk: '4m walk' },
-                { name: "Gabriel's Wharf & Oxo Wharf", rating: '4.5★', walk: '2m walk' }
+                { name: 'Tate Modern', rating: '4.6â˜…', walk: '4m walk' },
+                { name: 'BFI Southbank', rating: '4.7â˜…', walk: '4m walk' },
+                { name: "Gabriel's Wharf & Oxo Wharf", rating: '4.5â˜…', walk: '2m walk' }
             ]
         },
         validator: {
@@ -265,8 +265,8 @@ const INITIAL_SOUTHBANK_HOTELS = [
         },
         atmosphericDials: {
             sleep: { matched: true, metric: '36 dB', headline: 'Sleep Sanctuary', note: 'Triple-glazed riverfront suites (36 dB quiet floor)' },
-            diurnal: { matched: true, metric: '58 → 84 dB', headline: 'Day to Night Shift', note: '07:30 Thames morning run → 84 dB 12th Knot Rooftop cocktails' },
-            gems: { matched: true, metric: '4m walk', headline: 'Local Gems', note: '4m to Tate Modern (4.6★) & BFI Southbank (4.7★)' },
+            diurnal: { matched: true, metric: '58 â†’ 84 dB', headline: 'Day to Night Shift', note: '07:30 Thames morning run â†’ 84 dB 12th Knot Rooftop cocktails' },
+            gems: { matched: true, metric: '4m walk', headline: 'Local Gems', note: '4m to Tate Modern (4.6â˜…) & BFI Southbank (4.7â˜…)' },
             crowd: { matched: false, metric: '38% Local', headline: 'Local Crowd', note: '38% Local Londoners / 62% Cultural Travelers' },
             trending: { matched: true, metric: 'World Top-50', headline: 'Trending Now', note: 'Lyaness World Top-50 Bar & 12th Knot Panoramic Skyline' }
         }
@@ -277,11 +277,11 @@ const INITIAL_SOUTHBANK_HOTELS = [
         nuiteeRating: 9.2,
         nuiteeReviewCount: 1621,
         liveRoomTypesCount: 108,
-        liveRoomName: 'Modest Collection, 1 Queen (Nuitée Live)',
+        liveRoomName: 'Modest Collection, 1 Queen (NuitÃ©e Live)',
         liveBoardName: 'Room Only',
         liveOfferId: null,
         name: 'Bankside Hotel, Autograph Collection',
-        neighbourhood: 'South Bank • 2 Blackfriars Rd (SE1 9JU)',
+        neighbourhood: 'South Bank â€¢ 2 Blackfriars Rd (SE1 9JU)',
         distanceFromAnchor: '120m from Sea Containers (1m walk)',
         tier: 'unscanned',
         scanCreator: null,
@@ -295,29 +295,29 @@ const INITIAL_SOUTHBANK_HOTELS = [
             filteredCategories: '10 Bathroom Shots, 6 Meeting Rooms (4 in Top 8 Raw Feed!)',
             rawDefaultOta: {
                 url: 'https://static.cupid.travel/hotels/463631792.jpg',
-                caption: 'Nuitée Raw #2 (lpfc870 caption: "meeting room"): Corporate Conference Boardroom Table',
+                caption: 'NuitÃ©e Raw #2 (lpfc870 caption: "meeting room"): Corporate Conference Boardroom Table',
                 tag: 'RAW OTA DEFAULT #2'
             },
             curatedSlots: [
                 {
                     id: 'social',
                     tabLabel: '1. Vibe Hero: Art Yard Lounge',
-                    caption: 'Art Yard Collector Lounge & Cultural Living Room (Promoted from Nuitée lpfc870 #9 caption: "living room" → #1)',
-                    vibeMatch: '64 dB Relaxed Cultural Evening Pulse • Makers’ Courtyard',
+                    caption: 'Art Yard Collector Lounge & Cultural Living Room (Promoted from NuitÃ©e lpfc870 #9 caption: "living room" â†’ #1)',
+                    vibeMatch: '64 dB Relaxed Cultural Evening Pulse â€¢ Makersâ€™ Courtyard',
                     url: 'https://static.cupid.travel/hotels/614264955.jpg'
                 },
                 {
                     id: 'design',
-                    tabLabel: '2. Makers’ Art Studio',
-                    caption: 'Curated Contemporary Art Wall & Mid-Century Gallery Reception (Promoted from Nuitée lpfc870 #4 → #2)',
+                    tabLabel: '2. Makersâ€™ Art Studio',
+                    caption: 'Curated Contemporary Art Wall & Mid-Century Gallery Reception (Promoted from NuitÃ©e lpfc870 #4 â†’ #2)',
                     vibeMatch: 'Resident Artist Studio & Hand-Picked Ceramics',
                     url: 'https://static.cupid.travel/hotels/463631777.jpg'
                 },
                 {
                     id: 'sleep',
                     tabLabel: '3. Sleep Sanctuary (33 dB)',
-                    caption: 'Superior Collection Acoustic-Insulated King Suite (Nuitée lpfc870 • Paired with 33 dB Ultra-Quiet Sleep Score)',
-                    vibeMatch: '33 dB Quietest Luxury Floor on South Bank • Score 95/100',
+                    caption: 'Superior Collection Acoustic-Insulated King Suite (NuitÃ©e lpfc870 â€¢ Paired with 33 dB Ultra-Quiet Sleep Score)',
+                    vibeMatch: '33 dB Quietest Luxury Floor on South Bank â€¢ Score 95/100',
                     url: 'https://static.cupid.travel/rooms-large-pictures/538272621.jpg'
                 }
             ]
@@ -332,19 +332,19 @@ const INITIAL_SOUTHBANK_HOTELS = [
         atmosphereScore: 92.6,
         gemProximityScore: 91.5,
         vibeTags: ['sleep', 'design', 'unscanned'],
-        headlineVibe: 'Curated Makers’ Art Hub & Ultra-Quiet Sleep Sanctuary',
+        headlineVibe: 'Curated Makersâ€™ Art Hub & Ultra-Quiet Sleep Sanctuary',
         telemetry: {
             sessions30d: 890,
             avgDwellTime: '2m 54s',
             completionRate: '64%',
             discountsUnlocked: 178,
             nuiteeBookings: 24,
-            estimatedOtaRevenue: '£18,860',
+            estimatedOtaRevenue: 'Â£18,860',
             aiQueriesRanked: 11
         },
         youWillLoveIf: [
-            'You want a serene, art-collector atmosphere with resident makers’ studio spaces and hand-picked mid-century furniture.',
-            'You prioritize deep, uninterrupted sleep (33 dB acoustic floor—quietest luxury stay on South Bank).',
+            'You want a serene, art-collector atmosphere with resident makersâ€™ studio spaces and hand-picked mid-century furniture.',
+            'You prioritize deep, uninterrupted sleep (33 dB acoustic floorâ€”quietest luxury stay on South Bank).',
             'You enjoy relaxed courtyard wine and dining at Art Yard Bar & Kitchen just 4 minutes from Tate Modern.'
         ],
         avoidIf: [
@@ -354,17 +354,17 @@ const INITIAL_SOUTHBANK_HOTELS = [
         verificationData: {
             sleepAcousticDb: '33 dB',
             sleepSanctuaryNote: 'Set back on One Blackfriars courtyard (Sleep Sanctuary Score: 95/100)',
-            socialPeakWindow: '17:30 – 21:30 (64 dB Gallery Lounge & Terrace)',
-            crowdRatio: '70% Art Collectors & Couples • 30% Cultural Business Guests',
+            socialPeakWindow: '17:30 â€“ 21:30 (64 dB Gallery Lounge & Terrace)',
+            crowdRatio: '70% Art Collectors & Couples â€¢ 30% Cultural Business Guests',
             onsiteSpaces: [
-                { name: 'Art Yard Bar & Kitchen', tag: 'Ground Courtyard • Wood-Fired Dining' },
-                { name: 'Makers’ Artist-in-Residence Studio', tag: 'Gallery Level • Live Art & Ceramics' },
-                { name: 'Collector’s Library & Wine Vending Lounge', tag: 'Mezzanine • 54 dB Quiet Reading' }
+                { name: 'Art Yard Bar & Kitchen', tag: 'Ground Courtyard â€¢ Wood-Fired Dining' },
+                { name: 'Makersâ€™ Artist-in-Residence Studio', tag: 'Gallery Level â€¢ Live Art & Ceramics' },
+                { name: 'Collectorâ€™s Library & Wine Vending Lounge', tag: 'Mezzanine â€¢ 54 dB Quiet Reading' }
             ],
             localGems: [
-                { name: 'Tate Modern', rating: '4.6★', walk: '4m walk' },
-                { name: 'BFI Southbank', rating: '4.7★', walk: '5m walk' },
-                { name: 'Borough Market', rating: '4.7★', walk: '9m walk' }
+                { name: 'Tate Modern', rating: '4.6â˜…', walk: '4m walk' },
+                { name: 'BFI Southbank', rating: '4.7â˜…', walk: '5m walk' },
+                { name: 'Borough Market', rating: '4.7â˜…', walk: '9m walk' }
             ]
         },
         validator: {
@@ -376,7 +376,7 @@ const INITIAL_SOUTHBANK_HOTELS = [
         atmosphericDials: {
             sleep: { matched: true, metric: '33 dB', headline: 'Sleep Sanctuary', note: '33 dB ultra-quiet acoustic floor (Quietest luxury stay on South Bank)' },
             diurnal: { matched: false, metric: '64 dB max', headline: 'Gentle Evening', note: 'Winds down peacefully by 22:30 in Art Yard courtyard' },
-            gems: { matched: true, metric: '4m walk', headline: 'Local Gems', note: '4m to Tate Modern (4.6★) & 5m to BFI Southbank (4.7★)' },
+            gems: { matched: true, metric: '4m walk', headline: 'Local Gems', note: '4m to Tate Modern (4.6â˜…) & 5m to BFI Southbank (4.7â˜…)' },
             crowd: { matched: true, metric: '70% Local', headline: 'High Local Crowd', note: '70% Local London Art Collectors & Creatives at Art Yard' },
             trending: { matched: false, metric: 'Serene Hub', headline: 'Makers Studio', note: 'Tucked-away residential sanctuary rather than high-buzz nightlife' }
         }
@@ -387,11 +387,11 @@ const INITIAL_SOUTHBANK_HOTELS = [
         nuiteeRating: 9.0,
         nuiteeReviewCount: 2443,
         liveRoomTypesCount: 143,
-        liveRoomName: 'Snug Double Room (Nuitée Live)',
+        liveRoomName: 'Snug Double Room (NuitÃ©e Live)',
         liveBoardName: 'Room Only',
         liveOfferId: null,
         name: 'The Hoxton, Southwark',
-        neighbourhood: 'South Bank • 40 Blackfriars Rd (SE1 8NY)',
+        neighbourhood: 'South Bank â€¢ 40 Blackfriars Rd (SE1 8NY)',
         distanceFromAnchor: '260m from Sea Containers (3m walk)',
         tier: 'unscanned',
         scanCreator: null,
@@ -405,29 +405,29 @@ const INITIAL_SOUTHBANK_HOTELS = [
             filteredCategories: '5 Bathroom Tile Shots (#3 & #5 in Raw Feed!), 1 Banquet Hall, 2 Gym Shots',
             rawDefaultOta: {
                 url: 'https://static.cupid.travel/hotels/288053665.jpg',
-                caption: 'Nuitée Raw #3 (lp20e425 caption: "bathroom"): Standard Bathroom Sink & Mirror Tile Shot',
+                caption: 'NuitÃ©e Raw #3 (lp20e425 caption: "bathroom"): Standard Bathroom Sink & Mirror Tile Shot',
                 tag: 'RAW OTA DEFAULT #3'
             },
             curatedSlots: [
                 {
                     id: 'social',
                     tabLabel: '1. Vibe Hero: Seabird Rooftop',
-                    caption: 'Seabird 14th-Floor Coastal Rooftop & Skyline View (Promoted from Nuitée lp20e425 #15 caption: "roof" → #1)',
-                    vibeMatch: '78 dB Rooftop Social Buzz • Panoramic London Skyline',
+                    caption: 'Seabird 14th-Floor Coastal Rooftop & Skyline View (Promoted from NuitÃ©e lp20e425 #15 caption: "roof" â†’ #1)',
+                    vibeMatch: '78 dB Rooftop Social Buzz â€¢ Panoramic London Skyline',
                     url: 'https://static.cupid.travel/hotels/288038595.jpg'
                 },
                 {
                     id: 'design',
                     tabLabel: '2. Crittall & Velvet Bar',
-                    caption: 'Industrial Crittall Glass Co-Working & Cocktail Bar (Promoted from Nuitée lp20e425 #2 caption: "bar" → #2)',
+                    caption: 'Industrial Crittall Glass Co-Working & Cocktail Bar (Promoted from NuitÃ©e lp20e425 #2 caption: "bar" â†’ #2)',
                     vibeMatch: 'All-Day Southwark Creative Hub & Albie Dining',
                     url: 'https://static.cupid.travel/hotels/288038658.jpg'
                 },
                 {
                     id: 'sleep',
                     tabLabel: '3. Sleep Sanctuary (38 dB)',
-                    caption: 'Upper-Floor Industrial Sash "Biggy" Room (Nuitée lp20e425 • Paired with 38 dB Acoustic Floor Telemetry)',
-                    vibeMatch: '38 dB Acoustic Floor (Floors 6–12) • Sleep Score 88/100',
+                    caption: 'Upper-Floor Industrial Sash "Biggy" Room (NuitÃ©e lp20e425 â€¢ Paired with 38 dB Acoustic Floor Telemetry)',
+                    vibeMatch: '38 dB Acoustic Floor (Floors 6â€“12) â€¢ Sleep Score 88/100',
                     url: 'https://static.cupid.travel/rooms-large-pictures/288048165.jpg'
                 }
             ]
@@ -449,7 +449,7 @@ const INITIAL_SOUTHBANK_HOTELS = [
             completionRate: '66%',
             discountsUnlocked: 224,
             nuiteeBookings: 31,
-            estimatedOtaRevenue: '£19,710',
+            estimatedOtaRevenue: 'Â£19,710',
             aiQueriesRanked: 12
         },
         youWillLoveIf: [
@@ -463,18 +463,18 @@ const INITIAL_SOUTHBANK_HOTELS = [
         ],
         verificationData: {
             sleepAcousticDb: '38 dB',
-            sleepSanctuaryNote: 'Double-glazed industrial sash on floors 3–12 (Sleep Sanctuary Score: 88/100)',
-            socialPeakWindow: '12:30 – 22:30 (78 dB at Seabird 14th-Floor Rooftop)',
-            crowdRatio: '55% Local London Diners & Creatives • 45% International Guests',
+            sleepSanctuaryNote: 'Double-glazed industrial sash on floors 3â€“12 (Sleep Sanctuary Score: 88/100)',
+            socialPeakWindow: '12:30 â€“ 22:30 (78 dB at Seabird 14th-Floor Rooftop)',
+            crowdRatio: '55% Local London Diners & Creatives â€¢ 45% International Guests',
             onsiteSpaces: [
-                { name: 'Seabird 14th-Floor Rooftop', tag: '14th Floor • Marble Raw Bar & Skyline' },
-                { name: 'Albie All-Day Lobby Brasserie', tag: 'Ground Floor • 62 dB Crittall Café & Wine' },
-                { name: 'The Apartment Co-Working Pantry', tag: 'Mezzanine • Creative Hub' }
+                { name: 'Seabird 14th-Floor Rooftop', tag: '14th Floor â€¢ Marble Raw Bar & Skyline' },
+                { name: 'Albie All-Day Lobby Brasserie', tag: 'Ground Floor â€¢ 62 dB Crittall CafÃ© & Wine' },
+                { name: 'The Apartment Co-Working Pantry', tag: 'Mezzanine â€¢ Creative Hub' }
             ],
             localGems: [
-                { name: 'Young Vic Theatre & Cut Bar', rating: '4.7★', walk: '4m walk' },
-                { name: 'Tate Modern', rating: '4.6★', walk: '6m walk' },
-                { name: 'Borough Market', rating: '4.7★', walk: '11m walk' }
+                { name: 'Young Vic Theatre & Cut Bar', rating: '4.7â˜…', walk: '4m walk' },
+                { name: 'Tate Modern', rating: '4.6â˜…', walk: '6m walk' },
+                { name: 'Borough Market', rating: '4.7â˜…', walk: '11m walk' }
             ]
         },
         validator: {
@@ -485,8 +485,8 @@ const INITIAL_SOUTHBANK_HOTELS = [
         },
         atmosphericDials: {
             sleep: { matched: false, metric: '38 dB', headline: 'Moderate Acoustic', note: '38 dB acoustic floor (vibrant street-adjacent setting)' },
-            diurnal: { matched: true, metric: '62 → 78 dB', headline: 'Day to Night Shift', note: 'All-day Crittall co-working lounge → 14th-Floor Seabird rooftop raw bar' },
-            gems: { matched: true, metric: '4m walk', headline: 'Local Gems', note: '4m to Young Vic Theatre (4.7★) & 6m to Tate Modern' },
+            diurnal: { matched: true, metric: '62 â†’ 78 dB', headline: 'Day to Night Shift', note: 'All-day Crittall co-working lounge â†’ 14th-Floor Seabird rooftop raw bar' },
+            gems: { matched: true, metric: '4m walk', headline: 'Local Gems', note: '4m to Young Vic Theatre (4.7â˜…) & 6m to Tate Modern' },
             crowd: { matched: true, metric: '55% Local', headline: 'High Local Crowd', note: '55% Local London Diners & Freelance Creatives' },
             trending: { matched: true, metric: 'Seabird Rooftop', headline: 'Trending Now', note: 'Viral 14th-floor coastal seafood terrace & marble oyster bar' }
         }
@@ -497,11 +497,11 @@ const INITIAL_SOUTHBANK_HOTELS = [
         nuiteeRating: 9.0,
         nuiteeReviewCount: 3110,
         liveRoomTypesCount: 79,
-        liveRoomName: 'King Room, 1 XL King Pod (Nuitée Live)',
+        liveRoomName: 'King Room, 1 XL King Pod (NuitÃ©e Live)',
         liveBoardName: 'Room Only',
         liveOfferId: null,
         name: 'citizenM London Bankside',
-        neighbourhood: 'Bankside • 20 Lavington St (SE1 0NZ)',
+        neighbourhood: 'Bankside â€¢ 20 Lavington St (SE1 0NZ)',
         distanceFromAnchor: '450m from Sea Containers (5m walk)',
         tier: 'claimed_direct',
         scanCreator: '@spatial_uk',
@@ -515,29 +515,29 @@ const INITIAL_SOUTHBANK_HOTELS = [
             filteredCategories: '5 Mobility Wet-Room Sink Shots, 4 Kiosk Angles, 2 Corridor Views',
             rawDefaultOta: {
                 url: 'https://static.cupid.travel/rooms-large-pictures/ex_e30e9633_z.jpg',
-                caption: 'Nuitée Raw Room #1 (lp70f2e): Standard Roll-In Wet-Room & White Duvet Pod View',
+                caption: 'NuitÃ©e Raw Room #1 (lp70f2e): Standard Roll-In Wet-Room & White Duvet Pod View',
                 tag: 'RAW OTA DEFAULT #1'
             },
             curatedSlots: [
                 {
                     id: 'social',
                     tabLabel: '1. Vibe Hero: Bamboo Courtyard',
-                    caption: 'CanteenM 24/7 Barista Bar & Enclosed Bamboo Courtyard (Promoted from Nuitée lp70f2e → #1)',
+                    caption: 'CanteenM 24/7 Barista Bar & Enclosed Bamboo Courtyard (Promoted from NuitÃ©e lp70f2e â†’ #1)',
                     vibeMatch: '66 dB Creative Living Room & Draft Cocktails',
                     url: 'https://static.cupid.travel/hotels/ex_c66bbaca_z.jpg'
                 },
                 {
                     id: 'design',
                     tabLabel: '2. Vitra & Art Library',
-                    caption: 'Double-Height Vitra Furniture Lounge & Contemporary Art Bookcase (Promoted from Nuitée lp70f2e #3 → #2)',
+                    caption: 'Double-Height Vitra Furniture Lounge & Contemporary Art Bookcase (Promoted from NuitÃ©e lp70f2e #3 â†’ #2)',
                     vibeMatch: 'Museum-Grade Pop Art & Designer Co-Working',
                     url: 'https://static.cupid.travel/hotels/ex_253573ca_z.jpg'
                 },
                 {
                     id: 'sleep',
                     tabLabel: '3. Sleep Sanctuary (35 dB)',
-                    caption: 'iPad Mood-Lit Soundproof High-Floor XL King Pod (Nuitée lp70f2e • Paired with 35 dB Acoustic Floor)',
-                    vibeMatch: '35 dB Courtyard Acoustic Isolation • Sleep Score 92/100',
+                    caption: 'iPad Mood-Lit Soundproof High-Floor XL King Pod (NuitÃ©e lp70f2e â€¢ Paired with 35 dB Acoustic Floor)',
+                    vibeMatch: '35 dB Courtyard Acoustic Isolation â€¢ Sleep Score 92/100',
                     url: 'https://static.cupid.travel/rooms-large-pictures/ex_bc7aa1b8_z.jpg'
                 }
             ]
@@ -559,12 +559,12 @@ const INITIAL_SOUTHBANK_HOTELS = [
             completionRate: '71%',
             discountsUnlocked: 389,
             nuiteeBookings: 58,
-            estimatedOtaRevenue: '£31,900',
+            estimatedOtaRevenue: 'Â£31,900',
             aiQueriesRanked: 16
         },
         youWillLoveIf: [
             'You want wall-to-wall contemporary art, Vitra furniture lounges, 24/7 barista coffee, and an iPad-controlled XL king bed.',
-            'You want to be equidistant between Tate Modern (4m walk) and Borough Market’s artisan food stalls (6m walk).',
+            'You want to be equidistant between Tate Modern (4m walk) and Borough Marketâ€™s artisan food stalls (6m walk).',
             'You value fast, frictionless self-check-in and whisper-quiet courtyard sleep pods (35 dB).'
         ],
         avoidIf: [
@@ -574,17 +574,17 @@ const INITIAL_SOUTHBANK_HOTELS = [
         verificationData: {
             sleepAcousticDb: '35 dB',
             sleepSanctuaryNote: 'Enclosed courtyard orientation off Lavington St (Sleep Sanctuary Score: 92/100)',
-            socialPeakWindow: '08:30 – 23:00 (66 dB CanteenM Living Room & Courtyard)',
-            crowdRatio: '80% Design-Savvy Solo & Couple Explorers • 20% Tech & Media',
+            socialPeakWindow: '08:30 â€“ 23:00 (66 dB CanteenM Living Room & Courtyard)',
+            crowdRatio: '80% Design-Savvy Solo & Couple Explorers â€¢ 20% Tech & Media',
             onsiteSpaces: [
-                { name: 'canteenM 24/7 Barista & Draft Bar', tag: 'Ground Floor • 24/7 Espresso & Cocktails' },
-                { name: 'Vitra Art Library & Bamboo Courtyard', tag: 'Ground Courtyard • 62 dB Design Lounge' },
-                { name: 'societyM Creative Meeting Studios', tag: 'Upper Ground • Vitra Co-Working' }
+                { name: 'canteenM 24/7 Barista & Draft Bar', tag: 'Ground Floor â€¢ 24/7 Espresso & Cocktails' },
+                { name: 'Vitra Art Library & Bamboo Courtyard', tag: 'Ground Courtyard â€¢ 62 dB Design Lounge' },
+                { name: 'societyM Creative Meeting Studios', tag: 'Upper Ground â€¢ Vitra Co-Working' }
             ],
             localGems: [
-                { name: 'Tate Modern', rating: '4.6★', walk: '4m walk' },
-                { name: 'Borough Market', rating: '4.7★', walk: '6m walk' },
-                { name: "Shakespeare's Globe", rating: '4.6★', walk: '5m walk' }
+                { name: 'Tate Modern', rating: '4.6â˜…', walk: '4m walk' },
+                { name: 'Borough Market', rating: '4.7â˜…', walk: '6m walk' },
+                { name: "Shakespeare's Globe", rating: '4.6â˜…', walk: '5m walk' }
             ]
         },
         validator: {
@@ -596,7 +596,7 @@ const INITIAL_SOUTHBANK_HOTELS = [
         atmosphericDials: {
             sleep: { matched: true, metric: '35 dB', headline: 'Sleep Sanctuary', note: '35 dB soundproofed modular pod with custom mood lighting' },
             diurnal: { matched: false, metric: 'Constant 60 dB', headline: 'Steady Energy', note: '24/7 canteenM lobby with steady ambient co-working pulse' },
-            gems: { matched: true, metric: '2m walk', headline: 'Local Gems', note: '2m to Tate Modern (4.6★) & 6m to Borough Market (4.7★)' },
+            gems: { matched: true, metric: '2m walk', headline: 'Local Gems', note: '2m to Tate Modern (4.6â˜…) & 6m to Borough Market (4.7â˜…)' },
             crowd: { matched: false, metric: '35% Local', headline: 'Global Tech Hub', note: '35% Local / 65% International Tech & Creative Nomads' },
             trending: { matched: false, metric: 'Boutique Pod', headline: 'Design Standard', note: 'Vitra-furnished modern classic rather than viral nightlife venue' }
         }
@@ -660,7 +660,7 @@ const SouthBankDemoPage = () => {
     const [overrideCountryCode, setOverrideCountryCode] = useState(null);
     const passiveContext = detectUserPassiveContext(overrideCountryCode);
 
-    // Live Nuitée (LiteAPI v3.0) Content, Photo Re-Ranker & Rate Feed State
+    // Live NuitÃ©e (LiteAPI v3.0) Content, Photo Re-Ranker & Rate Feed State
     const [nuiteeDates, setNuiteeDates] = useState(() => getDefaultSouthBankDates(28, 2));
     const [nuiteeFeedMeta, setNuiteeFeedMeta] = useState({
         isLive: false,
@@ -946,7 +946,7 @@ const SouthBankDemoPage = () => {
             url: hotel.directBookingUrl,
             subjectOf: {
                 '@type': 'WebApplication',
-                name: `${hotel.name} — 3D Destination Vibe Challenge`,
+                name: `${hotel.name} â€” 3D Destination Vibe Challenge`,
                 url: hotel.playUrl
             },
             additionalProperty: [
@@ -956,21 +956,21 @@ const SouthBankDemoPage = () => {
                 { '@type': 'PropertyValue', name: 'Avoid If', value: hotel.avoidIf.join(' | ') }
             ]
         };
-        return `<script type="application/ld+json">\n${JSON.stringify(schemaObj, null, 2)}\n</script>\n<!-- TravelVRSE Working 3D Challenge Embed -->\n<iframe src="${hotel.playUrl}?embed=direct" width="100%" height="640" style="border:0;border-radius:16px;" allow="xr-spatial-tracking; fullscreen"></iframe>`;
+        return `<script type="application/ld+json">\n${JSON.stringify(schemaObj, null, 2)}\n</script>\n<!-- Travelvrse Working 3D Challenge Embed -->\n<iframe src="${hotel.playUrl}?embed=direct" width="100%" height="640" style="border:0;border-radius:16px;" allow="xr-spatial-tracking; fullscreen"></iframe>`;
     };
 
     return (
         <>
             <Helmet>
-                <title>South Bank V2 Demo (Private Sandbox) | TravelVRSE</title>
+                <title>South Bank V2 Demo (Private Sandbox) | Travelvrse</title>
                 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
                 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
             </Helmet>
 
             <PasswordGate
-                badgeText="PRIVATE V2 SANDBOX • NOINDEX"
+                badgeText="PRIVATE V2 SANDBOX â€¢ NOINDEX"
                 title="South Bank & Sea Containers V2 Demo"
-                subtitle="Enter password (travelvrse) to preview the Nuitée OTA + Atmosvibe Photo Re-Ranker + Turnkey Working Scan Claim flow."
+                subtitle="Enter password (travelvrse) to preview the NuitÃ©e OTA + Atmosvibe Photo Re-Ranker + Turnkey Working Scan Claim flow."
                 buttonText="Unlock South Bank V2 Demo"
             >
                 <Layout>
@@ -1010,7 +1010,7 @@ const SouthBankDemoPage = () => {
                                             London South Bank &amp; Bankside
                                         </h1>
                                         <span style={{ fontSize: '0.72rem', color: '#00e5ff', fontWeight: 700 }}>
-                                            SE1 • 92.4 GEO • 33–38 dB Sleep
+                                            SE1 â€¢ 92.4 GEO â€¢ 33â€“38 dB Sleep
                                         </span>
                                     </div>
 
@@ -1055,7 +1055,7 @@ const SouthBankDemoPage = () => {
                                         <span style={{ color: '#34d399', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                                             <CheckCircle2 size={13} /> Love:
                                         </span>
-                                        <span>Car-free river walk • Tate &amp; BFI → Rooftops • Makers studios</span>
+                                        <span>Car-free river walk â€¢ Tate &amp; BFI â†’ Rooftops â€¢ Makers studios</span>
                                     </div>
 
                                     <div
@@ -1075,16 +1075,16 @@ const SouthBankDemoPage = () => {
                                         <span style={{ color: '#fbbf24', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                                             <AlertTriangle size={13} /> Avoid:
                                         </span>
-                                        <span>Dead-silent Fri/Sat • Gilded Victorian suites • Dislike walking</span>
+                                        <span>Dead-silent Fri/Sat â€¢ Gilded Victorian suites â€¢ Dislike walking</span>
                                     </div>
                                 </div>
 
                                 {showNeighbourhoodAudit && (
                                     <div style={{ marginTop: '10px', paddingTop: '10px', borderTop: '1px solid rgba(255, 255, 255, 0.08)', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px' }}>
                                         {[
-                                            { id: 'morning', label: '07:30–11:00', title: '🌅 Morning 58dB', color: '#38bdf8' },
-                                            { id: 'cultural', label: '11:30–18:00', title: '☀️ Cultural 71dB', color: '#fbbf24' },
-                                            { id: 'after_dark', label: '18:30–00:30', title: '🌙 After-Dark 84dB', color: '#c084fc' }
+                                            { id: 'morning', label: '07:30â€“11:00', title: 'ðŸŒ… Morning 58dB', color: '#38bdf8' },
+                                            { id: 'cultural', label: '11:30â€“18:00', title: 'â˜€ï¸ Cultural 71dB', color: '#fbbf24' },
+                                            { id: 'after_dark', label: '18:30â€“00:30', title: 'ðŸŒ™ After-Dark 84dB', color: '#c084fc' }
                                         ].map((period) => {
                                             const isSelected = activeDiurnalWindow === period.id;
                                             return (
@@ -1111,7 +1111,7 @@ const SouthBankDemoPage = () => {
                                 )}
                             </div>
 
-                            {/* SECTION 2: Single Unified Filter Bar — The 10 Best Options for South Bank (5 Generic Dials + 5 South Bank Filters) */}
+                            {/* SECTION 2: Single Unified Filter Bar â€” The 10 Best Options for South Bank (5 Generic Dials + 5 South Bank Filters) */}
                             <div
                                 style={{
                                     marginBottom: '14px',
@@ -1195,10 +1195,10 @@ const SouthBankDemoPage = () => {
                                                     </div>
 
                                                     <div style={{ fontSize: '0.6rem', fontWeight: 800, color: isEngaged ? '#fff' : '#cbd5e1', lineHeight: 1 }}>
-                                                        {dial.id === 'sleep' ? 'Sleep' : dial.id === 'diurnal' ? 'Day➔Night' : dial.id === 'gems' ? 'Gems' : dial.id === 'crowd' ? 'Local' : 'Trending'}
+                                                        {dial.id === 'sleep' ? 'Sleep' : dial.id === 'diurnal' ? 'Dayâž”Night' : dial.id === 'gems' ? 'Gems' : dial.id === 'crowd' ? 'Local' : 'Trending'}
                                                     </div>
                                                     <div style={{ fontSize: '0.54rem', fontWeight: 700, color: isEngaged ? dial.accentColor : '#64748b', lineHeight: 1 }}>
-                                                        {dial.id === 'sleep' ? '≤36dB' : dial.id === 'diurnal' ? 'Pulse' : dial.id === 'gems' ? '≤5m' : dial.id === 'crowd' ? '>50%' : 'Top-50'}
+                                                        {dial.id === 'sleep' ? 'â‰¤36dB' : dial.id === 'diurnal' ? 'Pulse' : dial.id === 'gems' ? 'â‰¤5m' : dial.id === 'crowd' ? '>50%' : 'Top-50'}
                                                     </div>
                                                 </button>
                                             );
@@ -1214,11 +1214,11 @@ const SouthBankDemoPage = () => {
                                         }}
                                     >
                                         {[
-                                            { type: 'vibe', id: 'scanned_3d', icon: '🟢', label: 'Challenge', sub: 'Live 3D', color: '#34d399' },
-                                            { type: 'vibe', id: 'rooftop', icon: '🍸', label: 'Rooftop', sub: 'Skyline', color: '#c084fc' },
-                                            { type: 'gem', id: 'Tate Modern', icon: '🖼️', label: 'Tate', sub: '4m walk', color: '#fbbf24' },
-                                            { type: 'gem', id: 'BFI Southbank|Lyaness', icon: '🎬', label: 'BFI & Bar', sub: '2m walk', color: '#fbbf24' },
-                                            { type: 'gem', id: 'Borough Market|Seabird', icon: '🧀', label: 'Borough', sub: 'Market', color: '#fbbf24' }
+                                            { type: 'vibe', id: 'scanned_3d', icon: 'ðŸŸ¢', label: 'Challenge', sub: 'Live 3D', color: '#34d399' },
+                                            { type: 'vibe', id: 'rooftop', icon: 'ðŸ¸', label: 'Rooftop', sub: 'Skyline', color: '#c084fc' },
+                                            { type: 'gem', id: 'Tate Modern', icon: 'ðŸ–¼ï¸', label: 'Tate', sub: '4m walk', color: '#fbbf24' },
+                                            { type: 'gem', id: 'BFI Southbank|Lyaness', icon: 'ðŸŽ¬', label: 'BFI & Bar', sub: '2m walk', color: '#fbbf24' },
+                                            { type: 'gem', id: 'Borough Market|Seabird', icon: 'ðŸ§€', label: 'Borough', sub: 'Market', color: '#fbbf24' }
                                         ].map((item) => {
                                             const isActive = item.type === 'vibe' ? activeDestVibe === item.id : activeDestGem === item.id;
                                             const accent = item.color;
@@ -1315,7 +1315,7 @@ const SouthBankDemoPage = () => {
                                                 border: showMapDirectory ? '1px solid rgba(16, 185, 129, 0.45)' : 'none'
                                             }}
                                         >
-                                            🗺️ {showMapDirectory ? 'Teleport Map On' : 'Show Map'}
+                                            ðŸ—ºï¸ {showMapDirectory ? 'Teleport Map On' : 'Show Map'}
                                         </button>
                                         <button
                                             type="button"
@@ -1331,7 +1331,7 @@ const SouthBankDemoPage = () => {
                                                 border: 'none'
                                             }}
                                         >
-                                            ✨ Vibe Photos
+                                            âœ¨ Vibe Photos
                                         </button>
                                         <button
                                             type="button"
@@ -1347,7 +1347,7 @@ const SouthBankDemoPage = () => {
                                                 border: 'none'
                                             }}
                                         >
-                                            ❌ Raw OTA
+                                            âŒ Raw OTA
                                         </button>
                                     </div>
                                 </div>
@@ -1368,11 +1368,11 @@ const SouthBankDemoPage = () => {
                                 };
 
                                 const GEM_MAP_PINS = [
-                                    { id: 'BFI Southbank|Lyaness', name: 'BFI Southbank', icon: '🎬', x: '17%', y: '38%', meta: '4.7★ • Arthouse Cinema & Riverfront Bar' },
-                                    { id: 'BFI Southbank|Lyaness', name: 'Lyaness & 12th Knot', icon: '🍸', x: '31%', y: '24%', meta: '4.8★ • World Top-50 Mixology & Skyline Rooftop' },
-                                    { id: 'Tate Modern', name: 'Tate Modern', icon: '🖼️', x: '60%', y: '35%', meta: '4.8★ • Turbine Hall & Blavatnik Terrace' },
-                                    { id: 'Borough Market|Seabird', name: 'Seabird Rooftop', icon: '🦪', x: '52%', y: '80%', meta: '4.6★ • 14th-Floor Oyster & Marble Raw Bar' },
-                                    { id: 'Borough Market|Seabird', name: 'Borough Market', icon: '🧀', x: '84%', y: '48%', meta: '4.8★ • Historic Artisan Food & Wine Stalls' }
+                                    { id: 'BFI Southbank|Lyaness', name: 'BFI Southbank', icon: 'ðŸŽ¬', x: '17%', y: '38%', meta: '4.7â˜… â€¢ Arthouse Cinema & Riverfront Bar' },
+                                    { id: 'BFI Southbank|Lyaness', name: 'Lyaness & 12th Knot', icon: 'ðŸ¸', x: '31%', y: '24%', meta: '4.8â˜… â€¢ World Top-50 Mixology & Skyline Rooftop' },
+                                    { id: 'Tate Modern', name: 'Tate Modern', icon: 'ðŸ–¼ï¸', x: '60%', y: '35%', meta: '4.8â˜… â€¢ Turbine Hall & Blavatnik Terrace' },
+                                    { id: 'Borough Market|Seabird', name: 'Seabird Rooftop', icon: 'ðŸ¦ª', x: '52%', y: '80%', meta: '4.6â˜… â€¢ 14th-Floor Oyster & Marble Raw Bar' },
+                                    { id: 'Borough Market|Seabird', name: 'Borough Market', icon: 'ðŸ§€', x: '84%', y: '48%', meta: '4.8â˜… â€¢ Historic Artisan Food & Wine Stalls' }
                                 ];
 
                                 return (
@@ -1468,7 +1468,7 @@ const SouthBankDemoPage = () => {
                                                         fontWeight: 800
                                                     }}
                                                 >
-                                                    🧭 SOUTH BANK SPATIAL DIRECTORY • TAP PIN TO TELEPORT
+                                                    ðŸ§­ SOUTH BANK SPATIAL DIRECTORY â€¢ TAP PIN TO TELEPORT
                                                 </span>
                                                 <span
                                                     style={{
@@ -1480,7 +1480,7 @@ const SouthBankDemoPage = () => {
                                                         fontWeight: 700
                                                     }}
                                                 >
-                                                    🟣 84dB Riverfront Pulse • 🟢 33–36dB Sleep Zone
+                                                    ðŸŸ£ 84dB Riverfront Pulse â€¢ ðŸŸ¢ 33â€“36dB Sleep Zone
                                                 </span>
                                             </div>
 
@@ -1498,7 +1498,7 @@ const SouthBankDemoPage = () => {
                                                     pointerEvents: 'none'
                                                 }}
                                             >
-                                                〰 River Thames • Car-Free Queen’s Walk Promenade
+                                                ã€° River Thames â€¢ Car-Free Queenâ€™s Walk Promenade
                                             </div>
 
                                             {/* 5 Walkable Local Gem / Activity Pins */}
@@ -1584,12 +1584,12 @@ const SouthBankDemoPage = () => {
                                                         }}
                                                     >
                                                         <div style={{ fontSize: '0.66rem', fontWeight: 900, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                                                            <span>{has3D ? '🟢' : '🏨'}</span>
+                                                            <span>{has3D ? 'ðŸŸ¢' : 'ðŸ¨'}</span>
                                                             <span>{coords.short}</span>
-                                                            <span>£{h.nuiteeRetailRate}</span>
+                                                            <span>Â£{h.nuiteeRetailRate}</span>
                                                         </div>
                                                         <div style={{ fontSize: '0.55rem', fontWeight: 800, color: isSelected ? '#0f172a' : '#a7f3d0' }}>
-                                                            {h.verificationData.sleepAcousticDb} • {has3D ? `3D Challenge (-£${h.finisherCreditGbp})` : 'Standard'}
+                                                            {h.verificationData.sleepAcousticDb} â€¢ {has3D ? `3D Challenge (-Â£${h.finisherCreditGbp})` : 'Standard'}
                                                         </div>
                                                     </button>
                                                 );
@@ -1612,10 +1612,10 @@ const SouthBankDemoPage = () => {
                                                 <div>
                                                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
                                                         <span style={{ fontSize: '0.65rem', fontWeight: 800, color: '#00e5ff', textTransform: 'uppercase' }}>
-                                                            📍 Selected on South Bank Map
+                                                            ðŸ“ Selected on South Bank Map
                                                         </span>
                                                         <span style={{ fontSize: '0.68rem', fontWeight: 800, color: '#34d399' }}>
-                                                            {mapSelectedHotel.verificationData.sleepAcousticDb} Sleep • ★ {mapSelectedHotel.nuiteeRating}/10
+                                                            {mapSelectedHotel.verificationData.sleepAcousticDb} Sleep â€¢ â˜… {mapSelectedHotel.nuiteeRating}/10
                                                         </span>
                                                     </div>
 
@@ -1630,10 +1630,10 @@ const SouthBankDemoPage = () => {
                                                                 {mapSelectedHotel.name}
                                                             </div>
                                                             <div style={{ fontSize: '0.72rem', color: '#00e5ff', fontWeight: 700, marginTop: '2px' }}>
-                                                                “{mapSelectedHotel.headlineVibe}”
+                                                                â€œ{mapSelectedHotel.headlineVibe}â€
                                                             </div>
                                                             <div style={{ fontSize: '0.68rem', color: '#94a3b8', marginTop: '2px' }}>
-                                                                £{mapSelectedHotel.nuiteeRetailRate}/nt • <strong style={{ color: '#34d399' }}>-£{mapSelectedHotel.finisherCreditGbp} Challenge Credit</strong>
+                                                                Â£{mapSelectedHotel.nuiteeRetailRate}/nt â€¢ <strong style={{ color: '#34d399' }}>-Â£{mapSelectedHotel.finisherCreditGbp} Challenge Credit</strong>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -1645,8 +1645,8 @@ const SouthBankDemoPage = () => {
                                                     )}
 
                                                     <div style={{ fontSize: '0.72rem', color: '#e2e8f0', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                                                        <div><strong style={{ color: '#34d399' }}>✓ Love:</strong> {mapSelectedHotel.youWillLoveIf[0]}</div>
-                                                        <div><strong style={{ color: '#fbbf24' }}>⚠ Avoid:</strong> {mapSelectedHotel.avoidIf[0]}</div>
+                                                        <div><strong style={{ color: '#34d399' }}>âœ“ Love:</strong> {mapSelectedHotel.youWillLoveIf[0]}</div>
+                                                        <div><strong style={{ color: '#fbbf24' }}>âš  Avoid:</strong> {mapSelectedHotel.avoidIf[0]}</div>
                                                     </div>
                                                 </div>
 
@@ -1671,7 +1671,7 @@ const SouthBankDemoPage = () => {
                                                                 gap: '6px'
                                                             }}
                                                         >
-                                                            <Sparkles size={14} /> Teleport Inside 3D Challenge (-£{mapSelectedHotel.finisherCreditGbp})
+                                                            <Sparkles size={14} /> Teleport Inside 3D Challenge (-Â£{mapSelectedHotel.finisherCreditGbp})
                                                         </button>
                                                     ) : (
                                                         <button
@@ -1689,7 +1689,7 @@ const SouthBankDemoPage = () => {
                                                                 cursor: 'pointer'
                                                             }}
                                                         >
-                                                            📸 Creator: Apply to 3D Scan (-£{mapSelectedHotel.finisherCreditGbp})
+                                                            ðŸ“¸ Creator: Apply to 3D Scan (-Â£{mapSelectedHotel.finisherCreditGbp})
                                                         </button>
                                                     )}
                                                 </div>
@@ -1716,7 +1716,7 @@ const SouthBankDemoPage = () => {
                             >
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                                     <div style={{ fontSize: '0.68rem', fontWeight: 800, color: '#e2e8f0', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                                        <span style={{ color: '#38bdf8' }}>🎯 Personalised for:</span>
+                                        <span style={{ color: '#38bdf8' }}>ðŸŽ¯ Personalised for:</span>
                                         <span>{southBankPersonalisation.contextSummaryPill}</span>
                                     </div>
                                     <div style={{ fontSize: '0.63rem', color: '#94a3b8' }}>
@@ -1875,7 +1875,7 @@ const SouthBankDemoPage = () => {
                                                                         fontWeight: 800
                                                                     }}
                                                                 >
-                                                                    {photoEngineMode === 'raw_ota' ? '❌ Raw OTA Default' : `✓ ${activeCuratedPhoto.vibeMatch}`}
+                                                                    {photoEngineMode === 'raw_ota' ? 'âŒ Raw OTA Default' : `âœ“ ${activeCuratedPhoto.vibeMatch}`}
                                                                 </span>
                                                                 <span
                                                                     style={{
@@ -1915,7 +1915,7 @@ const SouthBankDemoPage = () => {
                                                                         gap: '6px'
                                                                     }}
                                                                 >
-                                                                    <Sparkles size={13} /> Play 3D Challenge (-£{hotel.finisherCreditGbp})
+                                                                    <Sparkles size={13} /> Play 3D Challenge (-Â£{hotel.finisherCreditGbp})
                                                                 </button>
                                                             ) : (
                                                                 <button
@@ -1940,7 +1940,7 @@ const SouthBankDemoPage = () => {
                                                                         gap: '6px'
                                                                     }}
                                                                 >
-                                                                    <Camera size={13} /> Creator: 3D Scan (-£{hotel.finisherCreditGbp})
+                                                                    <Camera size={13} /> Creator: 3D Scan (-Â£{hotel.finisherCreditGbp})
                                                                 </button>
                                                             )}
                                                         </div>
@@ -1957,7 +1957,7 @@ const SouthBankDemoPage = () => {
                                                     <div>
                                                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', flexWrap: 'wrap', marginBottom: '2px' }}>
                                                             <span style={{ fontSize: '0.7rem', color: '#94a3b8', fontWeight: 600 }}>
-                                                                {hotel.distanceFromAnchor} • ★ {hotel.nuiteeRating}/10
+                                                                {hotel.distanceFromAnchor} â€¢ â˜… {hotel.nuiteeRating}/10
                                                             </span>
                                                             <span
                                                                 style={{
@@ -1969,7 +1969,7 @@ const SouthBankDemoPage = () => {
                                                                     color: isWorkingScan ? '#34d399' : isClaimed ? '#ffd700' : '#94a3b8'
                                                                 }}
                                                             >
-                                                                {isWorkingScan ? '● 3D Scan Live' : isClaimed ? '✓ Direct Partner' : '◌ Unscanned'}
+                                                                {isWorkingScan ? 'â— 3D Scan Live' : isClaimed ? 'âœ“ Direct Partner' : 'â—Œ Unscanned'}
                                                             </span>
                                                         </div>
 
@@ -1977,7 +1977,7 @@ const SouthBankDemoPage = () => {
                                                             {hotel.name}
                                                         </h2>
                                                         <div style={{ fontSize: '0.78rem', color: '#00e5ff', fontWeight: 700, marginBottom: '8px' }}>
-                                                            “{hotel.headlineVibe}”
+                                                            â€œ{hotel.headlineVibe}â€
                                                         </div>
 
                                                         {/* 5 Compact Vibe Metric Pills */}
@@ -2001,7 +2001,7 @@ const SouthBankDemoPage = () => {
                                                                             {dial.id === 'sleep' ? 'Sleep' : dial.id === 'diurnal' ? 'Pulse' : dial.id === 'gems' ? 'Gems' : dial.id === 'crowd' ? 'Crowd' : 'Rank'}
                                                                         </div>
                                                                         <div style={{ fontSize: '0.68rem', fontWeight: 800, color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                                                                            {hotelMetric?.metric || '—'}
+                                                                            {hotelMetric?.metric || 'â€”'}
                                                                         </div>
                                                                     </div>
                                                                 );
@@ -2011,10 +2011,10 @@ const SouthBankDemoPage = () => {
                                                         {/* Compact 1-Line Love & Avoid */}
                                                         <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
                                                             <div style={{ padding: '6px 9px', borderRadius: '8px', background: 'rgba(16, 185, 129, 0.07)', border: '1px solid rgba(16, 185, 129, 0.2)', fontSize: '0.74rem', color: '#e2e8f0' }}>
-                                                                <strong style={{ color: '#34d399' }}>✓ Love:</strong> {hotel.youWillLoveIf[0]}
+                                                                <strong style={{ color: '#34d399' }}>âœ“ Love:</strong> {hotel.youWillLoveIf[0]}
                                                             </div>
                                                             <div style={{ padding: '6px 9px', borderRadius: '8px', background: 'rgba(245, 158, 11, 0.07)', border: '1px solid rgba(245, 158, 11, 0.2)', fontSize: '0.74rem', color: '#e2e8f0' }}>
-                                                                <strong style={{ color: '#fbbf24' }}>⚠ Avoid:</strong> {hotel.avoidIf[0]}
+                                                                <strong style={{ color: '#fbbf24' }}>âš  Avoid:</strong> {hotel.avoidIf[0]}
                                                             </div>
                                                         </div>
                                                     </div>
@@ -2036,7 +2036,7 @@ const SouthBankDemoPage = () => {
                                                                             fontWeight: 600
                                                                         }}
                                                                     >
-                                                                        🍸 {sp.name}
+                                                                        ðŸ¸ {sp.name}
                                                                     </span>
                                                                 ))}
                                                             </div>
@@ -2054,7 +2054,7 @@ const SouthBankDemoPage = () => {
                                                                         fontWeight: 600
                                                                     }}
                                                                 >
-                                                                    📍 {g.name} ({g.walk})
+                                                                    ðŸ“ {g.name} ({g.walk})
                                                                 </span>
                                                             ))}
                                                         </div>
@@ -2082,7 +2082,7 @@ const SouthBankDemoPage = () => {
 
                                                         <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap', marginBottom: '4px' }}>
                                                             <span style={{ fontSize: '1.55rem', fontWeight: 800, color: '#fff' }}>
-                                                                £{activeRetailRate}
+                                                                Â£{activeRetailRate}
                                                             </span>
                                                             <span style={{ fontSize: '0.74rem', color: '#94a3b8' }}>/ night</span>
                                                             {(isWorkingScan || isClaimed) && (
@@ -2096,16 +2096,16 @@ const SouthBankDemoPage = () => {
                                                                         fontSize: '0.66rem'
                                                                     }}
                                                                 >
-                                                                    -£{activeFinisherCredit} Credit
+                                                                    -Â£{activeFinisherCredit} Credit
                                                                 </span>
                                                             )}
                                                         </div>
 
                                                         <div style={{ fontSize: '0.68rem', color: '#e2e8f0', fontWeight: 600 }}>
-                                                            {activeRoomName} • Net <strong style={{ color: '#34d399' }}>£{activeChallengeRate}/nt</strong>
+                                                            {activeRoomName} â€¢ Net <strong style={{ color: '#34d399' }}>Â£{activeChallengeRate}/nt</strong>
                                                         </div>
                                                         <div style={{ fontSize: '0.6rem', color: '#38bdf8', marginTop: '3px' }}>
-                                                            🎯 {activeMatchReason}
+                                                            ðŸŽ¯ {activeMatchReason}
                                                         </div>
                                                     </div>
 
@@ -2147,8 +2147,8 @@ const SouthBankDemoPage = () => {
                                                                 }}
                                                             >
                                                                 {isWorkingScan
-                                                                    ? `Unlock -£${activeFinisherCredit} Stay Credit`
-                                                                    : `Book £${activeRetailRate}/nt`}
+                                                                    ? `Unlock -Â£${activeFinisherCredit} Stay Credit`
+                                                                    : `Book Â£${activeRetailRate}/nt`}
                                                             </button>
                                                         )}
 
@@ -2200,7 +2200,7 @@ const SouthBankDemoPage = () => {
                                                             }}
                                                         >
                                                             <div style={{ color: '#34d399', fontWeight: 800, fontSize: '0.74rem', marginBottom: '6px' }}>
-                                                                ✓ You’ll Love This Stay If
+                                                                âœ“ Youâ€™ll Love This Stay If
                                                             </div>
                                                             <ul style={{ margin: 0, paddingLeft: '16px', color: '#e2e8f0', fontSize: '0.74rem', lineHeight: 1.45, display: 'flex', flexDirection: 'column', gap: '4px' }}>
                                                                 {hotel.youWillLoveIf.map((item, i) => (
@@ -2220,7 +2220,7 @@ const SouthBankDemoPage = () => {
                                                             }}
                                                         >
                                                             <div style={{ color: '#fbbf24', fontWeight: 800, fontSize: '0.74rem', marginBottom: '6px' }}>
-                                                                ⚠ Avoid This Stay If
+                                                                âš  Avoid This Stay If
                                                             </div>
                                                             <ul style={{ margin: 0, paddingLeft: '16px', color: '#e2e8f0', fontSize: '0.74rem', lineHeight: 1.45, display: 'flex', flexDirection: 'column', gap: '4px' }}>
                                                                 {hotel.avoidIf.map((item, i) => (
@@ -2245,7 +2245,7 @@ const SouthBankDemoPage = () => {
                                                             }}
                                                         >
                                                             <div style={{ color: '#00e5ff', fontWeight: 800 }}>
-                                                                🛡️ Verified Acoustic &amp; Crowd Data
+                                                                ðŸ›¡ï¸ Verified Acoustic &amp; Crowd Data
                                                             </div>
                                                             <div><strong style={{ color: '#fff' }}>Sleep ({hotel.verificationData.sleepAcousticDb}):</strong> {hotel.verificationData.sleepSanctuaryNote}</div>
                                                             <div><strong style={{ color: '#fff' }}>Peak Window:</strong> {hotel.verificationData.socialPeakWindow}</div>
@@ -2269,7 +2269,7 @@ const SouthBankDemoPage = () => {
                                                                     cursor: 'pointer'
                                                                 }}
                                                             >
-                                                                🏨 Hoteliers: Claim 3D Scan &amp; Direct Link
+                                                                ðŸ¨ Hoteliers: Claim 3D Scan &amp; Direct Link
                                                             </button>
                                                             <button
                                                                 type="button"
@@ -2288,8 +2288,8 @@ const SouthBankDemoPage = () => {
                                                                 {prebookStatusByHotel[hotel.id]?.loading
                                                                     ? 'Prebooking...'
                                                                     : prebookStatusByHotel[hotel.id]?.result
-                                                                    ? `✓ Prebook: ${prebookStatusByHotel[hotel.id].result.prebookId}`
-                                                                    : `🔑 Test Nuitée /rates/prebook`}
+                                                                    ? `âœ“ Prebook: ${prebookStatusByHotel[hotel.id].result.prebookId}`
+                                                                    : `ðŸ”‘ Test NuitÃ©e /rates/prebook`}
                                                             </button>
                                                             <button
                                                                 onClick={() => setSchemaModalHotel(hotel)}
@@ -2375,10 +2375,10 @@ const SouthBankDemoPage = () => {
                                     <TrendingUp size={15} /> Turnkey Working Asset Handover
                                 </div>
                                 <h2 style={{ fontSize: '1.6rem', fontWeight: 800, margin: '0 0 8px 0', color: '#fff' }}>
-                                    Claim {claimModalHotel.name}’s Working 3D Scan &amp; Vibe Signature
+                                    Claim {claimModalHotel.name}â€™s Working 3D Scan &amp; Vibe Signature
                                 </h2>
                                 <p style={{ fontSize: '0.9rem', color: '#cbd5e1', marginBottom: '20px', lineHeight: 1.55 }}>
-                                    You are not buying a speculative campaign. This 3D scan and Vibe Signature are <strong>already live, indexed, and converting travelers</strong> via Nuitée wholesale inventory. Claiming flips the checkout button directly to your own booking engine.
+                                    You are not buying a speculative campaign. This 3D scan and Vibe Signature are <strong>already live, indexed, and converting travelers</strong> via NuitÃ©e wholesale inventory. Claiming flips the checkout button directly to your own booking engine.
                                 </p>
 
                                 {/* Live Telemetry Proof Grid */}
@@ -2409,7 +2409,7 @@ const SouthBankDemoPage = () => {
                                         <div style={{ fontSize: '0.72rem', color: '#cbd5e1' }}>{claimModalHotel.telemetry.completionRate} challenge completion</div>
                                     </div>
                                     <div>
-                                        <div style={{ fontSize: '0.7rem', color: '#94a3b8', fontWeight: 700 }}>NUITÉE OTA BOOKINGS</div>
+                                        <div style={{ fontSize: '0.7rem', color: '#94a3b8', fontWeight: 700 }}>NUITÃ‰E OTA BOOKINGS</div>
                                         <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#ffd700' }}>
                                             {claimModalHotel.telemetry.nuiteeBookings} stays
                                         </div>
@@ -2427,7 +2427,7 @@ const SouthBankDemoPage = () => {
                                 <form onSubmit={handleCompleteHotelClaim}>
                                     <div style={{ marginBottom: '14px' }}>
                                         <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#e2e8f0', marginBottom: '6px' }}>
-                                            1. Flip 3D Scan Checkout from Nuitée OTA → Your Direct Booking Engine URL:
+                                            1. Flip 3D Scan Checkout from NuitÃ©e OTA â†’ Your Direct Booking Engine URL:
                                         </label>
                                         <input
                                             type="url"
@@ -2448,7 +2448,7 @@ const SouthBankDemoPage = () => {
 
                                     <div style={{ marginBottom: '18px' }}>
                                         <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#e2e8f0', marginBottom: '6px' }}>
-                                            2. Direct Challenge Completion Reward (Replaces Nuitée Wholesale Margin Credit):
+                                            2. Direct Challenge Completion Reward (Replaces NuitÃ©e Wholesale Margin Credit):
                                         </label>
                                         <input
                                             type="text"
@@ -2554,7 +2554,7 @@ const SouthBankDemoPage = () => {
                         </div>
                     )}
 
-                    {/* MODAL 2: Creator "Apply to 3D Scan (Unlock Nuitée Finisher Credit)" Modal */}
+                    {/* MODAL 2: Creator "Apply to 3D Scan (Unlock NuitÃ©e Finisher Credit)" Modal */}
                     {creatorModalHotel && (
                         <div
                             onClick={() => setCreatorModalHotel(null)}
@@ -2606,13 +2606,13 @@ const SouthBankDemoPage = () => {
                                 </button>
 
                                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#38bdf8', fontSize: '0.74rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>
-                                    <Camera size={15} /> Creator 3D Scan Bounty • Nuitée Margin Unlock
+                                    <Camera size={15} /> Creator 3D Scan Bounty â€¢ NuitÃ©e Margin Unlock
                                 </div>
                                 <h2 style={{ fontSize: '1.45rem', fontWeight: 800, margin: '0 0 8px 0', color: '#fff' }}>
                                     Scan {creatorModalHotel.name}
                                 </h2>
                                 <p style={{ fontSize: '0.88rem', color: '#cbd5e1', lineHeight: 1.55, marginBottom: '18px' }}>
-                                    Right now, <strong>{creatorModalHotel.name}</strong> is an unscanned Nuitée listing (£{creatorModalHotel.nuiteeRetailRate}/nt standard rate). When you capture and upload its 3D Gaussian Splat challenge:
+                                    Right now, <strong>{creatorModalHotel.name}</strong> is an unscanned NuitÃ©e listing (Â£{creatorModalHotel.nuiteeRetailRate}/nt standard rate). When you capture and upload its 3D Gaussian Splat challenge:
                                 </p>
 
                                 <div
@@ -2629,10 +2629,10 @@ const SouthBankDemoPage = () => {
                                     }}
                                 >
                                     <div>
-                                        <strong style={{ color: '#34d399' }}>1. Unlocks £{creatorModalHotel.finisherCreditGbp}/nt CUG Finisher Stay Credit:</strong> Nuitée wholesale margin automatically funds a £{creatorModalHotel.finisherCreditGbp}/nt reward (£{creatorModalHotel.nuiteeChallengeRate}/nt net at checkout) behind your 3D challenge gate.
+                                        <strong style={{ color: '#34d399' }}>1. Unlocks Â£{creatorModalHotel.finisherCreditGbp}/nt CUG Finisher Stay Credit:</strong> NuitÃ©e wholesale margin automatically funds a Â£{creatorModalHotel.finisherCreditGbp}/nt reward (Â£{creatorModalHotel.nuiteeChallengeRate}/nt net at checkout) behind your 3D challenge gate.
                                     </div>
                                     <div>
-                                        <strong style={{ color: '#38bdf8' }}>2. Creator Rev-Share Active:</strong> You earn commission on every Nuitée stay booked through your 3D scan—plus a residual bonus when the hotel claims your working scan!
+                                        <strong style={{ color: '#38bdf8' }}>2. Creator Rev-Share Active:</strong> You earn commission on every NuitÃ©e stay booked through your 3D scanâ€”plus a residual bonus when the hotel claims your working scan!
                                     </div>
                                 </div>
 
@@ -2671,7 +2671,7 @@ const SouthBankDemoPage = () => {
                                             cursor: 'pointer'
                                         }}
                                     >
-                                        Simulate Creator Scan Upload → Unlock -£{creatorModalHotel.finisherCreditGbp} Finisher Credit Now
+                                        Simulate Creator Scan Upload â†’ Unlock -Â£{creatorModalHotel.finisherCreditGbp} Finisher Credit Now
                                     </button>
                                 </form>
                             </div>
@@ -2727,11 +2727,11 @@ const SouthBankDemoPage = () => {
                                 </button>
 
                                 <div style={{ color: '#00e5ff', fontSize: '0.75rem', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '6px' }}>
-                                    CLOSED USER GROUP (CUG) • 3D VIBE CHALLENGE
+                                    CLOSED USER GROUP (CUG) â€¢ 3D VIBE CHALLENGE
                                 </div>
                                 <h3 style={{ fontSize: '1.4rem', fontWeight: 800, margin: '0 0 8px 0' }}>{playModalHotel.name}</h3>
                                 <p style={{ fontSize: '0.84rem', color: '#cbd5e1', marginBottom: '18px' }}>
-                                    Complete the South Bank 3D space challenge to unlock your <strong>-£{playModalHotel.finisherCreditGbp}/nt Finisher Stay Credit</strong> (£{playModalHotel.nuiteeChallengeRate}/nt CUG Member Rate at checkout).
+                                    Complete the South Bank 3D space challenge to unlock your <strong>-Â£{playModalHotel.finisherCreditGbp}/nt Finisher Stay Credit</strong> (Â£{playModalHotel.nuiteeChallengeRate}/nt CUG Member Rate at checkout).
                                 </p>
 
                                 <div
@@ -2825,10 +2825,10 @@ const SouthBankDemoPage = () => {
                                     GEO / AI SEARCH INDEX PAYLOAD
                                 </div>
                                 <h3 style={{ fontSize: '1.3rem', fontWeight: 800, margin: '0 0 8px 0' }}>
-                                    {schemaModalHotel.name} — Vibe Signature Schema
+                                    {schemaModalHotel.name} â€” Vibe Signature Schema
                                 </h3>
                                 <p style={{ fontSize: '0.83rem', color: '#cbd5e1', marginBottom: '14px' }}>
-                                    Note: This demo page itself is locked with <code>noindex, nofollow</code>. On live listings, this JSON-LD graph indexes the hotel’s acoustic floor, Love-If/Avoid-If rules, and walkable Local Gems for AI search engines—and transfers to the hotel’s domain when claimed.
+                                    Note: This demo page itself is locked with <code>noindex, nofollow</code>. On live listings, this JSON-LD graph indexes the hotelâ€™s acoustic floor, Love-If/Avoid-If rules, and walkable Local Gems for AI search enginesâ€”and transfers to the hotelâ€™s domain when claimed.
                                 </p>
                                 <pre
                                     style={{
@@ -3104,10 +3104,10 @@ const SouthBankDemoPage = () => {
                                             <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '16px', padding: '18px' }}>
                                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }}>
                                                     <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#fff' }}>
-                                                        📍 Foot-Traffic Dispersal to Independent South Bank Gems
+                                                        ðŸ“ Foot-Traffic Dispersal to Independent South Bank Gems
                                                     </div>
                                                     <span style={{ fontSize: '0.72rem', color: '#38bdf8', fontWeight: 700 }}>
-                                                        Measured via TravelVRSE Spatial Challenges
+                                                        Measured via Travelvrse Spatial Challenges
                                                     </span>
                                                 </div>
                                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -3235,7 +3235,7 @@ const SouthBankDemoPage = () => {
                                             <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '16px', padding: '18px' }}>
                                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
                                                     <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#fff' }}>
-                                                        🎯 Atmospheric Demand Index: What South Bank Searchers Actually Filter
+                                                        ðŸŽ¯ Atmospheric Demand Index: What South Bank Searchers Actually Filter
                                                     </div>
                                                     <span style={{ fontSize: '0.72rem', color: '#00e5ff', fontWeight: 700 }}>
                                                         {intentTelemetry.totalIntentEvents.toLocaleString()} Live Interactions Analyzed
@@ -3275,7 +3275,7 @@ const SouthBankDemoPage = () => {
                                             <div style={{ background: 'rgba(56, 189, 248, 0.04)', border: '1px solid rgba(56, 189, 248, 0.25)', borderRadius: '16px', padding: '18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
                                                 <div>
                                                     <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#38bdf8', marginBottom: '2px' }}>
-                                                        🌐 Generative Engine Optimization (GEO) Knowledge Graph Sync
+                                                        ðŸŒ Generative Engine Optimization (GEO) Knowledge Graph Sync
                                                     </div>
                                                     <div style={{ fontSize: '0.76rem', color: '#cbd5e1' }}>
                                                         Canonical JSON-LD schema indexed across: {SOUTHBANK_DESTINATION_DATA.atmosvibeMetrics.geoIndex.engines}
@@ -3283,7 +3283,7 @@ const SouthBankDemoPage = () => {
                                                 </div>
                                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                                     <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#34d399', background: 'rgba(16, 185, 129, 0.15)', border: '1px solid rgba(16, 185, 129, 0.4)', padding: '4px 10px', borderRadius: '999px' }}>
-                                                        ✓ {SOUTHBANK_DESTINATION_DATA.atmosvibeMetrics.geoIndex.status} ({SOUTHBANK_DESTINATION_DATA.atmosvibeMetrics.geoIndex.score})
+                                                        âœ“ {SOUTHBANK_DESTINATION_DATA.atmosvibeMetrics.geoIndex.status} ({SOUTHBANK_DESTINATION_DATA.atmosvibeMetrics.geoIndex.score})
                                                     </span>
                                                 </div>
                                             </div>
@@ -3305,7 +3305,7 @@ const SouthBankDemoPage = () => {
                                     }}
                                 >
                                     <div style={{ fontSize: '0.72rem', color: '#64748b' }}>
-                                        Aggregate destination telemetry powered by TravelVRSE spatial challenges &amp; Atmosvibe ground-truth sensor mesh.
+                                        Aggregate destination telemetry powered by Travelvrse spatial challenges &amp; Atmosvibe ground-truth sensor mesh.
                                     </div>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                                         <button

@@ -1,5 +1,5 @@
 /**
- * Unified 2-Layer Personalisation Engine for TravelVRSE (/demo & Destination Pages)
+ * Unified 2-Layer Personalisation Engine for Travelvrse (/demo & Destination Pages)
  * ---------------------------------------------------------------------------------
  * Layer 1 (Passive Context):
  *   - Source Country (`guestNationality` ISO-2 for LiteAPI source-market rates, currency,
@@ -15,32 +15,32 @@
  */
 
 const TIMEZONE_TO_COUNTRY = {
-    'Europe/London': { code: 'GB', name: 'United Kingdom', currency: 'GBP', symbol: '£', flag: '🇬🇧' },
-    'Europe/Dublin': { code: 'IE', name: 'Ireland', currency: 'EUR', symbol: '€', flag: '🇮🇪' },
-    'Europe/Copenhagen': { code: 'DK', name: 'Denmark', currency: 'EUR', symbol: '€', flag: '🇩🇰' },
-    'Europe/Paris': { code: 'FR', name: 'France', currency: 'EUR', symbol: '€', flag: '🇫🇷' },
-    'Europe/Berlin': { code: 'DE', name: 'Germany', currency: 'EUR', symbol: '€', flag: '🇩🇪' },
-    'Europe/Amsterdam': { code: 'NL', name: 'Netherlands', currency: 'EUR', symbol: '€', flag: '🇳🇱' },
-    'Europe/Madrid': { code: 'ES', name: 'Spain', currency: 'EUR', symbol: '€', flag: '🇪🇸' },
-    'Europe/Rome': { code: 'IT', name: 'Italy', currency: 'EUR', symbol: '€', flag: '🇮🇹' },
-    'Europe/Zurich': { code: 'CH', name: 'Switzerland', currency: 'CHF', symbol: 'CHF ', flag: '🇨🇭' },
-    'America/New_York': { code: 'US', name: 'United States', currency: 'USD', symbol: '$', flag: '🇺🇸' },
-    'America/Chicago': { code: 'US', name: 'United States', currency: 'USD', symbol: '$', flag: '🇺🇸' },
-    'America/Denver': { code: 'US', name: 'United States', currency: 'USD', symbol: '$', flag: '🇺🇸' },
-    'America/Los_Angeles': { code: 'US', name: 'United States', currency: 'USD', symbol: '$', flag: '🇺🇸' },
-    'America/Toronto': { code: 'CA', name: 'Canada', currency: 'CAD', symbol: 'CA$', flag: '🇨🇦' },
-    'Asia/Seoul': { code: 'KR', name: 'South Korea', currency: 'KRW', symbol: '₩', flag: '🇰🇷' },
-    'Asia/Tokyo': { code: 'JP', name: 'Japan', currency: 'JPY', symbol: '¥', flag: '🇯🇵' },
-    'Asia/Singapore': { code: 'SG', name: 'Singapore', currency: 'SGD', symbol: 'S$', flag: '🇸🇬' },
-    'Asia/Dubai': { code: 'AE', name: 'United Arab Emirates', currency: 'AED', symbol: 'AED ', flag: '🇦🇪' },
-    'Australia/Sydney': { code: 'AU', name: 'Australia', currency: 'AUD', symbol: 'A$', flag: '🇦🇺' }
+    'Europe/London': { code: 'GB', name: 'United Kingdom', currency: 'GBP', symbol: 'Â£', flag: 'ðŸ‡¬ðŸ‡§' },
+    'Europe/Dublin': { code: 'IE', name: 'Ireland', currency: 'EUR', symbol: 'â‚¬', flag: 'ðŸ‡®ðŸ‡ª' },
+    'Europe/Copenhagen': { code: 'DK', name: 'Denmark', currency: 'EUR', symbol: 'â‚¬', flag: 'ðŸ‡©ðŸ‡°' },
+    'Europe/Paris': { code: 'FR', name: 'France', currency: 'EUR', symbol: 'â‚¬', flag: 'ðŸ‡«ðŸ‡·' },
+    'Europe/Berlin': { code: 'DE', name: 'Germany', currency: 'EUR', symbol: 'â‚¬', flag: 'ðŸ‡©ðŸ‡ª' },
+    'Europe/Amsterdam': { code: 'NL', name: 'Netherlands', currency: 'EUR', symbol: 'â‚¬', flag: 'ðŸ‡³ðŸ‡±' },
+    'Europe/Madrid': { code: 'ES', name: 'Spain', currency: 'EUR', symbol: 'â‚¬', flag: 'ðŸ‡ªðŸ‡¸' },
+    'Europe/Rome': { code: 'IT', name: 'Italy', currency: 'EUR', symbol: 'â‚¬', flag: 'ðŸ‡®ðŸ‡¹' },
+    'Europe/Zurich': { code: 'CH', name: 'Switzerland', currency: 'CHF', symbol: 'CHF ', flag: 'ðŸ‡¨ðŸ‡­' },
+    'America/New_York': { code: 'US', name: 'United States', currency: 'USD', symbol: '$', flag: 'ðŸ‡ºðŸ‡¸' },
+    'America/Chicago': { code: 'US', name: 'United States', currency: 'USD', symbol: '$', flag: 'ðŸ‡ºðŸ‡¸' },
+    'America/Denver': { code: 'US', name: 'United States', currency: 'USD', symbol: '$', flag: 'ðŸ‡ºðŸ‡¸' },
+    'America/Los_Angeles': { code: 'US', name: 'United States', currency: 'USD', symbol: '$', flag: 'ðŸ‡ºðŸ‡¸' },
+    'America/Toronto': { code: 'CA', name: 'Canada', currency: 'CAD', symbol: 'CA$', flag: 'ðŸ‡¨ðŸ‡¦' },
+    'Asia/Seoul': { code: 'KR', name: 'South Korea', currency: 'KRW', symbol: 'â‚©', flag: 'ðŸ‡°ðŸ‡·' },
+    'Asia/Tokyo': { code: 'JP', name: 'Japan', currency: 'JPY', symbol: 'Â¥', flag: 'ðŸ‡¯ðŸ‡µ' },
+    'Asia/Singapore': { code: 'SG', name: 'Singapore', currency: 'SGD', symbol: 'S$', flag: 'ðŸ‡¸ðŸ‡¬' },
+    'Asia/Dubai': { code: 'AE', name: 'United Arab Emirates', currency: 'AED', symbol: 'AED ', flag: 'ðŸ‡¦ðŸ‡ª' },
+    'Australia/Sydney': { code: 'AU', name: 'Australia', currency: 'AUD', symbol: 'A$', flag: 'ðŸ‡¦ðŸ‡º' }
 };
 
 export const DEMO_SOURCE_MARKET_PRESETS = {
-    GB: { code: 'GB', name: 'United Kingdom', currency: 'GBP', symbol: '£', flag: '🇬🇧', tripDistanceType: 'domestic', tripDistanceLabel: 'UK Domestic Staycation (1–2 Nights)' },
-    US: { code: 'US', name: 'United States', currency: 'USD', symbol: '$', flag: '🇺🇸', tripDistanceType: 'long_haul', tripDistanceLabel: 'US Transatlantic Long-Haul (4+ Nights • Space & Breakfast Priority)' },
-    DE: { code: 'DE', name: 'Germany / EU', currency: 'EUR', symbol: '€', flag: '🇩🇪', tripDistanceType: 'short_haul', tripDistanceLabel: 'European Short-Haul City Break (2–3 Nights)' },
-    AU: { code: 'AU', name: 'Australia', currency: 'AUD', symbol: 'A$', flag: '🇦🇺', tripDistanceType: 'long_haul', tripDistanceLabel: 'APAC Long-Haul Flagship Stay (King Room & View Priority)' }
+    GB: { code: 'GB', name: 'United Kingdom', currency: 'GBP', symbol: 'Â£', flag: 'ðŸ‡¬ðŸ‡§', tripDistanceType: 'domestic', tripDistanceLabel: 'UK Domestic Staycation (1â€“2 Nights)' },
+    US: { code: 'US', name: 'United States', currency: 'USD', symbol: '$', flag: 'ðŸ‡ºðŸ‡¸', tripDistanceType: 'long_haul', tripDistanceLabel: 'US Transatlantic Long-Haul (4+ Nights â€¢ Space & Breakfast Priority)' },
+    DE: { code: 'DE', name: 'Germany / EU', currency: 'EUR', symbol: 'â‚¬', flag: 'ðŸ‡©ðŸ‡ª', tripDistanceType: 'short_haul', tripDistanceLabel: 'European Short-Haul City Break (2â€“3 Nights)' },
+    AU: { code: 'AU', name: 'Australia', currency: 'AUD', symbol: 'A$', flag: 'ðŸ‡¦ðŸ‡º', tripDistanceType: 'long_haul', tripDistanceLabel: 'APAC Long-Haul Flagship Stay (King Room & View Priority)' }
 };
 
 export function detectUserPassiveContext(overrideCountryCode = null) {
@@ -49,14 +49,14 @@ export function detectUserPassiveContext(overrideCountryCode = null) {
             countryCode: 'GB',
             countryName: 'United Kingdom',
             currency: 'GBP',
-            currencySymbol: '£',
-            flag: '🇬🇧',
+            currencySymbol: 'Â£',
+            flag: 'ðŸ‡¬ðŸ‡§',
             deviceCategory: 'mobile',
             deviceModel: 'iPhone Pro',
             gpuTier: 'high',
             rateChannelLabel: 'Mobile-Only CUG Rate',
             tripDistanceType: 'domestic',
-            tripDistanceLabel: 'UK Domestic Staycation (1–2 Nights)'
+            tripDistanceLabel: 'UK Domestic Staycation (1â€“2 Nights)'
         };
     }
 
@@ -121,10 +121,10 @@ export function detectUserPassiveContext(overrideCountryCode = null) {
 
     const europeanCodes = ['GB', 'IE', 'DK', 'FR', 'DE', 'NL', 'ES', 'IT', 'CH'];
     let tripDistanceType = 'short_haul';
-    let tripDistanceLabel = 'European Short-Haul City Break (2–3 Nights)';
+    let tripDistanceLabel = 'European Short-Haul City Break (2â€“3 Nights)';
     if (countryInfo.code === 'GB') {
         tripDistanceType = 'domestic';
-        tripDistanceLabel = 'UK Domestic Staycation (1–2 Nights)';
+        tripDistanceLabel = 'UK Domestic Staycation (1â€“2 Nights)';
     } else if (!europeanCodes.includes(countryInfo.code)) {
         tripDistanceType = 'long_haul';
         tripDistanceLabel = `${countryInfo.name} Long-Haul Stay (Space & Breakfast Priority)`;
@@ -168,34 +168,34 @@ export function resolveSouthBankPersonalisation({
     if (activeDials.sleep) {
         targetPhotoSlot = 'sleep';
         roomPreferenceType = 'quiet_sanctuary';
-        reasons.push('Sleep ≤36dB Filter → Promoted Soundproof Acoustic Room Photo & Courtyard Room');
+        reasons.push('Sleep â‰¤36dB Filter â†’ Promoted Soundproof Acoustic Room Photo & Courtyard Room');
     } else if (activeDestGem === 'Tate Modern' || activeDestVibe === 'art_makers') {
         targetPhotoSlot = 'design';
         roomPreferenceType = 'design_studio';
-        reasons.push('Tate & Cultural Filter → Promoted Interior Design Gallery Photo & Studio Room');
+        reasons.push('Tate & Cultural Filter â†’ Promoted Interior Design Gallery Photo & Studio Room');
     } else if (activeDestVibe === 'rooftop' || activeDials.diurnal || activeDials.trending || activeDestGem === 'BFI Southbank|Lyaness') {
         targetPhotoSlot = 'social';
         roomPreferenceType = 'social_view';
-        reasons.push('Rooftop / Day➔Night Pulse → Promoted Skyline Bar Photo & View Room');
+        reasons.push('Rooftop / Dayâž”Night Pulse â†’ Promoted Skyline Bar Photo & View Room');
     } else if (activeDiurnalWindow === 'morning') {
         targetPhotoSlot = 'sleep';
         roomPreferenceType = 'quiet_sanctuary';
-        reasons.push('🌅 Morning 58dB Rhythm → Promoted Sanctuary Room & Breakfast Offer');
+        reasons.push('ðŸŒ… Morning 58dB Rhythm â†’ Promoted Sanctuary Room & Breakfast Offer');
     } else if (activeDiurnalWindow === 'cultural') {
         targetPhotoSlot = 'design';
         roomPreferenceType = 'design_studio';
-        reasons.push('☀️ Cultural 71dB Rhythm → Promoted Design Lounge & Gallery Proximity');
+        reasons.push('â˜€ï¸ Cultural 71dB Rhythm â†’ Promoted Design Lounge & Gallery Proximity');
     } else if (ctx.tripDistanceType === 'long_haul') {
         targetPhotoSlot = 'social';
         roomPreferenceType = 'long_haul_comfort';
-        reasons.push(`${ctx.flag} ${ctx.countryName} Long-Haul Profile → Prioritised Larger King/View Room`);
+        reasons.push(`${ctx.flag} ${ctx.countryName} Long-Haul Profile â†’ Prioritised Larger King/View Room`);
     } else {
         targetPhotoSlot = 'social';
         roomPreferenceType = 'social_view';
-        reasons.push('🌙 After-Dark 84dB Default → Promoted Rooftop & Social Pulse Hero');
+        reasons.push('ðŸŒ™ After-Dark 84dB Default â†’ Promoted Rooftop & Social Pulse Hero');
     }
 
-    const contextSummaryPill = `${ctx.flag} ${ctx.countryCode} (${ctx.tripDistanceType === 'domestic' ? 'Domestic' : ctx.tripDistanceType === 'long_haul' ? 'Long-Haul' : 'Short-Haul'}) • ${ctx.deviceModel} • ${ctx.rateChannelLabel}`;
+    const contextSummaryPill = `${ctx.flag} ${ctx.countryCode} (${ctx.tripDistanceType === 'domestic' ? 'Domestic' : ctx.tripDistanceType === 'long_haul' ? 'Long-Haul' : 'Short-Haul'}) â€¢ ${ctx.deviceModel} â€¢ ${ctx.rateChannelLabel}`;
 
     return {
         passiveContext: ctx,

@@ -32,7 +32,7 @@ export default function PrivateDemoPage() {
   return (
     <PasswordGate title="Private Demo &amp; Vibe Directory">
       <Helmet>
-        <title>Private Partner Demo | TravelVRSE</title>
+        <title>Private Partner Demo | Travelvrse</title>
         <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
         <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
       </Helmet>
@@ -67,7 +67,7 @@ export default function PrivateDemoPage() {
             gap: '4px'
           }}>
             <ShieldAlert size={12} />
-            <span>CONFIDENTIAL PARTNER PREVIEW • NOINDEX</span>
+            <span>CONFIDENTIAL PARTNER PREVIEW â€¢ NOINDEX</span>
           </span>
         </div>
 

@@ -11,10 +11,10 @@ const AboutPage = () => {
   return (
     <Layout>
       <Helmet>
-        <title>About Us &amp; Journal | TravelVRSE — The Vibe-First Travel Guide</title>
+        <title>About Us &amp; Journal | Travelvrse â€” The Vibe-First Travel Guide</title>
         <meta
           name="description"
-          content="Meet the team behind TravelVRSE and Atmosvibe, and read our latest Vibe Insights journal on neighbourhood discovery, mobile travel conversion and AI search."
+          content="Meet the team behind Travelvrse and Atmosvibe, and read our latest Vibe Insights journal on neighbourhood discovery, mobile travel conversion and AI search."
         />
         <link rel="canonical" href="https://www.travelvrse.com/about" />
       </Helmet>
@@ -51,9 +51,9 @@ const AboutPage = () => {
                   color: 'rgba(248, 247, 244, 0.56)'
                 }}
               >
-                About TravelVRSE
+                About Travelvrse
               </span>
-              <span style={{ color: 'rgba(248, 247, 244, 0.25)' }}>·</span>
+              <span style={{ color: 'rgba(248, 247, 244, 0.25)' }}>Â·</span>
               <a
                 href="https://atmosvibe.io"
                 target="_blank"
@@ -68,7 +68,7 @@ const AboutPage = () => {
                   textUnderlineOffset: '3px'
                 }}
               >
-                Powered by Atmosvibe ↗
+                Powered by Atmosvibe â†—
               </a>
             </div>
 
@@ -97,7 +97,7 @@ const AboutPage = () => {
                 margin: '0 0 28px 0'
               }}
             >
-              TravelVRSE pairs on-the-ground neighbourhood verification with mobile-first Vibe Match and Vibe Walk journeys, helping travellers feel a place before they book and helping travel brands convert directly.
+              Travelvrse pairs on-the-ground neighbourhood verification with mobile-first Vibe Match and Vibe Walk journeys, helping travellers feel a place before they book and helping travel brands convert directly.
             </p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>

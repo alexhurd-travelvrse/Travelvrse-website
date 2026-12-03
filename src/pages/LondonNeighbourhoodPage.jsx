@@ -48,7 +48,7 @@ export default function LondonNeighbourhoodPage() {
     }
   }, [slug, hood]);
 
-  // Fetch real Nuitée hotel photos & live GBP rates for this neighbourhood's curated stays
+  // Fetch real NuitÃ©e hotel photos & live GBP rates for this neighbourhood's curated stays
   useEffect(() => {
     if (!hood?.stays?.length) return;
     let cancelled = false;
@@ -92,7 +92,7 @@ export default function LondonNeighbourhoodPage() {
           <h1 style={{ fontSize: '28px', fontWeight: 900, marginBottom: '12px' }}>Neighbourhood Not Found</h1>
           <p style={{ color: '#94a3b8', marginBottom: '20px' }}>Explore our live London Vibe-First Travel Guides.</p>
           <Link to="/" style={{ background: 'linear-gradient(135deg, #38bdf8, #10b981)', color: '#04101d', padding: '12px 20px', borderRadius: '999px', fontWeight: 900, textDecoration: 'none' }}>
-            Back to TravelVRSE Home
+            Back to Travelvrse Home
           </Link>
         </div>
         <Footer />
@@ -143,7 +143,7 @@ export default function LondonNeighbourhoodPage() {
   };
 
   const canonicalUrl = `https://www.travelvrse.com/destinations/london/${hood.slug}`;
-  const pageTitle = `${hood.fullTitle}: Vibe-First Travel Guide, Stays & Local Gems (2026) | TravelVRSE`;
+  const pageTitle = `${hood.fullTitle}: Vibe-First Travel Guide, Stays & Local Gems (2026) | Travelvrse`;
   const pageDesc = `${hood.tagline} Verified Atmosvibe neighbourhood signature, boutique stays, walks and independent local gems in ${hood.postcode}.`;
 
   const jsonLd = {
@@ -158,7 +158,7 @@ export default function LondonNeighbourhoodPage() {
         image: `https://www.travelvrse.com${hood.heroPhoto}`,
         isBasedOn: {
           '@type': 'Dataset',
-          name: `Atmosvibe Verified Vibe Signature — ${hood.fullTitle}`,
+          name: `Atmosvibe Verified Vibe Signature â€” ${hood.fullTitle}`,
           url: `https://atmosvibe.io/signatures/london/${hood.slug}`
         }
       },
@@ -166,7 +166,7 @@ export default function LondonNeighbourhoodPage() {
         '@type': 'Hotel',
         name: s.name,
         description: s.loveThisIf,
-        priceRange: `From £${s.indicativeRate}/night`,
+        priceRange: `From Â£${s.indicativeRate}/night`,
         containedInPlace: { '@id': `${canonicalUrl}#destination` }
       })),
       ...(hood.faqs?.length
@@ -252,7 +252,7 @@ export default function LondonNeighbourhoodPage() {
               <Link to="/" style={{ color: 'rgba(248, 247, 244, 0.84)', textDecoration: 'none', fontWeight: 600 }}>Home</Link>
               <span>/</span>
               <span>London ({hood.postcode})</span>
-              <span>·</span>
+              <span>Â·</span>
               <span style={{ color: 'rgba(248, 247, 244, 0.65)', fontWeight: 500 }}>Field checked {hood.lastFieldAudit}</span>
             </div>
             <h1 style={{
@@ -290,7 +290,7 @@ export default function LondonNeighbourhoodPage() {
                     <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.9px', textTransform: 'uppercase', color: '#7dd3fc' }}>
                       Your {hood.cityName} Story
                     </span>
-                    <span style={{ color: 'rgba(255,255,255,0.25)' }}>·</span>
+                    <span style={{ color: 'rgba(255,255,255,0.25)' }}>Â·</span>
                     <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#cbd5e1' }}>
                       {savedProfile.alignmentPct || 86}% with {hood.creator.handle}
                     </span>
@@ -350,7 +350,7 @@ export default function LondonNeighbourhoodPage() {
               >
                 <div style={{ maxWidth: '620px' }}>
                   <span style={{ fontSize: '10.5px', fontWeight: 800, letterSpacing: '0.8px', textTransform: 'uppercase', color: '#7dd3fc' }}>
-                    20-Second Vibe Match · 4 Taps
+                    20-Second Vibe Match Â· 4 Taps
                   </span>
                   <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", margin: '6px 0 6px 0', fontSize: '24px', fontWeight: 500, color: '#f8f7f4' }}>
                     Match {hood.cityName} to your mood
@@ -377,19 +377,19 @@ export default function LondonNeighbourhoodPage() {
               </Link>
             )}
 
-            {/* 2. YOUR THREE HAND-PICKED DISCOVERIES (STAY USES REAL LIVE NUITÉE HOTEL PHOTO!) */}
+            {/* 2. YOUR THREE HAND-PICKED DISCOVERIES (STAY USES REAL LIVE NUITÃ‰E HOTEL PHOTO!) */}
             <div style={{ marginBottom: '20px' }}>
               <div style={{ marginBottom: '14px' }}>
                 <span style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(248, 247, 244, 0.54)' }}>
                   {hasMatched ? 'Your Three Hand-Picked Discoveries' : `Curated ${hood.cityName} Highlights`}
                 </span>
                 <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", margin: '4px 0 0 0', fontSize: '25px', fontWeight: 500, color: '#f8f7f4' }}>
-                  {hasMatched ? 'Recommended for your vibe — and why' : 'Stay, walk and discover like a local'}
+                  {hasMatched ? 'Recommended for your vibe â€” and why' : 'Stay, walk and discover like a local'}
                 </h2>
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
-                {/* #1 STAY (REAL NUITÉE PHOTO & LIVE RATE) */}
+                {/* #1 STAY (REAL NUITÃ‰E PHOTO & LIVE RATE) */}
                 {topStay && topStayVis && (
                   <article style={{ background: '#111419', border: '1px solid rgba(255, 255, 255, 0.12)', borderRadius: '20px', overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                     <div>
@@ -419,7 +419,7 @@ export default function LondonNeighbourhoodPage() {
                         </div>
                         <div style={{ fontSize: '12px', color: 'rgba(248, 247, 244, 0.6)' }}>
                           {topStayVis.isLiveRate ? 'Live nightly rate from ' : 'Indicative nightly rate from '}
-                          <strong style={{ color: '#f8f7f4', fontSize: '14px' }}>£{topStayVis.nightlyRate}/nt</strong>
+                          <strong style={{ color: '#f8f7f4', fontSize: '14px' }}>Â£{topStayVis.nightlyRate}/nt</strong>
                         </div>
                       </div>
                     </div>
@@ -452,7 +452,7 @@ export default function LondonNeighbourhoodPage() {
                       }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                           <span style={{ fontSize: '10px', fontWeight: 900, background: 'rgba(167, 139, 250, 0.9)', color: '#0b1020', padding: '4px 9px', borderRadius: '999px' }}>#1 LOCAL TOUR</span>
-                          <span style={{ fontSize: '11px', fontWeight: 800, background: 'rgba(5,11,20,0.8)', border: '1px solid rgba(255,255,255,0.2)', color: '#ffffff', padding: '4px 9px', borderRadius: '999px' }}>£{topTour.price} · {topTour.duration.split('•')[0].trim()}</span>
+                          <span style={{ fontSize: '11px', fontWeight: 800, background: 'rgba(5,11,20,0.8)', border: '1px solid rgba(255,255,255,0.2)', color: '#ffffff', padding: '4px 9px', borderRadius: '999px' }}>Â£{topTour.price} Â· {topTour.duration.split('â€¢')[0].trim()}</span>
                         </div>
                         <div>
                           <div style={{ fontSize: '18px', fontWeight: 900, color: '#ffffff' }}>{topTour.name}</div>
@@ -468,7 +468,7 @@ export default function LondonNeighbourhoodPage() {
                     </div>
                     <div style={{ padding: '0 14px 14px 14px' }}>
                       <button type="button" onClick={() => jumpToTab('tours')} style={{ width: '100%', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.2)', color: '#ffffff', padding: '10px', borderRadius: '10px', fontSize: '12px', fontWeight: 800, cursor: 'pointer' }}>
-                        Explore Tours ({hood.tours.length}) →
+                        Explore Tours ({hood.tours.length}) â†’
                       </button>
                     </div>
                   </article>
@@ -506,7 +506,7 @@ export default function LondonNeighbourhoodPage() {
                     </div>
                     <div style={{ padding: '0 14px 14px 14px' }}>
                       <button type="button" onClick={() => jumpToTab('gems')} style={{ width: '100%', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.2)', color: '#ffffff', padding: '10px', borderRadius: '10px', fontSize: '12px', fontWeight: 800, cursor: 'pointer' }}>
-                        See All {hood.gems.length} Local Gems →
+                        See All {hood.gems.length} Local Gems â†’
                       </button>
                     </div>
                   </article>
@@ -529,7 +529,7 @@ export default function LondonNeighbourhoodPage() {
                 gap: '12px'
               }}>
                 <div>
-                  <div style={{ fontSize: '13.5px', fontWeight: 900, color: '#ffffff' }}>Want to see where you’ll be staying?</div>
+                  <div style={{ fontSize: '13.5px', fontWeight: 900, color: '#ffffff' }}>Want to see where youâ€™ll be staying?</div>
                   <div style={{ fontSize: '12.5px', color: '#cbd5e1' }}>Take a Vibe Walk through {activeVibeWalkStay.name} and {hood.cityName} before you book.</div>
                 </div>
                 <a href={activeVibeWalkStay.vibeWalk.url} style={{ background: '#ffffff', color: '#0b0d10', padding: '10px 18px', borderRadius: '999px', fontSize: '12.5px', fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
@@ -574,7 +574,7 @@ export default function LondonNeighbourhoodPage() {
                       cursor: 'pointer'
                     }}
                   >
-                    {opt.label} ↓
+                    {opt.label} â†“
                   </button>
                 ))}
               </div>
@@ -638,14 +638,14 @@ export default function LondonNeighbourhoodPage() {
                   fontWeight: 700
                 }}>
                   <Sparkles size={13} />
-                  <span>{loadingRates ? 'Checking Live Nuitée Rates…' : 'Live Nuitée Photos & Rates'}</span>
+                  <span>{loadingRates ? 'Checking Live NuitÃ©e Ratesâ€¦' : 'Live NuitÃ©e Photos & Rates'}</span>
                 </div>
               </div>
 
-              {/* TAB 1: LIVE NUITÉE TRIP BAR + EDITORIAL PHOTO-GALLERY HOTEL CARDS (IDENTICAL TO SOUTH BANK) */}
+              {/* TAB 1: LIVE NUITÃ‰E TRIP BAR + EDITORIAL PHOTO-GALLERY HOTEL CARDS (IDENTICAL TO SOUTH BANK) */}
               {discoveryTab === 'hotels' && (
                 <div>
-                  {/* Live Trip Bar (Check-in · Nights · Guests) */}
+                  {/* Live Trip Bar (Check-in Â· Nights Â· Guests) */}
                   <div style={{
                     display: 'flex',
                     flexWrap: 'wrap',
@@ -694,11 +694,11 @@ export default function LondonNeighbourhoodPage() {
                       </label>
                     </div>
                     <span style={{ fontSize: '11.5px', color: '#7dd3fc', fontWeight: 700 }}>
-                      {tripContext.checkin} → {tripContext.checkout}
+                      {tripContext.checkin} â†’ {tripContext.checkout}
                     </span>
                   </div>
 
-                  {/* Hotel Cards with Real Nuitée Multi-Photo Gallery */}
+                  {/* Hotel Cards with Real NuitÃ©e Multi-Photo Gallery */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
                     {hood.stays.map((stay) => {
                       const vis = getStayVisuals(stay);
@@ -715,11 +715,11 @@ export default function LondonNeighbourhoodPage() {
                             gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))'
                           }}
                         >
-                          {/* Left Real Nuitée Photo Gallery */}
+                          {/* Left Real NuitÃ©e Photo Gallery */}
                           <div style={{ position: 'relative', minHeight: '235px', background: '#111419' }}>
                             <img
                               src={vis.activePhoto.url}
-                              alt={`${stay.name} — ${vis.activePhoto.caption}`}
+                              alt={`${stay.name} â€” ${vis.activePhoto.caption}`}
                               style={{ width: '100%', height: '100%', minHeight: '235px', maxHeight: '290px', objectFit: 'cover', display: 'block' }}
                             />
                             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,13,16,0.3) 0%, rgba(11,13,16,0) 45%, rgba(11,13,16,0.72) 100%)', pointerEvents: 'none' }} />
@@ -760,9 +760,9 @@ export default function LondonNeighbourhoodPage() {
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '10px', marginBottom: '4px' }}>
                                 <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", margin: 0, fontSize: '21px', fontWeight: 500, color: '#f8f7f4' }}>{stay.name}</h3>
                                 <div style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
-                                  <div style={{ fontSize: '16px', fontWeight: 700, color: '#f8f7f4' }}>£{vis.nightlyRate}/nt</div>
+                                  <div style={{ fontSize: '16px', fontWeight: 700, color: '#f8f7f4' }}>Â£{vis.nightlyRate}/nt</div>
                                   <div style={{ fontSize: '10px', fontWeight: 500, color: 'rgba(248, 247, 244, 0.54)' }}>
-                                    {vis.isLiveRate ? 'Live Nuitée Rate' : 'Indicative Rate'}
+                                    {vis.isLiveRate ? 'Live NuitÃ©e Rate' : 'Indicative Rate'}
                                   </div>
                                 </div>
                               </div>
@@ -785,7 +785,7 @@ export default function LondonNeighbourhoodPage() {
                                   </a>
                                 )}
                                 <a href="#hotel-compare-table" style={{ background: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.18)', color: '#f8f7f4', padding: '9px 15px', borderRadius: '999px', fontSize: '12px', fontWeight: 500, textDecoration: 'none' }}>
-                                  Compare Stays Side-by-Side ↓
+                                  Compare Stays Side-by-Side â†“
                                 </a>
                               </div>
                               {vis.roomName && (
@@ -811,7 +811,7 @@ export default function LondonNeighbourhoodPage() {
                       <div style={{ padding: '16px' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11.5px', fontWeight: 800, color: '#c4b5fd', marginBottom: '6px' }}>
                           <span>{tour.category}</span>
-                          <span>£{tour.price} · {tour.duration}</span>
+                          <span>Â£{tour.price} Â· {tour.duration}</span>
                         </div>
                         <h3 style={{ margin: '0 0 8px 0', fontSize: '17px', fontWeight: 900, color: '#ffffff' }}>{tour.name}</h3>
                         <p style={{ margin: 0, fontSize: '12.5px', color: '#cbd5e1', lineHeight: 1.5 }}>{tour.whyShort}</p>
@@ -828,7 +828,7 @@ export default function LondonNeighbourhoodPage() {
                     <div key={gem.id} style={{ background: 'rgba(15, 23, 42, 0.72)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '18px', overflow: 'hidden' }}>
                       <div style={{ height: '155px', backgroundImage: `url(${gem.image})`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
                       <div style={{ padding: '16px' }}>
-                        <div style={{ fontSize: '10.5px', fontWeight: 800, color: '#34d399', textTransform: 'uppercase', marginBottom: '5px' }}>{gem.badge} · {gem.walkTime}</div>
+                        <div style={{ fontSize: '10.5px', fontWeight: 800, color: '#34d399', textTransform: 'uppercase', marginBottom: '5px' }}>{gem.badge} Â· {gem.walkTime}</div>
                         <h3 style={{ margin: '0 0 6px 0', fontSize: '16.5px', fontWeight: 900, color: '#ffffff' }}>{gem.name}</h3>
                         <p style={{ margin: 0, fontSize: '12.5px', color: '#cbd5e1', lineHeight: 1.5 }}>{gem.desc}</p>
                       </div>
@@ -844,7 +844,7 @@ export default function LondonNeighbourhoodPage() {
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: 800, letterSpacing: '0.8px', textTransform: 'uppercase', color: '#34d399' }}>
                       <ShieldCheck size={14} />{' '}
                       <a href="https://atmosvibe.io" target="_blank" rel="noopener noreferrer" style={{ color: '#34d399', textDecoration: 'underline', textUnderlineOffset: '2px' }}>Atmosvibe</a>{' '}
-                      Verified Neighbourhood Signature · {hood.postcode}
+                      Verified Neighbourhood Signature Â· {hood.postcode}
                     </span>
                     <span style={{ fontSize: '11.5px', color: '#94a3b8' }}>Field audited {hood.lastFieldAudit}</span>
                   </div>
@@ -880,7 +880,7 @@ export default function LondonNeighbourhoodPage() {
           <details id="hotel-compare-table" style={{ scrollMarginTop: '96px', background: 'rgba(15, 23, 42, 0.72)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '18px', padding: '18px 20px', marginBottom: '16px' }}>
             <summary style={{ cursor: 'pointer', listStyle: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '16px', fontWeight: 800, color: '#ffffff' }}>
               <span>Compare All {hood.stays.length} {hood.cityName} Hotels Side-by-Side</span>
-              <span style={{ color: '#7dd3fc', fontSize: '13px' }}>Expand table ▾</span>
+              <span style={{ color: '#7dd3fc', fontSize: '13px' }}>Expand table â–¾</span>
             </summary>
             <div style={{ overflowX: 'auto', marginTop: '14px' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12.5px', textAlign: 'left' }}>
@@ -902,7 +902,7 @@ export default function LondonNeighbourhoodPage() {
                         <td style={{ padding: '10px 8px', color: '#cbd5e1' }}>{s.bestFor}</td>
                         <td style={{ padding: '10px 8px', color: '#cbd5e1' }}>{s.walkability}</td>
                         <td style={{ padding: '10px 8px', color: '#cbd5e1' }}><strong>Love:</strong> {s.loveThisIf} <strong>Note:</strong> {s.avoidThisIf}</td>
-                        <td style={{ padding: '10px 8px', fontWeight: 800, color: '#34d399', whiteSpace: 'nowrap' }}>From £{vis.nightlyRate}/nt</td>
+                        <td style={{ padding: '10px 8px', fontWeight: 800, color: '#34d399', whiteSpace: 'nowrap' }}>From Â£{vis.nightlyRate}/nt</td>
                       </tr>
                     );
                   })}
@@ -931,7 +931,7 @@ export default function LondonNeighbourhoodPage() {
                         style={{ width: '100%', background: 'transparent', border: 'none', color: '#ffffff', textAlign: 'left', fontSize: '13.5px', fontWeight: 800, cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: 0 }}
                       >
                         <span>{item.q}</span>
-                        <span style={{ color: '#7dd3fc' }}>{isOpen ? '−' : '+'}</span>
+                        <span style={{ color: '#7dd3fc' }}>{isOpen ? 'âˆ’' : '+'}</span>
                       </button>
                       {isOpen && (
                         <p style={{ margin: '8px 0 0 0', fontSize: '13px', color: '#cbd5e1', lineHeight: 1.55 }}>{item.a}</p>
@@ -946,11 +946,11 @@ export default function LondonNeighbourhoodPage() {
           {/* 9. GEO SECTION 3: E-E-A-T VERIFICATION & POSTCODE ANCHORS */}
           <section style={{ background: 'rgba(15, 23, 42, 0.45)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '16px', padding: '16px 20px', fontSize: '12px', color: '#94a3b8', lineHeight: 1.55 }}>
             <strong style={{ color: '#e2e8f0' }}>Field Verification &amp; Editorial Independence ({hood.postcode}):</strong>{' '}
-            Curated by TravelVRSE using the{' '}
+            Curated by Travelvrse using the{' '}
             <a href="https://atmosvibe.io" target="_blank" rel="noopener noreferrer" style={{ color: '#7dd3fc', textDecoration: 'underline' }}>Atmosvibe</a>{' '}
-            canonical neighbourhood registry (last audited {hood.lastFieldAudit}). Walk times, quiet windows and honest “Love this if / Good to know” trade-offs are editorially independent of booking commissions.{' '}
+            canonical neighbourhood registry (last audited {hood.lastFieldAudit}). Walk times, quiet windows and honest â€œLove this if / Good to knowâ€ trade-offs are editorially independent of booking commissions.{' '}
             <Link to="/partner" style={{ color: '#cbd5e1', textDecoration: 'underline', textUnderlineOffset: '2px' }}>
-              Represent a property here? Claim your Verified Vibe Signature →
+              Represent a property here? Claim your Verified Vibe Signature â†’
             </Link>
           </section>
         </div>

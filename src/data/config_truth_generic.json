@@ -1,6 +1,6 @@
 {
     "home": {
-        "title": "Travel-Vrse Resort",
+        "title": "Travelvrse Resort",
         "subtitle": "Your Immersive Oasis",
         "heroImage": "/models/hero_video.mp4",
         "influencerPhoto": "",
@@ -15,12 +15,12 @@
         "backpackDesc": "Get an exclusive 10% discount on your stay if you collect exactly 1 item in every experience."
     },
     "audio": {
-        "1": "The Owner's Suite is pure luxury. Take a moment to soak in that balcony view—it's my favorite spot for a morning coffee. Don't forget to check the view for your first clue!",
+        "1": "The Owner's Suite is pure luxury. Take a moment to soak in that balcony viewâ€”it's my favorite spot for a morning coffee. Don't forget to check the view for your first clue!",
         "2": "The Celestial Spa is a literal sanctuary. The thermal baths here are world-class. Relax, breathe in the salt air, and see if the temperature holds our next secret.",
-        "3": "Welcome to the Seaside Cantina! The vibe here is electric and the mocktails are legendary. Take a look at the menu—it might have just what we need for the next code.",
-        "4": "This arcade is a high-tech playground. I'm obsessed with the Grand Prix simulator! It feels so real. Check your speed—it might be the key to our next milestone.",
+        "3": "Welcome to the Seaside Cantina! The vibe here is electric and the mocktails are legendary. Take a look at the menuâ€”it might have just what we need for the next code.",
+        "4": "This arcade is a high-tech playground. I'm obsessed with the Grand Prix simulator! It feels so real. Check your speedâ€”it might be the key to our next milestone.",
         "5": "Our City excursion is the ultimate culture trip. This architecture is like nothing else on earth. Let's find the final piece of the puzzle together in this vibrant city.",
-        "home": "Welcome to the stunning Travel-Vrse Resort. I'm Alex Hurd, your digital guide. I've curated this exclusive journey to show you the absolute best of our property. Tap Enter to begin your tropical escape.",
+        "home": "Welcome to the stunning Travelvrse Resort. I'm Alex Hurd, your digital guide. I've curated this exclusive journey to show you the absolute best of our property. Tap Enter to begin your tropical escape.",
         "teleport": "The Plaza is where the energy of the resort comes alive. I've highlighted five of my favorite spots below. Where should we head first?",
         "completion": "You've done it! You've unlocked the exclusive Speakeasy. Your travel DNA and special rewards are waiting in your backpack. Thanks for exploring with me!"
     },

@@ -30,9 +30,9 @@ function esc(str = '') {
 function injectIntoTemplate(baseHtml, { title, description, canonicalUrl, ogImage = 'https://www.travelvrse.com/media/southbank/tate-modern.jpg', jsonLd, bodyHtml }) {
   let html = baseHtml;
 
-  // Replace <title>
+  // Replace <title> with data-rh="true" so react-helmet-async updates it in place instead of duplicating it on hydration
   if (/<title>[\s\S]*?<\/title>/i.test(html)) {
-    html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(title)}</title>`);
+    html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title data-rh="true">${esc(title)}</title>`);
   }
 
   // Strip base B2B homepage meta, OG, Twitter, keywords, canonical & JSON-LD so public routes have zero duplicates
@@ -43,19 +43,19 @@ function injectIntoTemplate(baseHtml, { title, description, canonicalUrl, ogImag
   html = html.replace(/<script\s+type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, '');
 
   const headInject = [
-    `<meta name="description" content="${esc(description)}" />`,
-    `<meta name="robots" content="index, follow" />`,
-    `<link rel="canonical" href="${esc(canonicalUrl)}" />`,
-    `<meta property="og:type" content="website" />`,
-    `<meta property="og:title" content="${esc(title)}" />`,
-    `<meta property="og:description" content="${esc(description)}" />`,
-    `<meta property="og:url" content="${esc(canonicalUrl)}" />`,
-    `<meta property="og:image" content="${esc(ogImage)}" />`,
-    `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:title" content="${esc(title)}" />`,
-    `<meta name="twitter:description" content="${esc(description)}" />`,
-    `<meta name="twitter:image" content="${esc(ogImage)}" />`,
-    `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
+    `<meta data-rh="true" name="description" content="${esc(description)}" />`,
+    `<meta data-rh="true" name="robots" content="index, follow" />`,
+    `<link data-rh="true" rel="canonical" href="${esc(canonicalUrl)}" />`,
+    `<meta data-rh="true" property="og:type" content="website" />`,
+    `<meta data-rh="true" property="og:title" content="${esc(title)}" />`,
+    `<meta data-rh="true" property="og:description" content="${esc(description)}" />`,
+    `<meta data-rh="true" property="og:url" content="${esc(canonicalUrl)}" />`,
+    `<meta data-rh="true" property="og:image" content="${esc(ogImage)}" />`,
+    `<meta data-rh="true" name="twitter:card" content="summary_large_image" />`,
+    `<meta data-rh="true" name="twitter:title" content="${esc(title)}" />`,
+    `<meta data-rh="true" name="twitter:description" content="${esc(description)}" />`,
+    `<meta data-rh="true" name="twitter:image" content="${esc(ogImage)}" />`,
+    `<script data-rh="true" type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
     `<style>.prerender-seo-shell{background:#0b0d10;color:#cbd5e1;min-height:100vh;font-family:Inter,system-ui,-apple-system,sans-serif;padding:48px 20px;max-width:1120px;margin:0 auto}.prerender-seo-shell h1,.prerender-seo-shell h2,.prerender-seo-shell h3{color:#f8fafc;letter-spacing:-0.02em}.prerender-seo-shell a{color:#7dd3fc;text-decoration:none}.prerender-seo-shell table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}.prerender-seo-shell th,.prerender-seo-shell td{border:1px solid rgba(255,255,255,0.08);padding:10px 12px;text-align:left;vertical-align:top}.prerender-seo-shell th{background:rgba(15,23,42,0.85);color:#94a3b8}</style>`
   ].join('\n    ');
 

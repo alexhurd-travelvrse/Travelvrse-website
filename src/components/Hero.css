@@ -41,7 +41,7 @@
     max-width: 1160px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(320px, 410px);
+    grid-template-columns: minmax(0, 1.18fr) minmax(320px, 360px);
     align-items: center;
     gap: 3rem;
 }
@@ -170,22 +170,153 @@
     color: #94a3b8;
 }
 
-/* Interactive Beat 1 Stage Card — Sleek Editorial Split-Plate */
-.hero-beat1-card {
+/* Option 1: Brushed Titanium iPhone Hardware Frame */
+.hero-iphone-chassis {
     position: relative;
-    width: 100%;
-    max-width: 416px;
-    height: 520px;
+    width: 344px;
+    max-width: 92vw;
+    height: 612px;
     margin: 0 auto;
-    border-radius: 22px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62);
-    background: #080d16;
+    padding: 10px;
+    box-sizing: border-box;
+    border-radius: 48px;
+    background: linear-gradient(145deg, #64748b 0%, #273244 26%, #0f172a 58%, #475569 100%);
+    box-shadow:
+        0 34px 80px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.16),
+        inset 0 1px 2px rgba(255, 255, 255, 0.32),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.6);
     user-select: none;
     -webkit-user-select: none;
 }
 
+/* Side Titanium Power & Volume Hardware Buttons */
+.hero-iphone-chassis::before {
+    content: '';
+    position: absolute;
+    left: -3px;
+    top: 118px;
+    width: 3px;
+    height: 44px;
+    border-radius: 3px 0 0 3px;
+    background: linear-gradient(180deg, #64748b, #1e293b);
+    box-shadow: 0 56px 0 #334155;
+}
+
+.hero-iphone-chassis::after {
+    content: '';
+    position: absolute;
+    right: -3px;
+    top: 148px;
+    width: 3px;
+    height: 64px;
+    border-radius: 0 3px 3px 0;
+    background: linear-gradient(180deg, #64748b, #1e293b);
+}
+
+.hero-iphone-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 39px;
+    overflow: hidden;
+    background: #060b14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-dynamic-island {
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 156px;
+    height: 28px;
+    min-height: 0;
+    border-radius: 999px;
+    background: #000000;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 0 9px 0 5px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.72);
+    cursor: pointer;
+    transition: width 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.hero-dynamic-island:hover {
+    border-color: rgba(30, 215, 96, 0.65);
+    transform: translateX(-50%) scale(1.03);
+}
+
+.hero-dynamic-island.is-playing {
+    border-color: rgba(30, 215, 96, 0.55);
+    box-shadow: 0 4px 16px rgba(30, 215, 96, 0.22);
+}
+
+@keyframes heroIslandEq1 { 0%, 100% { height: 4px; } 50% { height: 11px; } }
+@keyframes heroIslandEq2 { 0%, 100% { height: 10px; } 50% { height: 4px; } }
+@keyframes heroIslandEq3 { 0%, 100% { height: 5px; } 50% { height: 12px; } }
+
+.hero-mobile-spotify-bar {
+    display: none;
+}
+
+.hero-home-indicator {
+    position: absolute;
+    bottom: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 108px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.42);
+    z-index: 40;
+    pointer-events: none;
+}
+
+@keyframes heroCoverKenBurns {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.065); }
+}
+
+@keyframes heroStageFill {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+@keyframes heroBeaconPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.75); }
+    50% { transform: scale(1.08); box-shadow: 0 0 0 14px rgba(52, 211, 153, 0); }
+}
+
+@keyframes heroScreenFadeIn {
+    0% { opacity: 0; transform: scale(0.985); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.hero-cover-photo {
+    animation: heroCoverKenBurns 4.2s ease-out forwards;
+}
+
+.hero-stage-anim {
+    animation: heroScreenFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-stage-bar-fill {
+    animation: heroStageFill 3.6s linear forwards;
+}
+
+.hero-walk-beacon {
+    animation: heroBeaconPulse 1.8s infinite ease-in-out;
+}
+
+/* Interactive Beat 1 Plates inside iPhone */
 .hero-beat1-plate {
     position: relative;
     width: 100%;
@@ -211,6 +342,21 @@
     outline-offset: -2px;
 }
 
+.hero-stage-bars {
+    position: absolute;
+    top: 40px;
+    left: 16px;
+    right: 16px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    z-index: 35;
+}
+
+.hero-screen-pad {
+    padding-top: 58px !important;
+}
+
 @media (max-width: 960px) {
     .hero-section {
         padding: 4.75rem 1rem 2.75rem;
@@ -234,9 +380,42 @@
     .hero-proof-row {
         justify-content: center;
     }
+}
 
-    .hero-beat1-card {
-        height: 430px;
+/* Best Practice Rule #1: Strip iPhone hardware bezel on real mobile devices (no phone-inside-a-phone) */
+@media (max-width: 768px) {
+    .hero-iphone-chassis {
+        width: 100%;
         max-width: 390px;
+        height: 515px;
+        padding: 0;
+        border-radius: 22px;
+        background: transparent;
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.58);
+    }
+
+    .hero-iphone-chassis::before,
+    .hero-iphone-chassis::after,
+    .hero-dynamic-island,
+    .hero-home-indicator {
+        display: none;
+    }
+
+    .hero-iphone-screen {
+        border-radius: 22px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-stage-bars {
+        top: 12px;
+    }
+
+    .hero-screen-pad {
+        padding-top: 32px !important;
+        padding-bottom: 48px !important;
+    }
+
+    .hero-mobile-spotify-bar {
+        display: flex !important;
     }
 }

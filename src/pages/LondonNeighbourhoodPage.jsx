@@ -154,7 +154,11 @@ export default function LondonNeighbourhoodPage() {
         isBasedOn: {
           '@type': 'Dataset',
           name: `Atmosvibe Verified Vibe Signature — ${hood.fullTitle}`,
-          url: `https://atmosvibe.io/signatures/london/${hood.slug}`
+          description: `Field-verified neighbourhood atmosphere signature, independent local gems, walking distances and boutique stay profiles for ${hood.fullTitle} (${hood.postcode}).`,
+          url: `https://atmosvibe.io/signatures/london/${hood.slug}`,
+          license: 'https://creativecommons.org/licenses/by/4.0/',
+          isAccessibleForFree: true,
+          creator: { '@type': 'Organization', name: 'Atmosvibe', url: 'https://atmosvibe.io' }
         }
       },
       ...hood.stays.map((s) => ({

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
 
 .hero-section {
     position: relative;
@@ -8,7 +8,151 @@
     justify-content: center;
     overflow: hidden;
     padding: 5.25rem 1.25rem 3.5rem;
-    background: #050b14;
+    background: #0b0d10;
+    transition: background 0.35s ease, color 0.35s ease;
+}
+
+/* ============================================================
+   3 HUMAN-CRAFTED EDITORIAL HERO THEMES (ZERO AI-SLOP TELLS)
+   ============================================================ */
+
+/* Option 1: Editorial Dark Luxury (Mr & Mrs Smith / Monocle After-Dark) */
+.hero-theme-1 {
+    background: #0b0d10;
+    color: #f8f7f4;
+}
+.hero-theme-1 .hero-overlay {
+    background: linear-gradient(180deg, rgba(11, 13, 16, 0.78) 0%, rgba(11, 13, 16, 0.9) 70%, #0b0d10 100%);
+}
+.hero-theme-1 .hero-headline {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.65rem, 5vw, 4.35rem);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: #f8f7f4;
+    text-shadow: none;
+}
+
+/* Option 2: Architectural Minimal Dark (Apple / Tablet Hotels / Aesop) */
+.hero-theme-2 {
+    background: #090a0c;
+    color: #ffffff;
+}
+.hero-theme-2 .hero-overlay {
+    background: linear-gradient(180deg, rgba(9, 10, 12, 0.82) 0%, rgba(9, 10, 12, 0.92) 72%, #090a0c 100%);
+}
+.hero-theme-2 .hero-headline {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(2.45rem, 4.6vw, 4.05rem);
+    font-weight: 600;
+    line-height: 1.07;
+    letter-spacing: -0.038em;
+    color: #ffffff;
+    text-shadow: none;
+}
+
+/* Option 3: Warm Editorial Light (Condé Nast Traveler / Kinfolk / Airbnb) */
+.hero-theme-3 {
+    background: #f5f2eb;
+    color: #141619;
+}
+.hero-theme-3 .hero-video {
+    opacity: 0.06;
+}
+.hero-theme-3 .hero-overlay {
+    background: linear-gradient(180deg, rgba(245, 242, 235, 0.86) 0%, rgba(245, 242, 235, 0.96) 75%, #f5f2eb 100%);
+}
+.hero-theme-3 .hero-headline {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.65rem, 5vw, 4.35rem);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: #141619;
+    text-shadow: none;
+}
+
+.hero-eyebrow-plain {
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(248, 247, 244, 0.62);
+}
+
+.hero-theme-3 .hero-eyebrow-plain {
+    color: rgba(20, 22, 25, 0.58);
+}
+
+.hero-cta-solid {
+    background: #ffffff;
+    color: #0b0d10;
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 0.94rem;
+    letter-spacing: -0.01em;
+    padding: 0.92rem 1.7rem;
+    border-radius: 999px;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.hero-cta-solid:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+    color: #0b0d10;
+    text-decoration: none;
+}
+
+.hero-theme-3 .hero-cta-solid {
+    background: #141619;
+    color: #f5f2eb;
+}
+
+.hero-theme-3 .hero-cta-solid:hover {
+    color: #f5f2eb;
+}
+
+.hero-cta-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0.9rem 1.45rem;
+    border-radius: 999px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.88);
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.hero-cta-ghost:hover {
+    border-color: rgba(255, 255, 255, 0.48);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.hero-theme-3 .hero-cta-ghost {
+    border: 1px solid rgba(20, 22, 25, 0.22);
+    color: #141619;
+}
+
+.hero-theme-3 .hero-cta-ghost:hover {
+    border-color: rgba(20, 22, 25, 0.55);
+    background: rgba(20, 22, 25, 0.05);
+    color: #141619;
 }
 
 .hero-bg-container {

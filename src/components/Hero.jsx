@@ -53,7 +53,7 @@ const Hero = () => {
     };
 
     return (
-        <section className="hero-section">
+        <section className="hero-section hero-theme-1">
             <Helmet>
                 <title>TravelVRSE | The Vibe-First Travel Guide — Step Into the Vibe Before You Book</title>
                 <meta
@@ -75,77 +75,76 @@ const Hero = () => {
             </div>
 
             <div className="hero-split-grid">
-                {/* LEFT COLUMN: CONSUMER HEADLINE + ACTIONS */}
+                {/* LEFT COLUMN: HUMAN-CRAFTED EDITORIAL HEADLINE + 01/02/03 STEPS */}
                 <div className="hero-copy-col">
-                    <div className="hero-executive-badge">
-                        <span className="badge-status-dot" />
-                        <span className="badge-text">THE VIBE-FIRST TRAVEL GUIDE</span>
+                    <div className="hero-eyebrow-plain">
+                        The Vibe-First Travel Guide
                     </div>
 
                     <h1 className="hero-headline">
-                        Step into the vibe before you book
+                        Step into the <em style={{ fontStyle: 'italic', fontWeight: 500 }}>vibe</em> before you book
                     </h1>
 
                     <ul style={{
                         listStyle: 'none',
                         padding: 0,
-                        margin: '2px 0 4px 0',
+                        margin: '4px 0 8px 0',
                         display: 'flex',
                         flexDirection: 'column',
-                        gap: '10px',
-                        maxWidth: '520px',
+                        gap: '11px',
+                        maxWidth: '500px',
                         textAlign: 'left'
                     }}>
                         {[
-                            { bold: 'See what’s trending', rest: 'in London’s best neighbourhoods right now' },
-                            { bold: 'Match it to your mood', rest: 'in 20 seconds — local gems, stays & soundtrack' },
-                            { bold: 'Walk it before you book', rest: 'with interactive street & hotel previews' }
-                        ].map((item, idx) => (
-                            <li key={idx} style={{
+                            { num: '01', bold: 'See what’s trending', rest: 'in London’s best neighbourhoods right now' },
+                            { num: '02', bold: 'Match it to your mood', rest: 'in 20 seconds — local gems, stays & soundtrack' },
+                            { num: '03', bold: 'Walk it before you book', rest: 'with interactive street & hotel previews' }
+                        ].map((item) => (
+                            <li key={item.num} style={{
                                 display: 'flex',
-                                alignItems: 'flex-start',
-                                gap: '10px',
-                                fontSize: 'clamp(0.95rem, 1.15vw, 1.06rem)',
-                                lineHeight: 1.48,
-                                color: 'rgba(226, 232, 240, 0.86)'
+                                alignItems: 'baseline',
+                                gap: '12px',
+                                fontFamily: "'Plus Jakarta Sans', Inter, system-ui, sans-serif",
+                                fontSize: 'clamp(0.94rem, 1.12vw, 1.03rem)',
+                                lineHeight: 1.5,
+                                color: 'rgba(248, 247, 244, 0.72)'
                             }}>
                                 <span style={{
-                                    width: '7px',
-                                    height: '7px',
-                                    borderRadius: '50%',
-                                    background: idx === 0 ? '#38bdf8' : idx === 1 ? '#34d399' : '#a78bfa',
-                                    marginTop: '8px',
-                                    flexShrink: 0,
-                                    boxShadow: '0 0 8px rgba(56, 189, 248, 0.5)'
-                                }} />
+                                    fontSize: '0.72rem',
+                                    fontWeight: 600,
+                                    letterSpacing: '0.08em',
+                                    color: 'rgba(248, 247, 244, 0.42)',
+                                    flexShrink: 0
+                                }}>
+                                    {item.num}
+                                </span>
                                 <span>
-                                    <strong style={{ color: '#ffffff', fontWeight: 700 }}>{item.bold}</strong> {item.rest}
+                                    <strong style={{ color: '#ffffff', fontWeight: 600 }}>{item.bold}</strong> {item.rest}
                                 </span>
                             </li>
                         ))}
                     </ul>
 
                     <div className="hero-cta-row">
-                        <Link to="/vibe-match/southbank?autostart=1&ref=home_cta" className="hero-search-btn">
-                            <Sparkles size={16} />
+                        <Link to="/vibe-match/southbank?autostart=1&ref=home_cta" className="hero-cta-solid">
                             <span>Start 20s Match</span>
-                            <ArrowRight size={17} />
+                            <ArrowRight size={16} />
                         </Link>
 
-                        <a href="#london-vibe-drops" className="hero-secondary-btn">
+                        <a href="#london-vibe-drops" className="hero-cta-ghost">
                             <span>Explore London</span>
-                            <ArrowDown size={15} color="#7dd3fc" />
+                            <ArrowDown size={14} />
                         </a>
                     </div>
 
-                    <div className="hero-proof-row">
+                    <div className="hero-proof-row" style={{ color: 'rgba(248, 247, 244, 0.52)' }}>
                         <span>
                             Powered by{' '}
                             <a
                                 href="https://atmosvibe.io"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                style={{ color: '#e2e8f0', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: '3px' }}
+                                style={{ color: '#f8f7f4', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '3px' }}
                             >
                                 Atmosvibe
                             </a>{' '}
@@ -153,7 +152,7 @@ const Hero = () => {
                         </span>
                         <Link
                             to="/partner"
-                            style={{ color: '#7dd3fc', fontWeight: 700, textDecoration: 'none' }}
+                            style={{ color: 'rgba(248, 247, 244, 0.78)', fontWeight: 500, textDecoration: 'none' }}
                         >
                             For Travel Brands &amp; DMOs →
                         </Link>

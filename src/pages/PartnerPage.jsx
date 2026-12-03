@@ -8,21 +8,25 @@ import { ArrowRight, Check } from 'lucide-react';
 const CHALLENGES = [
   {
     num: '01',
+    accent: '#e6c587',
     title: 'Low mobile conversion rates',
     body: 'Over 60% of travel starts on mobile, yet direct conversion for non-OTA travel brands remains tiny compared to desktop.'
   },
   {
     num: '02',
+    accent: '#6ee7b7',
     title: 'Neighbourhoods come before rooms',
     body: 'Travellers research the neighbourhood and experiences they want to have first, then choose the hotel, cruise or tour that fits.'
   },
   {
     num: '03',
+    accent: '#7dd3fc',
     title: 'AI goes to trusted brands first',
     body: 'When guests ask AI assistants where to stay or visit, answers default to the most frequently cited brands unless your local atmosphere is structured and verified.'
   },
   {
     num: '04',
+    accent: '#f0ab8d',
     title: 'Next-Gen expects interactivity',
     body: 'Modern travellers scroll straight past static room grids and text lists. They expect fast, visual, interactive discovery built for a phone screen.'
   }
@@ -135,8 +139,12 @@ const PartnerPage = () => {
            ============================================================ */}
         <section
           style={{
+            position: 'relative',
             padding: 'clamp(4.5rem, 8vw, 6.75rem) 20px clamp(3.5rem, 6vw, 5rem) 20px',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.07)'
+            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+            backgroundImage: 'linear-gradient(100deg, rgba(11, 13, 16, 0.96) 0%, rgba(11, 13, 16, 0.88) 56%, rgba(11, 13, 16, 0.62) 100%), url(/media/southbank/southbank-hero-sunlit.jpg)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center'
           }}
         >
           <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
@@ -155,7 +163,7 @@ const PartnerPage = () => {
                   fontWeight: 600,
                   letterSpacing: '0.16em',
                   textTransform: 'uppercase',
-                  color: 'rgba(248, 247, 244, 0.56)'
+                  color: '#e6c587'
                 }}
               >
                 For Travel Brands &amp; DMOs
@@ -170,7 +178,7 @@ const PartnerPage = () => {
                   fontWeight: 600,
                   letterSpacing: '0.12em',
                   textTransform: 'uppercase',
-                  color: 'rgba(248, 247, 244, 0.84)',
+                  color: '#6ee7b7',
                   textDecoration: 'underline',
                   textUnderlineOffset: '3px'
                 }}
@@ -192,7 +200,7 @@ const PartnerPage = () => {
               }}
             >
               Turn mobile discovery into{' '}
-              <em style={{ fontStyle: 'italic' }}>direct bookings.</em>
+              <em style={{ fontStyle: 'italic', color: '#e6c587' }}>direct bookings.</em>
             </h1>
 
             <p
@@ -296,6 +304,7 @@ const PartnerPage = () => {
                   style={{
                     background: '#111419',
                     border: '1px solid rgba(255, 255, 255, 0.09)',
+                    borderTop: `2px solid ${item.accent}`,
                     borderRadius: '20px',
                     padding: '26px'
                   }}
@@ -303,9 +312,9 @@ const PartnerPage = () => {
                   <div
                     style={{
                       fontSize: '12px',
-                      fontWeight: 600,
+                      fontWeight: 700,
                       letterSpacing: '0.14em',
-                      color: 'rgba(248, 247, 244, 0.44)',
+                      color: item.accent,
                       marginBottom: '14px'
                     }}
                   >
@@ -840,8 +849,9 @@ const PartnerPage = () => {
             {/* BUSINESS INTELLIGENCE */}
             <div
               style={{
-                background: '#111419',
-                border: '1px solid rgba(255, 255, 255, 0.09)',
+                background: 'linear-gradient(160deg, #131720 0%, #111419 100%)',
+                border: '1px solid rgba(230, 197, 135, 0.22)',
+                borderTop: '2px solid #e6c587',
                 borderRadius: '24px',
                 padding: 'clamp(26px, 4vw, 36px)'
               }}
@@ -852,7 +862,7 @@ const PartnerPage = () => {
                   fontWeight: 600,
                   letterSpacing: '0.16em',
                   textTransform: 'uppercase',
-                  color: 'rgba(248, 247, 244, 0.52)',
+                  color: '#e6c587',
                   display: 'block',
                   marginBottom: '10px'
                 }}
@@ -909,8 +919,9 @@ const PartnerPage = () => {
             {/* FOR DMOS: DISPERSION & DATA */}
             <div
               style={{
-                background: '#111419',
-                border: '1px solid rgba(255, 255, 255, 0.09)',
+                background: 'linear-gradient(160deg, rgba(16, 46, 39, 0.34) 0%, #111419 100%)',
+                border: '1px solid rgba(110, 231, 183, 0.22)',
+                borderTop: '2px solid #6ee7b7',
                 borderRadius: '24px',
                 padding: 'clamp(26px, 4vw, 36px)',
                 display: 'flex',
@@ -926,7 +937,7 @@ const PartnerPage = () => {
                     fontWeight: 600,
                     letterSpacing: '0.16em',
                     textTransform: 'uppercase',
-                    color: 'rgba(248, 247, 244, 0.52)',
+                    color: '#6ee7b7',
                     display: 'block',
                     marginBottom: '10px'
                   }}
@@ -944,12 +955,12 @@ const PartnerPage = () => {
                   }}
                 >
                   Built for visitor dispersion{' '}
-                  <em style={{ fontStyle: 'italic' }}>and destination data</em>
+                  <em style={{ fontStyle: 'italic', color: '#6ee7b7' }}>and destination data</em>
                 </h2>
                 <p
                   style={{
                     fontSize: '0.94rem',
-                    color: 'rgba(248, 247, 244, 0.72)',
+                    color: 'rgba(248, 247, 244, 0.76)',
                     lineHeight: 1.65,
                     margin: '0 0 20px 0'
                   }}
@@ -964,8 +975,8 @@ const PartnerPage = () => {
                     'Capture live first-party mood, pace and neighbourhood demand data to guide campaigns and funding bids'
                   ].map((point) => (
                     <div key={point} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-                      <Check size={16} style={{ color: '#f8f7f4', flexShrink: 0, marginTop: '3px', opacity: 0.78 }} />
-                      <span style={{ fontSize: '0.9rem', color: 'rgba(248, 247, 244, 0.76)', lineHeight: 1.55 }}>
+                      <Check size={16} style={{ color: '#6ee7b7', flexShrink: 0, marginTop: '3px' }} />
+                      <span style={{ fontSize: '0.9rem', color: 'rgba(248, 247, 244, 0.8)', lineHeight: 1.55 }}>
                         {point}
                       </span>
                     </div>
@@ -973,13 +984,13 @@ const PartnerPage = () => {
                 </div>
               </div>
 
-              <div style={{ paddingTop: '16px', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
+              <div style={{ paddingTop: '16px', borderTop: '1px solid rgba(110, 231, 183, 0.14)' }}>
                 <a
                   href="#partner-signup"
                   style={{
                     fontSize: '0.9rem',
                     fontWeight: 600,
-                    color: '#f8f7f4',
+                    color: '#6ee7b7',
                     textDecoration: 'none',
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -1064,10 +1075,12 @@ const PartnerPage = () => {
 
             <div
               style={{
-                background: '#111419',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                background: 'linear-gradient(160deg, #141821 0%, #111419 100%)',
+                border: '1px solid rgba(230, 197, 135, 0.24)',
+                borderTop: '2px solid #e6c587',
                 borderRadius: '24px',
-                padding: 'clamp(26px, 4vw, 38px)'
+                padding: 'clamp(26px, 4vw, 38px)',
+                boxShadow: '0 24px 60px rgba(0, 0, 0, 0.45)'
               }}
             >
               {!submitted ? (

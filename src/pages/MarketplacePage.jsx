@@ -175,7 +175,7 @@ const MarketplacePage = () => {
     return (
         <Layout>
             <div className="marketplace-page" style={{ 
-                background: 'var(--color-navy-deep, #050B14)', 
+                background: '#0b0d10', 
                 minHeight: '100vh',
                 paddingTop: '48px',
                 paddingBottom: '100px',
@@ -214,32 +214,27 @@ const MarketplacePage = () => {
                         </script>
                     </Helmet>
 
-                    <div style={{ textAlign: 'center', marginBottom: '70px' }}>
-                        <div className="hero-executive-badge animate-fade-up" style={{ marginBottom: '1.25rem' }}>
-                            <span className="badge-status-dot"></span>
-                            <span className="badge-tag">EXPLORE</span>
-                            <span className="badge-divider"></span>
-                            <span className="badge-text">THE VIBE-FIRST TRAVEL GUIDE</span>
-                            <span className="badge-beta-pill">BETA</span>
+                    <div style={{ textAlign: 'center', marginBottom: '64px' }}>
+                        <div className="animate-fade-up" style={{ marginBottom: '1rem', fontSize: '11px', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(248, 247, 244, 0.56)' }}>
+                            EXPLORE · THE VIBE-FIRST TRAVEL GUIDE
                         </div>
 
                         <h1 className="hero-title animate-fade-up delay-1" style={{ 
-                            fontFamily: "'Outfit', system-ui, -apple-system, sans-serif",
-                            fontSize: 'clamp(2.6rem, 5.5vw, 4.2rem)', 
-                            fontWeight: '800',
+                            fontFamily: "var(--font-display)",
+                            fontSize: 'clamp(2.6rem, 5.2vw, 4.1rem)', 
+                            fontWeight: 500,
                             letterSpacing: '-0.02em',
-                            lineHeight: '1.1',
-                            marginBottom: '20px',
-                            color: '#ffffff',
-                            textShadow: '0 4px 20px rgba(0,0,0,0.5)'
+                            lineHeight: '1.08',
+                            marginBottom: '18px',
+                            color: '#f8f7f4'
                         }}>
-                            <span className="text-gradient">All Destinations &amp; Vibe Walks</span>
+                            All Destinations &amp; <em style={{ fontStyle: 'italic' }}>Vibe Walks</em>
                         </h1>
 
                         <p className="animate-fade-up delay-2" style={{ 
-                            color: 'rgba(230, 241, 255, 0.85)', 
-                            fontSize: 'clamp(1rem, 1.4vw, 1.2rem)', 
-                            maxWidth: '750px', 
+                            color: 'rgba(248, 247, 244, 0.72)', 
+                            fontSize: 'clamp(1rem, 1.3vw, 1.12rem)', 
+                            maxWidth: '720px', 
                             margin: '0 auto',
                             lineHeight: '1.6'
                         }}>
@@ -249,19 +244,19 @@ const MarketplacePage = () => {
 
                     {/* SYNCED 6 LIVE LONDON NEIGHBOURHOODS (MATCHES HOMEPAGE) */}
                     <div style={{ marginBottom: '52px' }}>
-                        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '16px' }}>
+                        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '18px' }}>
                             <div>
-                                <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#34d399' }}>
+                                <span style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(248, 247, 244, 0.54)' }}>
                                     Live Now · Atmosvibe Verified
                                 </span>
-                                <h2 style={{ fontSize: '24px', fontWeight: 900, margin: '4px 0 0 0', color: '#ffffff' }}>
+                                <h2 style={{ fontFamily: "var(--font-display)", fontSize: '28px', fontWeight: 500, margin: '6px 0 0 0', color: '#f8f7f4' }}>
                                     6 London Neighbourhood Guides
                                 </h2>
                             </div>
                         </div>
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '16px' }}>
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '18px' }}>
                             {[
-                                { name: 'South Bank', postcode: 'SE1', photo: '/media/southbank/pull-golden-hour.jpg', matchUrl: '/vibe-match/southbank?autostart=1', guideUrl: '/destinations/london/south-bank' },
+                                { name: 'South Bank', postcode: 'SE1', photo: '/media/southbank/southbank-hero-sunlit.jpg', matchUrl: '/vibe-match/southbank?autostart=1', guideUrl: '/destinations/london/south-bank' },
                                 { name: 'Richmond', postcode: 'TW9', photo: '/media/london/richmond.jpg', matchUrl: '/vibe-match/richmond?autostart=1', guideUrl: '/destinations/london/richmond' },
                                 { name: 'Fulham Pier & Putney', postcode: 'SW6 / SW15', photo: '/media/london/fulham-putney.jpg', matchUrl: '/vibe-match/fulham-putney?autostart=1', guideUrl: '/destinations/london/fulham-putney' },
                                 { name: 'Borough & Bermondsey', postcode: 'SE1', photo: '/media/london/borough-bermondsey.jpg', matchUrl: '/vibe-match/borough-bermondsey?autostart=1', guideUrl: '/destinations/london/borough-bermondsey' },
@@ -275,25 +270,25 @@ const MarketplacePage = () => {
                                         borderRadius: '20px',
                                         overflow: 'hidden',
                                         minHeight: '220px',
-                                        backgroundImage: `linear-gradient(180deg, rgba(5,11,20,0.22) 0%, rgba(5,11,20,0.94) 100%), url(${hood.photo})`,
+                                        backgroundImage: `linear-gradient(180deg, rgba(11,13,16,0.2) 0%, rgba(11,13,16,0.92) 100%), url(${hood.photo})`,
                                         backgroundSize: 'cover',
                                         backgroundPosition: 'center',
-                                        padding: '16px',
+                                        padding: '18px',
                                         display: 'flex',
                                         flexDirection: 'column',
                                         justifyContent: 'space-between'
                                     }}
                                 >
-                                    <span style={{ alignSelf: 'flex-start', fontSize: '10px', fontWeight: 800, color: '#34d399', background: 'rgba(16, 185, 129, 0.22)', border: '1px solid rgba(52, 211, 153, 0.45)', padding: '3px 9px', borderRadius: '999px' }}>
-                                        LIVE · {hood.postcode}
+                                    <span style={{ alignSelf: 'flex-start', fontSize: '10.5px', fontWeight: 600, letterSpacing: '0.06em', color: 'rgba(248, 247, 244, 0.92)', background: 'rgba(11, 13, 16, 0.62)', border: '1px solid rgba(255, 255, 255, 0.16)', padding: '4px 10px', borderRadius: '999px', backdropFilter: 'blur(8px)' }}>
+                                        {hood.postcode}
                                     </span>
                                     <div>
-                                        <h3 style={{ margin: '0 0 10px 0', fontSize: '20px', fontWeight: 900, color: '#ffffff' }}>{hood.name}</h3>
+                                        <h3 style={{ fontFamily: "var(--font-display)", margin: '0 0 12px 0', fontSize: '22px', fontWeight: 500, color: '#f8f7f4' }}>{hood.name}</h3>
                                         <div style={{ display: 'flex', gap: '8px' }}>
-                                            <Link to={hood.matchUrl} style={{ flex: 1, background: 'linear-gradient(135deg, #38bdf8, #10b981)', color: '#04101d', padding: '9px 10px', borderRadius: '10px', fontSize: '12px', fontWeight: 900, textDecoration: 'none', textAlign: 'center' }}>
+                                            <Link to={hood.matchUrl} style={{ flex: 1, background: '#ffffff', color: '#0b0d10', padding: '9px 12px', borderRadius: '999px', fontSize: '12px', fontWeight: 600, textDecoration: 'none', textAlign: 'center' }}>
                                                 Take Vibe Match
                                             </Link>
-                                            <Link to={hood.guideUrl} style={{ background: 'rgba(15,23,42,0.85)', border: '1px solid rgba(255,255,255,0.22)', color: '#ffffff', padding: '9px 12px', borderRadius: '10px', fontSize: '12px', fontWeight: 700, textDecoration: 'none' }}>
+                                            <Link to={hood.guideUrl} style={{ background: 'rgba(11, 13, 16, 0.72)', border: '1px solid rgba(255,255,255,0.2)', color: '#f8f7f4', padding: '9px 14px', borderRadius: '999px', fontSize: '12px', fontWeight: 500, textDecoration: 'none' }}>
                                                 Guide
                                             </Link>
                                         </div>

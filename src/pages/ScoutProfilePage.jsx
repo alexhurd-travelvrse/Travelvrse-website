@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 
 export default function ScoutProfilePage() {
-  const pageTitle = `${SCOUT_ALEX_HURD.name} (${SCOUT_ALEX_HURD.handle}) — Verified London South Bank Scout | TravelVRSE`;
+  const pageTitle = `${SCOUT_ALEX_HURD.name} (${SCOUT_ALEX_HURD.handle}) â€” Verified London South Bank Scout | TravelVRSE`;
   const pageDesc = SCOUT_ALEX_HURD.bio;
   const jsonLd = buildScoutProfileJsonLd();
 
@@ -39,7 +39,7 @@ export default function ScoutProfilePage() {
 
       <div
         style={{
-          background: 'linear-gradient(180deg, #050b14 0%, #070e1c 45%, #050b14 100%)',
+          background: 'linear-gradient(180deg, #0b0d10 0%, #070e1c 45%, #0b0d10 100%)',
           color: '#f8fafc',
           minHeight: '100vh',
           padding: '24px 20px 80px 20px',
@@ -156,7 +156,7 @@ export default function ScoutProfilePage() {
                       <td style={{ padding: '12px 10px', color: '#cbd5e1', lineHeight: 1.5, verticalAlign: 'top' }}>{audit.observation}</td>
                       <td style={{ padding: '12px 10px', color: '#94a3b8', whiteSpace: 'nowrap', verticalAlign: 'top' }}>{audit.observedAt}</td>
                       <td style={{ padding: '12px 10px', color: '#34d399', whiteSpace: 'nowrap', verticalAlign: 'top', fontWeight: 600 }}>
-                        {audit.confidence} · {audit.reviewAfterDays}d
+                        {audit.confidence} Â· {audit.reviewAfterDays}d
                       </td>
                     </tr>
                   ))}

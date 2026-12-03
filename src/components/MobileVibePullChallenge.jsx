@@ -1210,19 +1210,19 @@ export default function MobileVibePullChallenge({
               onClick={handleStart}
               style={{
                 width: '100%',
-                height: '64px',
-                borderRadius: '18px',
+                height: '58px',
+                borderRadius: '999px',
                 border: 'none',
-                background: 'linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%)',
-                color: '#ffffff',
-                fontSize: '17px',
-                fontWeight: 800,
+                background: '#ffffff',
+                color: '#0b0d10',
+                fontSize: '16px',
+                fontWeight: 600,
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '10px',
-                boxShadow: '0 14px 35px rgba(14, 165, 233, 0.45)'
+                boxShadow: '0 14px 35px rgba(0, 0, 0, 0.45)'
               }}
             >
               <span>◉</span>
@@ -1249,7 +1249,7 @@ export default function MobileVibePullChallenge({
             height: isContainedFrame ? '100%' : '100dvh',
             display: 'flex',
             flexDirection: 'column',
-            background: '#050811',
+            background: '#0b0d10',
             paddingBottom: spotifyBottomClearance,
             boxSizing: 'border-box',
             overflow: 'hidden',
@@ -1261,7 +1261,7 @@ export default function MobileVibePullChallenge({
           <div style={{
             flexShrink: 0,
             padding: isContainedFrame ? '12px 14px 10px 14px' : '42px 14px 10px 14px',
-            background: '#080d16',
+            background: '#0b0d10',
             zIndex: 40
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '9px' }}>
@@ -2547,7 +2547,7 @@ export default function MobileVibePullChallenge({
           SCREEN 9: EXACT NORMAL DESTINATION CHALLENGE CONFIRMATION PAGE (VibePassportModal)
          ============================================================ */}
       {screen === 'credit' && (
-        <div style={{ position: 'relative', width: '100%', height: '100dvh', background: '#050B14', overflow: 'hidden' }}>
+        <div style={{ position: 'relative', width: '100%', height: '100dvh', background: '#0b0d10', overflow: 'hidden' }}>
           <iframe
             src={`${config.completionUrl}?checkin=${encodeURIComponent(tripContext.checkin)}&checkout=${encodeURIComponent(tripContext.checkout)}&nights=${tripContext.nights}&guests=${tripContext.guests}&party=${encodeURIComponent(tripContext.partyType)}`}
             title={`${config.cityName} Vibe Passport Confirmation`}
@@ -2556,7 +2556,7 @@ export default function MobileVibePullChallenge({
               height: '100%',
               border: 'none',
               display: 'block',
-              background: '#050B14'
+              background: '#0b0d10'
             }}
             allow="fullscreen; autoplay"
           />

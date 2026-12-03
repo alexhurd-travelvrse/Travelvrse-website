@@ -50,7 +50,7 @@ const CookiePolicyPage = () => {
 
       <section
         style={{
-          background: 'linear-gradient(180deg, #050b14 0%, #0a1324 50%, #07090e 100%)',
+          background: 'linear-gradient(180deg, #0b0d10 0%, #0a1324 50%, #07090e 100%)',
           color: '#f8fafc',
           padding: '60px 20px 100px 20px',
           minHeight: '85vh',

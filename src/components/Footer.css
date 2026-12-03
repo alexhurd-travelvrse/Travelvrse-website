@@ -49,18 +49,18 @@
 }
 
 .form-input, .form-select {
-    background: rgba(10, 25, 47, 0.5);
-    border: 1px solid rgba(0, 229, 255, 0.2);
-    border-radius: 8px;
+    background: rgba(17, 20, 25, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
     padding: 0.8rem 1rem;
     color: var(--color-text-main);
     font-family: inherit;
-    transition: border-color 0.3s ease;
+    transition: border-color 0.25s ease;
 }
 
 .form-input:focus, .form-select:focus {
     outline: none;
-    border-color: var(--color-cyan-neon);
+    border-color: rgba(248, 247, 244, 0.45);
 }
 
 .form-select option {

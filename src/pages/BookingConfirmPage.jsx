@@ -84,7 +84,7 @@ export default function BookingConfirmPage() {
       <div
         style={{
           minHeight: '80vh',
-          background: 'linear-gradient(180deg, #050b14 0%, #070e1c 100%)',
+          background: 'linear-gradient(180deg, #0b0d10 0%, #070e1c 100%)',
           color: '#f8fafc',
           padding: '48px 20px 80px 20px',
           fontFamily: 'Inter, system-ui, sans-serif'
@@ -104,9 +104,9 @@ export default function BookingConfirmPage() {
           {status === 'loading' && (
             <div style={{ textAlign: 'center', padding: '24px 0' }}>
               <Loader2 size={36} color="#38bdf8" style={{ animation: 'spin 1s linear infinite', marginBottom: '12px' }} />
-              <h1 style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 8px 0' }}>Finalizing Your Reservation…</h1>
+              <h1 style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 8px 0' }}>Finalizing Your Reservationâ€¦</h1>
               <p style={{ fontSize: '13.5px', color: '#94a3b8', margin: 0 }}>
-                Confirming your stay directly with the hotel via Nuitée. Please do not close this window.
+                Confirming your stay directly with the hotel via NuitÃ©e. Please do not close this window.
               </p>
             </div>
           )}
@@ -184,7 +184,7 @@ export default function BookingConfirmPage() {
                 )}
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span style={{ color: '#94a3b8', display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Calendar size={13} /> Dates:</span>
-                  <strong>{booking.checkin || pendingMeta?.checkin} → {booking.checkout || pendingMeta?.checkout}</strong>
+                  <strong>{booking.checkin || pendingMeta?.checkin} â†’ {booking.checkout || pendingMeta?.checkout}</strong>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '8px' }}>
                   <span style={{ color: '#94a3b8' }}>Total Paid:</span>
@@ -196,7 +196,7 @@ export default function BookingConfirmPage() {
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: '#94a3b8', marginBottom: '20px' }}>
                 <ShieldCheck size={14} color="#34d399" />
-                <span>Fulfilled securely via Nuitée LiteAPI v3.0</span>
+                <span>Fulfilled securely via NuitÃ©e LiteAPI v3.0</span>
               </div>
 
               <Link
@@ -225,7 +225,7 @@ export default function BookingConfirmPage() {
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(239, 68, 68, 0.15)', color: '#fca5a5', padding: '5px 12px', borderRadius: '999px', fontSize: '11.5px', fontWeight: 800, marginBottom: '12px' }}>
                 <AlertTriangle size={14} /> BOOKING ISSUE
               </div>
-              <h1 style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 8px 0' }}>We couldn’t finalize that reservation</h1>
+              <h1 style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 8px 0' }}>We couldnâ€™t finalize that reservation</h1>
               <p style={{ fontSize: '13.5px', color: '#cbd5e1', lineHeight: 1.55, margin: '0 0 18px 0' }}>
                 {errorMsg}
               </p>

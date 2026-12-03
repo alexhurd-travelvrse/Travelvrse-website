@@ -195,7 +195,7 @@ export default function LondonNeighbourhoodPage() {
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
-      <div style={{ background: '#050b14', color: '#f8fafc', minHeight: '100vh', padding: isMobileViewport ? '0 0 80px 0' : '20px 16px 80px 16px', fontFamily: 'Inter, system-ui, sans-serif' }}>
+      <div style={{ background: '#0b0d10', color: '#f8f7f4', minHeight: '100vh', padding: isMobileViewport ? '0 0 80px 0' : '24px 16px 80px 16px', fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" }}>
         {isMobileViewport ? (
           <MobileVibeConfirmDeck
             slug={hood.slug}
@@ -247,22 +247,21 @@ export default function LondonNeighbourhoodPage() {
         ) : (
         <div style={{ maxWidth: '1160px', margin: '0 auto' }}>
           {/* BREADCRUMB + CLEAN SINGLE-LINE TITLE */}
-          <div style={{ marginBottom: '18px' }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', marginBottom: '8px', fontSize: '11.5px', color: '#94a3b8' }}>
-              <Link to="/" style={{ color: '#7dd3fc', textDecoration: 'none', fontWeight: 700 }}>Home</Link>
+          <div style={{ marginBottom: '20px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', marginBottom: '8px', fontSize: '11.5px', color: 'rgba(248, 247, 244, 0.54)' }}>
+              <Link to="/" style={{ color: 'rgba(248, 247, 244, 0.84)', textDecoration: 'none', fontWeight: 600 }}>Home</Link>
               <span>/</span>
               <span>London ({hood.postcode})</span>
               <span>·</span>
-              <span style={{ color: '#34d399', fontWeight: 700 }}>Field checked {hood.lastFieldAudit}</span>
+              <span style={{ color: 'rgba(248, 247, 244, 0.65)', fontWeight: 500 }}>Field checked {hood.lastFieldAudit}</span>
             </div>
             <h1 style={{
-              fontSize: 'clamp(22px, 3vw, 28px)',
-              fontWeight: 900,
+              fontFamily: "'Playfair Display', Georgia, serif",
+              fontSize: 'clamp(28px, 3.6vw, 38px)',
+              fontWeight: 500,
               margin: 0,
               letterSpacing: '-0.02em',
-              background: 'linear-gradient(135deg, #ffffff 45%, #93c5fd 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent'
+              color: '#f8f7f4'
             }}>
               {hood.fullTitle}
             </h1>
@@ -353,20 +352,20 @@ export default function LondonNeighbourhoodPage() {
                   <span style={{ fontSize: '10.5px', fontWeight: 800, letterSpacing: '0.8px', textTransform: 'uppercase', color: '#7dd3fc' }}>
                     20-Second Vibe Match · 4 Taps
                   </span>
-                  <h2 style={{ margin: '6px 0 6px 0', fontSize: '21px', fontWeight: 900, color: '#ffffff' }}>
+                  <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", margin: '6px 0 6px 0', fontSize: '24px', fontWeight: 500, color: '#f8f7f4' }}>
                     Match {hood.cityName} to your mood
                   </h2>
-                  <p style={{ margin: 0, fontSize: '13px', color: '#cbd5e1', lineHeight: 1.45 }}>
+                  <p style={{ margin: 0, fontSize: '13.5px', color: 'rgba(248, 247, 244, 0.72)', lineHeight: 1.5 }}>
                     {hood.tagline}
                   </p>
                 </div>
                 <span style={{
-                  background: 'linear-gradient(135deg, #38bdf8, #10b981)',
-                  color: '#04101d',
-                  padding: '12px 18px',
-                  borderRadius: '12px',
+                  background: '#ffffff',
+                  color: '#0b0d10',
+                  padding: '12px 20px',
+                  borderRadius: '999px',
                   fontSize: '13.5px',
-                  fontWeight: 900,
+                  fontWeight: 600,
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '7px'
@@ -379,24 +378,24 @@ export default function LondonNeighbourhoodPage() {
             )}
 
             {/* 2. YOUR THREE HAND-PICKED DISCOVERIES (STAY USES REAL LIVE NUITÉE HOTEL PHOTO!) */}
-            <div style={{ marginBottom: '18px' }}>
-              <div style={{ marginBottom: '12px' }}>
-                <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.9px', textTransform: 'uppercase', color: '#7dd3fc' }}>
+            <div style={{ marginBottom: '20px' }}>
+              <div style={{ marginBottom: '14px' }}>
+                <span style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(248, 247, 244, 0.54)' }}>
                   {hasMatched ? 'Your Three Hand-Picked Discoveries' : `Curated ${hood.cityName} Highlights`}
                 </span>
-                <h2 style={{ margin: '3px 0 0 0', fontSize: '21px', fontWeight: 900, color: '#ffffff' }}>
+                <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", margin: '4px 0 0 0', fontSize: '25px', fontWeight: 500, color: '#f8f7f4' }}>
                   {hasMatched ? 'Recommended for your vibe — and why' : 'Stay, walk and discover like a local'}
                 </h2>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
                 {/* #1 STAY (REAL NUITÉE PHOTO & LIVE RATE) */}
                 {topStay && topStayVis && (
-                  <article style={{ background: '#0b1324', border: '1px solid rgba(56, 189, 248, 0.35)', borderRadius: '20px', overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                  <article style={{ background: '#111419', border: '1px solid rgba(255, 255, 255, 0.12)', borderRadius: '20px', overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                     <div>
                       <div style={{
                         height: '195px',
-                        backgroundImage: `linear-gradient(180deg, rgba(5,11,20,0.28) 0%, rgba(5,11,20,0.05) 45%, rgba(11,19,36,0.95) 100%), url(${topStayVis.activePhoto.url})`,
+                        backgroundImage: `linear-gradient(180deg, rgba(11,13,16,0.25) 0%, rgba(11,13,16,0.05) 45%, rgba(17,20,25,0.95) 100%), url(${topStayVis.activePhoto.url})`,
                         backgroundSize: 'cover',
                         backgroundPosition: 'center',
                         padding: '12px',
@@ -405,32 +404,32 @@ export default function LondonNeighbourhoodPage() {
                         justifyContent: 'space-between'
                       }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                          <span style={{ fontSize: '10px', fontWeight: 900, background: 'rgba(14, 165, 233, 0.9)', color: '#04101d', padding: '4px 9px', borderRadius: '999px' }}>#1 HOTEL MATCH</span>
-                          <span style={{ fontSize: '11px', fontWeight: 800, background: 'rgba(5,11,20,0.8)', border: '1px solid rgba(52,211,153,0.45)', color: '#34d399', padding: '4px 9px', borderRadius: '999px' }}>{topStay.vibeMatchBase}% Match</span>
+                          <span style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.08em', background: '#ffffff', color: '#0b0d10', padding: '4px 10px', borderRadius: '999px' }}>#1 HOTEL MATCH</span>
+                          <span style={{ fontSize: '11px', fontWeight: 600, background: 'rgba(11,13,16,0.78)', border: '1px solid rgba(255,255,255,0.18)', color: '#f8f7f4', padding: '4px 10px', borderRadius: '999px' }}>{topStay.vibeMatchBase}% Match</span>
                         </div>
                         <div>
-                          <div style={{ fontSize: '18px', fontWeight: 900, color: '#ffffff' }}>{topStay.name}</div>
-                          <div style={{ fontSize: '11.5px', color: '#cbd5e1', marginTop: '3px' }}>{topStay.walkability}</div>
+                          <div style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '20px', fontWeight: 500, color: '#f8f7f4' }}>{topStay.name}</div>
+                          <div style={{ fontSize: '11.5px', color: 'rgba(248, 247, 244, 0.72)', marginTop: '3px' }}>{topStay.walkability}</div>
                         </div>
                       </div>
                       <div style={{ padding: '14px' }}>
-                        <div style={{ background: 'rgba(56, 189, 248, 0.08)', border: '1px solid rgba(56, 189, 248, 0.22)', borderRadius: '11px', padding: '10px 11px', marginBottom: '10px' }}>
-                          <div style={{ fontSize: '10px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.7px', color: '#7dd3fc', marginBottom: '3px' }}>Why we picked this</div>
-                          <p style={{ margin: 0, fontSize: '12px', color: '#e2e8f0', lineHeight: 1.45 }}>{topStay.loveThisIf}</p>
+                        <div style={{ background: 'rgba(255, 255, 255, 0.04)', border: '1px solid rgba(255, 255, 255, 0.09)', borderRadius: '11px', padding: '10px 12px', marginBottom: '10px' }}>
+                          <div style={{ fontSize: '10px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'rgba(248, 247, 244, 0.54)', marginBottom: '3px' }}>Why we picked this</div>
+                          <p style={{ margin: 0, fontSize: '12.5px', color: 'rgba(248, 247, 244, 0.84)', lineHeight: 1.48 }}>{topStay.loveThisIf}</p>
                         </div>
-                        <div style={{ fontSize: '12px', color: '#94a3b8' }}>
+                        <div style={{ fontSize: '12px', color: 'rgba(248, 247, 244, 0.6)' }}>
                           {topStayVis.isLiveRate ? 'Live nightly rate from ' : 'Indicative nightly rate from '}
-                          <strong style={{ color: '#ffffff', fontSize: '14px' }}>£{topStayVis.nightlyRate}/nt</strong>
+                          <strong style={{ color: '#f8f7f4', fontSize: '14px' }}>£{topStayVis.nightlyRate}/nt</strong>
                         </div>
                       </div>
                     </div>
                     <div style={{ padding: '0 14px 14px 14px', display: 'flex', gap: '8px' }}>
                       {topStay.vibeWalk?.enabled && (
-                        <a href={topStay.vibeWalk.url} style={{ flex: 1, background: 'linear-gradient(135deg, #8b5cf6, #38bdf8)', color: '#ffffff', padding: '10px', borderRadius: '10px', fontSize: '12px', fontWeight: 900, textDecoration: 'none', textAlign: 'center' }}>
+                        <a href={topStay.vibeWalk.url} style={{ flex: 1, background: '#ffffff', color: '#0b0d10', padding: '10px', borderRadius: '999px', fontSize: '12px', fontWeight: 600, textDecoration: 'none', textAlign: 'center' }}>
                           Vibe Walk
                         </a>
                       )}
-                      <button type="button" onClick={() => jumpToTab('hotels')} style={{ flex: 1, background: topStay.vibeWalk?.enabled ? 'rgba(255,255,255,0.08)' : 'linear-gradient(135deg, #0ea5e9, #10b981)', border: topStay.vibeWalk?.enabled ? '1px solid rgba(255,255,255,0.2)' : 'none', color: '#ffffff', padding: '10px', borderRadius: '10px', fontSize: '12px', fontWeight: 800, cursor: 'pointer' }}>
+                      <button type="button" onClick={() => jumpToTab('hotels')} style={{ flex: 1, background: topStay.vibeWalk?.enabled ? 'rgba(255,255,255,0.06)' : '#ffffff', border: topStay.vibeWalk?.enabled ? '1px solid rgba(255,255,255,0.2)' : 'none', color: topStay.vibeWalk?.enabled ? '#f8f7f4' : '#0b0d10', padding: '10px', borderRadius: '999px', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}>
                         Check Live Rates
                       </button>
                     </div>
@@ -533,7 +532,7 @@ export default function LondonNeighbourhoodPage() {
                   <div style={{ fontSize: '13.5px', fontWeight: 900, color: '#ffffff' }}>Want to see where you’ll be staying?</div>
                   <div style={{ fontSize: '12.5px', color: '#cbd5e1' }}>Take a Vibe Walk through {activeVibeWalkStay.name} and {hood.cityName} before you book.</div>
                 </div>
-                <a href={activeVibeWalkStay.vibeWalk.url} style={{ background: 'linear-gradient(135deg, #8b5cf6, #38bdf8)', color: '#ffffff', padding: '10px 16px', borderRadius: '11px', fontSize: '12.5px', fontWeight: 900, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <a href={activeVibeWalkStay.vibeWalk.url} style={{ background: '#ffffff', color: '#0b0d10', padding: '10px 18px', borderRadius: '999px', fontSize: '12.5px', fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                   <Box size={15} /> <span>Explore Your Vibe Walk</span>
                 </a>
               </div>
@@ -717,14 +716,14 @@ export default function LondonNeighbourhoodPage() {
                           }}
                         >
                           {/* Left Real Nuitée Photo Gallery */}
-                          <div style={{ position: 'relative', minHeight: '235px', background: '#050811' }}>
+                          <div style={{ position: 'relative', minHeight: '235px', background: '#111419' }}>
                             <img
                               src={vis.activePhoto.url}
                               alt={`${stay.name} — ${vis.activePhoto.caption}`}
                               style={{ width: '100%', height: '100%', minHeight: '235px', maxHeight: '290px', objectFit: 'cover', display: 'block' }}
                             />
-                            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(5,11,20,0.35) 0%, rgba(5,11,20,0) 45%, rgba(5,11,20,0.72) 100%)', pointerEvents: 'none' }} />
-                            <span style={{ position: 'absolute', top: '12px', left: '12px', fontSize: '11px', fontWeight: 800, background: 'rgba(5,11,20,0.82)', border: '1px solid rgba(52,211,153,0.45)', color: '#34d399', padding: '4px 9px', borderRadius: '999px' }}>
+                            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,13,16,0.3) 0%, rgba(11,13,16,0) 45%, rgba(11,13,16,0.72) 100%)', pointerEvents: 'none' }} />
+                            <span style={{ position: 'absolute', top: '12px', left: '12px', fontSize: '11px', fontWeight: 600, background: 'rgba(11,13,16,0.78)', border: '1px solid rgba(255,255,255,0.18)', color: '#f8f7f4', padding: '4px 10px', borderRadius: '999px' }}>
                               {stay.vibeMatchBase}% Vibe Match
                             </span>
                             {hasMulti && (
@@ -733,24 +732,24 @@ export default function LondonNeighbourhoodPage() {
                                   type="button"
                                   aria-label="Previous hotel photo"
                                   onClick={() => setPhotoIdxByStay((prev) => ({ ...prev, [stay.id]: (vis.activeIdx - 1 + vis.photos.length) % vis.photos.length }))}
-                                  style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'rgba(5,11,20,0.8)', border: '1px solid rgba(255,255,255,0.25)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+                                  style={{ width: '28px', height: '28px', minHeight: 0, minWidth: 0, padding: 0, borderRadius: '50%', background: 'rgba(11,13,16,0.78)', border: '1px solid rgba(255,255,255,0.22)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
                                 >
                                   <ChevronLeft size={14} />
                                 </button>
-                                <span style={{ fontSize: '10.5px', fontWeight: 800, color: '#ffffff', background: 'rgba(5,11,20,0.8)', padding: '3px 7px', borderRadius: '999px' }}>
+                                <span style={{ fontSize: '10.5px', fontWeight: 600, color: '#ffffff', background: 'rgba(11,13,16,0.78)', padding: '3px 8px', borderRadius: '999px' }}>
                                   {vis.activeIdx + 1}/{vis.photos.length}
                                 </span>
                                 <button
                                   type="button"
                                   aria-label="Next hotel photo"
                                   onClick={() => setPhotoIdxByStay((prev) => ({ ...prev, [stay.id]: (vis.activeIdx + 1) % vis.photos.length }))}
-                                  style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'rgba(5,11,20,0.8)', border: '1px solid rgba(255,255,255,0.25)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+                                  style={{ width: '28px', height: '28px', minHeight: 0, minWidth: 0, padding: 0, borderRadius: '50%', background: 'rgba(11,13,16,0.78)', border: '1px solid rgba(255,255,255,0.22)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
                                 >
                                   <ChevronRight size={14} />
                                 </button>
                               </div>
                             )}
-                            <span style={{ position: 'absolute', bottom: '12px', left: '12px', fontSize: '11px', fontWeight: 700, color: '#e2e8f0', background: 'rgba(5,11,20,0.78)', padding: '4px 9px', borderRadius: '999px' }}>
+                            <span style={{ position: 'absolute', bottom: '12px', left: '12px', fontSize: '11px', fontWeight: 500, color: 'rgba(248, 247, 244, 0.9)', background: 'rgba(11,13,16,0.76)', padding: '4px 10px', borderRadius: '999px' }}>
                               {stay.bestFor}
                             </span>
                           </div>
@@ -759,33 +758,33 @@ export default function LondonNeighbourhoodPage() {
                           <div style={{ padding: '18px 20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '12px' }}>
                             <div>
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '10px', marginBottom: '4px' }}>
-                                <h3 style={{ margin: 0, fontSize: '19px', fontWeight: 900, color: '#ffffff' }}>{stay.name}</h3>
+                                <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", margin: 0, fontSize: '21px', fontWeight: 500, color: '#f8f7f4' }}>{stay.name}</h3>
                                 <div style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
-                                  <div style={{ fontSize: '16px', fontWeight: 900, color: '#34d399' }}>£{vis.nightlyRate}/nt</div>
-                                  <div style={{ fontSize: '10px', fontWeight: 700, color: vis.isLiveRate ? '#7dd3fc' : '#94a3b8' }}>
+                                  <div style={{ fontSize: '16px', fontWeight: 700, color: '#f8f7f4' }}>£{vis.nightlyRate}/nt</div>
+                                  <div style={{ fontSize: '10px', fontWeight: 500, color: 'rgba(248, 247, 244, 0.54)' }}>
                                     {vis.isLiveRate ? 'Live Nuitée Rate' : 'Indicative Rate'}
                                   </div>
                                 </div>
                               </div>
-                              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: '#7dd3fc', fontWeight: 700, marginBottom: '10px' }}>
+                              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: 'rgba(248, 247, 244, 0.65)', fontWeight: 500, marginBottom: '10px' }}>
                                 <MapPin size={12} /> {stay.walkability}
                               </div>
-                              <p style={{ margin: '0 0 8px 0', fontSize: '12.5px', color: '#e2e8f0', lineHeight: 1.5 }}>
-                                <strong style={{ color: '#34d399' }}>Love this if:</strong> {stay.loveThisIf}
+                              <p style={{ margin: '0 0 8px 0', fontSize: '12.5px', color: 'rgba(248, 247, 244, 0.84)', lineHeight: 1.55 }}>
+                                <strong style={{ color: '#f8f7f4' }}>Love this if:</strong> {stay.loveThisIf}
                               </p>
-                              <p style={{ margin: 0, fontSize: '12.5px', color: '#94a3b8', lineHeight: 1.5 }}>
-                                <strong style={{ color: '#fbbf24' }}>Good to know:</strong> {stay.avoidThisIf}
+                              <p style={{ margin: 0, fontSize: '12.5px', color: 'rgba(248, 247, 244, 0.6)', lineHeight: 1.55 }}>
+                                <strong style={{ color: 'rgba(248, 247, 244, 0.82)' }}>Good to know:</strong> {stay.avoidThisIf}
                               </p>
                             </div>
 
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', justifyContent: 'space-between' }}>
                               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                                 {stay.vibeWalk?.enabled && (
-                                  <a href={stay.vibeWalk.url} style={{ background: 'linear-gradient(135deg, #8b5cf6, #38bdf8)', color: '#ffffff', padding: '9px 14px', borderRadius: '10px', fontSize: '12px', fontWeight: 900, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                                  <a href={stay.vibeWalk.url} style={{ background: '#ffffff', color: '#0b0d10', padding: '9px 16px', borderRadius: '999px', fontSize: '12px', fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                                     <Box size={14} /> <span>Start Vibe Walk</span>
                                   </a>
                                 )}
-                                <a href="#hotel-compare-table" style={{ background: 'rgba(56, 189, 248, 0.12)', border: '1px solid rgba(56, 189, 248, 0.35)', color: '#7dd3fc', padding: '9px 14px', borderRadius: '10px', fontSize: '12px', fontWeight: 800, textDecoration: 'none' }}>
+                                <a href="#hotel-compare-table" style={{ background: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.18)', color: '#f8f7f4', padding: '9px 15px', borderRadius: '999px', fontSize: '12px', fontWeight: 500, textDecoration: 'none' }}>
                                   Compare Stays Side-by-Side ↓
                                 </a>
                               </div>

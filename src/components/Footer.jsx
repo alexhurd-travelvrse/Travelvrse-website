@@ -5,47 +5,47 @@ import './Footer.css';
 const Footer = () => {
     const colTitleStyle = {
         fontSize: '11px',
-        fontWeight: 800,
-        letterSpacing: '0.9px',
+        fontWeight: 600,
+        letterSpacing: '0.14em',
         textTransform: 'uppercase',
-        color: '#7dd3fc',
-        marginBottom: '12px'
+        color: 'rgba(248, 247, 244, 0.48)',
+        marginBottom: '14px'
     };
     const linkListStyle = {
         display: 'flex',
         flexDirection: 'column',
-        gap: '8px'
+        gap: '9px'
     };
     const itemLinkStyle = {
-        fontSize: '13px',
-        color: '#cbd5e1',
+        fontSize: '13.5px',
+        color: 'rgba(248, 247, 244, 0.76)',
         textDecoration: 'none',
         fontWeight: 500
     };
 
     return (
-        <footer className="footer-section" style={{ borderTop: '1px solid rgba(255, 255, 255, 0.08)', background: '#040912', padding: '52px 20px 32px 20px' }}>
+        <footer className="footer-section" style={{ borderTop: '1px solid rgba(255, 255, 255, 0.08)', background: '#080a0d', padding: '56px 20px 36px 20px', fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" }}>
             <div style={{ maxWidth: '1160px', margin: '0 auto' }}>
                 <div style={{
                     display: 'grid',
                     gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
                     gap: '32px',
-                    paddingBottom: '36px',
+                    paddingBottom: '38px',
                     borderBottom: '1px solid rgba(255, 255, 255, 0.08)'
                 }}>
                     {/* Col 1: Brand */}
                     <div>
-                        <div style={{ fontSize: '18px', fontWeight: 900, color: '#ffffff', marginBottom: '8px', letterSpacing: '-0.02em' }}>
+                        <div style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 500, color: '#f8f7f4', marginBottom: '10px', letterSpacing: '-0.02em' }}>
                             TravelVRSE
                         </div>
-                        <p style={{ margin: '0 0 12px 0', fontSize: '12.5px', color: '#94a3b8', lineHeight: 1.55 }}>
+                        <p style={{ margin: '0 0 14px 0', fontSize: '13px', color: 'rgba(248, 247, 244, 0.58)', lineHeight: 1.6 }}>
                             The Vibe-First Travel Guide. Feel the neighbourhood in 20 seconds, walk it before you book, and discover independent local spots.
                         </p>
                         <a
                             href="https://atmosvibe.io"
                             target="_blank"
                             rel="noopener noreferrer"
-                            style={{ fontSize: '12px', fontWeight: 700, color: '#34d399', textDecoration: 'none' }}
+                            style={{ fontSize: '12.5px', fontWeight: 600, color: 'rgba(248, 247, 244, 0.85)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
                         >
                             Powered by Atmosvibe ↗
                         </a>

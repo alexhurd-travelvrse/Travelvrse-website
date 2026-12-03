@@ -26,13 +26,13 @@ const Layout = ({ children }) => {
                         />
                         <span style={{
                             fontSize: '10px',
-                            fontWeight: 800,
-                            letterSpacing: '0.08em',
-                            color: '#ffd700',
-                            background: 'rgba(255, 215, 0, 0.12)',
-                            border: '1px solid rgba(255, 215, 0, 0.35)',
+                            fontWeight: 600,
+                            letterSpacing: '0.12em',
+                            color: 'rgba(248, 247, 244, 0.72)',
+                            background: 'rgba(255, 255, 255, 0.06)',
+                            border: '1px solid rgba(255, 255, 255, 0.16)',
                             borderRadius: '999px',
-                            padding: '2px 7px',
+                            padding: '2px 8px',
                             textTransform: 'uppercase'
                         }}>
                             BETA

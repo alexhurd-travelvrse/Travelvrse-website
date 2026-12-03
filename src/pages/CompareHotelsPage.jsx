@@ -50,7 +50,7 @@ export default function CompareHotelsPage() {
 
       <div
         style={{
-          background: 'linear-gradient(180deg, #050b14 0%, #070e1c 45%, #050b14 100%)',
+          background: 'linear-gradient(180deg, #0b0d10 0%, #070e1c 45%, #0b0d10 100%)',
           color: '#f8fafc',
           minHeight: '100vh',
           padding: '24px 20px 80px 20px',
@@ -97,13 +97,13 @@ export default function CompareHotelsPage() {
                   fontWeight: 700
                 }}
               >
-                <CalendarCheck size={13} /> Audited On-Site · Nov 2026
+                <CalendarCheck size={13} /> Audited On-Site Â· Nov 2026
               </span>
               <Link
                 to="/scouts/alex-hurd"
                 style={{ fontSize: '12.5px', color: '#7dd3fc', textDecoration: 'none', fontWeight: 600 }}
               >
-                Verified by {SCOUT_ALEX_HURD.name} ({SCOUT_ALEX_HURD.handle}) →
+                Verified by {SCOUT_ALEX_HURD.name} ({SCOUT_ALEX_HURD.handle}) â†’
               </Link>
             </div>
 
@@ -145,7 +145,7 @@ export default function CompareHotelsPage() {
               }}
             >
               <div style={{ fontSize: '11px', fontWeight: 800, color: '#38bdf8', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '6px' }}>
-                Choose Sea Containers London if…
+                Choose Sea Containers London ifâ€¦
               </div>
               <h2 style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 8px 0', color: '#ffffff' }}>
                 {seaContainers.name}
@@ -167,7 +167,7 @@ export default function CompareHotelsPage() {
               }}
             >
               <div style={{ fontSize: '11px', fontWeight: 800, color: '#a78bfa', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '6px' }}>
-                Choose Bankside Hotel if…
+                Choose Bankside Hotel ifâ€¦
               </div>
               <h2 style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 8px 0', color: '#ffffff' }}>
                 {bankside.name}
@@ -217,7 +217,7 @@ export default function CompareHotelsPage() {
                     <td style={{ padding: '12px', color: '#c4b5fd', fontWeight: 700 }}>{bankside.walkToTate}</td>
                   </tr>
                   <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                    <td style={{ padding: '12px', fontWeight: 700, color: '#e2e8f0' }}>Walk to Gabriel’s Wharf</td>
+                    <td style={{ padding: '12px', fontWeight: 700, color: '#e2e8f0' }}>Walk to Gabrielâ€™s Wharf</td>
                     <td style={{ padding: '12px', color: '#cbd5e1' }}>{seaContainers.walkToGabrielsWharf}</td>
                     <td style={{ padding: '12px', color: '#cbd5e1' }}>{bankside.walkToGabrielsWharf}</td>
                   </tr>
@@ -276,7 +276,7 @@ export default function CompareHotelsPage() {
                 Test Your South Bank Vibe &amp; Check Live Member Rates
               </h3>
               <p style={{ fontSize: '13px', color: '#cbd5e1', margin: 0 }}>
-                Take our 4-step visual Pull on the South Bank Hub to see which hotel matches your exact pace, step inside in 3D, and compare live Nuitée rates.
+                Take our 4-step visual Pull on the South Bank Hub to see which hotel matches your exact pace, step inside in 3D, and compare live NuitÃ©e rates.
               </p>
             </div>
             <Link
@@ -319,9 +319,9 @@ export default function CompareHotelsPage() {
               {EDITORIAL_DISCLOSURE.summary}
             </p>
             <p style={{ fontSize: '12px', color: '#94a3b8', lineHeight: 1.55, margin: 0 }}>
-              {EDITORIAL_DISCLOSURE.affiliateNote} ·{' '}
+              {EDITORIAL_DISCLOSURE.affiliateNote} Â·{' '}
               <a href="https://atmosvibe.io/" target="_blank" rel="noopener noreferrer" style={{ color: '#7dd3fc', textDecoration: 'none', fontWeight: 600 }}>
-                Atmosvibe Methodology ↗
+                Atmosvibe Methodology â†—
               </a>
             </p>
           </section>

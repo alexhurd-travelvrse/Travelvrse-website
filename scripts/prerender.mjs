@@ -56,7 +56,7 @@ function injectIntoTemplate(baseHtml, { title, description, canonicalUrl, ogImag
     `<meta name="twitter:description" content="${esc(description)}" />`,
     `<meta name="twitter:image" content="${esc(ogImage)}" />`,
     `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
-    `<style>.prerender-seo-shell{background:#050b14;color:#cbd5e1;min-height:100vh;font-family:Inter,system-ui,-apple-system,sans-serif;padding:48px 20px;max-width:1120px;margin:0 auto}.prerender-seo-shell h1,.prerender-seo-shell h2,.prerender-seo-shell h3{color:#f8fafc;letter-spacing:-0.02em}.prerender-seo-shell a{color:#7dd3fc;text-decoration:none}.prerender-seo-shell table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}.prerender-seo-shell th,.prerender-seo-shell td{border:1px solid rgba(255,255,255,0.08);padding:10px 12px;text-align:left;vertical-align:top}.prerender-seo-shell th{background:rgba(15,23,42,0.85);color:#94a3b8}</style>`
+    `<style>.prerender-seo-shell{background:#0b0d10;color:#cbd5e1;min-height:100vh;font-family:Inter,system-ui,-apple-system,sans-serif;padding:48px 20px;max-width:1120px;margin:0 auto}.prerender-seo-shell h1,.prerender-seo-shell h2,.prerender-seo-shell h3{color:#f8fafc;letter-spacing:-0.02em}.prerender-seo-shell a{color:#7dd3fc;text-decoration:none}.prerender-seo-shell table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}.prerender-seo-shell th,.prerender-seo-shell td{border:1px solid rgba(255,255,255,0.08);padding:10px 12px;text-align:left;vertical-align:top}.prerender-seo-shell th{background:rgba(15,23,42,0.85);color:#94a3b8}</style>`
   ].join('\n    ');
 
   html = html.replace('</head>', `    ${headInject}\n  </head>`);
@@ -95,7 +95,7 @@ function renderSouthBankHubBody() {
   ).join('');
 
   return `
-    <main style="max-width:1040px;margin:0 auto;padding:32px 20px;font-family:Inter,system-ui,sans-serif;color:#f8fafc;background:#050b14;">
+    <main style="max-width:1040px;margin:0 auto;padding:32px 20px;font-family:Inter,system-ui,sans-serif;color:#f8fafc;background:#0b0d10;">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <span>London South Bank (SE1)</span></nav>
       <p>Audited On-Site: November 2026 &middot; Scouted by <a href="/scouts/alex-hurd">${esc(SCOUT_ALEX_HURD.name)} (${esc(SCOUT_ALEX_HURD.handle)})</a> &middot; <a href="https://atmosvibe.io/">Vibe Data Verified by Atmosvibe</a></p>
       <h1>South Bank, London: Curated Hotels, Hidden Gems &amp; Insider Guide</h1>
@@ -159,7 +159,7 @@ function renderSouthBankHubBody() {
 function renderCompareHotelsBody() {
   const [sea, bankside] = SOUTHBANK_HOTELS_CANONICAL;
   return `
-    <main style="max-width:1040px;margin:0 auto;padding:32px 20px;font-family:Inter,system-ui,sans-serif;color:#f8fafc;background:#050b14;">
+    <main style="max-width:1040px;margin:0 auto;padding:32px 20px;font-family:Inter,system-ui,sans-serif;color:#f8fafc;background:#0b0d10;">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/destinations/london/south-bank">South Bank (SE1)</a> &rsaquo; <span>Sea Containers vs. Bankside Hotel</span></nav>
       <p>Audited On-Site: November 2026 &middot; Verified by <a href="/scouts/alex-hurd">${esc(SCOUT_ALEX_HURD.name)} (${esc(SCOUT_ALEX_HURD.handle)})</a></p>
       <h1>Sea Containers London vs. Bankside Hotel: Which South Bank Stay Fits Your Vibe?</h1>
@@ -209,7 +209,7 @@ function renderScoutProfileBody() {
   ).join('');
 
   return `
-    <main style="max-width:1000px;margin:0 auto;padding:32px 20px;font-family:Inter,system-ui,sans-serif;color:#f8fafc;background:#050b14;">
+    <main style="max-width:1000px;margin:0 auto;padding:32px 20px;font-family:Inter,system-ui,sans-serif;color:#f8fafc;background:#0b0d10;">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/destinations/london/south-bank">South Bank (SE1)</a> &rsaquo; <span>${esc(SCOUT_ALEX_HURD.name)}</span></nav>
       <h1>${esc(SCOUT_ALEX_HURD.name)} (${esc(SCOUT_ALEX_HURD.handle)}) &mdash; ${esc(SCOUT_ALEX_HURD.role)}</h1>
       <p>${esc(SCOUT_ALEX_HURD.bio)}</p>
@@ -239,7 +239,7 @@ const ROUTES = [
     routePath: 'destinations/london/south-bank',
     title: 'South Bank, London: Curated Hotels, Hidden Gems & Insider Guide (2026) | TravelVRSE',
     description:
-      'On-site verified guide to London’s South Bank (SE1). Compare Sea Containers London and Bankside Hotel, discover zero-chain local gems like Gabriel’s Wharf, and explore timed walks.',
+      'On-site verified guide to Londonâ€™s South Bank (SE1). Compare Sea Containers London and Bankside Hotel, discover zero-chain local gems like Gabrielâ€™s Wharf, and explore timed walks.',
     canonicalUrl: CANONICAL_URLS.southBankHub,
     jsonLd: buildSouthBankHubJsonLd(),
     bodyHtml: renderSouthBankHubBody()
@@ -255,7 +255,7 @@ const ROUTES = [
   },
   {
     routePath: 'scouts/alex-hurd',
-    title: `${SCOUT_ALEX_HURD.name} (${SCOUT_ALEX_HURD.handle}) — Verified London South Bank Scout | TravelVRSE`,
+    title: `${SCOUT_ALEX_HURD.name} (${SCOUT_ALEX_HURD.handle}) â€” Verified London South Bank Scout | TravelVRSE`,
     description: SCOUT_ALEX_HURD.bio,
     canonicalUrl: CANONICAL_URLS.scoutAlexHurd,
     jsonLd: buildScoutProfileJsonLd(),
@@ -263,9 +263,9 @@ const ROUTES = [
   },
   {
     routePath: 'pull/southbank',
-    title: 'South Bank, London Vibe Match — Feel the Place Before You Book | TravelVRSE',
+    title: 'South Bank, London Vibe Match â€” Feel the Place Before You Book | TravelVRSE',
     description:
-      'Take the 20-second South Bank Vibe Match: 4 visual trade-offs to discover how you want London’s South Bank to feel, explore curated SE1 hotels near Tate Modern, and unlock a stay credit.',
+      'Take the 20-second South Bank Vibe Match: 4 visual trade-offs to discover how you want Londonâ€™s South Bank to feel, explore curated SE1 hotels near Tate Modern, and unlock a stay credit.',
     canonicalUrl: 'https://www.travelvrse.com/pull/southbank',
     ogImage: 'https://www.travelvrse.com/media/southbank/pull-golden-hour.jpg',
     jsonLd: {
@@ -278,7 +278,7 @@ const ROUTES = [
           applicationCategory: 'TravelApplication',
           operatingSystem: 'Web',
           url: 'https://www.travelvrse.com/pull/southbank',
-          description: '20-second interactive visual Vibe Match for London’s South Bank (SE1).'
+          description: '20-second interactive visual Vibe Match for Londonâ€™s South Bank (SE1).'
         },
         {
           '@type': 'TouristDestination',
@@ -289,7 +289,7 @@ const ROUTES = [
       ]
     },
     bodyHtml: `
-      <main style="max-width:720px;margin:0 auto;padding:32px 20px;font-family:Inter,system-ui,sans-serif;color:#f8fafc;background:#050b14;">
+      <main style="max-width:720px;margin:0 auto;padding:32px 20px;font-family:Inter,system-ui,sans-serif;color:#f8fafc;background:#0b0d10;">
         <h1>South Bank, London Vibe Match</h1>
         <p>4 quick visual trade-offs (20 seconds) to match London&rsquo;s South Bank (SE1) to your mood, compare your taste with local scout Alex Hurd (@AlexCulture), and discover curated stays near Tate Modern.</p>
         <p><a href="/destinations/london/south-bank">Explore the Full South Bank Guide &amp; Hotels &rarr;</a> &middot; <a href="/play/sea-containers">Start Sea Containers 3D Vibe Walk &rarr;</a></p>
@@ -298,7 +298,7 @@ const ROUTES = [
   },
   {
     routePath: 'pull/copenhagen',
-    title: 'Copenhagen Indre By Vibe Match — Feel the Place Before You Book | TravelVRSE',
+    title: 'Copenhagen Indre By Vibe Match â€” Feel the Place Before You Book | TravelVRSE',
     description:
       'Take the 20-second Copenhagen Indre By Vibe Match: 4 visual trade-offs to match Nordic design, canals, and hidden courtyards to your trip mood.',
     canonicalUrl: 'https://www.travelvrse.com/pull/copenhagen',
@@ -323,7 +323,7 @@ const ROUTES = [
       ]
     },
     bodyHtml: `
-      <main style="max-width:720px;margin:0 auto;padding:32px 20px;font-family:Inter,system-ui,sans-serif;color:#f8fafc;background:#050b14;">
+      <main style="max-width:720px;margin:0 auto;padding:32px 20px;font-family:Inter,system-ui,sans-serif;color:#f8fafc;background:#0b0d10;">
         <h1>Copenhagen Indre By Vibe Match</h1>
         <p>4 quick visual trade-offs (20 seconds) to match Copenhagen&rsquo;s Indre By to your mood and unlock curated Nordic stays.</p>
         <p><a href="/play/25-hours">Start 25hours Hotel 3D Vibe Walk &rarr;</a></p>
@@ -335,10 +335,10 @@ const ROUTES = [
     const title = `${hood.fullTitle}: Vibe-First Travel Guide, Stays & Local Gems (2026) | TravelVRSE`;
     const description = `${hood.tagline} Atmosvibe verified neighbourhood signature, boutique stays, walks and independent gems in ${hood.postcode}.`;
     const staysHtml = (hood.stays || [])
-      .map((s) => `<tr><td><strong>${esc(s.name)}</strong></td><td>${esc(s.bestFor)}</td><td>${esc(s.walkability)}</td><td>Love: ${esc(s.loveThisIf)} Note: ${esc(s.avoidThisIf)}</td><td>From £${s.indicativeRate}/night</td></tr>`)
+      .map((s) => `<tr><td><strong>${esc(s.name)}</strong></td><td>${esc(s.bestFor)}</td><td>${esc(s.walkability)}</td><td>Love: ${esc(s.loveThisIf)} Note: ${esc(s.avoidThisIf)}</td><td>From Â£${s.indicativeRate}/night</td></tr>`)
       .join('');
     const gemsHtml = (hood.gems || [])
-      .map((g) => `<li><strong>${esc(g.name)}</strong> (${esc(g.walkTime)}) — ${esc(g.desc)}</li>`)
+      .map((g) => `<li><strong>${esc(g.name)}</strong> (${esc(g.walkTime)}) â€” ${esc(g.desc)}</li>`)
       .join('');
     const faqsList = hood.faqs || [];
     const faqsHtml = faqsList
@@ -346,7 +346,7 @@ const ROUTES = [
       .join('');
     const checklistItems = ATMOSVIBE_CHECKLIST_POOLS[hood.id] || [];
     const checklistHtml = checklistItems
-      .map((c) => `<li><strong>${esc(c.title)}</strong> (${esc(c.slot)} · ${esc(c.timeWindow)} · ${esc(c.walkFromAnchor)}) — ${esc(c.why)}</li>`)
+      .map((c) => `<li><strong>${esc(c.title)}</strong> (${esc(c.slot)} Â· ${esc(c.timeWindow)} Â· ${esc(c.walkFromAnchor)}) â€” ${esc(c.why)}</li>`)
       .join('');
     return {
       routePath: `destinations/london/${hood.slug}`,
@@ -366,7 +366,7 @@ const ROUTES = [
             image: `https://www.travelvrse.com${hood.heroPhoto}`,
             isBasedOn: {
               '@type': 'Dataset',
-              name: `Atmosvibe Verified Vibe Signature — ${hood.fullTitle}`,
+              name: `Atmosvibe Verified Vibe Signature â€” ${hood.fullTitle}`,
               url: `https://atmosvibe.io/signatures/london/${hood.slug}`
             }
           },
@@ -396,7 +396,7 @@ const ROUTES = [
       },
       bodyHtml: `
         <main>
-          <h1>${esc(hood.fullTitle)} — Vibe-First Travel Guide</h1>
+          <h1>${esc(hood.fullTitle)} â€” Vibe-First Travel Guide</h1>
           <p>${esc(hood.tagline)}</p>
           <h2>Non-Bookable Vibe Checklist (Free Local Moments)</h2>
           <ul>${checklistHtml}</ul>

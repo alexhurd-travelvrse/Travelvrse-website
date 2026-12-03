@@ -37,7 +37,7 @@ const CreatorPage = () => {
 
     return (
         <Layout>
-            <section className="section-padding" style={{ background: 'linear-gradient(to top, #050b14, #0a1628)', minHeight: '80vh', display: 'flex', alignItems: 'center' }}>
+            <section className="section-padding" style={{ background: '#0b0d10', minHeight: '80vh', display: 'flex', alignItems: 'center' }}>
                 <div className="container">
                     <Helmet>
                         <title>Travel Creator Marketplace | Destination Challenges | Travelvrse</title>
@@ -45,62 +45,56 @@ const CreatorPage = () => {
                     </Helmet>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '50px', alignItems: 'center' }}>
                         <div className="animate-fade-up">
-                            <div className="hero-executive-badge" style={{ marginBottom: '1.25rem' }}>
-                                <span className="badge-status-dot"></span>
-                                <span className="badge-tag">CREATOR NETWORK</span>
-                                <span className="badge-divider"></span>
-                                <span className="badge-text">GLOBAL MARKETPLACE</span>
+                            <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(248, 247, 244, 0.56)', marginBottom: '1.15rem' }}>
+                                CREATOR NETWORK · GLOBAL MARKETPLACE
                             </div>
 
-                            <h1 style={{ fontFamily: "var(--font-display)", fontSize: 'clamp(2.2rem, 3.8vw, 3.2rem)', fontWeight: '800', marginBottom: '1.25rem', lineHeight: '1.15', letterSpacing: '-0.02em', color: '#ffffff' }}>
+                            <h1 style={{ fontFamily: "var(--font-display)", fontSize: 'clamp(2.3rem, 3.9vw, 3.4rem)', fontWeight: 500, marginBottom: '1.25rem', lineHeight: '1.1', letterSpacing: '-0.02em', color: '#f8f7f4' }}>
                                 Travel Creator Marketplace: <span className="text-gold">Earn with Destination Challenges</span>
                             </h1>
-                            <p style={{ fontSize: '1.05rem', color: 'rgba(240, 246, 255, 0.9)', marginBottom: '2.5rem', maxWidth: '600px', lineHeight: '1.65' }}>
+                            <p style={{ fontSize: '1.05rem', color: 'rgba(248, 247, 244, 0.76)', marginBottom: '2.5rem', maxWidth: '600px', lineHeight: '1.65' }}>
                                 Join the world's first Rewarded Experiences Marketplace. Turn your travel content into interactive destination challenges and earn rewards from top hotels and cruise lines.
                             </p>
                             
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
                                 <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                                    <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'rgba(0, 229, 255, 0.12)', border: '1px solid rgba(0, 229, 255, 0.35)', color: 'var(--color-cyan-neon)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                                        <Camera size={20} />
+                                    <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.14)', color: '#f8f7f4', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                                        <Camera size={19} />
                                     </div>
                                     <div>
-                                        <h4 style={{ color: 'white', marginBottom: '4px', fontSize: '1.1rem', fontWeight: 700 }}>Creative Freedom</h4>
-                                        <p style={{ color: 'rgba(226, 232, 240, 0.88)', fontSize: '0.95rem', lineHeight: 1.5, margin: 0 }}>Use our mobile tools to gamify property highlights and publish directly to social media</p>
+                                        <h4 style={{ fontFamily: 'var(--font-main)', color: '#f8f7f4', marginBottom: '4px', fontSize: '1.05rem', fontWeight: 600 }}>Creative Freedom</h4>
+                                        <p style={{ color: 'rgba(248, 247, 244, 0.68)', fontSize: '0.94rem', lineHeight: 1.55, margin: 0 }}>Use our mobile tools to gamify property highlights and publish directly to social media</p>
                                     </div>
                                 </div>
                                 <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                                    <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'rgba(255, 215, 0, 0.12)', border: '1px solid rgba(255, 215, 0, 0.35)', color: 'var(--color-gold)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                                        <Wallet size={20} />
+                                    <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.14)', color: '#f8f7f4', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                                        <Wallet size={19} />
                                     </div>
                                     <div>
-                                        <h4 style={{ color: 'white', marginBottom: '4px', fontSize: '1.1rem', fontWeight: 700 }}>Earn Rewards</h4>
-                                        <p style={{ color: 'rgba(226, 232, 240, 0.88)', fontSize: '0.95rem', lineHeight: 1.5, margin: 0 }}>Get paid for engagement and direct leads generated through your challenges</p>
+                                        <h4 style={{ fontFamily: 'var(--font-main)', color: '#f8f7f4', marginBottom: '4px', fontSize: '1.05rem', fontWeight: 600 }}>Earn Rewards</h4>
+                                        <p style={{ color: 'rgba(248, 247, 244, 0.68)', fontSize: '0.94rem', lineHeight: 1.55, margin: 0 }}>Get paid for engagement and direct leads generated through your challenges</p>
                                     </div>
                                 </div>
                                 <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                                    <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'rgba(0, 229, 255, 0.12)', border: '1px solid rgba(0, 229, 255, 0.35)', color: 'var(--color-cyan-neon)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                                        <Zap size={20} />
+                                    <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.14)', color: '#f8f7f4', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                                        <Zap size={19} />
                                     </div>
                                     <div>
-                                        <h4 style={{ color: 'white', marginBottom: '4px', fontSize: '1.1rem', fontWeight: 700 }}>Early Access</h4>
-                                        <p style={{ color: 'rgba(226, 232, 240, 0.88)', fontSize: '0.95rem', lineHeight: 1.5, margin: 0 }}>Be the first to create for iconic global properties and destinations</p>
+                                        <h4 style={{ fontFamily: 'var(--font-main)', color: '#f8f7f4', marginBottom: '4px', fontSize: '1.05rem', fontWeight: 600 }}>Early Access</h4>
+                                        <p style={{ color: 'rgba(248, 247, 244, 0.68)', fontSize: '0.94rem', lineHeight: 1.55, margin: 0 }}>Be the first to create for iconic global properties and destinations</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="glass-card animate-fade-up delay-1" style={{ padding: '2.5rem', borderRadius: '24px' }}>
+                        <div className="glass-card animate-fade-up delay-1" style={{ padding: '2.5rem', borderRadius: '22px' }}>
                             {!submitted ? (
                                 <>
-                                    <div className="hero-executive-badge" style={{ marginBottom: '1.25rem' }}>
-                                        <span className="badge-status-dot"></span>
-                                        <span className="badge-tag">APPLICATIONS OPEN</span>
-                                        <span className="badge-divider"></span>
-                                        <span className="badge-text">CREATOR COHORT</span>
+                                    <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(248, 247, 244, 0.52)', marginBottom: '0.75rem' }}>
+                                        APPLICATIONS OPEN · CREATOR COHORT
                                     </div>
-                                    <h3 style={{ fontFamily: "var(--font-display)", fontSize: '1.6rem', fontWeight: '800', marginBottom: '0.5rem', color: '#ffffff' }}>Creator Sign-up</h3>
-                                    <p style={{ color: 'rgba(226, 232, 240, 0.82)', marginBottom: '1.75rem', fontSize: '0.95rem' }}>Connect your platforms and join the BETA creator cohort</p>
+                                    <h3 style={{ fontFamily: "var(--font-display)", fontSize: '1.75rem', fontWeight: 500, marginBottom: '0.5rem', color: '#f8f7f4' }}>Creator Sign-up</h3>
+                                    <p style={{ color: 'rgba(248, 247, 244, 0.68)', marginBottom: '1.75rem', fontSize: '0.94rem' }}>Connect your platforms and join the BETA creator cohort</p>
                                     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                                         <input type="text" name="name" placeholder="Full Name" required style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', padding: '12px 16px', borderRadius: '8px', color: 'white' }} />
                                         <input type="email" name="email" placeholder="Email Address" required style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', padding: '12px 16px', borderRadius: '8px', color: 'white' }} />

@@ -559,7 +559,7 @@ export default function MobileVibeConfirmDeck({
   };
 
   return (
-    <div style={{ width: '100%', paddingBottom: '76px', fontFamily: 'Inter, system-ui, sans-serif' }}>
+    <div style={{ width: '100%', paddingBottom: '76px', fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" }}>
       <style>{`
         .tv-snap-deck::-webkit-scrollbar { display: none; }
       `}</style>
@@ -1047,19 +1047,19 @@ export default function MobileVibeConfirmDeck({
                 type="date"
                 value={tripContext.checkin}
                 onChange={(e) => onUpdateTrip?.({ checkin: e.target.value })}
-                style={{ background: '#050b14', border: '1px solid rgba(255,255,255,0.16)', borderRadius: '10px', color: '#fff', padding: '10px', fontSize: '13px', fontWeight: 700 }}
+                style={{ background: '#0b0d10', border: '1px solid rgba(255,255,255,0.16)', borderRadius: '10px', color: '#f8f7f4', padding: '10px', fontSize: '13px', fontWeight: 600 }}
               />
               <select
                 value={tripContext.nights}
                 onChange={(e) => onUpdateTrip?.({ nights: Number(e.target.value) })}
-                style={{ background: '#050b14', border: '1px solid rgba(255,255,255,0.16)', borderRadius: '10px', color: '#fff', padding: '10px', fontSize: '13px', fontWeight: 700 }}
+                style={{ background: '#0b0d10', border: '1px solid rgba(255,255,255,0.16)', borderRadius: '10px', color: '#f8f7f4', padding: '10px', fontSize: '13px', fontWeight: 600 }}
               >
                 {[1, 2, 3, 4].map((n) => <option key={n} value={n}>{n} nt{n > 1 ? 's' : ''}</option>)}
               </select>
               <select
                 value={tripContext.guests}
                 onChange={(e) => onUpdateTrip?.({ guests: Number(e.target.value) })}
-                style={{ background: '#050b14', border: '1px solid rgba(255,255,255,0.16)', borderRadius: '10px', color: '#fff', padding: '10px', fontSize: '13px', fontWeight: 700 }}
+                style={{ background: '#0b0d10', border: '1px solid rgba(255,255,255,0.16)', borderRadius: '10px', color: '#f8f7f4', padding: '10px', fontSize: '13px', fontWeight: 600 }}
               >
                 {[1, 2, 3, 4].map((g) => <option key={g} value={g}>{g}p</option>)}
               </select>

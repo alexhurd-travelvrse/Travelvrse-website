@@ -270,35 +270,34 @@ const VibeDirectoryPage = ({ isPrivateDemo = false }) => {
 
       <div
         style={{
-          background: 'linear-gradient(180deg, #050b14 0%, #070e1c 40%, #050b14 100%)',
-          color: '#f8fafc',
+          background: '#0b0d10',
+          color: '#f8f7f4',
           minHeight: '100vh',
-          padding: '12px 14px 72px 14px',
-          fontFamily: 'Inter, system-ui, sans-serif'
+          padding: '14px 14px 72px 14px',
+          fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
         }}
       >
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          {/* Ultra-Compact Header (Keeps "The Pull" & "Skip to Hotels" Above the Fold on Mobile) */}
-          <div style={{ marginBottom: '12px' }}>
+          {/* Ultra-Compact Header */}
+          <div style={{ marginBottom: '14px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '4px' }}>
-              <span style={{ fontSize: '11.5px', color: '#38bdf8', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+              <span style={{ fontSize: '11px', color: 'rgba(248, 247, 244, 0.56)', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase' }}>
                 London · South Bank (SE1)
               </span>
-              <span style={{ fontSize: '11.5px', color: '#94a3b8' }}>
+              <span style={{ fontSize: '11.5px', color: 'rgba(248, 247, 244, 0.48)' }}>
                 Field checked Nov 2026
               </span>
             </div>
 
             <h1
               style={{
-                fontSize: 'clamp(22px, 3vw, 28px)',
-                fontWeight: 900,
+                fontFamily: "'Playfair Display', Georgia, serif",
+                fontSize: 'clamp(26px, 3.4vw, 34px)',
+                fontWeight: 500,
                 letterSpacing: '-0.02em',
-                lineHeight: 1.15,
+                lineHeight: 1.12,
                 margin: 0,
-                background: 'linear-gradient(135deg, #ffffff 45%, #93c5fd 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent'
+                color: '#f8f7f4'
               }}
             >
               South Bank, London

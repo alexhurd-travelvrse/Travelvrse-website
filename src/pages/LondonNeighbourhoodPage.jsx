@@ -207,6 +207,128 @@ export default function LondonNeighbourhoodPage() {
           loadingRates={loadingRates}
           onUpdateTrip={updateTrip}
         />
+
+        {/* BELOW-THE-FOLD SEO & GEO AUTHORITY SECTIONS (100% IN DOM FOR SEARCH & AI CRAWLERS) */}
+        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 20px 104px 20px', display: 'flex', flexDirection: 'column', gap: '18px' }}>
+          {/* 1. NON-BOOKABLE NEIGHBOURHOOD VIBE CHECKLIST (SEO/GEO ITEMLIST) */}
+          <VibeChecklistCard neighbourhoodId={hood.id} neighbourhoodName={hood.cityName} />
+
+          {/* 2. LAYERED NATIVE <details> HOTEL COMPARISON TABLE */}
+          {hood.stays?.length > 0 && (
+            <details
+              id="hotel-compare-table"
+              style={{
+                background: '#111419',
+                border: '1px solid rgba(255, 255, 255, 0.09)',
+                borderRadius: '18px',
+                padding: '18px 22px'
+              }}
+            >
+              <summary
+                style={{
+                  cursor: 'pointer',
+                  listStyle: 'none',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '10px'
+                }}
+              >
+                <div>
+                  <div style={{ fontSize: '10.5px', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#e6c587', fontWeight: 600, marginBottom: '3px' }}>
+                    Quick Comparison · Tap to Expand
+                  </div>
+                  <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '20px', fontWeight: 500, margin: 0, color: '#f8f7f4' }}>
+                    Compare {hood.cityName} Stays Side-by-Side
+                  </h2>
+                </div>
+                <span style={{ fontSize: '12px', color: 'rgba(248, 247, 244, 0.64)', fontWeight: 600 }}>
+                  {hood.stays.length} verified stays ▾
+                </span>
+              </summary>
+
+              <div style={{ overflowX: 'auto', marginTop: '16px' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', textAlign: 'left' }}>
+                  <thead>
+                    <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.12)', color: 'rgba(248, 247, 244, 0.56)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                      <th style={{ padding: '10px 12px 10px 0' }}>Stay</th>
+                      <th style={{ padding: '10px 12px' }}>Vibe Match</th>
+                      <th style={{ padding: '10px 12px' }}>Best For</th>
+                      <th style={{ padding: '10px 12px' }}>Walkability</th>
+                      <th style={{ padding: '10px 0 10px 12px', textAlign: 'right' }}>From</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {hood.stays.map((stay) => {
+                      const live = liveHotelsById[stay.id] || {};
+                      const rate = live.liveRate || live.retailRate || stay.fallbackRetail || stay.nightlyRate || 245;
+                      return (
+                        <tr key={stay.id} style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.06)', color: 'rgba(248, 247, 244, 0.84)' }}>
+                          <td style={{ padding: '12px 12px 12px 0', fontWeight: 600, color: '#f8f7f4' }}>{stay.name}</td>
+                          <td style={{ padding: '12px', color: '#6ee7b7', fontWeight: 600 }}>{stay.vibeMatchBase}%</td>
+                          <td style={{ padding: '12px' }}>{stay.bestFor || stay.loveThisIf}</td>
+                          <td style={{ padding: '12px', color: 'rgba(248, 247, 244, 0.64)' }}>{stay.walkability}</td>
+                          <td style={{ padding: '12px 0 12px 12px', textAlign: 'right', fontWeight: 700, color: '#f8f7f4', whiteSpace: 'nowrap' }}>£{rate}/nt</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          )}
+
+          {/* 3. NEIGHBOURHOOD FAQ (MATCHES FAQPAGE JSON-LD SCHEMA) */}
+          {hood.faqs?.length > 0 && (
+            <section
+              style={{
+                background: '#111419',
+                border: '1px solid rgba(255, 255, 255, 0.09)',
+                borderRadius: '18px',
+                padding: '20px 22px'
+              }}
+            >
+              <div style={{ fontSize: '10.5px', textTransform: 'uppercase', letterSpacing: '0.14em', color: 'rgba(248, 247, 244, 0.52)', fontWeight: 600, marginBottom: '4px' }}>
+                {hood.cityName} ({hood.postcode}) · Insider FAQ
+              </div>
+              <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '20px', fontWeight: 500, margin: '0 0 14px 0', color: '#f8f7f4' }}>
+                Frequently asked questions about {hood.cityName}
+              </h2>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                {hood.faqs.map((item, idx) => {
+                  const isOpen = openFaqIdx === idx;
+                  return (
+                    <div key={idx} style={{ background: 'rgba(255, 255, 255, 0.025)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '12px', padding: '12px 14px' }}>
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
+                        style={{ width: '100%', minHeight: 0, background: 'transparent', border: 'none', color: '#f8f7f4', textAlign: 'left', fontSize: '13.5px', fontWeight: 600, cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', padding: 0 }}
+                      >
+                        <span>{item.q}</span>
+                        <span style={{ color: '#e6c587', flexShrink: 0 }}>{isOpen ? '−' : '+'}</span>
+                      </button>
+                      {isOpen && (
+                        <p style={{ margin: '8px 0 0 0', fontSize: '13px', color: 'rgba(248, 247, 244, 0.72)', lineHeight: 1.6 }}>{item.a}</p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          {/* 4. E-E-A-T FIELD VERIFICATION & POSTCODE ANCHORS */}
+          <section style={{ background: '#111419', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '16px', padding: '16px 20px', fontSize: '12.5px', color: 'rgba(248, 247, 244, 0.62)', lineHeight: 1.6 }}>
+            <strong style={{ color: '#f8f7f4', fontWeight: 600 }}>Field Verification &amp; Editorial Independence ({hood.postcode}):</strong>{' '}
+            Curated by Travelvrse using the{' '}
+            <a href="https://atmosvibe.io" target="_blank" rel="noopener noreferrer" style={{ color: '#e6c587', textDecoration: 'underline', textUnderlineOffset: '2px' }}>Atmosvibe</a>{' '}
+            canonical neighbourhood registry (last audited {hood.lastFieldAudit}). Walk times, quiet windows and honest “Love this if / Good to know” trade-offs are editorially independent of booking commissions.{' '}
+            <Link to="/partner" style={{ color: '#f8f7f4', textDecoration: 'underline', textUnderlineOffset: '2px' }}>
+              Represent a property here? Partner with Travelvrse →
+            </Link>
+          </section>
+        </div>
       </div>
       <Footer />
     </Layout>

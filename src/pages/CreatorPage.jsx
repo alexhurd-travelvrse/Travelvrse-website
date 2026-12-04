@@ -2,143 +2,301 @@ import React, { useState } from 'react';
 import Layout from '../components/Layout';
 import Footer from '../components/Footer';
 import { Helmet } from 'react-helmet-async';
-import { Camera, Zap, Wallet, ArrowRight, Instagram, Youtube } from 'lucide-react';
+import { ArrowRight, Instagram, Youtube } from 'lucide-react';
+
+const CREATOR_PILLARS = [
+  {
+    accent: 'rgba(248, 247, 244, 0.42)',
+    title: 'Curate real neighbourhood taste',
+    body: 'Turn the local cafés, independent makers, quiet windows and stays you actually recommend into a live 20-second Vibe Match.'
+  },
+  {
+    accent: '#6ee7b7',
+    title: 'Earn when travellers match and book',
+    body: 'Attach your handle to your drops and earn from qualified engagement and direct bookings generated through your neighbourhood guides.'
+  },
+  {
+    accent: '#7dd3fc',
+    title: 'Verified Scout authority',
+    body: 'Get credited across Travelvrse guides, Atmosvibe local signatures and AI search citations as a named field-verified local scout.'
+  }
+];
 
 const CreatorPage = () => {
-    const [submitted, setSubmitted] = useState(false);
-    const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setLoading(true);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
 
-        const formData = new FormData(e.target);
-        
-        try {
-            const response = await fetch("https://formspree.io/f/mgopgyyy", {
-                method: "POST",
-                body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
-            });
+    const formData = new FormData(e.target);
 
-            if (response.ok) {
-                setSubmitted(true);
-            } else {
-                alert("Something went wrong. Please try again.");
-            }
-        } catch (error) {
-            alert("Connection error. Please try again later.");
-        } finally {
-            setLoading(false);
+    try {
+      const response = await fetch('https://formspree.io/f/mgopgyyy', {
+        method: 'POST',
+        body: formData,
+        headers: {
+          Accept: 'application/json'
         }
-    };
+      });
 
-    return (
-        <Layout>
-            <section className="section-padding" style={{ background: '#0b0d10', minHeight: '80vh', display: 'flex', alignItems: 'center' }}>
-                <div className="container">
-                    <Helmet>
-                        <title>Travel Creator Marketplace | Destination Challenges | Travelvrse</title>
-                        <meta name="description" content="Partner with leading hotels, cruise lines, and tour operators. Turn destination content into interactive mobile challenges and earn qualified rewards." />
-                    </Helmet>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '50px', alignItems: 'center' }}>
-                        <div className="animate-fade-up">
-                            <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(248, 247, 244, 0.56)', marginBottom: '1.15rem' }}>
-                                CREATOR NETWORK · GLOBAL MARKETPLACE
-                            </div>
+      if (response.ok) {
+        setSubmitted(true);
+      } else {
+        alert('Something went wrong. Please try again.');
+      }
+    } catch (error) {
+      alert('Connection error. Please try again later.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
-                            <h1 style={{ fontFamily: "var(--font-display)", fontSize: 'clamp(2.3rem, 3.9vw, 3.4rem)', fontWeight: 500, marginBottom: '1.25rem', lineHeight: '1.1', letterSpacing: '-0.02em', color: '#f8f7f4' }}>
-                                Travel Creator Marketplace: <span className="text-gold">Earn with Destination Challenges</span>
-                            </h1>
-                            <p style={{ fontSize: '1.05rem', color: 'rgba(248, 247, 244, 0.76)', marginBottom: '2.5rem', maxWidth: '600px', lineHeight: '1.65' }}>
-                                Join the world's first Rewarded Experiences Marketplace. Turn your travel content into interactive destination challenges and earn rewards from top hotels and cruise lines.
-                            </p>
-                            
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
-                                <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                                    <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.14)', color: '#f8f7f4', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                                        <Camera size={19} />
-                                    </div>
-                                    <div>
-                                        <h4 style={{ fontFamily: 'var(--font-main)', color: '#f8f7f4', marginBottom: '4px', fontSize: '1.05rem', fontWeight: 600 }}>Creative Freedom</h4>
-                                        <p style={{ color: 'rgba(248, 247, 244, 0.68)', fontSize: '0.94rem', lineHeight: 1.55, margin: 0 }}>Use our mobile tools to gamify property highlights and publish directly to social media</p>
-                                    </div>
-                                </div>
-                                <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                                    <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.14)', color: '#f8f7f4', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                                        <Wallet size={19} />
-                                    </div>
-                                    <div>
-                                        <h4 style={{ fontFamily: 'var(--font-main)', color: '#f8f7f4', marginBottom: '4px', fontSize: '1.05rem', fontWeight: 600 }}>Earn Rewards</h4>
-                                        <p style={{ color: 'rgba(248, 247, 244, 0.68)', fontSize: '0.94rem', lineHeight: 1.55, margin: 0 }}>Get paid for engagement and direct leads generated through your challenges</p>
-                                    </div>
-                                </div>
-                                <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                                    <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.14)', color: '#f8f7f4', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                                        <Zap size={19} />
-                                    </div>
-                                    <div>
-                                        <h4 style={{ fontFamily: 'var(--font-main)', color: '#f8f7f4', marginBottom: '4px', fontSize: '1.05rem', fontWeight: 600 }}>Early Access</h4>
-                                        <p style={{ color: 'rgba(248, 247, 244, 0.68)', fontSize: '0.94rem', lineHeight: 1.55, margin: 0 }}>Be the first to create for iconic global properties and destinations</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+  const inputStyle = {
+    width: '100%',
+    background: 'rgba(255, 255, 255, 0.04)',
+    border: '1px solid rgba(255, 255, 255, 0.14)',
+    padding: '13px 15px',
+    borderRadius: '10px',
+    color: '#f8f7f4',
+    fontSize: '0.94rem',
+    fontFamily: 'var(--font-main)'
+  };
 
-                        <div className="glass-card animate-fade-up delay-1" style={{ padding: '2.5rem', borderRadius: '22px' }}>
-                            {!submitted ? (
-                                <>
-                                    <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(248, 247, 244, 0.52)', marginBottom: '0.75rem' }}>
-                                        APPLICATIONS OPEN · CREATOR COHORT
-                                    </div>
-                                    <h3 style={{ fontFamily: "var(--font-display)", fontSize: '1.75rem', fontWeight: 500, marginBottom: '0.5rem', color: '#f8f7f4' }}>Creator Sign-up</h3>
-                                    <p style={{ color: 'rgba(248, 247, 244, 0.68)', marginBottom: '1.75rem', fontSize: '0.94rem' }}>Connect your platforms and join the BETA creator cohort</p>
-                                    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                                        <input type="text" name="name" placeholder="Full Name" required style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', padding: '12px 16px', borderRadius: '8px', color: 'white' }} />
-                                        <input type="email" name="email" placeholder="Email Address" required style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', padding: '12px 16px', borderRadius: '8px', color: 'white' }} />
-                                        
-                                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '15px' }}>
-                                            <div style={{ position: 'relative' }}>
-                                                <Instagram size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'rgba(255,255,255,0.4)' }} />
-                                                <input type="text" name="instagram" placeholder="Instagram" style={{ width: '100%', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', padding: '12px 16px 12px 35px', borderRadius: '8px', color: 'white' }} />
-                                            </div>
-                                            <div style={{ position: 'relative' }}>
-                                                <Youtube size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'rgba(255,255,255,0.4)' }} />
-                                                <input type="text" name="tiktok_youtube" placeholder="TikTok/Youtube" style={{ width: '100%', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', padding: '12px 16px 12px 35px', borderRadius: '8px', color: 'white' }} />
-                                            </div>
-                                        </div>
+  return (
+    <Layout>
+      <Helmet>
+        <title>For Local Scouts &amp; Creators | Travelvrse — The Vibe-First Travel Guide</title>
+        <meta
+          name="description"
+          content="Turn your neighbourhood knowledge into live Vibe Matches on Travelvrse. Curate local stays and independent gems, build Verified Scout authority and earn when travellers book."
+        />
+        <link rel="canonical" href="https://www.travelvrse.com/creator" />
+      </Helmet>
 
-                                        <select name="propertyType" required style={{ background: '#0a192f', border: '1px solid rgba(255,255,255,0.12)', padding: '12px 16px', borderRadius: '8px', color: 'white' }}>
-                                            <option value="">Preferred Property Type</option>
-                                            <option value="hotels">Hotels</option>
-                                            <option value="hostels">Hostels</option>
-                                            <option value="resorts">Resorts</option>
-                                            <option value="cruise">Cruise Operator</option>
-                                            <option value="landmark">Landmark</option>
-                                        </select>
+      <div
+        style={{
+          background: '#0b0d10',
+          color: '#f8f7f4',
+          fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
+        }}
+      >
+        <section
+          style={{
+            padding: 'clamp(3.75rem, 6.5vw, 5.25rem) 20px clamp(4rem, 7vw, 6rem) 20px',
+            minHeight: '80vh',
+            display: 'flex',
+            alignItems: 'center'
+          }}
+        >
+          <div
+            style={{
+              maxWidth: '1120px',
+              margin: '0 auto',
+              width: '100%',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
+              gap: 'clamp(2.25rem, 5vw, 4rem)',
+              alignItems: 'center'
+            }}
+          >
+            {/* LEFT COLUMN: EDITORIAL CREATOR PITCH */}
+            <div>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  flexWrap: 'wrap',
+                  marginBottom: '18px'
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    letterSpacing: '0.16em',
+                    textTransform: 'uppercase',
+                    color: 'rgba(248, 247, 244, 0.56)'
+                  }}
+                >
+                  For Local Scouts &amp; Creators
+                </span>
+                <span style={{ color: 'rgba(248, 247, 244, 0.25)' }}>·</span>
+                <a
+                  href="https://atmosvibe.io"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    letterSpacing: '0.12em',
+                    textTransform: 'uppercase',
+                    color: 'rgba(248, 247, 244, 0.84)',
+                    textDecoration: 'underline',
+                    textUnderlineOffset: '3px'
+                  }}
+                >
+                  Powered by Atmosvibe ↗
+                </a>
+              </div>
 
-                                        <button className="hero-search-btn" type="submit" disabled={loading} style={{ marginTop: '10px', width: '100%', justifyContent: 'center' }}>
-                                            <span>{loading ? 'Joining...' : 'Join Marketplace'}</span>
-                                            <ArrowRight size={18} />
-                                        </button>
-                                    </form>
-                                </>
-                            ) : (
-                                <div style={{ textAlign: 'center', padding: '2rem 0' }}>
-                                    <div style={{ fontSize: '4rem', marginBottom: '1rem' }}>✨</div>
-                                    <h3 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>Application Sent!</h3>
-                                    <p style={{ color: 'rgba(255,255,255,0.6)' }}>We're reviewing applications for our BETA creator cohort. We'll be in touch soon!</p>
-                                </div>
-                            )}
-                        </div>
+              <h1
+                style={{
+                  fontFamily: "'Playfair Display', Georgia, serif",
+                  fontSize: 'clamp(2.35rem, 4.5vw, 3.7rem)',
+                  fontWeight: 500,
+                  lineHeight: 1.07,
+                  letterSpacing: '-0.02em',
+                  color: '#f8f7f4',
+                  margin: '0 0 24px 0'
+                }}
+              >
+                Turn your local taste into{' '}
+                <em style={{ fontStyle: 'italic' }}>interactive Vibe Matches</em>
+              </h1>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '540px' }}>
+                {CREATOR_PILLARS.map((pillar) => (
+                  <div
+                    key={pillar.title}
+                    style={{
+                      borderLeft: `2px solid ${pillar.accent}`,
+                      paddingLeft: '14px'
+                    }}
+                  >
+                    <div style={{ fontSize: '0.96rem', fontWeight: 600, color: '#f8f7f4', marginBottom: '2px' }}>
+                      {pillar.title}
                     </div>
+                    <div style={{ fontSize: '0.92rem', color: 'rgba(248, 247, 244, 0.68)', lineHeight: 1.55 }}>
+                      {pillar.body}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* RIGHT COLUMN: CREATOR COHORT SIGN-UP */}
+            <div
+              style={{
+                background: 'linear-gradient(160deg, #141821 0%, #111419 100%)',
+                border: '1px solid rgba(255, 255, 255, 0.12)',
+                borderTop: '2px solid #6ee7b7',
+                borderRadius: '24px',
+                padding: 'clamp(26px, 4vw, 38px)',
+                boxShadow: '0 24px 60px rgba(0, 0, 0, 0.5)'
+              }}
+            >
+              {!submitted ? (
+                <>
+                  <div
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      letterSpacing: '0.16em',
+                      textTransform: 'uppercase',
+                      color: '#6ee7b7',
+                      marginBottom: '8px'
+                    }}
+                  >
+                    Applications Open · Creator Cohort
+                  </div>
+                  <h2
+                    style={{
+                      fontFamily: "'Playfair Display', Georgia, serif",
+                      fontSize: '1.8rem',
+                      fontWeight: 500,
+                      color: '#f8f7f4',
+                      margin: '0 0 6px 0'
+                    }}
+                  >
+                    Creator sign-up
+                  </h2>
+                  <p
+                    style={{
+                      color: 'rgba(248, 247, 244, 0.64)',
+                      margin: '0 0 22px 0',
+                      fontSize: '0.9rem'
+                    }}
+                  >
+                    Share your handles and the neighbourhoods you know best.
+                  </p>
+
+                  <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                    <input type="text" name="name" placeholder="Full Name" required style={inputStyle} />
+                    <input type="email" name="email" placeholder="Email Address" required style={inputStyle} />
+
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '12px' }}>
+                      <div style={{ position: 'relative' }}>
+                        <Instagram size={15} style={{ position: 'absolute', left: '13px', top: '50%', transform: 'translateY(-50%)', color: 'rgba(248, 247, 244, 0.42)' }} />
+                        <input type="text" name="instagram" placeholder="Instagram" style={{ ...inputStyle, paddingLeft: '36px' }} />
+                      </div>
+                      <div style={{ position: 'relative' }}>
+                        <Youtube size={15} style={{ position: 'absolute', left: '13px', top: '50%', transform: 'translateY(-50%)', color: 'rgba(248, 247, 244, 0.42)' }} />
+                        <input type="text" name="tiktok_youtube" placeholder="TikTok / YouTube" style={{ ...inputStyle, paddingLeft: '36px' }} />
+                      </div>
+                    </div>
+
+                    <select name="propertyType" required style={{ ...inputStyle, background: '#171b22' }}>
+                      <option value="">Preferred Focus</option>
+                      <option value="neighbourhood-guides">Neighbourhood Guides &amp; Local Gems</option>
+                      <option value="hotels">Boutique Hotels &amp; Stays</option>
+                      <option value="resorts">Resorts</option>
+                      <option value="cruise">Cruise &amp; Coastal</option>
+                      <option value="landmark">Culture, Food &amp; Experiences</option>
+                    </select>
+
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      style={{
+                        marginTop: '8px',
+                        width: '100%',
+                        background: '#ffffff',
+                        color: '#0b0d10',
+                        border: 'none',
+                        borderRadius: '999px',
+                        padding: '14px 22px',
+                        fontSize: '0.95rem',
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '8px'
+                      }}
+                    >
+                      <span>{loading ? 'Sending...' : 'Apply to Creator Cohort'}</span>
+                      <ArrowRight size={16} />
+                    </button>
+                  </form>
+                </>
+              ) : (
+                <div style={{ textAlign: 'center', padding: '2.5rem 0' }}>
+                  <h3
+                    style={{
+                      fontFamily: "'Playfair Display', Georgia, serif",
+                      fontSize: '1.85rem',
+                      fontWeight: 500,
+                      color: '#f8f7f4',
+                      marginBottom: '12px'
+                    }}
+                  >
+                    Application received
+                  </h3>
+                  <p style={{ color: 'rgba(248, 247, 244, 0.7)', fontSize: '0.95rem', lineHeight: 1.6, margin: 0 }}>
+                    We’re reviewing applications for our creator cohort and will be in touch soon.
+                  </p>
                 </div>
-            </section>
-            <Footer />
-        </Layout>
-    );
+              )}
+            </div>
+          </div>
+        </section>
+      </div>
+      <Footer />
+    </Layout>
+  );
 };
 
 export default CreatorPage;

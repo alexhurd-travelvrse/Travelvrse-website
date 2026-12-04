@@ -35,26 +35,31 @@ const CHALLENGES = [
 const COMMERCIAL_OUTCOMES = [
   {
     num: '01',
+    accent: '#e6c587',
     title: 'Close the mobile conversion gap',
     body: 'Turn short mobile visits into active two-way discovery instead of bounce traffic.'
   },
   {
     num: '02',
+    accent: '#6ee7b7',
     title: 'Drive direct bookings',
     body: 'Convert matched guests straight inside your white-label journey on a simple licence fee, without OTA commissions.'
   },
   {
     num: '03',
+    accent: '#7dd3fc',
     title: 'Upsell rooms, experiences and tours',
     body: 'Recommend the right room category, dining table, spa slot or excursion based on each guest\'s Vibe Match.'
   },
   {
     num: '04',
+    accent: '#f0ab8d',
     title: 'Showcase your strongest visuals dynamically',
     body: 'Lead with the photography and scenes that match what each individual traveller cares about most.'
   },
   {
     num: '05',
+    accent: '#c4b5fd',
     title: 'Get found in local search & AI',
     body: 'Anchor your brand as the local gateway for search and AI recommendations.'
   }
@@ -80,31 +85,37 @@ const PartnerPage = () => {
   const [loading, setLoading] = useState(false);
   const [activeChallengeIdx, setActiveChallengeIdx] = useState(0);
   const challengesRailRef = useRef(null);
+  const [activeOutcomeIdx, setActiveOutcomeIdx] = useState(0);
+  const outcomesRailRef = useRef(null);
 
-  const scrollChallenges = (dir) => {
-    const rail = challengesRailRef.current;
+  const scrollRail = (ref, dir) => {
+    const rail = ref.current;
     if (!rail) return;
     const cardStep = Math.min(348, rail.clientWidth * 0.85);
     rail.scrollBy({ left: dir * cardStep, behavior: 'smooth' });
   };
 
-  const scrollToChallenge = (idx) => {
-    const rail = challengesRailRef.current;
+  const scrollToCard = (ref, idx, setIdx) => {
+    const rail = ref.current;
     if (!rail) return;
     const child = rail.children[idx];
     if (child) {
       rail.scrollTo({ left: child.offsetLeft, behavior: 'smooth' });
-      setActiveChallengeIdx(idx);
+      setIdx(idx);
     }
   };
 
-  const handleChallengesScroll = () => {
-    const rail = challengesRailRef.current;
+  const handleRailScroll = (ref, count, setIdx) => {
+    const rail = ref.current;
     if (!rail || !rail.children.length) return;
     const step = rail.children[0].offsetWidth + 18;
     const idx = Math.round(rail.scrollLeft / Math.max(1, step));
-    setActiveChallengeIdx(Math.max(0, Math.min(CHALLENGES.length - 1, idx)));
+    setIdx(Math.max(0, Math.min(count - 1, idx)));
   };
+
+  const scrollChallenges = (dir) => scrollRail(challengesRailRef, dir);
+  const scrollToChallenge = (idx) => scrollToCard(challengesRailRef, idx, setActiveChallengeIdx);
+  const handleChallengesScroll = () => handleRailScroll(challengesRailRef, CHALLENGES.length, setActiveChallengeIdx);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -825,86 +836,154 @@ const PartnerPage = () => {
         </section>
 
         {/* ============================================================
-            SECTION 4: BECOME YOUR OWN CREATOR (5 COMMERCIAL OUTCOMES)
+            SECTION 4: BECOME YOUR OWN CREATOR (5 COMMERCIAL OUTCOMES CAROUSEL)
            ============================================================ */}
-        <section style={{ padding: 'clamp(3.75rem, 7vw, 5.5rem) 20px' }}>
+        <section style={{ padding: 'clamp(3.25rem, 6vw, 4.75rem) 20px' }}>
           <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
-            <div style={{ maxWidth: '760px', marginBottom: '36px' }}>
-              <span
-                style={{
-                  fontSize: '11px',
-                  fontWeight: 600,
-                  letterSpacing: '0.16em',
-                  textTransform: 'uppercase',
-                  color: 'rgba(248, 247, 244, 0.52)',
-                  display: 'block',
-                  marginBottom: '10px'
-                }}
-              >
-                Become Your Own Creator
-              </span>
-              <h2
-                style={{
-                  fontFamily: "'Playfair Display', Georgia, serif",
-                  fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)',
-                  fontWeight: 500,
-                  lineHeight: 1.12,
-                  letterSpacing: '-0.02em',
-                  color: '#f8f7f4',
-                  margin: 0
-                }}
-              >
-                Promote your brand across every channel{' '}
-                <em style={{ fontStyle: 'italic' }}>and convert direct</em>
-              </h2>
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'flex-end',
+                justifyContent: 'space-between',
+                gap: '16px',
+                marginBottom: '28px'
+              }}
+            >
+              <div style={{ maxWidth: '760px' }}>
+                <span
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    letterSpacing: '0.16em',
+                    textTransform: 'uppercase',
+                    color: 'rgba(248, 247, 244, 0.52)',
+                    display: 'block',
+                    marginBottom: '10px'
+                  }}
+                >
+                  Become Your Own Creator
+                </span>
+                <h2
+                  style={{
+                    fontFamily: "'Playfair Display', Georgia, serif",
+                    fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)',
+                    fontWeight: 500,
+                    lineHeight: 1.12,
+                    letterSpacing: '-0.02em',
+                    color: '#f8f7f4',
+                    margin: 0
+                  }}
+                >
+                  Promote your brand across every channel{' '}
+                  <em style={{ fontStyle: 'italic' }}>and convert direct</em>
+                </h2>
+              </div>
+
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                <button
+                  type="button"
+                  aria-label="Previous outcome"
+                  onClick={() => scrollRail(outcomesRailRef, -1)}
+                  style={{
+                    width: '40px',
+                    height: '40px',
+                    minWidth: '40px',
+                    minHeight: '40px',
+                    padding: 0,
+                    borderRadius: '50%',
+                    border: '1px solid rgba(255, 255, 255, 0.18)',
+                    background: 'rgba(255, 255, 255, 0.04)',
+                    color: '#f8f7f4',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer'
+                  }}
+                >
+                  <ChevronLeft size={18} />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next outcome"
+                  onClick={() => scrollRail(outcomesRailRef, 1)}
+                  style={{
+                    width: '40px',
+                    height: '40px',
+                    minWidth: '40px',
+                    minHeight: '40px',
+                    padding: 0,
+                    borderRadius: '50%',
+                    border: '1px solid rgba(255, 255, 255, 0.18)',
+                    background: 'rgba(255, 255, 255, 0.04)',
+                    color: '#f8f7f4',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer'
+                  }}
+                >
+                  <ChevronRight size={18} />
+                </button>
+              </div>
             </div>
 
             <div
+              ref={outcomesRailRef}
+              onScroll={() => handleRailScroll(outcomesRailRef, COMMERCIAL_OUTCOMES.length, setActiveOutcomeIdx)}
+              className="partner-challenges-rail"
               style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-                gap: '16px'
+                display: 'flex',
+                gap: '18px',
+                overflowX: 'auto',
+                scrollSnapType: 'x mandatory',
+                WebkitOverflowScrolling: 'touch',
+                scrollbarWidth: 'none',
+                paddingBottom: '8px'
               }}
             >
               {COMMERCIAL_OUTCOMES.map((item) => (
                 <div
                   key={item.num}
                   style={{
+                    flex: '0 0 clamp(275px, 78vw, 332px)',
+                    scrollSnapAlign: 'start',
                     background: '#111419',
-                    border: '1px solid rgba(255, 255, 255, 0.08)',
-                    borderRadius: '18px',
-                    padding: '24px',
+                    border: '1px solid rgba(255, 255, 255, 0.09)',
+                    borderTop: `2px solid ${item.accent}`,
+                    borderRadius: '20px',
+                    padding: '26px',
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '8px'
+                    justifyContent: 'flex-start'
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <span
-                      style={{
-                        fontSize: '11px',
-                        fontWeight: 600,
-                        letterSpacing: '0.12em',
-                        color: 'rgba(248, 247, 244, 0.44)'
-                      }}
-                    >
-                      {item.num}
-                    </span>
-                    <h3
-                      style={{
-                        fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif",
-                        fontSize: '1.05rem',
-                        fontWeight: 600,
-                        color: '#f8f7f4',
-                        margin: 0
-                      }}
-                    >
-                      {item.title}
-                    </h3>
+                  <div
+                    style={{
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      letterSpacing: '0.14em',
+                      color: item.accent,
+                      marginBottom: '14px'
+                    }}
+                  >
+                    {item.num}
                   </div>
+                  <h3
+                    style={{
+                      fontFamily: "'Playfair Display', Georgia, serif",
+                      fontSize: '1.25rem',
+                      fontWeight: 500,
+                      color: '#f8f7f4',
+                      margin: '0 0 10px 0',
+                      lineHeight: 1.25
+                    }}
+                  >
+                    {item.title}
+                  </h3>
                   <p
                     style={{
-                      fontSize: '0.9rem',
+                      fontSize: '0.92rem',
                       color: 'rgba(248, 247, 244, 0.68)',
                       lineHeight: 1.6,
                       margin: 0
@@ -913,6 +992,29 @@ const PartnerPage = () => {
                     {item.body}
                   </p>
                 </div>
+              ))}
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginTop: '18px' }}>
+              {COMMERCIAL_OUTCOMES.map((item, idx) => (
+                <button
+                  key={item.num}
+                  type="button"
+                  aria-label={`View outcome ${item.num}`}
+                  onClick={() => scrollToCard(outcomesRailRef, idx, setActiveOutcomeIdx)}
+                  style={{
+                    width: activeOutcomeIdx === idx ? '22px' : '7px',
+                    height: '7px',
+                    minWidth: 0,
+                    minHeight: 0,
+                    padding: 0,
+                    borderRadius: '999px',
+                    border: 'none',
+                    background: activeOutcomeIdx === idx ? item.accent : 'rgba(255, 255, 255, 0.2)',
+                    cursor: 'pointer',
+                    transition: 'width 0.22s ease, background 0.22s ease'
+                  }}
+                />
               ))}
             </div>
           </div>

@@ -212,7 +212,7 @@ const PartnerPage = () => {
                 margin: 0
               }}
             >
-              <strong style={{ color: '#f8f7f4', fontWeight: 600 }}>For hotels, cruise and tour brands:</strong> higher mobile conversion and AI visibility.{' '}
+              <strong style={{ color: '#f8f7f4', fontWeight: 600 }}>For hotels, cruise and tour brands:</strong> personalisation, higher mobile conversion and AI visibility.{' '}
               <strong style={{ color: '#6ee7b7', fontWeight: 600 }}>For DMOs:</strong> visitor dispersion and live destination data.
             </p>
           </div>

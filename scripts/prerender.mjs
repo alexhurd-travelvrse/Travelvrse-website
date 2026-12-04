@@ -424,7 +424,7 @@ const ROUTES = [
     routePath: 'partner',
     title: 'For Travel Brands & DMOs | White-Label Vibe Match & Vibe Walk | Travelvrse',
     description:
-      'For hotels, cruise and tour brands: higher mobile conversion and AI visibility. For DMOs: visitor dispersion and live destination data. License Travelvrse white-label Vibe Match and Vibe Walk journeys.',
+      'For hotels, cruise and tour brands: personalisation, higher mobile conversion and AI visibility. For DMOs: visitor dispersion and live destination data. License Travelvrse white-label Vibe Match and Vibe Walk journeys.',
     canonicalUrl: 'https://www.travelvrse.com/partner',
     ogImage: 'https://www.travelvrse.com/media/southbank/southbank-hero-sunlit.jpg',
     jsonLd: {
@@ -438,7 +438,7 @@ const ROUTES = [
     bodyHtml: `
       <main>
         <h1>Turn mobile discovery into direct bookings</h1>
-        <p><strong>For hotels, cruise and tour brands:</strong> higher mobile conversion and AI visibility. <strong>For DMOs:</strong> visitor dispersion and live destination data.</p>
+        <p><strong>For hotels, cruise and tour brands:</strong> personalisation, higher mobile conversion and AI visibility. <strong>For DMOs:</strong> visitor dispersion and live destination data.</p>
         <h2>Two White-Label Mobile Journeys</h2>
         <ul>
           <li><strong>Vibe Match:</strong> 20-second visual duel capturing each traveller&rsquo;s mood, pace and style before revealing matched rooms, local gems and tailored upsells.</li>

@@ -437,7 +437,7 @@ const ROUTES = [
     },
     bodyHtml: `
       <main>
-        <h1>Turn mobile discovery into direct bookings.</h1>
+        <h1>Turn mobile discovery into direct bookings</h1>
         <p><strong>For hotels, cruise and tour brands:</strong> higher mobile conversion and AI visibility. <strong>For DMOs:</strong> visitor dispersion and live destination data.</p>
         <h2>Two White-Label Mobile Journeys</h2>
         <ul>
@@ -470,7 +470,7 @@ const ROUTES = [
     },
     bodyHtml: `
       <main>
-        <h1>Built for travellers who choose the neighbourhood first.</h1>
+        <h1>Built for travellers who choose the neighbourhood first</h1>
         <p>Travelvrse pairs on-the-ground neighbourhood verification with mobile-first Vibe Match and Vibe Walk journeys, powered by Atmosvibe.</p>
         <p><a href="/partner">For Travel Brands &amp; DMOs &rarr;</a> &middot; <a href="/destinations/london/south-bank">Explore South Bank &rarr;</a> &middot; <a href="/destinations/london/richmond">Explore Richmond &rarr;</a></p>
       </main>

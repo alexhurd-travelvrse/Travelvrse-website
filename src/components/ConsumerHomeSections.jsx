@@ -198,7 +198,7 @@ export default function ConsumerHomeSections() {
               lineHeight: 1.1,
               color: '#f8f7f4'
             }}>
-              Pick a neighbourhood. <em style={{ fontStyle: 'italic' }}>Feel it in 20 seconds.</em>
+              Pick a neighbourhood. <em style={{ fontStyle: 'italic' }}>Feel it in 20 seconds</em>
             </h2>
           </div>
 
@@ -487,7 +487,7 @@ export default function ConsumerHomeSections() {
               letterSpacing: '-0.02em',
               color: '#f8f7f4'
             }}>
-              Don’t just scroll photos. <em style={{ fontStyle: 'italic' }}>Walk the hotel &amp; street.</em>
+              Don’t just scroll photos. <em style={{ fontStyle: 'italic' }}>Walk the hotel &amp; street</em>
             </h2>
 
             <p style={{ fontSize: '14.5px', color: 'rgba(248, 247, 244, 0.74)', lineHeight: 1.6, margin: 0, maxWidth: '640px' }}>
@@ -610,7 +610,7 @@ export default function ConsumerHomeSections() {
                 For Local Scouts &amp; Creators
               </span>
               <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '24px', fontWeight: 500, margin: '10px 0 8px 0', color: '#f8f7f4', lineHeight: 1.2 }}>
-                Turn your neighbourhood taste into a live Vibe Match.
+                Turn your neighbourhood taste into a live Vibe Match
               </h3>
               <p style={{ fontSize: '13.5px', color: 'rgba(248, 247, 244, 0.68)', lineHeight: 1.6, margin: 0 }}>
                 Curate local trade-offs, attach your handle to real stays and gems, and earn when travellers match and book through your drop.
@@ -637,7 +637,7 @@ export default function ConsumerHomeSections() {
                 For Travel Brands &amp; DMOs
               </span>
               <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '24px', fontWeight: 500, margin: '10px 0 8px 0', color: '#f8f7f4', lineHeight: 1.2 }}>
-                Turn local sensory discovery into direct bookings.
+                Turn local sensory discovery into direct bookings
               </h3>
               <p style={{ fontSize: '13.5px', color: 'rgba(248, 247, 244, 0.68)', lineHeight: 1.6, margin: 0 }}>
                 Showcase your property with a Vibe Walk, capture verified Atmosvibe demand signals, and guide high-intent guests straight to your direct booking flow.

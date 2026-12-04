@@ -2114,7 +2114,7 @@ export default function MobileVibePullChallenge({
             </div>
 
             <h2 style={{ fontSize: '28px', fontWeight: 900, lineHeight: 1.12, margin: '0 0 10px 0', letterSpacing: '-0.02em' }}>
-              Your {config.cityName} stay is matched.
+              Your {config.cityName} stay is matched
             </h2>
 
             <p style={{ fontSize: '14px', color: '#e2e8f0', lineHeight: 1.5, margin: '0 0 18px 0' }}>

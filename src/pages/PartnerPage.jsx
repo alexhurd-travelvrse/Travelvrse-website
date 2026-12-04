@@ -140,7 +140,7 @@ const PartnerPage = () => {
         <section
           style={{
             position: 'relative',
-            padding: 'clamp(4.5rem, 8vw, 6.75rem) 20px clamp(3.5rem, 6vw, 5rem) 20px',
+            padding: 'clamp(4rem, 7vw, 5.75rem) 20px clamp(2.5rem, 4.5vw, 3.5rem) 20px',
             borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
             backgroundImage: 'linear-gradient(100deg, rgba(11, 13, 16, 0.96) 0%, rgba(11, 13, 16, 0.88) 56%, rgba(11, 13, 16, 0.62) 100%), url(/media/southbank/southbank-hero-sunlit.jpg)',
             backgroundSize: 'cover',
@@ -200,7 +200,7 @@ const PartnerPage = () => {
               }}
             >
               Turn mobile discovery into{' '}
-              <em style={{ fontStyle: 'italic', color: '#e6c587' }}>direct bookings.</em>
+              <em style={{ fontStyle: 'italic', color: '#e6c587' }}>direct bookings</em>
             </h1>
 
             <p
@@ -209,51 +209,12 @@ const PartnerPage = () => {
                 color: 'rgba(248, 247, 244, 0.74)',
                 lineHeight: 1.65,
                 maxWidth: '680px',
-                margin: '0 0 32px 0'
+                margin: 0
               }}
             >
               <strong style={{ color: '#f8f7f4', fontWeight: 600 }}>For hotels, cruise and tour brands:</strong> higher mobile conversion and AI visibility.{' '}
               <strong style={{ color: '#6ee7b7', fontWeight: 600 }}>For DMOs:</strong> visitor dispersion and live destination data.
             </p>
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
-              <a
-                href="#partner-signup"
-                style={{
-                  background: '#ffffff',
-                  color: '#0b0d10',
-                  padding: '14px 26px',
-                  borderRadius: '999px',
-                  fontSize: '0.95rem',
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px'
-                }}
-              >
-                <span>Become a Partner</span>
-                <ArrowRight size={16} />
-              </a>
-              <Link
-                to="/vibe-match/southbank?autostart=1&ref=partner_hero"
-                style={{
-                  background: 'transparent',
-                  border: '1px solid rgba(248, 247, 244, 0.24)',
-                  color: '#f8f7f4',
-                  padding: '14px 24px',
-                  borderRadius: '999px',
-                  fontSize: '0.95rem',
-                  fontWeight: 500,
-                  textDecoration: 'none',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px'
-                }}
-              >
-                <span>Try Live South Bank Demo</span>
-              </Link>
-            </div>
           </div>
         </section>
 

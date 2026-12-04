@@ -85,7 +85,7 @@ const AboutPage = () => {
               }}
             >
               Built for travellers who choose{' '}
-              <em style={{ fontStyle: 'italic' }}>the neighbourhood first.</em>
+              <em style={{ fontStyle: 'italic' }}>the neighbourhood first</em>
             </h1>
 
             <p

@@ -437,7 +437,7 @@ const ROUTES = [
     },
     bodyHtml: `
       <main>
-        <h1>Turn mobile discovery into direct bookings</h1>
+        <h1>White-label mobile discovery for travel brands &amp; DMOs</h1>
         <p><strong>For hotels, cruise and tour brands:</strong> personalisation, higher mobile conversion and AI visibility. <strong>For DMOs:</strong> visitor dispersion and live destination data.</p>
         <h2>Two White-Label Mobile Journeys</h2>
         <ul>

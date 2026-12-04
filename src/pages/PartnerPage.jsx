@@ -179,91 +179,239 @@ const PartnerPage = () => {
         }}
       >
         {/* ============================================================
-            SECTION 1: EXECUTIVE HERO
+            SECTION 1: 2-COLUMN MOBILE-FIRST WHITE-LABEL HERO
            ============================================================ */}
         <section
           style={{
             position: 'relative',
-            padding: 'clamp(4rem, 7vw, 5.75rem) 20px clamp(2.5rem, 4.5vw, 3.5rem) 20px',
+            padding: 'clamp(3.75rem, 6.5vw, 5.25rem) 20px clamp(2.75rem, 5vw, 4rem) 20px',
             borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-            backgroundImage: 'linear-gradient(100deg, rgba(11, 13, 16, 0.96) 0%, rgba(11, 13, 16, 0.88) 56%, rgba(11, 13, 16, 0.62) 100%), url(/media/southbank/southbank-hero-sunlit.jpg)',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center'
+            background: '#0b0d10'
           }}
         >
-          <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px',
-                flexWrap: 'wrap',
-                marginBottom: '18px'
-              }}
-            >
-              <span
+          <div
+            style={{
+              maxWidth: '1120px',
+              margin: '0 auto',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+              gap: 'clamp(2rem, 5vw, 4rem)',
+              alignItems: 'center'
+            }}
+          >
+            {/* LEFT COLUMN: UNIFIED HEADLINE + TWO CLEAN AUDIENCE TRACKS */}
+            <div>
+              <div
                 style={{
-                  fontSize: '11px',
-                  fontWeight: 600,
-                  letterSpacing: '0.16em',
-                  textTransform: 'uppercase',
-                  color: '#e6c587'
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  flexWrap: 'wrap',
+                  marginBottom: '18px'
                 }}
               >
-                For Travel Brands &amp; DMOs
-              </span>
-              <span style={{ color: 'rgba(248, 247, 244, 0.25)' }}>·</span>
-              <a
-                href="https://atmosvibe.io"
-                target="_blank"
-                rel="noopener noreferrer"
+                <span
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    letterSpacing: '0.16em',
+                    textTransform: 'uppercase',
+                    color: 'rgba(248, 247, 244, 0.56)'
+                  }}
+                >
+                  For Travel Brands &amp; DMOs
+                </span>
+                <span style={{ color: 'rgba(248, 247, 244, 0.25)' }}>·</span>
+                <a
+                  href="https://atmosvibe.io"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    letterSpacing: '0.12em',
+                    textTransform: 'uppercase',
+                    color: 'rgba(248, 247, 244, 0.84)',
+                    textDecoration: 'underline',
+                    textUnderlineOffset: '3px'
+                  }}
+                >
+                  Powered by Atmosvibe ↗
+                </a>
+              </div>
+
+              <h1
                 style={{
-                  fontSize: '11px',
-                  fontWeight: 600,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  color: '#6ee7b7',
-                  textDecoration: 'underline',
-                  textUnderlineOffset: '3px'
+                  fontFamily: "'Playfair Display', Georgia, serif",
+                  fontSize: 'clamp(2.35rem, 4.5vw, 3.75rem)',
+                  fontWeight: 500,
+                  lineHeight: 1.07,
+                  letterSpacing: '-0.02em',
+                  color: '#f8f7f4',
+                  margin: '0 0 24px 0'
                 }}
               >
-                Powered by Atmosvibe ↗
-              </a>
+                White-label mobile discovery{' '}
+                <em style={{ fontStyle: 'italic' }}>for travel brands &amp; DMOs</em>
+              </h1>
+
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '14px',
+                  maxWidth: '560px'
+                }}
+              >
+                <div
+                  style={{
+                    borderLeft: '2px solid rgba(248, 247, 244, 0.4)',
+                    paddingLeft: '14px'
+                  }}
+                >
+                  <div style={{ fontSize: '0.96rem', fontWeight: 600, color: '#f8f7f4', marginBottom: '2px' }}>
+                    Hotels, cruise &amp; tour brands
+                  </div>
+                  <div style={{ fontSize: '0.93rem', color: 'rgba(248, 247, 244, 0.68)', lineHeight: 1.55 }}>
+                    Personalisation, higher mobile conversion and AI visibility.
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    borderLeft: '2px solid #6ee7b7',
+                    paddingLeft: '14px'
+                  }}
+                >
+                  <div style={{ fontSize: '0.96rem', fontWeight: 600, color: '#f8f7f4', marginBottom: '2px' }}>
+                    DMOs &amp; tourism boards
+                  </div>
+                  <div style={{ fontSize: '0.93rem', color: 'rgba(248, 247, 244, 0.68)', lineHeight: 1.55 }}>
+                    Visitor dispersion and live destination data.
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <h1
-              style={{
-                fontFamily: "'Playfair Display', Georgia, serif",
-                fontSize: 'clamp(2.5rem, 5.2vw, 4.25rem)',
-                fontWeight: 500,
-                lineHeight: 1.07,
-                letterSpacing: '-0.02em',
-                color: '#f8f7f4',
-                maxWidth: '860px',
-                margin: '0 0 22px 0'
-              }}
-            >
-              Turn mobile discovery into{' '}
-              <em style={{ fontStyle: 'italic', color: '#e6c587' }}>direct bookings</em>
-            </h1>
+            {/* RIGHT COLUMN: BRUSHED TITANIUM MOBILE WHITE-LABEL PREVIEW */}
+            <div style={{ display: 'flex', justifyContent: 'center', position: 'relative', padding: '6px 0' }}>
+              <div
+                aria-label="White-label mobile Vibe Match preview"
+                style={{
+                  position: 'relative',
+                  width: '100%',
+                  maxWidth: '286px',
+                  aspectRatio: '9 / 17.5',
+                  borderRadius: '38px',
+                  padding: '9px',
+                  background: 'linear-gradient(145deg, #3a3f4a 0%, #1c1f26 48%, #2e333d 100%)',
+                  boxShadow: '0 28px 64px rgba(0, 0, 0, 0.72), inset 0 1px 1px rgba(255, 255, 255, 0.25)'
+                }}
+              >
+                <div
+                  style={{
+                    position: 'relative',
+                    width: '100%',
+                    height: '100%',
+                    borderRadius: '30px',
+                    overflow: 'hidden',
+                    background: '#0b0d10',
+                    display: 'flex',
+                    flexDirection: 'column'
+                  }}
+                >
+                  {/* Dynamic Island + White-Label Brand Header */}
+                  <div
+                    style={{
+                      padding: '10px 14px 10px 14px',
+                      background: '#0b0d10',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      gap: '8px',
+                      flexShrink: 0
+                    }}
+                  >
+                    <div style={{ width: '68px', height: '16px', borderRadius: '999px', background: '#000000', border: '1px solid rgba(255,255,255,0.08)' }} />
+                    <div style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <span style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.14em', color: '#f8f7f4', textTransform: 'uppercase' }}>
+                        Your Brand
+                      </span>
+                      <span style={{ fontSize: '9.5px', fontWeight: 600, letterSpacing: '0.08em', color: '#6ee7b7', background: 'rgba(110, 231, 183, 0.12)', border: '1px solid rgba(110, 231, 183, 0.3)', padding: '2px 8px', borderRadius: '999px', textTransform: 'uppercase' }}>
+                        White-Label
+                      </span>
+                    </div>
+                  </div>
 
-            <div
-              style={{
-                fontSize: 'clamp(1.02rem, 1.4vw, 1.16rem)',
-                color: 'rgba(248, 247, 244, 0.74)',
-                lineHeight: 1.6,
-                maxWidth: '720px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '8px'
-              }}
-            >
-              <p style={{ margin: 0 }}>
-                <strong style={{ color: '#f8f7f4', fontWeight: 600 }}>For hotels, cruise and tour brands:</strong> personalisation, higher mobile conversion and AI visibility.
-              </p>
-              <p style={{ margin: 0 }}>
-                <strong style={{ color: '#6ee7b7', fontWeight: 600 }}>For DMOs:</strong> visitor dispersion and live destination data.
-              </p>
+                  {/* Mobile Split Duel Screen */}
+                  <div style={{ position: 'relative', flex: 1, display: 'grid', gridTemplateRows: '1fr 1fr', gap: '3px', padding: '0 8px' }}>
+                    <div style={{ position: 'relative', borderRadius: '14px', overflow: 'hidden' }}>
+                      <img src="/media/southbank/pull-misty-morning.jpg" alt="White-label Vibe Match morning option" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,13,16,0.12) 0%, rgba(11,13,16,0.78) 100%)' }} />
+                      <span style={{ position: 'absolute', bottom: '10px', left: '12px', fontSize: '12px', fontWeight: 600, color: '#ffffff' }}>
+                        Quiet 8:30am Riverside
+                      </span>
+                    </div>
+
+                    <div style={{ position: 'relative', borderRadius: '14px', overflow: 'hidden' }}>
+                      <img src="/media/southbank/pull-rooftop-buzz.jpg" alt="White-label Vibe Match rooftop dusk option" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,13,16,0.15) 0%, rgba(11,13,16,0.82) 100%)' }} />
+                      <span style={{ position: 'absolute', bottom: '10px', left: '12px', fontSize: '12px', fontWeight: 600, color: '#ffffff' }}>
+                        Golden Hour Rooftop
+                      </span>
+                    </div>
+
+                    {/* VS Pill */}
+                    <div
+                      style={{
+                        position: 'absolute',
+                        top: '50%',
+                        left: '50%',
+                        transform: 'translate(-50%, -50%)',
+                        width: '32px',
+                        height: '32px',
+                        borderRadius: '50%',
+                        background: '#0b0d10',
+                        border: '1px solid rgba(255, 255, 255, 0.3)',
+                        color: '#f8f7f4',
+                        fontSize: '10px',
+                        fontWeight: 700,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center'
+                      }}
+                    >
+                      VS
+                    </div>
+                  </div>
+
+                  {/* Bottom Mobile Signal Bar */}
+                  <div style={{ padding: '10px 10px 14px 10px', background: '#0b0d10', flexShrink: 0 }}>
+                    <div
+                      style={{
+                        background: '#171b22',
+                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                        borderRadius: '12px',
+                        padding: '8px 10px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '8px'
+                      }}
+                    >
+                      <div>
+                        <div style={{ fontSize: '9px', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(248, 247, 244, 0.5)' }}>
+                          Atmosvibe Intent Captured
+                        </div>
+                        <div style={{ fontSize: '11px', fontWeight: 600, color: '#f8f7f4', marginTop: '1px' }}>
+                          Matched Stay · Upsell · Local Gem
+                        </div>
+                      </div>
+                      <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#6ee7b7', flexShrink: 0 }} />
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>

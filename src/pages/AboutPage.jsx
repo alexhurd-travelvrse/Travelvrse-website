@@ -1,7 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ArrowRight } from 'lucide-react';
 import Layout from '../components/Layout';
 import TeamSection from '../components/TeamSection';
 import BlogJournal from '../components/BlogJournal';
@@ -26,114 +24,172 @@ const AboutPage = () => {
           fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
         }}
       >
+        {/* 2-COLUMN EDITORIAL HERO (MATCHING /partner & HOMEPAGE) */}
         <section
           style={{
-            padding: 'clamp(4.5rem, 8vw, 6.5rem) 20px clamp(2.5rem, 5vw, 4rem) 20px',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.07)'
+            padding: 'clamp(3.75rem, 6.5vw, 5.25rem) 20px clamp(2.75rem, 5vw, 4rem) 20px',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+            background: '#0b0d10'
           }}
         >
-          <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px',
-                flexWrap: 'wrap',
-                marginBottom: '16px'
-              }}
-            >
-              <span
+          <div
+            style={{
+              maxWidth: '1120px',
+              margin: '0 auto',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+              gap: 'clamp(2rem, 5vw, 4rem)',
+              alignItems: 'center'
+            }}
+          >
+            {/* LEFT COLUMN */}
+            <div>
+              <div
                 style={{
-                  fontSize: '11px',
-                  fontWeight: 600,
-                  letterSpacing: '0.16em',
-                  textTransform: 'uppercase',
-                  color: 'rgba(248, 247, 244, 0.56)'
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  flexWrap: 'wrap',
+                  marginBottom: '18px'
                 }}
               >
-                About Travelvrse
-              </span>
-              <span style={{ color: 'rgba(248, 247, 244, 0.25)' }}>·</span>
-              <a
-                href="https://atmosvibe.io"
-                target="_blank"
-                rel="noopener noreferrer"
+                <span
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    letterSpacing: '0.16em',
+                    textTransform: 'uppercase',
+                    color: 'rgba(248, 247, 244, 0.56)'
+                  }}
+                >
+                  About Travelvrse
+                </span>
+                <span style={{ color: 'rgba(248, 247, 244, 0.25)' }}>·</span>
+                <a
+                  href="https://atmosvibe.io"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    letterSpacing: '0.12em',
+                    textTransform: 'uppercase',
+                    color: 'rgba(248, 247, 244, 0.84)',
+                    textDecoration: 'underline',
+                    textUnderlineOffset: '3px'
+                  }}
+                >
+                  Powered by Atmosvibe ↗
+                </a>
+              </div>
+
+              <h1
                 style={{
-                  fontSize: '11px',
-                  fontWeight: 600,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  color: 'rgba(248, 247, 244, 0.84)',
-                  textDecoration: 'underline',
-                  textUnderlineOffset: '3px'
+                  fontFamily: "'Playfair Display', Georgia, serif",
+                  fontSize: 'clamp(2.35rem, 4.5vw, 3.75rem)',
+                  fontWeight: 500,
+                  lineHeight: 1.07,
+                  letterSpacing: '-0.02em',
+                  color: '#f8f7f4',
+                  margin: '0 0 24px 0'
                 }}
               >
-                Powered by Atmosvibe ↗
-              </a>
+                Built for travellers who choose{' '}
+                <em style={{ fontStyle: 'italic' }}>the neighbourhood first</em>
+              </h1>
+
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '14px',
+                  maxWidth: '560px'
+                }}
+              >
+                <div
+                  style={{
+                    borderLeft: '2px solid rgba(248, 247, 244, 0.4)',
+                    paddingLeft: '14px'
+                  }}
+                >
+                  <div style={{ fontSize: '0.96rem', fontWeight: 600, color: '#f8f7f4', marginBottom: '2px' }}>
+                    Field-verified local atmosphere
+                  </div>
+                  <div style={{ fontSize: '0.93rem', color: 'rgba(248, 247, 244, 0.68)', lineHeight: 1.55 }}>
+                    Every neighbourhood, walking time and independent local gem is checked on foot, never scraped from generic hotel grids.
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    borderLeft: '2px solid #6ee7b7',
+                    paddingLeft: '14px'
+                  }}
+                >
+                  <div style={{ fontSize: '0.96rem', fontWeight: 600, color: '#f8f7f4', marginBottom: '2px' }}>
+                    Interactive mobile discovery
+                  </div>
+                  <div style={{ fontSize: '0.93rem', color: 'rgba(248, 247, 244, 0.68)', lineHeight: 1.55 }}>
+                    Pairing Atmosvibe sensory intelligence with Vibe Match and Vibe Walk journeys for travellers, hospitality brands and DMOs.
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <h1
+            {/* RIGHT COLUMN: EDITORIAL NEIGHBOURHOOD PROOF CARD */}
+            <div
               style={{
-                fontFamily: "'Playfair Display', Georgia, serif",
-                fontSize: 'clamp(2.4rem, 5vw, 4rem)',
-                fontWeight: 500,
-                lineHeight: 1.08,
-                letterSpacing: '-0.02em',
-                color: '#f8f7f4',
-                maxWidth: '820px',
-                margin: '0 0 20px 0'
+                background: '#111419',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                borderRadius: '24px',
+                overflow: 'hidden',
+                boxShadow: '0 24px 56px rgba(0, 0, 0, 0.55)'
               }}
             >
-              Built for travellers who choose{' '}
-              <em style={{ fontStyle: 'italic' }}>the neighbourhood first</em>
-            </h1>
-
-            <p
-              style={{
-                fontSize: 'clamp(1rem, 1.35vw, 1.14rem)',
-                color: 'rgba(248, 247, 244, 0.74)',
-                lineHeight: 1.65,
-                maxWidth: '680px',
-                margin: '0 0 28px 0'
-              }}
-            >
-              Travelvrse pairs on-the-ground neighbourhood verification with mobile-first Vibe Match and Vibe Walk journeys, helping travellers feel a place before they book and helping travel brands convert directly.
-            </p>
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-              <Link
-                to="/partner"
+              <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: '3px', height: '280px', background: '#0b0d10' }}>
+                <div style={{ position: 'relative', overflow: 'hidden' }}>
+                  <img
+                    src="/media/southbank/southbank-hero-sunlit.jpg"
+                    alt="South Bank, London SE1"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                  />
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,13,16,0.1) 0%, rgba(11,13,16,0.78) 100%)' }} />
+                  <span style={{ position: 'absolute', bottom: '12px', left: '12px', fontSize: '11px', fontWeight: 600, color: '#f8f7f4' }}>
+                    South Bank · SE1
+                  </span>
+                </div>
+                <div style={{ position: 'relative', overflow: 'hidden' }}>
+                  <img
+                    src="/media/london/richmond.jpg"
+                    alt="Richmond, London TW9"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                  />
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,13,16,0.1) 0%, rgba(11,13,16,0.78) 100%)' }} />
+                  <span style={{ position: 'absolute', bottom: '12px', left: '12px', fontSize: '11px', fontWeight: 600, color: '#f8f7f4' }}>
+                    Richmond · TW9
+                  </span>
+                </div>
+              </div>
+              <div
                 style={{
-                  background: '#ffffff',
-                  color: '#0b0d10',
-                  padding: '12px 22px',
-                  borderRadius: '999px',
-                  fontSize: '0.92rem',
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                  display: 'inline-flex',
+                  padding: '16px 20px',
+                  display: 'flex',
                   alignItems: 'center',
-                  gap: '7px'
+                  justifyContent: 'space-between',
+                  gap: '12px',
+                  flexWrap: 'wrap'
                 }}
               >
-                <span>For Travel Brands &amp; DMOs</span>
-                <ArrowRight size={15} />
-              </Link>
-              <Link
-                to="/vibe-match/southbank?autostart=1"
-                style={{
-                  background: 'transparent',
-                  border: '1px solid rgba(248, 247, 244, 0.24)',
-                  color: '#f8f7f4',
-                  padding: '12px 20px',
-                  borderRadius: '999px',
-                  fontSize: '0.92rem',
-                  fontWeight: 500,
-                  textDecoration: 'none'
-                }}
-              >
-                Try South Bank Vibe Match
-              </Link>
+                <div>
+                  <div style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(248, 247, 244, 0.48)' }}>
+                    London Flagship · Verified on Foot
+                  </div>
+                  <div style={{ fontSize: '13.5px', fontWeight: 600, color: '#f8f7f4', marginTop: '2px' }}>
+                    6 London Neighbourhoods · Team &amp; Research Journal Below
+                  </div>
+                </div>
+                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#6ee7b7', flexShrink: 0 }} />
+              </div>
             </div>
           </div>
         </section>

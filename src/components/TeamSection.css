@@ -1,6 +1,6 @@
 .team-section {
     position: relative;
-    background: var(--navy-dark);
+    background: #0b0d10;
 }
 
 .team-grid {
@@ -64,8 +64,8 @@
     border-radius: 50%;
     overflow: hidden;
     margin-bottom: 12px;
-    border: 2.5px solid var(--color-cyan-neon);
-    box-shadow: 0 0 12px rgba(0, 229, 255, 0.3);
+    border: 1.5px solid rgba(248, 247, 244, 0.28);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     flex-shrink: 0;
 }
 

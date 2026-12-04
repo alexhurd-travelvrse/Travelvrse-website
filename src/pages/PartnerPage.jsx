@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
 import Footer from '../components/Footer';
 import { Helmet } from 'react-helmet-async';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const CHALLENGES = [
   {
@@ -78,6 +78,33 @@ const BI_SIGNALS = [
 const PartnerPage = () => {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [activeChallengeIdx, setActiveChallengeIdx] = useState(0);
+  const challengesRailRef = useRef(null);
+
+  const scrollChallenges = (dir) => {
+    const rail = challengesRailRef.current;
+    if (!rail) return;
+    const cardStep = Math.min(348, rail.clientWidth * 0.85);
+    rail.scrollBy({ left: dir * cardStep, behavior: 'smooth' });
+  };
+
+  const scrollToChallenge = (idx) => {
+    const rail = challengesRailRef.current;
+    if (!rail) return;
+    const child = rail.children[idx];
+    if (child) {
+      rail.scrollTo({ left: child.offsetLeft, behavior: 'smooth' });
+      setActiveChallengeIdx(idx);
+    }
+  };
+
+  const handleChallengesScroll = () => {
+    const rail = challengesRailRef.current;
+    if (!rail || !rail.children.length) return;
+    const step = rail.children[0].offsetWidth + 18;
+    const idx = Math.round(rail.scrollLeft / Math.max(1, step));
+    setActiveChallengeIdx(Math.max(0, Math.min(CHALLENGES.length - 1, idx)));
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -225,56 +252,128 @@ const PartnerPage = () => {
         </section>
 
         {/* ============================================================
-            SECTION 2: THE 4 CHALLENGES FACING DIRECT TRAVEL BRANDS
+            SECTION 2: THE 4 CHALLENGES FACING DIRECT TRAVEL BRANDS (SCROLLABLE CAROUSEL)
            ============================================================ */}
-        <section style={{ padding: 'clamp(3.75rem, 7vw, 5.5rem) 20px' }}>
+        <section style={{ padding: 'clamp(3.25rem, 6vw, 4.75rem) 20px' }}>
+          <style>{`.partner-challenges-rail::-webkit-scrollbar { display: none; }`}</style>
           <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
-            <div style={{ maxWidth: '720px', marginBottom: '36px' }}>
-              <span
-                style={{
-                  fontSize: '11px',
-                  fontWeight: 600,
-                  letterSpacing: '0.16em',
-                  textTransform: 'uppercase',
-                  color: 'rgba(248, 247, 244, 0.52)',
-                  display: 'block',
-                  marginBottom: '10px'
-                }}
-              >
-                Why Direct Brands Lose Out
-              </span>
-              <h2
-                style={{
-                  fontFamily: "'Playfair Display', Georgia, serif",
-                  fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)',
-                  fontWeight: 500,
-                  lineHeight: 1.12,
-                  letterSpacing: '-0.02em',
-                  color: '#f8f7f4',
-                  margin: 0
-                }}
-              >
-                Four challenges facing travel brands{' '}
-                <em style={{ fontStyle: 'italic' }}>selling direct</em>
-              </h2>
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'flex-end',
+                justifyContent: 'space-between',
+                gap: '16px',
+                marginBottom: '28px'
+              }}
+            >
+              <div style={{ maxWidth: '720px' }}>
+                <span
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    letterSpacing: '0.16em',
+                    textTransform: 'uppercase',
+                    color: 'rgba(248, 247, 244, 0.52)',
+                    display: 'block',
+                    marginBottom: '10px'
+                  }}
+                >
+                  Why Direct Brands Lose Out
+                </span>
+                <h2
+                  style={{
+                    fontFamily: "'Playfair Display', Georgia, serif",
+                    fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)',
+                    fontWeight: 500,
+                    lineHeight: 1.12,
+                    letterSpacing: '-0.02em',
+                    color: '#f8f7f4',
+                    margin: 0
+                  }}
+                >
+                  Four challenges facing travel brands{' '}
+                  <em style={{ fontStyle: 'italic' }}>selling direct</em>
+                </h2>
+              </div>
+
+              {/* Carousel Prev / Next Controls */}
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                <button
+                  type="button"
+                  aria-label="Previous challenge"
+                  onClick={() => scrollChallenges(-1)}
+                  style={{
+                    width: '40px',
+                    height: '40px',
+                    minWidth: '40px',
+                    minHeight: '40px',
+                    padding: 0,
+                    borderRadius: '50%',
+                    border: '1px solid rgba(255, 255, 255, 0.18)',
+                    background: 'rgba(255, 255, 255, 0.04)',
+                    color: '#f8f7f4',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer'
+                  }}
+                >
+                  <ChevronLeft size={18} />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next challenge"
+                  onClick={() => scrollChallenges(1)}
+                  style={{
+                    width: '40px',
+                    height: '40px',
+                    minWidth: '40px',
+                    minHeight: '40px',
+                    padding: 0,
+                    borderRadius: '50%',
+                    border: '1px solid rgba(255, 255, 255, 0.18)',
+                    background: 'rgba(255, 255, 255, 0.04)',
+                    color: '#f8f7f4',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer'
+                  }}
+                >
+                  <ChevronRight size={18} />
+                </button>
+              </div>
             </div>
 
             <div
+              ref={challengesRailRef}
+              onScroll={handleChallengesScroll}
+              className="partner-challenges-rail"
               style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-                gap: '18px'
+                display: 'flex',
+                gap: '18px',
+                overflowX: 'auto',
+                scrollSnapType: 'x mandatory',
+                WebkitOverflowScrolling: 'touch',
+                scrollbarWidth: 'none',
+                paddingBottom: '8px'
               }}
             >
               {CHALLENGES.map((item) => (
                 <div
                   key={item.num}
                   style={{
+                    flex: '0 0 clamp(275px, 78vw, 332px)',
+                    scrollSnapAlign: 'start',
                     background: '#111419',
                     border: '1px solid rgba(255, 255, 255, 0.09)',
                     borderTop: `2px solid ${item.accent}`,
                     borderRadius: '20px',
-                    padding: '26px'
+                    padding: '26px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'flex-start'
                   }}
                 >
                   <div
@@ -311,6 +410,30 @@ const PartnerPage = () => {
                     {item.body}
                   </p>
                 </div>
+              ))}
+            </div>
+
+            {/* Subtle Clickable Progress Dots */}
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginTop: '18px' }}>
+              {CHALLENGES.map((item, idx) => (
+                <button
+                  key={item.num}
+                  type="button"
+                  aria-label={`View challenge ${item.num}`}
+                  onClick={() => scrollToChallenge(idx)}
+                  style={{
+                    width: activeChallengeIdx === idx ? '22px' : '7px',
+                    height: '7px',
+                    minWidth: 0,
+                    minHeight: 0,
+                    padding: 0,
+                    borderRadius: '999px',
+                    border: 'none',
+                    background: activeChallengeIdx === idx ? item.accent : 'rgba(255, 255, 255, 0.2)',
+                    cursor: 'pointer',
+                    transition: 'width 0.22s ease, background 0.22s ease'
+                  }}
+                />
               ))}
             </div>
           </div>

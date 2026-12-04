@@ -29,6 +29,12 @@ const CHALLENGES = [
     accent: '#f0ab8d',
     title: 'Next-Gen expects interactivity',
     body: 'Modern travellers scroll straight past static room grids and text lists. They expect fast, visual, interactive discovery built for a phone screen.'
+  },
+  {
+    num: '05',
+    accent: '#c4b5fd',
+    title: 'No personalisation or atmosphere intent',
+    body: 'Brands show every visitor the same generic page because they lack pre-booking data on the atmosphere, pace and experiences guests actually want.'
   }
 ];
 
@@ -303,7 +309,7 @@ const PartnerPage = () => {
                     margin: 0
                   }}
                 >
-                  Four challenges facing travel brands{' '}
+                  Five challenges facing travel brands{' '}
                   <em style={{ fontStyle: 'italic' }}>selling direct</em>
                 </h2>
               </div>

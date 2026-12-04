@@ -309,7 +309,7 @@ const PartnerPage = () => {
                     margin: 0
                   }}
                 >
-                  Five challenges facing travel brands{' '}
+                  Challenges facing travel brands{' '}
                   <em style={{ fontStyle: 'italic' }}>selling direct</em>
                 </h2>
               </div>

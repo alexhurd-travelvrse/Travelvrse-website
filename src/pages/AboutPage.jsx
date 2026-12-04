@@ -113,10 +113,10 @@ const AboutPage = () => {
                   }}
                 >
                   <div style={{ fontSize: '0.96rem', fontWeight: 600, color: '#f8f7f4', marginBottom: '2px' }}>
-                    Field-verified local atmosphere
+                    Real local atmosphere
                   </div>
                   <div style={{ fontSize: '0.93rem', color: 'rgba(248, 247, 244, 0.68)', lineHeight: 1.55 }}>
-                    Every neighbourhood, walking time and independent local gem is checked on foot, never scraped from generic hotel grids.
+                    We complement what is already online with curated local insight, independent gems and verified neighbourhood context.
                   </div>
                 </div>
 

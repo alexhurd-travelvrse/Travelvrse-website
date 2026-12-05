@@ -86,9 +86,75 @@ const BI_SIGNALS = [
   }
 ];
 
+const PARTNER_FAQS = [
+  {
+    q: 'How does Travelvrse improve mobile direct booking conversion for hotels, cruise lines and tour operators?',
+    a: 'Over 60% of travel starts on mobile, where static room grids lose attention fast. Travelvrse replaces passive scrolling with a 20-second interactive Vibe Match and Vibe Walk that capture each traveller\'s mood, show their best-matching visuals and room or excursion upgrades, and convert them straight inside a white-label mobile journey.'
+  },
+  {
+    q: 'How do white-label Vibe Match and Vibe Walk deploy across our existing channels?',
+    a: 'Each journey is configured under your own brand and runs in any mobile or desktop browser with no app download required. Travel brands and DMOs link to it from paid social, Instagram, TikTok, email campaigns, QR codes and their own website so they can act as their own creator across every channel.'
+  },
+  {
+    q: 'How does Travelvrse help DMOs and tourism boards with visitor dispersion and destination data?',
+    a: 'Instead of funnelling visitors to the same overcrowded landmarks, Travelvrse pairs flagship icons with adjacent neighbourhoods, quieter times of day and independent local businesses. Every session captures live first-party demand data on visitor moods, pace and neighbourhood preferences to support campaigns and funding bids.'
+  },
+  {
+    q: 'How does Travelvrse support AI search visibility (GEO) in ChatGPT, Gemini and Perplexity?',
+    a: 'AI travel answers overwhelmingly repeat OTAs, big chains and crowded spots. Travelvrse anchors your hotel, cruise or tour to structured, neighbourhood-specific local content and Atmosvibe sensory context so search engines and AI assistants can connect your brand to high-intent local trips.'
+  },
+  {
+    q: 'How is Travelvrse priced for travel brands and DMOs?',
+    a: 'Travelvrse is licensed on a simple white-label licence fee rather than OTA-style booking commissions, allowing hotels, cruise and tour operators to convert matched guests and sell room or experience upgrades without paying percentage OTA commission drag.'
+  }
+];
+
+const PARTNER_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      '@id': 'https://www.travelvrse.com/partner#platform',
+      name: 'Travelvrse White-Label Vibe Match & Vibe Walk Platform',
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web, iOS, Android',
+      url: 'https://www.travelvrse.com/partner',
+      description: 'White-label mobile discovery, personalisation, room and excursion upsell, AI search visibility (GEO) and visitor dispersion platform for hotels, cruise lines, tour operators and DMOs.',
+      featureList: [
+        'White-label 20-second mobile Vibe Match',
+        'Interactive property and street Vibe Walk',
+        'Dynamic room, dining, spa and tour upsells',
+        'Atmosvibe first-party travel intent and local benchmarking intelligence',
+        'DMO visitor dispersion and destination demand data',
+        'Local SEO and AI search visibility (GEO) gateway'
+      ],
+      provider: {
+        '@type': 'Organization',
+        name: 'Travelvrse',
+        url: 'https://www.travelvrse.com',
+        sameAs: ['https://atmosvibe.io']
+      },
+      audience: {
+        '@type': 'BusinessAudience',
+        audienceType: 'Hotels, Resorts, Cruise Lines, Tour Operators and Destination Marketing Organisations (DMOs)'
+      }
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': 'https://www.travelvrse.com/partner#faq',
+      mainEntity: PARTNER_FAQS.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    }
+  ]
+};
+
 const PartnerPage = () => {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [openFaqIdx, setOpenFaqIdx] = useState(-1);
   const [activeChallengeIdx, setActiveChallengeIdx] = useState(0);
   const challengesRailRef = useRef(null);
   const [activeOutcomeIdx, setActiveOutcomeIdx] = useState(0);
@@ -164,11 +230,13 @@ const PartnerPage = () => {
   return (
     <Layout>
       <Helmet>
-        <title>For Travel Brands &amp; DMOs | White-Label Vibe Match &amp; Vibe Walk | Travelvrse</title>
+        <title>White-Label Mobile Discovery for Hotels, Cruise, Tour Brands &amp; DMOs | Travelvrse</title>
         <meta
           name="description"
-          content="Travelvrse works with innovative hotels, tour and cruise operators and DMOs. License our white-label Vibe Match and Vibe Walk mobile journeys to lift direct mobile conversion, drive visitor dispersion and unlock live travel intent intelligence."
+          content="Increase mobile direct booking conversion, personalisation and AI search visibility (GEO) for hotels, cruise and tour brands, and drive visitor dispersion and destination intent data for DMOs with Travelvrse."
         />
+        <link rel="canonical" href="https://www.travelvrse.com/partner" />
+        <script type="application/ld+json">{JSON.stringify(PARTNER_JSON_LD)}</script>
       </Helmet>
 
       <div
@@ -1530,6 +1598,98 @@ const PartnerPage = () => {
                   </p>
                 </div>
               )}
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================
+            SECTION 7: COMPACT COLLAPSIBLE B2B BUYER FAQ (SEO & GEO)
+           ============================================================ */}
+        <section
+          style={{
+            padding: '0 20px clamp(4rem, 7vw, 5.5rem) 20px',
+            borderTop: '1px solid rgba(255, 255, 255, 0.07)'
+          }}
+        >
+          <div style={{ maxWidth: '1120px', margin: '0 auto', paddingTop: 'clamp(3rem, 5vw, 4rem)' }}>
+            <span
+              style={{
+                fontSize: '11px',
+                fontWeight: 600,
+                letterSpacing: '0.16em',
+                textTransform: 'uppercase',
+                color: 'rgba(248, 247, 244, 0.52)',
+                display: 'block',
+                marginBottom: '8px'
+              }}
+            >
+              Partner FAQ
+            </span>
+            <h2
+              style={{
+                fontFamily: "'Playfair Display', Georgia, serif",
+                fontSize: 'clamp(1.6rem, 2.8vw, 2.2rem)',
+                fontWeight: 500,
+                color: '#f8f7f4',
+                margin: '0 0 22px 0'
+              }}
+            >
+              Common questions from travel brands &amp; DMOs
+            </h2>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {PARTNER_FAQS.map((item, idx) => {
+                const isOpen = openFaqIdx === idx;
+                return (
+                  <div
+                    key={item.q}
+                    style={{
+                      background: '#111419',
+                      border: '1px solid rgba(255, 255, 255, 0.09)',
+                      borderRadius: '14px',
+                      padding: '15px 18px'
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
+                      style={{
+                        width: '100%',
+                        minHeight: 0,
+                        background: 'transparent',
+                        border: 'none',
+                        color: '#f8f7f4',
+                        textAlign: 'left',
+                        fontSize: '0.96rem',
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '14px',
+                        padding: 0
+                      }}
+                    >
+                      <span>{item.q}</span>
+                      <span style={{ color: '#6ee7b7', fontSize: '1.1rem', flexShrink: 0 }}>
+                        {isOpen ? '−' : '+'}
+                      </span>
+                    </button>
+                    {isOpen && (
+                      <p
+                        style={{
+                          margin: '10px 0 0 0',
+                          fontSize: '0.92rem',
+                          color: 'rgba(248, 247, 244, 0.72)',
+                          lineHeight: 1.65
+                        }}
+                      >
+                        {item.a}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>

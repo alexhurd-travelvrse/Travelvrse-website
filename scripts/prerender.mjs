@@ -433,30 +433,132 @@ const ROUTES = [
   }),
   {
     routePath: 'partner',
-    title: 'For Travel Brands & DMOs | White-Label Vibe Match & Vibe Walk | Travelvrse',
+    title: 'White-Label Mobile Discovery for Hotels, Cruise, Tour Brands & DMOs | Travelvrse',
     description:
-      'For hotels, cruise and tour brands: personalisation, higher mobile conversion and AI visibility. For DMOs: visitor dispersion and live destination data. License Travelvrse white-label Vibe Match and Vibe Walk journeys.',
+      'Increase mobile direct booking conversion, personalisation and AI search visibility (GEO) for hotels, cruise and tour brands, and drive visitor dispersion and destination intent data for DMOs with Travelvrse.',
     canonicalUrl: 'https://www.travelvrse.com/partner',
     ogImage: 'https://www.travelvrse.com/media/southbank/southbank-hero-sunlit.jpg',
     jsonLd: {
       '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: 'Travelvrse White-Label Vibe Match & Vibe Walk Platform',
-      provider: { '@type': 'Organization', name: 'Travelvrse', url: 'https://www.travelvrse.com' },
-      serviceType: 'White-label mobile travel discovery, direct booking conversion, AI search visibility (GEO) and DMO visitor dispersion',
-      url: 'https://www.travelvrse.com/partner'
+      '@graph': [
+        {
+          '@type': 'SoftwareApplication',
+          '@id': 'https://www.travelvrse.com/partner#platform',
+          name: 'Travelvrse White-Label Vibe Match & Vibe Walk Platform',
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Web, iOS, Android',
+          url: 'https://www.travelvrse.com/partner',
+          description:
+            'White-label mobile discovery, personalisation, room and excursion upsell, AI search visibility (GEO) and visitor dispersion platform for hotels, cruise lines, tour operators and DMOs.',
+          featureList: [
+            'White-label 20-second mobile Vibe Match',
+            'Interactive property and street Vibe Walk',
+            'Dynamic room, dining, spa and tour upsells',
+            'Atmosvibe first-party travel intent and local benchmarking intelligence',
+            'DMO visitor dispersion and destination demand data',
+            'Local SEO and AI search visibility (GEO) gateway'
+          ],
+          provider: {
+            '@type': 'Organization',
+            name: 'Travelvrse',
+            url: 'https://www.travelvrse.com',
+            sameAs: ['https://atmosvibe.io']
+          },
+          audience: {
+            '@type': 'BusinessAudience',
+            audienceType: 'Hotels, Resorts, Cruise Lines, Tour Operators and Destination Marketing Organisations (DMOs)'
+          }
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.travelvrse.com/partner#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'How does Travelvrse improve mobile direct booking conversion for hotels, cruise lines and tour operators?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Over 60% of travel starts on mobile, where static room grids lose attention fast. Travelvrse replaces passive scrolling with a 20-second interactive Vibe Match and Vibe Walk that capture each traveller\'s mood, show their best-matching visuals and room or excursion upgrades, and convert them straight inside a white-label mobile journey.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'How do white-label Vibe Match and Vibe Walk deploy across our existing channels?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Each journey is configured under your own brand and runs in any mobile or desktop browser with no app download required. Travel brands and DMOs link to it from paid social, Instagram, TikTok, email campaigns, QR codes and their own website.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'How does Travelvrse help DMOs and tourism boards with visitor dispersion and destination data?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Travelvrse pairs flagship icons with adjacent neighbourhoods, quieter times of day and independent local businesses while capturing live first-party demand data on visitor moods, pace and neighbourhood preferences.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'How does Travelvrse support AI search visibility (GEO) in ChatGPT, Gemini and Perplexity?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Travelvrse anchors your hotel, cruise or tour to structured, neighbourhood-specific local content and Atmosvibe sensory context so search engines and AI assistants connect your brand to high-intent local trips.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'How is Travelvrse priced for travel brands and DMOs?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Travelvrse is licensed on a simple white-label licence fee rather than OTA-style booking commissions, allowing travel brands to convert matched guests and sell room or experience upgrades without percentage OTA commission drag.'
+              }
+            }
+          ]
+        }
+      ]
     },
     bodyHtml: `
       <main>
         <h1>White-label mobile discovery for travel brands &amp; DMOs</h1>
-        <p><strong>For hotels, cruise and tour brands:</strong> personalisation, higher mobile conversion and AI visibility. <strong>For DMOs:</strong> visitor dispersion and live destination data.</p>
+        <p><strong>Quick Answer &mdash; What Travelvrse Does for Travel Brands &amp; DMOs:</strong> For hotels, cruise lines and tour operators, Travelvrse provides white-label interactive mobile discovery (Vibe Match and Vibe Walk) to lift mobile conversion, personalise visuals and room or excursion upsells, and build AI search visibility (GEO) on a simple licence fee. For DMOs and tourism boards, Travelvrse drives visitor dispersion beyond overcrowded hotspots and captures live first-party destination intent data, powered by <a href="https://atmosvibe.io">Atmosvibe</a>.</p>
+        <h2>Challenges Facing Travel Brands Selling Direct</h2>
+        <ul>
+          <li><strong>Low mobile conversion rates:</strong> Over 60% of travel starts on mobile, yet direct conversion for non-OTA travel brands remains tiny compared to desktop.</li>
+          <li><strong>Neighbourhoods come before rooms:</strong> Travellers research the neighbourhood and experiences they want to have first, then choose the hotel, cruise or tour that fits.</li>
+          <li><strong>AI defaults to the biggest brands:</strong> AI answers repeat OTAs, big chains and crowded spots. Specific local content helps distinctive brands stand out for the right trips.</li>
+          <li><strong>Next-Gen expects interactivity:</strong> Modern travellers scroll straight past static room grids and expect fast, visual, interactive mobile discovery.</li>
+          <li><strong>No personalisation or atmosphere intent:</strong> Brands show every visitor the same generic page because they lack pre-booking data on the atmosphere, pace and experiences guests actually want.</li>
+        </ul>
         <h2>Two White-Label Mobile Journeys</h2>
         <ul>
-          <li><strong>Vibe Match:</strong> 20-second visual duel capturing each traveller&rsquo;s mood, pace and style before revealing matched rooms, local gems and tailored upsells.</li>
-          <li><strong>Vibe Walk:</strong> Interactive property and neighbourhood street previews that build genuine pre-booking confidence.</li>
+          <li><strong>Vibe Match:</strong> 20-second visual duel capturing each traveller&rsquo;s mood, pace and style before revealing matched rooms, local gems and tailored upsells. <a href="/vibe-match/southbank">Experience South Bank Vibe Match live &rarr;</a></li>
+          <li><strong>Vibe Walk:</strong> Interactive property and neighbourhood street previews that build genuine pre-booking confidence. <a href="/play/sea-containers">Experience Sea Containers Vibe Walk live &rarr;</a></li>
         </ul>
-        <h2>Atmosvibe Business Intelligence &amp; DMO Dispersion</h2>
-        <p>Track live travel intent, what is vibing locally and how your property stacks up, while helping DMOs spread visitor footfall into adjacent neighbourhoods and independent local businesses.</p>
+        <h2>Commercial Outcomes Across Every Channel</h2>
+        <ul>
+          <li><strong>Close the mobile conversion gap:</strong> Turn short mobile visits into active two-way discovery instead of bounce traffic.</li>
+          <li><strong>Drive direct bookings:</strong> Convert matched guests straight inside your white-label journey on a simple licence fee, without OTA commissions.</li>
+          <li><strong>Upsell rooms, experiences and tours:</strong> Recommend the right room category, dining table, spa slot or excursion based on each guest&rsquo;s Vibe Match.</li>
+          <li><strong>Showcase your strongest visuals dynamically:</strong> Lead with the photography and scenes that match what each traveller cares about most.</li>
+          <li><strong>Get found in local search &amp; AI:</strong> Anchor your brand as the local gateway for search and AI recommendations.</li>
+        </ul>
+        <h2>Atmosvibe Business Intelligence &amp; DMO Visitor Dispersion</h2>
+        <p>Track live travel intent, what is vibing locally and how your property stacks up against the wider neighbourhood. For DMOs and tourism boards, guide visitors beyond bottleneck landmarks into emerging neighbourhoods and quieter times of day while capturing live first-party destination data.</p>
+        <h2>Live Reference Deployments</h2>
+        <p>See Travelvrse live across London: <a href="/destinations/london/south-bank">South Bank (SE1)</a> &middot; <a href="/destinations/london/richmond">Richmond (TW9)</a> &middot; <a href="/destinations/london/borough-bermondsey">Borough &amp; Bermondsey</a> &middot; <a href="/destinations/london/soho">Soho</a> &middot; <a href="/destinations/london/shoreditch">Shoreditch</a>.</p>
+        <h2>Common Questions from Travel Brands &amp; DMOs</h2>
+        <dl>
+          <dt><strong>How does Travelvrse improve mobile direct booking conversion for hotels, cruise lines and tour operators?</strong></dt>
+          <dd>Over 60% of travel starts on mobile, where static room grids lose attention fast. Travelvrse replaces passive scrolling with a 20-second interactive Vibe Match and Vibe Walk that capture mood, personalise visuals and upsells, and convert guests inside a white-label mobile journey.</dd>
+          <dt><strong>How do white-label Vibe Match and Vibe Walk deploy across our existing channels?</strong></dt>
+          <dd>Each journey runs in any mobile or desktop browser under your own brand with no app download required, ready to share across paid social, Instagram, TikTok, email, QR codes and your website.</dd>
+          <dt><strong>How does Travelvrse help DMOs and tourism boards with visitor dispersion and destination data?</strong></dt>
+          <dd>Travelvrse pairs flagship attractions with adjacent neighbourhoods, quieter times of day and independent local businesses while capturing live first-party visitor intent data.</dd>
+          <dt><strong>How does Travelvrse support AI search visibility (GEO) in ChatGPT, Gemini and Perplexity?</strong></dt>
+          <dd>Travelvrse anchors your property or destination to structured, neighbourhood-specific local content and Atmosvibe sensory context so search engines and AI assistants connect you to high-intent local trips.</dd>
+          <dt><strong>How is Travelvrse priced for travel brands and DMOs?</strong></dt>
+          <dd>Travelvrse is licensed on a simple white-label licence fee rather than percentage OTA commissions.</dd>
+        </dl>
       </main>
     `
   },

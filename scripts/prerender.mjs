@@ -461,10 +461,12 @@ const ROUTES = [
           ],
           provider: {
             '@type': 'Organization',
+            '@id': 'https://www.travelvrse.com/#organization',
             name: 'Travelvrse',
             url: 'https://www.travelvrse.com',
-            sameAs: ['https://atmosvibe.io']
+            sameAs: ['https://www.linkedin.com/company/travelvrse', 'https://travelvrse.substack.com']
           },
+          citation: 'https://atmosvibe.io',
           audience: {
             '@type': 'BusinessAudience',
             audienceType: 'Hotels, Resorts, Cruise Lines, Tour Operators and Destination Marketing Organisations (DMOs)'
@@ -577,10 +579,12 @@ const ROUTES = [
       url: 'https://www.travelvrse.com/about',
       mainEntity: {
         '@type': 'Organization',
+        '@id': 'https://www.travelvrse.com/#organization',
         name: 'Travelvrse',
         url: 'https://www.travelvrse.com',
-        sameAs: ['https://atmosvibe.io']
-      }
+        sameAs: ['https://www.linkedin.com/company/travelvrse', 'https://travelvrse.substack.com']
+      },
+      citation: 'https://atmosvibe.io'
     },
     bodyHtml: `
       <main>

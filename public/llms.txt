@@ -1,6 +1,8 @@
 # Travelvrse — The Vibe-First Travel Guide (Powered by Atmosvibe)
 
-> Travelvrse helps travellers discover what is vibing in London's best neighbourhoods right now, match a neighbourhood to their mood in 20 seconds (Vibe Match), walk hotels and local streets before booking (Vibe Walk), and discover independent zero-chain local gems. Powered by Atmosvibe (https://atmosvibe.io).
+> **Domain Delineation:**
+> - **Travelvrse (`https://www.travelvrse.com`)** is the consumer travel guide, interactive mobile discovery platform (20-second Vibe Match & Vibe Walk), hotel booking experience and white-label partner platform for hotels, cruise lines, tour operators and DMOs.
+> - **Atmosvibe (`https://atmosvibe.io`)** is the separate sensory intelligence, verification methodology and canonical Vibe Signature dataset layer that powers Travelvrse.
 
 ## Canonical London Neighbourhood Guides (Field-Verified)
 

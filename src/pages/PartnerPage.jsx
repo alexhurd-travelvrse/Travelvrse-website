@@ -130,10 +130,12 @@ const PARTNER_JSON_LD = {
       ],
       provider: {
         '@type': 'Organization',
+        '@id': 'https://www.travelvrse.com/#organization',
         name: 'Travelvrse',
         url: 'https://www.travelvrse.com',
-        sameAs: ['https://atmosvibe.io']
+        sameAs: ['https://www.linkedin.com/company/travelvrse', 'https://travelvrse.substack.com']
       },
+      citation: 'https://atmosvibe.io',
       audience: {
         '@type': 'BusinessAudience',
         audienceType: 'Hotels, Resorts, Cruise Lines, Tour Operators and Destination Marketing Organisations (DMOs)'

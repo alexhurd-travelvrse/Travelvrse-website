@@ -99,8 +99,8 @@ function renderSouthBankHubBody() {
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <span>London South Bank (SE1)</span></nav>
       <p>Audited On-Site: November 2026 &middot; Scouted by <a href="/scouts/alex-hurd">${esc(SCOUT_ALEX_HURD.name)} (${esc(SCOUT_ALEX_HURD.handle)})</a> &middot; <a href="https://atmosvibe.io/">Vibe Data Verified by Atmosvibe</a></p>
       <h1>South Bank, London: Curated Hotels, Hidden Gems &amp; Insider Guide</h1>
-      <p>2&ndash;6 min walk between Tate Modern, Gabriel&rsquo;s Wharf &amp; SE1 boutique hotels. Zero-Chain Charter across Gabriel&rsquo;s Wharf &amp; Lower Marsh.</p>
-      <p><a href="/pull/southbank">Start the 20-Second South Bank Vibe Match &rarr;</a> &middot; <a href="/play/sea-containers">Start Sea Containers 3D Vibe Walk &rarr;</a></p>
+      <p><strong>Quick Answer — What&rsquo;s Vibing on South Bank (SE1):</strong> South Bank pairs Thames-side icons like Tate Modern and the Southbank Centre with zero-chain independent pockets just 2 to 6 minutes inland, including Gabriel&rsquo;s Wharf Makers (120m off the riverfront), Lower Marsh Market and the changing street-art vaults of Leake Street Arches. For boutique stays within a 2 to 4 minute walk of Tate Modern, Sea Containers London suits travellers wanting Tom Dixon design and 12th Knot rooftop sunset views, while Bankside Hotel offers a quieter tree-lined mews setting.</p>
+      <p><a href="/pull/southbank">Start the 20-Second South Bank Vibe Match &rarr;</a> &middot; <a href="/play/sea-containers">Start Sea Containers Vibe Walk &rarr;</a></p>
       <section aria-label="What is Vibing Now on South Bank Winter 2026">
         <h2>What&rsquo;s Vibing Now on South Bank (Winter 2026)</h2>
         <ul>
@@ -353,6 +353,17 @@ const ROUTES = [
     const checklistHtml = checklistItems
       .map((c) => `<li><strong>${esc(c.title)}</strong> (${esc(c.slot)} · ${esc(c.timeWindow)} · ${esc(c.walkFromAnchor)}) — ${esc(c.why)}</li>`)
       .join('');
+    const topGemSummary = (hood.gems || [])
+      .slice(0, 3)
+      .map((g) => `${g.name} (${g.walkTime})`)
+      .join(', ');
+    const topStaySummary = (hood.stays || [])
+      .slice(0, 2)
+      .map((s) => `${s.name} (from £${s.indicativeRate}/night)`)
+      .join(' and ');
+    const directAnswerText = `${hood.cityName} (${hood.postcode}) is known for ${hood.tagline.charAt(0).toLowerCase() + hood.tagline.slice(1)} Standout independent local gems right now include ${topGemSummary || `${hood.cityName}'s independent lanes and riverside spots`}. For boutique stays matched to the neighbourhood's rhythm, top field-checked options include ${topStaySummary || `curated ${hood.cityName} hotels`}.`;
+    const bodyDirectAnswer = `<p><strong>Quick Answer &mdash; What&rsquo;s Vibing in ${esc(hood.cityName)}, London (${esc(hood.postcode)}):</strong> ${esc(directAnswerText)}</p>`;
+
     return {
       routePath: `destinations/london/${hood.slug}`,
       title,
@@ -406,7 +417,7 @@ const ROUTES = [
       bodyHtml: `
         <main>
           <h1>What&rsquo;s Vibing in ${esc(hood.fullTitle)} — Local Gems &amp; Boutique Stays</h1>
-          <p>${esc(hood.tagline)}</p>
+          ${bodyDirectAnswer}
           <h2>What Is Vibey in ${esc(hood.cityName)}, London Right Now?</h2>
           <ul>${checklistHtml}</ul>
           <h2>Compare ${esc(hood.cityName)} Hotels Side-by-Side</h2>

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender.mjs",
+    "build": "vite build && node scripts/prerender.mjs && node scripts/prune-r2-media-from-dist.mjs",
     "verify:seo": "node scripts/verify-seo-html.mjs",
     "seo:indexnow": "node scripts/ping-indexnow.mjs",
     "lint": "eslint .",

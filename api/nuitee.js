@@ -9,6 +9,7 @@ const LITEAPI_DA_BASE_URL = 'https://da.liteapi.travel';
 
 const ALLOWED_ENDPOINTS = new Set([
   'hotels/rates',
+  'data/hotels',
   'data/hotel',
   'data/places',
   'rates/prebook',

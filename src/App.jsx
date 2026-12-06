@@ -10,6 +10,7 @@ import AboutPage from './pages/AboutPage';
 import CreatorPage from './pages/CreatorPage';
 import BarcelonaPage from './pages/BarcelonaPage';
 import PrivateDemoPage from './pages/PrivateDemoPage';
+import PrivateBookPage from './pages/PrivateBookPage';
 import VibeDirectoryPage from './pages/VibeDirectoryPage';
 import LondonNeighbourhoodPage from './pages/LondonNeighbourhoodPage';
 import PhotoCreditsPage from './pages/PhotoCreditsPage';
@@ -260,6 +261,8 @@ const App = () => {
             <Route path="/compare/sea-containers-vs-bankside-hotel" element={<CompareHotelsPage />} />
             <Route path="/scouts/alex-hurd" element={<ScoutProfilePage />} />
             <Route path="/booking/confirm" element={<BookingConfirmPage />} />
+            {/* Private Password-Gated Nuitée Booking Desk */}
+            <Route path="/book" element={<PrivateBookPage />} />
             {/* Private Password-Gated Demo & Vibe Directory */}
             <Route path="/demo" element={<PrivateDemoPage />} />
             <Route path="/demo/southbank" element={<PrivateDemoPage />} />

@@ -145,21 +145,22 @@ export default function LondonNeighbourhoodPage() {
     '@context': 'https://schema.org',
     '@graph': [
       {
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: pageTitle,
+        description: pageDesc,
+        about: { '@id': `${canonicalUrl}#destination` },
+        publisher: { '@id': 'https://www.travelvrse.com/#organization' },
+        isBasedOn: { '@id': `https://atmosvibe.io/signatures/london/${hood.slug}` }
+      },
+      {
         '@type': 'TouristDestination',
         '@id': `${canonicalUrl}#destination`,
         name: hood.fullTitle,
         description: pageDesc,
         url: canonicalUrl,
-        image: `https://www.travelvrse.com${hood.heroPhoto}`,
-        isBasedOn: {
-          '@type': 'Dataset',
-          name: `Atmosvibe Verified Vibe Signature — ${hood.fullTitle}`,
-          description: `Field-verified neighbourhood atmosphere signature, independent local gems, walking distances and boutique stay profiles for ${hood.fullTitle} (${hood.postcode}).`,
-          url: `https://atmosvibe.io/signatures/london/${hood.slug}`,
-          license: 'https://creativecommons.org/licenses/by/4.0/',
-          isAccessibleForFree: true,
-          creator: { '@type': 'Organization', name: 'Atmosvibe', url: 'https://atmosvibe.io' }
-        }
+        image: `https://www.travelvrse.com${hood.heroPhoto}`
       },
       ...hood.stays.map((s) => ({
         '@type': 'Hotel',

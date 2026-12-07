@@ -277,15 +277,13 @@ export function buildSouthBankHubJsonLd() {
         worksFor: { '@type': 'Organization', name: 'Travelvrse', url: SITE_ORIGIN }
       },
       {
-        '@type': 'Dataset',
-        '@id': `${CANONICAL_URLS.atmosvibeRegistrySouthBank}#dataset`,
-        name: 'Atmosvibe Canonical Sensory Registry — South Bank, London',
-        description: 'Independently verified neighbourhood sensory signatures, timed walking corridors, acoustic character, and honest hotel-fit data for London South Bank (SE1).',
-        url: CANONICAL_URLS.atmosvibeRegistrySouthBank,
-        license: 'https://creativecommons.org/licenses/by/4.0/',
-        isAccessibleForFree: true,
-        creator: { '@type': 'Organization', name: 'Atmosvibe', url: ATMOSVIBE_ORIGIN },
-        dateModified: '2026-11-18'
+        '@type': 'WebPage',
+        '@id': `${CANONICAL_URLS.southBankHub}#webpage`,
+        url: CANONICAL_URLS.southBankHub,
+        name: 'South Bank, London: Curated Hotels, Hidden Gems & Insider Guide (2026) | Travelvrse',
+        about: { '@id': `${CANONICAL_URLS.southBankHub}#destination` },
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+        isBasedOn: { '@id': 'https://atmosvibe.io/signatures/london/south-bank' }
       },
       {
         '@type': 'TouristDestination',
@@ -293,8 +291,6 @@ export function buildSouthBankHubJsonLd() {
         name: 'South Bank, London (SE1)',
         description: 'Brutalist riverside culture, zero-chain maker courtyards (Gabriel’s Wharf & Lower Marsh), and curated boutique hotels within a 2–6 minute walk of Tate Modern.',
         url: CANONICAL_URLS.southBankHub,
-        isBasedOn: { '@id': `${CANONICAL_URLS.atmosvibeRegistrySouthBank}#dataset` },
-        citation: CANONICAL_URLS.atmosvibeRegistrySouthBank,
         geo: { '@type': 'GeoCoordinates', latitude: 51.5055, longitude: -0.1047 },
         containedInPlace: { '@type': 'City', name: 'London', sameAs: 'https://www.wikidata.org/wiki/Q84' }
       },
@@ -305,7 +301,6 @@ export function buildSouthBankHubJsonLd() {
         description: `${hotel.bestFor}. ${hotel.loveThisIf}`,
         url: hotel.officialUrl,
         sameAs: hotel.sameAs,
-        isBasedOn: { '@id': `${CANONICAL_URLS.atmosvibeRegistrySouthBank}#dataset` },
         containedInPlace: { '@id': `${CANONICAL_URLS.southBankHub}#destination` },
         address: {
           '@type': 'PostalAddress',
@@ -356,7 +351,7 @@ export function buildCompareHotelsJsonLd() {
         dateModified: '2026-11-21',
         author: { '@id': SCOUT_ALEX_HURD.id },
         publisher: { '@type': 'Organization', name: 'Travelvrse', url: SITE_ORIGIN },
-        isBasedOn: { '@id': `${CANONICAL_URLS.atmosvibeRegistrySouthBank}#dataset` },
+        isBasedOn: { '@id': `${ATMOSVIBE_ORIGIN}/signatures/london/south-bank` },
         about: SOUTHBANK_HOTELS_CANONICAL.map(h => ({ '@id': h.entityId }))
       },
       {

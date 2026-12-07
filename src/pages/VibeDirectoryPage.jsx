@@ -93,17 +93,13 @@ const SOUTHBANK_JSON_LD = {
       worksFor: { '@type': 'Organization', name: 'Travelvrse', url: 'https://www.travelvrse.com' }
     },
     {
-      '@type': 'Dataset',
-      '@id': 'https://atmosvibe.io/london/south-bank#dataset',
-      name: 'Atmosvibe Canonical Sensory Registry — South Bank, London',
-      description: 'Independent sensory signatures, verified walkability scores, photo-curation taxonomy, and Love/Avoid trade-off data for South Bank, London (SE1).',
-      url: 'https://atmosvibe.io/london/south-bank',
-      license: 'https://atmosvibe.io/licensing',
-      creator: {
-        '@type': 'Organization',
-        name: 'Atmosvibe',
-        url: 'https://atmosvibe.io'
-      }
+      '@type': 'WebPage',
+      '@id': 'https://www.travelvrse.com/vibe/london/south-bank#webpage',
+      name: 'South Bank, London — Travelvrse Vibe Directory',
+      url: 'https://www.travelvrse.com/vibe/london/south-bank',
+      about: { '@id': 'https://www.travelvrse.com/vibe/london/south-bank#destination' },
+      isBasedOn: { '@id': 'https://atmosvibe.io/signatures/london/south-bank' },
+      publisher: { '@type': 'Organization', name: 'Travelvrse', url: 'https://www.travelvrse.com' }
     },
     {
       '@type': 'TouristDestination',
@@ -111,8 +107,6 @@ const SOUTHBANK_JSON_LD = {
       name: 'South Bank, London',
       description: 'Curator-verified guide to London’s South Bank (SE1): boutique riverside hotels, zero-chain maker courtyards, free archival cinema, and golden-hour terraces.',
       url: 'https://www.travelvrse.com/vibe/london/south-bank',
-      isBasedOn: { '@id': 'https://atmosvibe.io/london/south-bank#dataset' },
-      citation: 'https://atmosvibe.io/london/south-bank',
       geo: {
         '@type': 'GeoCoordinates',
         latitude: 51.5074,
@@ -140,7 +134,6 @@ const SOUTHBANK_JSON_LD = {
       description: 'Tom Dixon-designed riverfront hotel on London’s South Bank featuring 12th Knot rooftop bar, Lyaness botanical mixology, and an on-site 56-seat Curzon cinema.',
       image: 'https://static.cupid.travel/hotels/570881905.jpg',
       priceRange: '£££ (£247–£449/night)',
-      isBasedOn: { '@id': 'https://atmosvibe.io/london/south-bank#dataset' },
       starRating: { '@type': 'Rating', ratingValue: '5' },
       aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.6', reviewCount: '3120' },
       address: {
@@ -164,7 +157,6 @@ const SOUTHBANK_JSON_LD = {
       description: 'Intimate, art-filled boutique hotel tucked 3 minutes from Tate Modern with a live Makers Studio, Art Yard Bar & Kitchen, and calm cultural mews outlook.',
       image: 'https://static.cupid.travel/hotels/466062553.jpg',
       priceRange: '£££ (£292–£385/night)',
-      isBasedOn: { '@id': 'https://atmosvibe.io/london/south-bank#dataset' },
       starRating: { '@type': 'Rating', ratingValue: '4.5' },
       aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', reviewCount: '1420' },
       address: {

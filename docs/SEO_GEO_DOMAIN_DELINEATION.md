@@ -1,38 +1,52 @@
 # SEO & GEO Domain Delineation: `travelvrse.com` vs. `atmosvibe.io`
 
-**Purpose:** Prevent search and AI cannibalisation between **Travelvrse** and **Atmosvibe**, while maximising mutual entity authority across Google Search, Bing, Google AI Overviews, Gemini, ChatGPT Search, Perplexity and Claude.
+**Core Strategic Principle:**
+- **Travelvrse (`https://www.travelvrse.com`) owns travel decisions** — where to stay, neighbourhood discovery, hotel comparisons, interactive Vibe Match & Vibe Walk journeys, bookings and white-label partner products.
+- **Atmosvibe (`https://atmosvibe.io`) owns the evidence & intelligence** — how places actually feel, canonical sensory datasets, verification methodology, dispersion benchmarks and independent research (usable independently by third-party platforms beyond Travelvrse).
 
 ---
 
-## 1. Clear Entity & Keyword Ownership
+## 1. Content & Search Intent Division (Zero Cannibalisation)
 
-| Dimension | `https://www.travelvrse.com` (Consumer & White-Label Product) | `https://atmosvibe.io` (Sensory Intelligence & Verification Layer) |
+| Dimension | `travelvrse.com` (Consumer & White-Label Product) | `atmosvibe.io` (Evidence & Intelligence Layer) |
 | :--- | :--- | :--- |
-| **Core Role** | The Vibe-First Travel Guide & White-Label Mobile Platform | Canonical Vibe Signatures, Methodology & Hospitality/DMO Intelligence |
-| **Primary Audience** | Travellers planning trips + Hotels/Cruise/Tour/DMO product buyers | Hospitality analysts, AI search crawlers, researchers, DMOs & enterprise data partners |
-| **Owned Schema.org Types** | `Organization` (`#organization`), `WebSite`, `TouristDestination`, `Hotel`, `ItemList`, `FAQPage`, `WebApplication` (Vibe Match / Vibe Walk), `SoftwareApplication` (`/partner`), `Person` (Verified Scouts) | `Organization` (`https://atmosvibe.io/#organization`), `Dataset` (`https://atmosvibe.io/#dataset` & `/signatures/...`), `DefinedTermSet` (Vibe Taxonomy), `TechArticle` (`/methodology`), `Report` (Vibe Insights & Benchmarks) |
-| **Target Search & LLM Queries** | *"What's vibing in Richmond / South Bank / Soho"*, *"Sea Containers vs Bankside Hotel"*, *"London neighbourhood finder"*, *"white-label mobile hotel conversion tool"*, *"DMO visitor dispersion platform"* | *"Atmosvibe Verified Vibe Signature"*, *"neighbourhood sensory index methodology"*, *"local-to-tourist ratio hospitality benchmark"*, *"hotel atmosphere scoring framework"* |
-| **Canonical URL Rule** | Never claim `@type: "Dataset"` ownership for Atmosvibe URLs; always reference Atmosvibe via `citation` or `isBasedOn` URL. Never put `https://atmosvibe.io` inside Travelvrse's `sameAs` array. | Never duplicate Travelvrse's consumer booking pages or hotel rate tables; always link out to `travelvrse.com/destinations/...` as the live consumer showcase and `travelvrse.com/partner` as the white-label licensing platform. |
+| **Primary Purpose** | Help me choose where to go and book | Explain what the destination actually feels like |
+| **Search Intent** | Discovery, comparison, interactive matching & booking | Research, sensory evidence & verification |
+| **Main Subject** | Neighbourhood experience & stays | Canonical sensory signature |
+| **Content Focus** | Hotels, local gems, attractions, tours, itineraries, white-label partner tools | Sound, light, atmosphere, walkability, crowd/diurnal patterns & methodology |
+| **Owned Schema.org Types** | `Organization`, `WebSite`, `WebPage`, `TouristDestination`, `Hotel`, `ItemList`, `FAQPage`, `WebApplication` (Vibe Match / Vibe Walk), `SoftwareApplication` (`/partner`), `Person` (Verified Scouts) | `Organization`, `Dataset` (`https://atmosvibe.io/signatures/london/{slug}`), `DefinedTermSet` (taxonomy & verification terms), `TechArticle` (`/methodology`), `Report` (benchmarks) |
+| **Hard Boundary** | Never redefine or publish Atmosvibe's full `@type: "Dataset"` block; reference it cleanly via `WebPage.isBasedOn`. | Never become a second consumer travel guide listing hotel rates or booking buttons. |
 
 ---
 
-## 2. Canonical Cross-Domain `@id` Contract
+## 2. Schema.org Provenance Contract (Spec-Compliant)
 
-- **Travelvrse Organization `@id`:** `https://www.travelvrse.com/#organization`
-- **Atmosvibe Organization `@id`:** `https://atmosvibe.io/#organization`
-- **Atmosvibe Global Dataset `@id`:** `https://atmosvibe.io/#dataset` *(declared and owned on `atmosvibe.io`)*
-- **Neighbourhood Signature URL Pattern on Atmosvibe:** `https://atmosvibe.io/signatures/london/{slug}`
-- **Neighbourhood Guide URL Pattern on Travelvrse:** `https://www.travelvrse.com/destinations/london/{slug}`
-
-### Linking Rules (Mutual Corroboration Without Merging Identities)
-1. **Do NOT use `sameAs` between `travelvrse.com` and `atmosvibe.io`.** (`sameAs` tells Google/LLMs they are the same brand, collapsing two distinct domain authorities into one.)
-2. **From `travelvrse.com` → `atmosvibe.io`:** Use `citation` and `isBasedOn` pointing to `https://atmosvibe.io/signatures/london/{slug}` and `https://atmosvibe.io/methodology`, plus visible *"Powered by Atmosvibe"* links.
-3. **From `atmosvibe.io` → `travelvrse.com`:** Use `subjectOf` / `mainEntityOfPage` / visible case-study links pointing to `https://www.travelvrse.com/destinations/london/{slug}` and `https://www.travelvrse.com/partner`.
+1. **Keep `Organization` identities separate — never use `sameAs` between `travelvrse.com` and `atmosvibe.io`**, and avoid generic `subjectOf` or artificial `parentOrganization` links.
+2. **Put `isBasedOn` on `WebPage` (a `CreativeWork`), NOT on `TouristDestination` or `Hotel`:**
+   - On every Travelvrse neighbourhood page (`https://www.travelvrse.com/destinations/london/{slug}`):
+     ```json
+     {
+       "@type": "WebPage",
+       "@id": "https://www.travelvrse.com/destinations/london/{slug}#webpage",
+       "url": "https://www.travelvrse.com/destinations/london/{slug}",
+       "about": { "@id": "https://www.travelvrse.com/destinations/london/{slug}#destination" },
+       "publisher": { "@id": "https://www.travelvrse.com/#organization" },
+       "isBasedOn": { "@id": "https://atmosvibe.io/signatures/london/{slug}" }
+     }
+     ```
+   - On `atmosvibe.io/signatures/london/{slug}`, Atmosvibe defines the canonical `@type: "Dataset"` with full provenance metadata (`creator`, `publisher`, `maintainer`, `datePublished`, `dateModified`, `version`, `measurementTechnique`, `variableMeasured`, `spatialCoverage`, `temporalCoverage`, `license`).
+3. **Use `citation`** when a page merely acknowledges Atmosvibe rather than deriving its content from a specific dataset.
 
 ---
 
-## 3. Verification Levels (Shared Across Both Domains)
+## 3. Monthly GSC Measurement Framework
 
-- **Level 1 — Online & Editorial Signal Verified:** Aggregated public reviews, local publications, cultural calendars and social/LLM trend signals.
-- **Level 2 — Creator / Local Scout Field Verified:** Named local scout, audit date, measured walking distances and first-hand neighbourhood notes.
-- **Level 3 — User Intent Verified:** Backed by live Vibe Match, Vibe Walk and confirmation board Like/Swap telemetry.
+| Measurement | Target Outcome |
+| :--- | :--- |
+| Consumer destination & hotel comparison queries | `travelvrse.com` wins |
+| Sensory methodology, verification & exact signature queries | `atmosvibe.io` wins |
+| Third-party citations of Atmosvibe methodology | Increasing |
+| Duplicate query impressions between domains | Declining (healthy overlap allowed where Atmosvibe gives evidence and Travelvrse enables action) |
+| Organic traffic converting to bookings or `/partner` enquiries | Increasing |
+
+*(Note: L1 / L2 / L3 Verification Badges & `DefinedTermSet` markup are intentionally held for a dedicated future release once exact verification criteria are finalised.)*

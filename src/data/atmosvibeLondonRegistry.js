@@ -43,14 +43,14 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
     },
     dispersionCorridors: [
       { id: 'coach-and-horses', name: 'The Coach & Horses & North Green', walkFromPeak: '60m across Richmond Green', category: 'food_drink', subCategory: 'independent_pub' },
-      { id: 'petersham-meadows', name: 'Petersham Meadows & Nurseries', walkFromPeak: '15 min flat towpath walk', category: 'nature_river', subCategory: 'morning_river_calm' },
+      { id: 'petersham-meadows', name: 'Petersham Meadows & Nurseries', walkFromPeak: '15 min flat towpath walk', category: 'nature_water', subCategory: 'morning_river_calm' },
       { id: 'paved-court', name: 'Paved Court Independent Alley', walkFromPeak: '2 min off George Street', category: 'makers_retail', subCategory: 'zero_chain_courtyard' }
     ],
     storyBeats: {
       culture: {
         beatLabel: '01 / 04 · Identity',
         storyWhisper: 'Which side of Richmond draws you in?',
-        category: 'nature_river',
+        category: 'nature_water',
         left: {
           id: 'deer_park',
           label: 'DEER PARK',
@@ -222,6 +222,15 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
     ],
     tours: [
       {
+        id: 'christmas-at-kew-trail',
+        name: 'Christmas at Kew 3km Winter Light Trail',
+        category: 'Seasonal Evening Walk',
+        duration: '90 mins • Timed Entry (Dec – 3 Jan)',
+        price: 32,
+        image: '/media/london/richmond/b2-right.jpg',
+        whyShort: 'Over one million lights and 30 installations including Squidsoup’s Infinite Choir at the Treetop Walkway and the Palm House Pond finale.'
+      },
+      {
         id: 'richmond-beyond-screen',
         name: 'Richmond Green, Paved Court & Petersham Towpath Walk',
         category: 'Curator Audio Trail',
@@ -242,6 +251,14 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
     ],
     gems: [
       {
+        id: 'tower-house-tw9',
+        name: 'Tower House (Bridge Street Riverside)',
+        walkTime: '2 min from Richmond Bridge',
+        badge: 'New Opening',
+        desc: 'From the team behind Notting Hill’s Gold — plant-filled riverside dining room with a retracting glass roof and Mediterranean sharing plates cooked over fire.',
+        image: '/media/london/richmond/b3-right.jpg'
+      },
+      {
         id: 'coach-and-horses-tw9',
         name: 'The Coach & Horses (29 The Green)',
         walkTime: '60m across Richmond Green',
@@ -253,7 +270,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         id: 'paved-court-tw9',
         name: 'Paved Court Independent Passage',
         walkTime: '2 min off George Street',
-        badge: 'Zero-Chain Alley',
+        badge: 'Independent Lane',
         desc: 'A 3.5-metre Georgian walkway packed with independent bookshops, vintage watches and small cafes — zero high-street chains.',
         image: '/media/london/richmond/b3-left.jpg'
       },
@@ -296,7 +313,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
       avgConviction: 0.85,
       avgDecisionMs: 2240,
       topCategoryPulse: [
-        { category: 'nature_river', subCategory: 'morning_river_calm', label: 'Towpath & Petersham Meadows', sharePct: 68, conviction: 0.86, actionRatePct: 49 },
+        { category: 'nature_water', subCategory: 'morning_river_calm', label: 'Towpath & Petersham Meadows', sharePct: 68, conviction: 0.86, actionRatePct: 49 },
         { category: 'makers_retail', subCategory: 'zero_chain_courtyard', label: 'Paved Court Independent Shops', sharePct: 62, conviction: 0.84, actionRatePct: 43 }
       ]
     }

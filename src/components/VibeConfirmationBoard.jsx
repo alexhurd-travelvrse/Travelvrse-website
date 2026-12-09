@@ -197,7 +197,11 @@ export default function VibeConfirmationBoard({
   liveHotelsById = {},
   tripContext = { checkin: '', checkout: '', nights: 2, guests: 2 },
   loadingRates = false,
-  onUpdateTrip
+  onUpdateTrip,
+  trendSignal = null,
+  activeTrendTag = null,
+  onSelectTrendTag = null,
+  beforeGridSlot = null
 }) {
   const spotifyPlayer = useSpotifyPlayer();
 
@@ -362,6 +366,52 @@ export default function VibeConfirmationBoard({
     };
   };
 
+  // Active trend config (when a Trending Vibe pill is selected)
+  const activeTrendObj = useMemo(() => {
+    if (!trendSignal?.topTrendingTags || !activeTrendTag) return null;
+    return trendSignal.topTrendingTags.find((t) => t.tagId === activeTrendTag) || null;
+  }, [trendSignal, activeTrendTag]);
+
+  // Re-rank each fixed slot's 1/N index smoothly when activeTrendTag changes
+  useEffect(() => {
+    if (!activeTrendObj?.slotPreferences) return;
+    const prefs = activeTrendObj.slotPreferences;
+    const findIdx = (arr, targetId, key = 'id') => {
+      if (!targetId || !Array.isArray(arr) || arr.length === 0) return 0;
+      const idx = arr.findIndex((item) => item?.[key] === targetId);
+      return idx >= 0 ? idx : 0;
+    };
+    setSlotIdx({
+      vibe_gem: findIdx(gemItems, prefs.vibe_gem),
+      upgraded_stay: findIdx(stayItems, prefs.upgraded_stay),
+      normal_stay: findIdx(stayItems, prefs.normal_stay),
+      hotel_onsite: findIdx(onsiteItems, prefs.hotel_onsite),
+      tour: findIdx(tourItems, prefs.tour),
+      music: findIdx(musicItems, prefs.music, 'moodKey')
+    });
+  }, [activeTrendObj, gemItems, stayItems, onsiteItems, tourItems, musicItems]);
+
+  const handleSelectTrendPill = (tagId) => {
+    triggerVibeHaptic('tap');
+    const nextTag = tagId || null;
+    if (onSelectTrendTag) onSelectTrendTag(nextTag);
+    if (!nextTag) {
+      setSlotIdx({
+        vibe_gem: 0,
+        upgraded_stay: 0,
+        normal_stay: stayItems.length > 1 ? 1 : 0,
+        hotel_onsite: 0,
+        tour: 0,
+        music: 0
+      });
+    }
+    trackCoreFunnelEvent('vcb_trend_pill_select', {
+      neighbourhood: slug,
+      trend_tag: nextTag || 'all',
+      device: getDeviceBucket()
+    });
+  };
+
   // Active item for each of the 6 slots (a -> f)
   const activeGem = gemItems[slotIdx.vibe_gem % gemItems.length];
   const activeUpgradedStay = resolveStayCard(stayItems[slotIdx.upgraded_stay % Math.max(1, stayItems.length)], 'upgraded');
@@ -384,6 +434,7 @@ export default function VibeConfirmationBoard({
     trackCoreFunnelEvent('vcb_card_swap', {
       neighbourhood: slug,
       slot,
+      active_trend_tag: activeTrendTag || 'all',
       direction: dir > 0 ? 'next' : 'prev',
       device: getDeviceBucket()
     });
@@ -404,6 +455,7 @@ export default function VibeConfirmationBoard({
       slot,
       item_id: itemId,
       item_name: itemName,
+      active_trend_tag: activeTrendTag || 'all',
       liked: nextLiked,
       swap_count: swapCounts[slot] || 0,
       device: getDeviceBucket()
@@ -526,6 +578,9 @@ export default function VibeConfirmationBoard({
             >
               {letter} · {isUpgraded ? 'Upgraded Stay' : 'Normal Stay'}
             </span>
+            {activeTrendObj && activeTrendObj.slotPreferences?.[slotKey] === stay.id && (
+              <span className="vcb-matched-badge">Matched</span>
+            )}
 
             <button
               type="button"
@@ -650,7 +705,7 @@ export default function VibeConfirmationBoard({
               style={{ fontSize: '11.5px', fontWeight: 600, color: 'rgba(248, 247, 244, 0.72)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
             >
               <RefreshCw size={11} />
-              <span>Retake 20s Match</span>
+              <span>Retake 30s Match</span>
             </Link>
           </div>
           <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(26px, 3.6vw, 38px)', fontWeight: 500, margin: 0, lineHeight: 1.1, letterSpacing: '-0.02em', color: '#f8f7f4' }}>
@@ -684,8 +739,63 @@ export default function VibeConfirmationBoard({
         </button>
       </div>
 
+      {/* TOP 3 TRENDING VIBES STRIP (when live Atmosvibe signal exists for this neighbourhood) */}
+      {trendSignal?.topTrendingTags?.length > 0 && (
+        <div className="vcb-trend-bar" aria-label={`Trending vibes in ${cityName}`}>
+          <div className="vcb-trend-bar-head">
+            <span className="vcb-trend-eyebrow">
+              <Sparkles size={12} />
+              <span>Trending in {cityName} · {trendSignal.periodLabel}</span>
+            </span>
+            <span className="vcb-trend-attr">Powered by Atmosvibe Pulse</span>
+          </div>
+
+          <div className="vcb-trend-pills" role="tablist" aria-label="Filter by trending vibe">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={!activeTrendTag}
+              className={`vcb-trend-pill ${!activeTrendTag ? 'is-active' : ''}`}
+              onClick={() => handleSelectTrendPill(null)}
+            >
+              All Vibes
+            </button>
+            {trendSignal.topTrendingTags.map((item, idx) => {
+              const isActive = activeTrendTag === item.tagId;
+              return (
+                <button
+                  key={item.tagId}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`vcb-trend-pill ${isActive ? 'is-active' : ''}`}
+                  onClick={() => handleSelectTrendPill(item.tagId)}
+                >
+                  <span className="vcb-trend-pill-num">0{idx + 1}</span>
+                  <span>{item.tag?.label || item.tagId}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {activeTrendObj && (
+            <div className="vcb-trend-whisper">
+              <span>{activeTrendObj.whisper}</span>
+              {activeTrendObj.evidenceSources?.length > 0 && (
+                <span className="vcb-trend-sources">
+                  Sources: {activeTrendObj.evidenceSources.join(' · ')}
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* OPTIONAL INLINE BEAT 01 VIBE MATCH TEASER */}
+      {beforeGridSlot}
+
       {/* 6-CARD RESPONSIVE GRID (a -> f) */}
-      <div className="vcb-grid">
+      <div id="vcb-board-grid" className="vcb-grid">
         {/* a) VIBE - LOCAL GEM */}
         <article className="vcb-card" {...makeSwipeHandlers('vibe_gem', gemItems.length)}>
           <div>
@@ -695,6 +805,9 @@ export default function VibeConfirmationBoard({
               <span style={{ position: 'absolute', top: '12px', left: '12px', fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', background: 'rgba(11, 13, 16, 0.78)', border: '1px solid rgba(110, 231, 183, 0.45)', color: '#6ee7b7', padding: '4px 10px', borderRadius: '999px' }}>
                 a · Vibe · Local Gem
               </span>
+              {activeTrendObj && activeTrendObj.slotPreferences?.vibe_gem === activeGem.id && (
+                <span className="vcb-matched-badge">Matched</span>
+              )}
               <button
                 type="button"
                 className={`vcb-like-btn ${likedMap[`vibe_gem:${activeGem.id || activeGem.name}`] ? 'is-liked' : ''}`}
@@ -705,7 +818,7 @@ export default function VibeConfirmationBoard({
               </button>
               <div style={{ position: 'absolute', bottom: '12px', left: '14px', right: '14px' }}>
                 <div style={{ fontSize: '11px', fontWeight: 600, color: '#6ee7b7' }}>
-                  {activeGem.category || activeGem.walkTime || 'Local Neighbourhood Pick'}
+                  {activeGem.badge || activeGem.category || activeGem.walkTime || 'Local Neighbourhood Pick'}
                 </div>
                 <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 500, color: '#f8f7f4', margin: '2px 0 0 0', lineHeight: 1.15 }}>
                   {activeGem.name}
@@ -714,7 +827,7 @@ export default function VibeConfirmationBoard({
             </div>
             <div style={{ padding: '14px 16px' }}>
               <p style={{ fontSize: '13px', color: 'rgba(248, 247, 244, 0.78)', lineHeight: 1.55, margin: 0 }}>
-                {activeGem.why || activeGem.tagline || activeGem.description || `Independent local gem in ${cityName}, field-checked by Travelvrse.`}
+                {activeGem.why || activeGem.desc || activeGem.tagline || activeGem.description || `Independent local gem in ${cityName}, field-checked by Travelvrse.`}
               </p>
             </div>
           </div>
@@ -736,6 +849,9 @@ export default function VibeConfirmationBoard({
               <span style={{ position: 'absolute', top: '12px', left: '12px', fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', background: 'rgba(11, 13, 16, 0.78)', border: '1px solid rgba(255, 255, 255, 0.18)', color: '#f8f7f4', padding: '4px 10px', borderRadius: '999px' }}>
                 d · Hotel Onsite
               </span>
+              {activeTrendObj && activeTrendObj.slotPreferences?.hotel_onsite === activeOnsite.id && (
+                <span className="vcb-matched-badge">Matched</span>
+              )}
               <button
                 type="button"
                 className={`vcb-like-btn ${likedMap[`hotel_onsite:${activeOnsite.id}`] ? 'is-liked' : ''}`}
@@ -792,6 +908,9 @@ export default function VibeConfirmationBoard({
               <span style={{ position: 'absolute', top: '12px', left: '12px', fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', background: 'rgba(11, 13, 16, 0.78)', border: '1px solid rgba(125, 211, 252, 0.4)', color: '#7dd3fc', padding: '4px 10px', borderRadius: '999px' }}>
                 e · Local Tour
               </span>
+              {activeTrendObj && activeTrendObj.slotPreferences?.tour === activeTour.id && (
+                <span className="vcb-matched-badge">Matched</span>
+              )}
               <button
                 type="button"
                 className={`vcb-like-btn ${likedMap[`tour:${activeTour.id || activeTour.name || activeTour.title}`] ? 'is-liked' : ''}`}
@@ -818,7 +937,7 @@ export default function VibeConfirmationBoard({
             </div>
             <div style={{ padding: '14px 16px' }}>
               <p style={{ fontSize: '13px', color: 'rgba(248, 247, 244, 0.78)', lineHeight: 1.55, margin: 0 }}>
-                {activeTour.summary || activeTour.description || activeTour.tagline || `Curated small-group experience exploring ${cityName}.`}
+                {activeTour.summary || activeTour.whyShort || activeTour.description || activeTour.tagline || `Curated small-group experience exploring ${cityName}.`}
               </p>
             </div>
           </div>

@@ -1,18 +1,23 @@
-import React, { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { ArrowRight, Box, ChevronLeft, ChevronRight, HelpCircle, MapPin, RefreshCw, ShieldCheck, Sparkles } from 'lucide-react';
 import Layout from '../components/Layout';
 import Footer from '../components/Footer';
 import VibeChecklistCard from '../components/VibeChecklistCard';
 import VibeConfirmationBoard from '../components/VibeConfirmationBoard';
+import InlineVibeMatchTeaser from '../components/InlineVibeMatchTeaser';
 import { ATMOSVIBE_AXES, ATMOSVIBE_NEIGHBOURHOODS } from '../data/atmosvibeNeighbourhoods';
+import { getDestinationTrendSignal } from '../data/atmosvibeTrendSignals';
 import { computeTripDates, getDefaultTripContext, loadPortableVibeProfile, savePortableTripContext } from '../services/vibeProfileStore';
 import { fetchLiveLondonNuiteeFeeds } from '../services/nuiteeLiveFeedService';
 
 export default function LondonNeighbourhoodPage() {
   const { slug } = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const hood = ATMOSVIBE_NEIGHBOURHOODS[slug];
+  const trendSignal = useMemo(() => (hood ? getDestinationTrendSignal(hood.slug) : null), [hood]);
+  const [activeTrendTag, setActiveTrendTag] = useState(null);
   const [savedProfile, setSavedProfile] = useState(null);
   const [discoveryTab, setDiscoveryTab] = useState('hotels');
   const [openFaqIdx, setOpenFaqIdx] = useState(-1);
@@ -41,7 +46,35 @@ export default function LondonNeighbourhoodPage() {
     } else {
       setSavedProfile(null);
     }
-  }, [slug, hood]);
+    const urlVibe = searchParams.get('vibe');
+    if (urlVibe && trendSignal?.topTrendingTags?.some((t) => t.tagId === urlVibe)) {
+      setActiveTrendTag(urlVibe);
+    } else {
+      setActiveTrendTag(null);
+    }
+  }, [slug, hood, trendSignal]);
+
+  const handleSelectTrendTag = (tagId) => {
+    setActiveTrendTag(tagId);
+    const next = new URLSearchParams(searchParams);
+    if (tagId) {
+      next.set('vibe', tagId);
+    } else {
+      next.delete('vibe');
+    }
+    setSearchParams(next, { replace: true });
+  };
+
+  const handleInlineMatchComplete = ({ savedProfile: nextProfile, matchedTrendTag }) => {
+    if (nextProfile) setSavedProfile(nextProfile);
+    if (matchedTrendTag) {
+      handleSelectTrendTag(matchedTrendTag);
+    }
+    setTimeout(() => {
+      const el = document.getElementById('vcb-board-grid');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 120);
+  };
 
   // Fetch real Nuitée hotel photos & live GBP rates for this neighbourhood's curated stays
   useEffect(() => {
@@ -211,6 +244,20 @@ export default function LondonNeighbourhoodPage() {
           tripContext={tripContext}
           loadingRates={loadingRates}
           onUpdateTrip={updateTrip}
+          trendSignal={trendSignal}
+          activeTrendTag={activeTrendTag}
+          onSelectTrendTag={handleSelectTrendTag}
+          beforeGridSlot={
+            trendSignal ? (
+              <InlineVibeMatchTeaser
+                hood={hood}
+                trendSignal={trendSignal}
+                savedProfile={savedProfile}
+                tripContext={tripContext}
+                onMatchComplete={handleInlineMatchComplete}
+              />
+            ) : null
+          }
         />
 
         {/* BELOW-THE-FOLD SEO & GEO AUTHORITY SECTIONS (100% IN DOM FOR SEARCH & AI CRAWLERS) */}

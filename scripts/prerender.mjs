@@ -14,6 +14,7 @@ import {
 } from '../src/data/southBankCanonicalData.js';
 import { ATMOSVIBE_LONDON_EXPANSION } from '../src/data/atmosvibeLondonRegistry.js';
 import { ATMOSVIBE_CHECKLIST_POOLS } from '../src/data/atmosvibeChecklists.js';
+import { getDestinationTrendSignal } from '../src/data/atmosvibeTrendSignals.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, '..', 'dist');
@@ -416,10 +417,21 @@ const ROUTES = [
             : [])
         ]
       },
-      bodyHtml: `
+      bodyHtml: (() => {
+        const trendSignal = getDestinationTrendSignal(hood.slug);
+        const trendingHtml = trendSignal?.topTrendingTags?.length
+          ? `<h2>Trending Vibes in ${esc(hood.cityName)} (${esc(trendSignal.periodLabel)})</h2><ul>${trendSignal.topTrendingTags
+              .map(
+                (t) =>
+                  `<li><strong><a href="/destinations/london/${esc(hood.slug)}?vibe=${esc(t.tagId)}">${esc(t.tag?.label || t.tagId)}</a>:</strong> ${esc(t.whisper)}</li>`
+              )
+              .join('')}</ul>`
+          : '';
+        return `
         <main>
           <h1>What&rsquo;s Vibing in ${esc(hood.fullTitle)} — Local Gems &amp; Boutique Stays</h1>
           ${bodyDirectAnswer}
+          ${trendingHtml}
           <h2>What Is Vibey in ${esc(hood.cityName)}, London Right Now?</h2>
           <ul>${checklistHtml}</ul>
           <h2>Compare ${esc(hood.cityName)} Hotels Side-by-Side</h2>
@@ -428,9 +440,10 @@ const ROUTES = [
           <ul>${gemsHtml}</ul>
           <h2>${esc(hood.cityName)} Insider FAQ</h2>
           <dl>${faqsHtml}</dl>
-          <p><a href="/vibe-match/${esc(hood.slug)}">Take the 20-Second ${esc(hood.cityName)} Vibe Match &rarr;</a></p>
+          <p><a href="/vibe-match/${esc(hood.slug)}">Take the 30-Second ${esc(hood.cityName)} Vibe Match &rarr;</a></p>
         </main>
-      `
+      `;
+      })()
     };
   }),
   {

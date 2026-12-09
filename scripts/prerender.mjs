@@ -365,6 +365,22 @@ const ROUTES = [
       .join(' and ');
     const directAnswerText = `${hood.cityName} (${hood.postcode}) is known for ${hood.tagline.charAt(0).toLowerCase() + hood.tagline.slice(1)} Standout independent local gems right now include ${topGemSummary || `${hood.cityName}'s independent lanes and riverside spots`}. For boutique stays matched to the neighbourhood's rhythm, top field-checked options include ${topStaySummary || `curated ${hood.cityName} hotels`}.`;
     const bodyDirectAnswer = `<p><strong>Quick Answer &mdash; What&rsquo;s Vibing in ${esc(hood.cityName)}, London (${esc(hood.postcode)}):</strong> ${esc(directAnswerText)}</p>`;
+    const trendSignal = getDestinationTrendSignal(hood.slug);
+    const dateModified = trendSignal?.auditDate || hood.lastFieldAudit || '2026-12-08';
+    const toursHtml = (hood.tours || [])
+      .map(
+        (t) =>
+          `<li><strong>${esc(t.name)}</strong> (${esc(t.duration)}${t.price ? ` &middot; £${esc(t.price)}` : ''}): ${esc(t.whyShort || t.summary || '')}</li>`
+      )
+      .join('');
+    const trendingHtml = trendSignal?.topTrendingTags?.length
+      ? `<h2>Trending Vibes in ${esc(hood.cityName)} (${esc(trendSignal.periodLabel)})</h2><ul>${trendSignal.topTrendingTags
+          .map(
+            (t) =>
+              `<li><strong><a href="/destinations/london/${esc(hood.slug)}?vibe=${esc(t.tagId)}">${esc(t.tag?.label || t.tagId)}</a>:</strong> ${esc(t.whisper)}</li>`
+          )
+          .join('')}</ul>`
+      : '';
 
     return {
       routePath: `destinations/london/${hood.slug}`,
@@ -381,6 +397,7 @@ const ROUTES = [
             url: canonicalUrl,
             name: title,
             description,
+            dateModified,
             about: { '@id': `${canonicalUrl}#destination` },
             publisher: { '@id': 'https://www.travelvrse.com/#organization' },
             isBasedOn: { '@id': `https://atmosvibe.io/signatures/london/${hood.slug}` }
@@ -417,17 +434,7 @@ const ROUTES = [
             : [])
         ]
       },
-      bodyHtml: (() => {
-        const trendSignal = getDestinationTrendSignal(hood.slug);
-        const trendingHtml = trendSignal?.topTrendingTags?.length
-          ? `<h2>Trending Vibes in ${esc(hood.cityName)} (${esc(trendSignal.periodLabel)})</h2><ul>${trendSignal.topTrendingTags
-              .map(
-                (t) =>
-                  `<li><strong><a href="/destinations/london/${esc(hood.slug)}?vibe=${esc(t.tagId)}">${esc(t.tag?.label || t.tagId)}</a>:</strong> ${esc(t.whisper)}</li>`
-              )
-              .join('')}</ul>`
-          : '';
-        return `
+      bodyHtml: `
         <main>
           <h1>What&rsquo;s Vibing in ${esc(hood.fullTitle)} — Local Gems &amp; Boutique Stays</h1>
           ${bodyDirectAnswer}
@@ -438,12 +445,12 @@ const ROUTES = [
           <table><thead><tr><th>Hotel</th><th>Best For</th><th>Walk Anchor</th><th>Honest Trade-Off</th><th>Indicative Rate</th></tr></thead><tbody>${staysHtml}</tbody></table>
           <h2>Independent Local Gems in ${esc(hood.cityName)} (${esc(hood.postcode)})</h2>
           <ul>${gemsHtml}</ul>
+          ${toursHtml ? `<h2>Curated Walks &amp; Seasonal Experiences in ${esc(hood.cityName)}</h2><ul>${toursHtml}</ul>` : ''}
           <h2>${esc(hood.cityName)} Insider FAQ</h2>
           <dl>${faqsHtml}</dl>
           <p><a href="/vibe-match/${esc(hood.slug)}">Take the 30-Second ${esc(hood.cityName)} Vibe Match &rarr;</a></p>
         </main>
-      `;
-      })()
+      `
     };
   }),
   {

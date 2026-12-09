@@ -183,6 +183,7 @@ export default function LondonNeighbourhoodPage() {
         url: canonicalUrl,
         name: pageTitle,
         description: pageDesc,
+        dateModified: trendSignal?.auditDate || hood.lastFieldAudit || '2026-12-08',
         about: { '@id': `${canonicalUrl}#destination` },
         publisher: { '@id': 'https://www.travelvrse.com/#organization' },
         isBasedOn: { '@id': `https://atmosvibe.io/signatures/london/${hood.slug}` }

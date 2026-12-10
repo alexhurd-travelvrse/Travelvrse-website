@@ -1,0 +1,970 @@
+{
+  "auditDate": "2026-12-10",
+  "taxonomyVersion": "1.0.0",
+  "destination": {
+    "id": "south-bank",
+    "name": "South Bank, London",
+    "postcode": "SE1"
+  },
+  "weightsApplied": {
+    "search": 0.3,
+    "gemini": 0.3,
+    "editorial": 0.2,
+    "social": 0.2
+  },
+  "layersStatus": {
+    "googleSuggestUkCount": 57,
+    "gscRowsCount": 0,
+    "geminiGroundedRan": true,
+    "editorialRssMatches": 98,
+    "socialPulseRan": true
+  },
+  "geoCitationCounts": {
+    "southbank.london": 7,
+    "southbankcentre.co.uk": 4,
+    "youtube.com": 1,
+    "timeout.com": 4,
+    "visitlondon.com": 1,
+    "travelvrse.com": 2,
+    "substack.com": 2,
+    "myboutiquehotel.com": 1,
+    "thehotelguru.com": 1,
+    "hotels.com": 1,
+    "lagambalondon.com": 1,
+    "hot-dinners.com": 1,
+    "codehospitality.co.uk": 1,
+    "aladyinlondon.com": 1,
+    "designmynight.com": 1,
+    "theworkingline.com": 1,
+    "gosouthbank.com": 2,
+    "differentville.com": 2,
+    "secretldn.com": 1,
+    "scape.com": 1,
+    "inlondontoday.com": 1,
+    "seacontainerslondon.com": 1,
+    "centralparkcollection.co.uk": 1
+  },
+  "socialCitationCounts": {
+    "tabi.place": 2,
+    "southbankcentre.co.uk": 2,
+    "southbank.london": 1,
+    "youtube.com": 8
+  },
+  "rankedTags": [
+    {
+      "tagId": "food_drink_finds",
+      "label": "Food & Drink Finds",
+      "type": "core",
+      "category": "food_drink",
+      "casScore": 78,
+      "breakdown": {
+        "search": 67,
+        "gemini": 93,
+        "editorial": 100,
+        "social": 50
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "south bank london restaurants"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "south bank london food"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "south bank london food market"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "south bank restaurants london with a view"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "south bank london best restaurants"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "south bank london street food"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "london south bank restaurants and bars"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "restaurants south bank london uk"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "good restaurants south bank london"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "italian restaurants south bank london"
+        }
+      ]
+    },
+    {
+      "tagId": "festivals_local_markets",
+      "label": "Festivals & Local Markets",
+      "type": "pulse",
+      "category": "atmosphere_rhythm",
+      "casScore": 68,
+      "breakdown": {
+        "search": 100,
+        "gemini": 56,
+        "editorial": 74,
+        "social": 33
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "south bank london christmas market"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "south bank london market"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "south bank london christmas market 2026"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "london south bank christmas market 2025"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "london south bank christmas market 2024"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "south bank london food market"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "southbank centre winter market"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "southbank centre winter market reviews"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "southbank centre winter market photos"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "southbank centre winter market 2026"
+        }
+      ]
+    },
+    {
+      "tagId": "seasonal_walks_views",
+      "label": "Seasonal Walks & Views",
+      "type": "pulse",
+      "category": "atmosphere_rhythm",
+      "casScore": 66,
+      "breakdown": {
+        "search": 94,
+        "gemini": 54,
+        "editorial": 58,
+        "social": 50
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "south bank london christmas market"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "south bank london christmas"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "south bank london christmas market 2026"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "south bank london christmas lights"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "london south bank christmas market 2025"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "london south bank christmas market 2024"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "is christmas a bank holiday in uk"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "southbank centre winter market"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "southbank centre winter market reviews"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "southbank centre winter market photos"
+        }
+      ]
+    },
+    {
+      "tagId": "art_culture",
+      "label": "Art & Culture",
+      "type": "core",
+      "category": "culture_art",
+      "casScore": 54,
+      "breakdown": {
+        "search": 0,
+        "gemini": 100,
+        "editorial": 37,
+        "social": 83
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing on London South Bank (SE1) right now in D... [gallery, theatre, architecture]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay on London South Bank or Bankside for... [gallery, architecture, contemporary art]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best independent restaurants, cafes, roofto... [theatre]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I enjoy South Bank London without getting stuck i... [theatre, architecture]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter walks, art exhibitions and even... [gallery, theatre, historic]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Southbank Centre winter events exhibitions restaurants bars"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "South Bank London winter walks art exhibitions evening spots"
+        },
+        {
+          "source": "Google News UK (South Bank Winter & Culture)",
+          "text": "A Major New Contemporary Arts Venue is Opening on London’s South Bank This Month - Time Out Worldwide"
+        },
+        {
+          "source": "Google News UK (South Bank Winter & Culture)",
+          "text": "First look: a major contemporary arts venue opens on the South Bank this week - Time Out Worldwide"
+        },
+        {
+          "source": "Google News UK (South Bank Winter & Culture)",
+          "text": "A new free art gallery just opened near London's South Bank - Shortlist"
+        }
+      ]
+    },
+    {
+      "tagId": "hidden_gems",
+      "label": "Hidden Gems",
+      "type": "pulse",
+      "category": "atmosphere_rhythm",
+      "casScore": 40,
+      "breakdown": {
+        "search": 0,
+        "gemini": 67,
+        "editorial": 0,
+        "social": 100
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing on London South Bank (SE1) right now in D... [crowd]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay on London South Bank or Bankside for... [crowd]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best independent restaurants, cafes, roofto... [hidden gem, hidden gems]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "hidden gems cafes rooftop bars South Bank London 2025 2026"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I enjoy South Bank London without getting stuck i... [crowd]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "hidden gems South Bank London Queen Walk alternatives"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "quiet spots South Bank London away from crowds"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[tiktok, instagram, viral, crowd]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[tiktok, viral, crowd]"
+        }
+      ]
+    },
+    {
+      "tagId": "parks_green_spaces",
+      "label": "Parks & Green Spaces",
+      "type": "core",
+      "category": "nature_water",
+      "casScore": 39,
+      "breakdown": {
+        "search": 11,
+        "gemini": 71,
+        "editorial": 21,
+        "social": 50
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "south bank london skatepark"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "southbank centre winter market the queen's walk london"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing on London South Bank (SE1) right now in D... [park, walk]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay on London South Bank or Bankside for... [walk]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best independent restaurants, cafes, roofto... [walk]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I enjoy South Bank London without getting stuck i... [park, green, walk]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "hidden gems South Bank London Queen Walk alternatives"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter walks, art exhibitions and even... [walk]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "South Bank London winter walks art exhibitions evening spots"
+        },
+        {
+          "source": "Google News UK (South Bank Winter & Culture)",
+          "text": "The best Christmas light trails in London from Kew Gardens to Southbank Centre - My London"
+        }
+      ]
+    },
+    {
+      "tagId": "independent_finds",
+      "label": "Independent Finds",
+      "type": "core",
+      "category": "makers_retail",
+      "casScore": 36,
+      "breakdown": {
+        "search": 0,
+        "gemini": 65,
+        "editorial": 0,
+        "social": 83
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing on London South Bank (SE1) right now in D... [independent, makers, local makers]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay on London South Bank or Bankside for... [makers]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best independent restaurants, cafes, roofto... [independent]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "best independent restaurants South Bank London"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I enjoy South Bank London without getting stuck i... [independent]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter walks, art exhibitions and even... [independent, vintage]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[independent, boutique shop, artisan]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[vintage, artisan]"
+        }
+      ]
+    },
+    {
+      "tagId": "great_coffee",
+      "label": "Great Coffee",
+      "type": "core",
+      "category": "food_drink",
+      "casScore": 28,
+      "breakdown": {
+        "search": 6,
+        "gemini": 41,
+        "editorial": 21,
+        "social": 50
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "bankside cafe london"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best independent restaurants, cafes, roofto... [coffee, cafe, cafes]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "hidden gems cafes rooftop bars South Bank London 2025 2026"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I enjoy South Bank London without getting stuck i... [coffee]"
+        },
+        {
+          "source": "Google News UK (South Bank Dining & Hotels)",
+          "text": "The South Bank Cafe Guide: The Best Coffee Shops on the South Bank - London x London"
+        },
+        {
+          "source": "Google News UK (South Bank Dining & Hotels)",
+          "text": "London's most controversial coffee shop has just popped up on the South Bank - and it will be serving up caffeine and curse words for one da"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[coffee, cafe, cafes, matcha]"
+        }
+      ]
+    },
+    {
+      "tagId": "waterfront_riverside",
+      "label": "Waterfront & Riverside",
+      "type": "core",
+      "category": "nature_water",
+      "casScore": 25,
+      "breakdown": {
+        "search": 0,
+        "gemini": 29,
+        "editorial": 32,
+        "social": 50
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing on London South Bank (SE1) right now in D... [riverside]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best independent restaurants, cafes, roofto... [riverside]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter walks, art exhibitions and even... [riverside, river thames]"
+        },
+        {
+          "source": "Google News UK (South Bank Winter & Culture)",
+          "text": "Gordon Ramsay launches riverside restaurant at Sea Containers on London’s South Bank - The Upcoming"
+        },
+        {
+          "source": "Google News UK (South Bank Winter & Culture)",
+          "text": "A walk to the Southbank Centre: London’s cultural riverside - Bachtrack"
+        },
+        {
+          "source": "Google News UK (South Bank Winter & Culture)",
+          "text": "The South Bank's Beautifully Festive Christmas Market Has Returned For The Winter – And It's Perfect For A Wander Among The Riverside Christ"
+        },
+        {
+          "source": "Google News UK (South Bank Winter & Culture)",
+          "text": "London South Bank neighbourhood guide: What to see, where to eat and drink, and more by the River Thames - London Theatre"
+        },
+        {
+          "source": "Google News UK (South Bank Winter & Culture)",
+          "text": "Chow Down At The Southbank Centre’s Delicious Riverside Food Market - Secret London"
+        },
+        {
+          "source": "Google News UK (South Bank Dining & Hotels)",
+          "text": "Gordon Ramsay launches riverside restaurant at Sea Containers on London’s South Bank - The Upcoming"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[riverside]"
+        }
+      ]
+    },
+    {
+      "tagId": "whats_on_art_exhibitions",
+      "label": "What's On: Art & Exhibitions",
+      "type": "pulse",
+      "category": "culture_art",
+      "casScore": 24,
+      "breakdown": {
+        "search": 6,
+        "gemini": 45,
+        "editorial": 42,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "south bank london events"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing on London South Bank (SE1) right now in D... [exhibition]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "South Bank London December 2026 events winter market exhibition"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter walks, art exhibitions and even... [exhibition]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Southbank Centre winter events exhibitions restaurants bars"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "South Bank London winter walks art exhibitions evening spots"
+        },
+        {
+          "source": "Google News UK (South Bank Winter & Culture)",
+          "text": "New Quentin Blake exhibition at London’s Southbank Centre - downthetubes.net"
+        },
+        {
+          "source": "Google News UK (South Bank Winter & Culture)",
+          "text": "Young adults with experience of having parents in prison to curate exhibition at London’s Southbank Centre - The Art Newspaper"
+        },
+        {
+          "source": "Google News UK (South Bank Winter & Culture)",
+          "text": "Southbank Centre Launches Immersive Yuja Wang Exhibition - The Violin Channel"
+        },
+        {
+          "source": "Google News UK (South Bank Winter & Culture)",
+          "text": "Stranger Things meets South Bank in Anish Kapoor’s new exhibition - ianVisits"
+        }
+      ]
+    },
+    {
+      "tagId": "rooftop_sunset_views",
+      "label": "Rooftop & Sunset Views",
+      "type": "core",
+      "category": "after_dark_social",
+      "casScore": 23,
+      "breakdown": {
+        "search": 0,
+        "gemini": 61,
+        "editorial": 5,
+        "social": 17
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay on London South Bank or Bankside for... [rooftop]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "design hotels south bank london boutique rooftop bar"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "best boutique hotels london south bank bankside rooftop quiet design"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best independent restaurants, cafes, roofto... [rooftop, sunset drinks, rooftop bars]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "hidden gems cafes rooftop bars South Bank London 2025 2026"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I enjoy South Bank London without getting stuck i... [rooftop]"
+        },
+        {
+          "source": "Google News UK (South Bank Dining & Hotels)",
+          "text": "This South Bank boozer on the river is officially London’s best rooftop bar in 2026, according to Time Out - Time Out Worldwide"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[rooftop]"
+        }
+      ]
+    },
+    {
+      "tagId": "street_art_urban_culture",
+      "label": "Street Art & Urban Culture",
+      "type": "core",
+      "category": "culture_art",
+      "casScore": 17,
+      "breakdown": {
+        "search": 6,
+        "gemini": 29,
+        "editorial": 16,
+        "social": 17
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "south bank london skatepark"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best independent restaurants, cafes, roofto... [graffiti]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I enjoy South Bank London without getting stuck i... [street art, graffiti]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter walks, art exhibitions and even... [graffiti]"
+        },
+        {
+          "source": "Google News UK (South Bank Winter & Culture)",
+          "text": "‘It’s iconic worldwide – it’s special to skateboard there’: the South Bank skatepark turns 50 - The Guardian"
+        },
+        {
+          "source": "Google News UK (South Bank Winter & Culture)",
+          "text": "Six Frida Kahlo Inspired Murals Have Popped Up Around London’s South Bank - Time Out Worldwide"
+        },
+        {
+          "source": "Google News UK (South Bank Winter & Culture)",
+          "text": "Wanna Feel Old? The Southbank Centre's Skatepark Is 50 - And There's A Birthday Exhibition To Celebrate - Londonist"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[skate]"
+        }
+      ]
+    },
+    {
+      "tagId": "wellness_reset",
+      "label": "Wellness & Reset",
+      "type": "core",
+      "category": "wellness_restore",
+      "casScore": 15,
+      "breakdown": {
+        "search": 0,
+        "gemini": 29,
+        "editorial": 16,
+        "social": 17
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing on London South Bank (SE1) right now in D... [spa]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay on London South Bank or Bankside for... [spa]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best independent restaurants, cafes, roofto... [spa]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I enjoy South Bank London without getting stuck i... [spa]"
+        },
+        {
+          "source": "Google News UK (South Bank Winter & Culture)",
+          "text": "Young adults with experience of having parents in prison to curate exhibition at London’s Southbank Centre - The Art Newspaper"
+        },
+        {
+          "source": "Google News UK (South Bank Dining & Hotels)",
+          "text": "Cultural, Creative and Connected - SpaceInvader on the design for new Hilton Bankside rooms - Hotel Designs"
+        },
+        {
+          "source": "Google News UK (South Bank Dining & Hotels)",
+          "text": "A Palais de Tokyo for London? Hypha Studios to open major exhibition and studio space near Tate Modern - The Art Newspaper"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[spa]"
+        }
+      ]
+    },
+    {
+      "tagId": "popups_supper_clubs",
+      "label": "Pop-Ups & Supper Clubs",
+      "type": "pulse",
+      "category": "after_dark_social",
+      "casScore": 15,
+      "breakdown": {
+        "search": 0,
+        "gemini": 29,
+        "editorial": 0,
+        "social": 33
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing on London South Bank (SE1) right now in D... [pop-up]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best independent restaurants, cafes, roofto... [pop-up]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I enjoy South Bank London without getting stuck i... [pop-up]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter walks, art exhibitions and even... [pop-up]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[pop-up]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[pop-up]"
+        }
+      ]
+    },
+    {
+      "tagId": "quiet_escapes",
+      "label": "Quiet Escapes",
+      "type": "core",
+      "category": "stay_sanctuary",
+      "casScore": 13,
+      "breakdown": {
+        "search": 0,
+        "gemini": 44,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay on London South Bank or Bankside for... [peaceful, tranquil, sanctuary]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I enjoy South Bank London without getting stuck i... [peaceful, escape]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter walks, art exhibitions and even... [escape]"
+        }
+      ]
+    },
+    {
+      "tagId": "hidden_courtyards",
+      "label": "Hidden Courtyards",
+      "type": "core",
+      "category": "makers_retail",
+      "casScore": 9,
+      "breakdown": {
+        "search": 0,
+        "gemini": 20,
+        "editorial": 0,
+        "social": 17
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What are the best independent restaurants, cafes, roofto... [hidden gem]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "hidden gems cafes rooftop bars South Bank London 2025 2026"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "hidden gems South Bank London Queen Walk alternatives"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[hidden gem]"
+        }
+      ]
+    },
+    {
+      "tagId": "design_led_hotels",
+      "label": "Design-Led Hotels",
+      "type": "core",
+      "category": "stay_sanctuary",
+      "casScore": 7,
+      "breakdown": {
+        "search": 0,
+        "gemini": 24,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_search_query",
+          "text": "design hotels south bank london boutique rooftop bar"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "best boutique hotels london south bank bankside rooftop quiet design"
+        }
+      ]
+    },
+    {
+      "tagId": "late_night_music",
+      "label": "Late-Night Music",
+      "type": "core",
+      "category": "after_dark_social",
+      "casScore": 3,
+      "breakdown": {
+        "search": 0,
+        "gemini": 7,
+        "editorial": 5,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay on London South Bank or Bankside for... [nightlife]"
+        },
+        {
+          "source": "Google News UK (South Bank Dining & Hotels)",
+          "text": "Hilton London Bankside’s OXBO restaurant serves up Indian fusion menu with live music - The Upcoming"
+        }
+      ]
+    },
+    {
+      "tagId": "new_noteworthy",
+      "label": "New & Noteworthy",
+      "type": "pulse",
+      "category": "food_drink",
+      "casScore": 3,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 16,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "Google News UK (South Bank Winter & Culture)",
+          "text": "Dishoom has plans for a new restaurant on London's South Bank - Shortlist"
+        },
+        {
+          "source": "Google News UK (South Bank Winter & Culture)",
+          "text": "A new free art gallery just opened near London's South Bank - Shortlist"
+        },
+        {
+          "source": "Google News UK (South Bank Dining & Hotels)",
+          "text": "Dishoom has plans for a new restaurant on London's South Bank - Shortlist"
+        }
+      ]
+    },
+    {
+      "tagId": "slow_mornings",
+      "label": "Slow Mornings",
+      "type": "core",
+      "category": "atmosphere_rhythm",
+      "casScore": 2,
+      "breakdown": {
+        "search": 6,
+        "gemini": 0,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "brunch spots london halal"
+        }
+      ]
+    }
+  ],
+  "rawGoogleSuggestQueries": [
+    "south bank london university",
+    "south bank london restaurants",
+    "south bank london christmas market",
+    "south bank london map",
+    "south bank london christmas",
+    "south bank london dry gin",
+    "south bank london hotels",
+    "south bank london market",
+    "south bank london skatepark",
+    "south bank london events",
+    "south bank london christmas market 2026",
+    "south bank london christmas lights",
+    "london south bank christmas market 2025",
+    "london south bank christmas market 2024",
+    "is christmas a bank holiday in uk",
+    "is december 28th a bank holiday in uk",
+    "south bank london food",
+    "south bank london food market",
+    "south bank restaurants london with a view",
+    "south bank london best restaurants",
+    "south bank london street food",
+    "london south bank restaurants and bars",
+    "restaurants south bank london uk",
+    "good restaurants south bank london",
+    "italian restaurants south bank london",
+    "south bank london things to do",
+    "south bank london things to do this weekend",
+    "south bank london what to see",
+    "free things to do south bank london",
+    "free things to do south bank london for families",
+    "free things to do south bank london this weekend",
+    "things to do near south bank london",
+    "fun things to do south bank london",
+    "best things to do south bank london",
+    "is south bank london safe",
+    "south bank london hotels cheap",
+    "south bank london accommodation",
+    "best south bank london hotels",
+    "south bank london student accommodation",
+    "britannia south bank london accommodation",
+    "hotels south bank london england",
+    "hotels near south bank london",
+    "hotels around south bank london",
+    "southbank centre winter market",
+    "southbank centre winter market reviews",
+    "southbank centre winter market photos",
+    "southbank centre winter market 2026",
+    "southbank centre winter light",
+    "southbank centre winter market london",
+    "southbank centre winter festival",
+    "southbank centre winter market opening times",
+    "southbank centre winter market hours",
+    "southbank centre winter market the queen's walk london",
+    "bankside london restaurants",
+    "bankside cafe london",
+    "food places central london halal",
+    "brunch spots london halal"
+  ]
+}

@@ -1,0 +1,835 @@
+{
+  "auditDate": "2026-12-10",
+  "taxonomyVersion": "1.0.0",
+  "destination": {
+    "id": "soho",
+    "name": "Soho, London",
+    "postcode": "W1"
+  },
+  "weightsApplied": {
+    "search": 0.3,
+    "gemini": 0.3,
+    "editorial": 0.2,
+    "social": 0.2
+  },
+  "layersStatus": {
+    "googleSuggestUkCount": 67,
+    "gscRowsCount": 0,
+    "geminiGroundedRan": true,
+    "editorialRssMatches": 97,
+    "socialPulseRan": true
+  },
+  "geoCitationCounts": {
+    "youtube.com": 3,
+    "shaftesburycapital.com": 1,
+    "winterfestivallondon.com": 1,
+    "localtime.ai": 1,
+    "hardens.com": 1,
+    "timeout.com": 3,
+    "theupcoming.co.uk": 1,
+    "tracksandtales.co": 1,
+    "musicofourdesire.com": 1,
+    "designmynight.com": 2,
+    "thecounterlondon.com": 1,
+    "londonboutique.io": 2,
+    "boutiquehotel.me": 1,
+    "hoteldesigns.net": 1,
+    "hot-dinners.com": 1,
+    "impalasoho.com": 1,
+    "westend.me.uk": 1,
+    "olivemagazine.com": 1,
+    "ellieandco.co.uk": 1,
+    "londonxlondon.com": 1,
+    "gourmetcoffee.london": 1,
+    "doubleskinnymacchiato.com": 1,
+    "onlysoho.co.uk": 1,
+    "top50cocktailbars.com": 1,
+    "londoninsiders.com": 2,
+    "barmagazine.com": 1,
+    "tickts.co.uk": 1,
+    "thisissoho.co.uk": 2,
+    "sohocalling.com": 1,
+    "culturecalling.com": 1,
+    "sohoradio.com": 1,
+    "the500hiddensecrets.com": 1,
+    "pizzaexpresslive.com": 1,
+    "thatsup.co.uk": 1,
+    "jazzafterdark.co.uk": 1,
+    "reddit.com": 1,
+    "soma.london": 1,
+    "onin.london": 1,
+    "soho-london.co.uk": 2,
+    "mylondon.news": 1,
+    "pennaspillo.it": 1,
+    "theworkingline.com": 1,
+    "hotelcaferoyal.com": 1
+  },
+  "socialCitationCounts": {
+    "thisissoho.co.uk": 2,
+    "designmynight.com": 1,
+    "getplotline.app": 1,
+    "hot-dinners.com": 1,
+    "pausemag.co.uk": 2,
+    "youtube.com": 5,
+    "sheerluxe.com": 1
+  },
+  "rankedTags": [
+    {
+      "tagId": "food_drink_finds",
+      "label": "Food & Drink Finds",
+      "type": "core",
+      "category": "food_drink",
+      "casScore": 81,
+      "breakdown": {
+        "search": 100,
+        "gemini": 79,
+        "editorial": 70,
+        "social": 67
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london restaurants"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london restaurants best"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london restaurants italian"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london restaurants tripadvisor"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london restaurants open now"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london restaurants asian"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london restaurants chinese"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london restaurants halal"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london restaurants cheap"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london restaurants open late"
+        }
+      ]
+    },
+    {
+      "tagId": "late_night_music",
+      "label": "Late-Night Music",
+      "type": "core",
+      "category": "after_dark_social",
+      "casScore": 78,
+      "breakdown": {
+        "search": 100,
+        "gemini": 100,
+        "editorial": 5,
+        "social": 83
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london nightlife"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london bars with live music"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london live music"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london live music bars"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "soho live music club london"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "london live music pub soho"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "live music soho london tonight"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "best bars in soho london with live music"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "live music soho london today"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "live music soho tonight"
+        }
+      ]
+    },
+    {
+      "tagId": "seasonal_walks_views",
+      "label": "Seasonal Walks & Views",
+      "type": "pulse",
+      "category": "atmosphere_rhythm",
+      "casScore": 43,
+      "breakdown": {
+        "search": 58,
+        "gemini": 24,
+        "editorial": 25,
+        "social": 67
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london christmas lights"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london christmas market"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london christmas lights carnaby street"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london christmas"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "soho house london christmas"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "soho square london christmas"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "are shops open on christmas day in london"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Soho, London (W1) right now in Decembe... [winter, christmas, frost]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Carnaby Christmas lights 2026 London Soho"
+        },
+        {
+          "source": "Google News UK (Soho Christmas & Culture)",
+          "text": "London's first official Christmas lights display turned on over 70 years ago - now you can find Christmas lights designed by schoolchildren "
+        }
+      ]
+    },
+    {
+      "tagId": "art_culture",
+      "label": "Art & Culture",
+      "type": "core",
+      "category": "culture_art",
+      "casScore": 40,
+      "breakdown": {
+        "search": 0,
+        "gemini": 32,
+        "editorial": 100,
+        "social": 50
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Soho London for a design-led bout... [contemporary art]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, coffee shops, cocktail ba... [historic]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best live music venues, vinyl shops, jazz c... [historic]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best hidden courtyards, morning quiet spots... [architecture, historic]"
+        },
+        {
+          "source": "Google News UK (Soho Christmas & Culture)",
+          "text": "The FOC IT UP! Takeover – Soho Theatre Walthamstow, London - The Reviews Hub"
+        },
+        {
+          "source": "Google News UK (Soho Christmas & Culture)",
+          "text": "Review: Pink Rabbit (Soho Theatre) - All That Dazzles"
+        },
+        {
+          "source": "Google News UK (Soho Christmas & Culture)",
+          "text": "REVIEW | Heated Rivalry - The Unauthorized Musical Parody, Underbelly boulevard Soho Theatre - London - Harry Theatre Life"
+        },
+        {
+          "source": "Google News UK (Soho Christmas & Culture)",
+          "text": "Temi Wilkey’s Lover Girl at Soho Theatre, London Review - Theatre and Tonic"
+        },
+        {
+          "source": "Google News UK (Soho Christmas & Culture)",
+          "text": "Taylor Mac's 'Holiday Sauce' to open at Soho Theatre Walthamstow this Christmas - London Theatre"
+        },
+        {
+          "source": "Google News UK (Soho Christmas & Culture)",
+          "text": "Review: Frankie Thompson: Horrible Things – Soho Theatre, London - Corr Blimey"
+        }
+      ]
+    },
+    {
+      "tagId": "hidden_gems",
+      "label": "Hidden Gems",
+      "type": "pulse",
+      "category": "atmosphere_rhythm",
+      "casScore": 37,
+      "breakdown": {
+        "search": 17,
+        "gemini": 38,
+        "editorial": 3,
+        "social": 100
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london hidden gems"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Soho, London (W1) right now in Decembe... [crowd]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Soho London for a design-led bout... [crowd]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best live music venues, vinyl shops, jazz c... [crowd, hidden gem, hidden gems]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best hidden courtyards, morning quiet spots... [crowd]"
+        },
+        {
+          "source": "Google News UK (Soho Christmas & Culture)",
+          "text": "Carnaby Street Christmas lights backlash: a crowd filming on phones draws 'Black Mirror' jibes - Nacionale"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[tiktok, instagram, viral]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[tiktok, hidden gem, hidden gems]"
+        }
+      ]
+    },
+    {
+      "tagId": "great_coffee",
+      "label": "Great Coffee",
+      "type": "core",
+      "category": "food_drink",
+      "casScore": 30,
+      "breakdown": {
+        "search": 25,
+        "gemini": 42,
+        "editorial": 0,
+        "social": 50
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london cafes"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london coffee shops"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, coffee shops, cocktail ba... [coffee, cafe]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "best coffee shops Soho London"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best live music venues, vinyl shops, jazz c... [coffee]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best hidden courtyards, morning quiet spots... [coffee, kiss the hippo]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[cafe, cafes, matcha]"
+        }
+      ]
+    },
+    {
+      "tagId": "hidden_courtyards",
+      "label": "Hidden Courtyards",
+      "type": "core",
+      "category": "makers_retail",
+      "casScore": 23,
+      "breakdown": {
+        "search": 8,
+        "gemini": 48,
+        "editorial": 0,
+        "social": 33
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london hidden gems"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Soho London for a design-led bout... [alley]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best live music venues, vinyl shops, jazz c... [hidden gem, passage]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best hidden courtyards, morning quiet spots... [hidden courtyard, passage, hidden courtyards]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "best hidden courtyards Soho London W1"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[alley]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[hidden gem]"
+        }
+      ]
+    },
+    {
+      "tagId": "parks_green_spaces",
+      "label": "Parks & Green Spaces",
+      "type": "core",
+      "category": "nature_water",
+      "casScore": 17,
+      "breakdown": {
+        "search": 0,
+        "gemini": 19,
+        "editorial": 5,
+        "social": 50
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Soho, London (W1) right now in Decembe... [walk]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, coffee shops, cocktail ba... [park, walk]"
+        },
+        {
+          "source": "Google News UK (Soho Dining & Nightlife)",
+          "text": "Professor Green’s Proper Good to open first London restaurant on Soho Street - London Business News"
+        },
+        {
+          "source": "Google News UK (Soho Christmas & Culture)",
+          "text": "‘Black Mirror-esque’: Sea of phones at Carnaby Streets Christmas lights switch-on sparks huge backlash - London Evening Standard"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[green, walk]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[walk]"
+        }
+      ]
+    },
+    {
+      "tagId": "wellness_reset",
+      "label": "Wellness & Reset",
+      "type": "core",
+      "category": "wellness_restore",
+      "casScore": 13,
+      "breakdown": {
+        "search": 0,
+        "gemini": 25,
+        "editorial": 10,
+        "social": 17
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Soho, London (W1) right now in Decembe... [spa]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Soho London for a design-led bout... [spa]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, coffee shops, cocktail ba... [spa]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best hidden courtyards, morning quiet spots... [spa]"
+        },
+        {
+          "source": "Google News UK (Soho Dining & Nightlife)",
+          "text": "Impala Restaurant Soho, London Review: North African heat in an industrial space - Time Out Worldwide"
+        },
+        {
+          "source": "Google News UK (Soho Dining & Nightlife)",
+          "text": "Kid, Soho Restaurant Review: Terrific Turkish cookery from chef Sertaç Dirik in a brooding space - Time Out Worldwide"
+        },
+        {
+          "source": "Google News UK (Soho Dining & Nightlife)",
+          "text": "Soho House founder Nick Jones: London luxury needs a slight reset - The Caterer"
+        },
+        {
+          "source": "Google News UK (Soho Christmas & Culture)",
+          "text": "‘Black Mirror-esque’: Sea of phones at Carnaby Streets Christmas lights switch-on sparks huge backlash - London Evening Standard"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[spa]"
+        }
+      ]
+    },
+    {
+      "tagId": "new_noteworthy",
+      "label": "New & Noteworthy",
+      "type": "pulse",
+      "category": "food_drink",
+      "casScore": 13,
+      "breakdown": {
+        "search": 0,
+        "gemini": 39,
+        "editorial": 5,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_search_query",
+          "text": "Soho London new restaurant openings late 2026"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, coffee shops, cocktail ba... [new opening, new openings]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "new openings Soho London restaurants bars"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "best new restaurants Soho London 2025 2026"
+        },
+        {
+          "source": "Google News UK (Soho Dining & Nightlife)",
+          "text": "Gennaro Contaldo is Opening a New Restaurant in Soho - Time Out Worldwide"
+        },
+        {
+          "source": "Google News UK (Soho Dining & Nightlife)",
+          "text": "Sertaç Dirik, one of London’s most acclaimed chefs, is finally opening a new restaurant in Soho this September - Time Out Worldwide"
+        }
+      ]
+    },
+    {
+      "tagId": "independent_finds",
+      "label": "Independent Finds",
+      "type": "core",
+      "category": "makers_retail",
+      "casScore": 12,
+      "breakdown": {
+        "search": 0,
+        "gemini": 29,
+        "editorial": 0,
+        "social": 17
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What are the best live music venues, vinyl shops, jazz c... [independent]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best hidden courtyards, morning quiet spots... [independent, independent shops]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "quiet morning spots Soho London W1 independent shops"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[vintage]"
+        }
+      ]
+    },
+    {
+      "tagId": "design_led_hotels",
+      "label": "Design-Led Hotels",
+      "type": "core",
+      "category": "stay_sanctuary",
+      "casScore": 11,
+      "breakdown": {
+        "search": 0,
+        "gemini": 34,
+        "editorial": 3,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Soho London for a design-led bout... [boutique hotel, boutique hotels]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "quiet boutique hotels Soho London design led"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "best design hotels Soho London quiet sleep boutique"
+        },
+        {
+          "source": "Google News UK (Soho Dining & Nightlife)",
+          "text": "7 best hotels in Soho for a perfect London West End stay - CN Traveller"
+        }
+      ]
+    },
+    {
+      "tagId": "quiet_escapes",
+      "label": "Quiet Escapes",
+      "type": "core",
+      "category": "stay_sanctuary",
+      "casScore": 10,
+      "breakdown": {
+        "search": 0,
+        "gemini": 32,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Soho London for a design-led bout... [peaceful, tranquil]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best hidden courtyards, morning quiet spots... [peaceful, tranquil, calm]"
+        }
+      ]
+    },
+    {
+      "tagId": "popups_supper_clubs",
+      "label": "Pop-Ups & Supper Clubs",
+      "type": "pulse",
+      "category": "after_dark_social",
+      "casScore": 7,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0,
+        "social": 33
+      },
+      "sampleEvidence": [
+        {
+          "source": "social_pulse",
+          "text": "[pop-up]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[pop-up]"
+        }
+      ]
+    },
+    {
+      "tagId": "festivals_local_markets",
+      "label": "Festivals & Local Markets",
+      "type": "pulse",
+      "category": "atmosphere_rhythm",
+      "casScore": 7,
+      "breakdown": {
+        "search": 17,
+        "gemini": 6,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "soho london christmas market"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best hidden courtyards, morning quiet spots... [fair]"
+        }
+      ]
+    },
+    {
+      "tagId": "whats_on_art_exhibitions",
+      "label": "What's On: Art & Exhibitions",
+      "type": "pulse",
+      "category": "culture_art",
+      "casScore": 2,
+      "breakdown": {
+        "search": 0,
+        "gemini": 6,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What are the best live music venues, vinyl shops, jazz c... [event]"
+        }
+      ]
+    },
+    {
+      "tagId": "slow_mornings",
+      "label": "Slow Mornings",
+      "type": "core",
+      "category": "atmosphere_rhythm",
+      "casScore": 0,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": []
+    },
+    {
+      "tagId": "rooftop_sunset_views",
+      "label": "Rooftop & Sunset Views",
+      "type": "core",
+      "category": "after_dark_social",
+      "casScore": 0,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": []
+    },
+    {
+      "tagId": "waterfront_riverside",
+      "label": "Waterfront & Riverside",
+      "type": "core",
+      "category": "nature_water",
+      "casScore": 0,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": []
+    },
+    {
+      "tagId": "street_art_urban_culture",
+      "label": "Street Art & Urban Culture",
+      "type": "core",
+      "category": "culture_art",
+      "casScore": 0,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": []
+    }
+  ],
+  "rawGoogleSuggestQueries": [
+    "soho london meaning",
+    "soho london restaurants",
+    "soho london hotels",
+    "soho london hair",
+    "soho london nightlife",
+    "soho london ontario",
+    "soho london map",
+    "soho london hair richmond",
+    "soho london shopping",
+    "soho london weather",
+    "soho london restaurants best",
+    "soho london restaurants italian",
+    "soho london restaurants tripadvisor",
+    "soho london restaurants open now",
+    "soho london restaurants asian",
+    "soho london restaurants chinese",
+    "soho london restaurants halal",
+    "soho london restaurants cheap",
+    "soho london restaurants open late",
+    "soho london bars with live music",
+    "soho london bars",
+    "soho london bars open late",
+    "soho london bars and clubs",
+    "soho london bars open now",
+    "soho london bars open",
+    "soho london bars reddit",
+    "soho london bar italia",
+    "soho london bar crawl",
+    "soho bars london ltd",
+    "soho london christmas lights",
+    "soho london christmas market",
+    "soho london christmas lights carnaby street",
+    "soho london christmas",
+    "soho london xmas",
+    "soho house london christmas",
+    "soho square london christmas",
+    "what is soho london known for",
+    "are shops open on christmas day in london",
+    "soho in london stands for",
+    "soho london hotels reddit",
+    "soho london hotels luxury",
+    "soho london hotels cheap",
+    "soho london hotels marriott",
+    "soho london hotels top rated",
+    "soho london hotel boutique",
+    "soho london hotel deals",
+    "soho london hotel booking",
+    "soho london hotel bar",
+    "soho london live music",
+    "soho london live music bars",
+    "soho live music club london",
+    "london live music pub soho",
+    "live music soho london tonight",
+    "best bars in soho london with live music",
+    "live music soho london today",
+    "live music soho tonight",
+    "live music near soho",
+    "live music today in london",
+    "soho london cafes",
+    "soho london coffee shops",
+    "soho london restaurants reddit",
+    "soho london hidden gems",
+    "soho secret london",
+    "london soho secret bar",
+    "hidden soho london",
+    "history of soho london",
+    "soho house london contact"
+  ]
+}

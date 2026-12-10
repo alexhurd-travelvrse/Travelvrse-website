@@ -1,0 +1,902 @@
+{
+  "auditDate": "2026-12-10",
+  "taxonomyVersion": "1.0.0",
+  "destination": {
+    "id": "fulham-putney",
+    "name": "Fulham & Putney, London",
+    "postcode": "SW6 / SW15"
+  },
+  "weightsApplied": {
+    "search": 0.3,
+    "gemini": 0.3,
+    "editorial": 0.2,
+    "social": 0.2
+  },
+  "layersStatus": {
+    "googleSuggestUkCount": 42,
+    "gscRowsCount": 0,
+    "geminiGroundedRan": true,
+    "editorialRssMatches": 83,
+    "socialPulseRan": true
+  },
+  "geoCitationCounts": {
+    "fulhampier.com": 6,
+    "timeout.com": 2,
+    "fulhampierhotel.co.uk": 3,
+    "eventslist.co.uk": 2,
+    "showdayguide.co.uk": 1,
+    "fulhamwire.co.uk": 2,
+    "fulhampalace.org": 1,
+    "knowfulham.com": 4,
+    "hotels.com": 1,
+    "barclayhouselondon.com": 1,
+    "booking.com": 1,
+    "thelodgehotellondon.com": 2,
+    "sonder.com": 1,
+    "londonxlondon.com": 1,
+    "timeandleisure.co.uk": 2,
+    "rwrdapp.com": 1,
+    "dailyritual.net": 1,
+    "artisancoffee.co.uk": 1,
+    "jenniewanders.com": 1,
+    "fulhamvibe.co.uk": 1,
+    "mylondon.news": 1,
+    "positivelyputney.co.uk": 3,
+    "changing-pages.com": 1,
+    "santaswintergarden.co.uk": 1,
+    "londonforchristmas.com": 1,
+    "hfcompass.org": 1,
+    "putneyexchange.co.uk": 2,
+    "putney.news": 1,
+    "thedancelabputney.com": 1
+  },
+  "socialCitationCounts": {
+    "timeandleisure.co.uk": 2,
+    "tiktok.com": 2,
+    "eventorganiserssummit.co.uk": 1,
+    "lbhf.gov.uk": 1,
+    "fulhampier.com": 2,
+    "boathouseputney.co.uk": 1,
+    "londonxlondon.com": 1,
+    "candaceabroad.com": 1,
+    "squaremeal.co.uk": 1,
+    "knowfulham.com": 1,
+    "youtube.com": 7
+  },
+  "rankedTags": [
+    {
+      "tagId": "food_drink_finds",
+      "label": "Food & Drink Finds",
+      "type": "core",
+      "category": "food_drink",
+      "casScore": 81,
+      "breakdown": {
+        "search": 100,
+        "gemini": 73,
+        "editorial": 44,
+        "social": 100
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "fulham london restaurants"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "fulham london food"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "fulham road london restaurants"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "fulham london best restaurants"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "fulham broadway restaurants london"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "putney london pubs"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "pubs along the thames in london"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Fulham and Putney, London (SW6/SW15) r... [restaurant, pub, food]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Fulham or Putney London for a rel... [pub, dining]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, riverside pubs, specialit... [restaurant, pub, food]"
+        }
+      ]
+    },
+    {
+      "tagId": "parks_green_spaces",
+      "label": "Parks & Green Spaces",
+      "type": "core",
+      "category": "nature_water",
+      "casScore": 70,
+      "breakdown": {
+        "search": 0,
+        "gemini": 100,
+        "editorial": 100,
+        "social": 100
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Fulham and Putney, London (SW6/SW15) r... [park, walk]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Fulham or Putney London for a rel... [richmond park, park, green]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, riverside pubs, specialit... [park, green, walk]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best hidden gems, gardens and quiet Thames ... [park, green, walk]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "hidden gems gardens quiet Thames walks Fulham Putney London"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Fulham Putney hidden gems quiet walks gardens"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What winter events, markets or seasonal experiences are ... [deer, park, walk]"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Dining & Pier)",
+          "text": "AlbionArc inks £55m loan for Fulham hotel project - Green Street News"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Dining & Pier)",
+          "text": "AMANDA HOLDEN AND MARK WRIGHT LAUNCH CHRISTMAS AT FULHAM PIER WITH LONDON’S FIRST GREAT REINDEER RIVER RACE! - Verge Magazine"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Dining & Pier)",
+          "text": "Fulham to host the Great Reindeer River Race to launch Christmas on the Thames - London Post"
+        }
+      ]
+    },
+    {
+      "tagId": "great_coffee",
+      "label": "Great Coffee",
+      "type": "core",
+      "category": "food_drink",
+      "casScore": 53,
+      "breakdown": {
+        "search": 71,
+        "gemini": 43,
+        "editorial": 11,
+        "social": 83
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "fulham london cafe"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "cafes to study in london"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "cafes in central london"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Fulham or Putney London for a rel... [coffee, cafe, cafes]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, riverside pubs, specialit... [coffee, speciality coffee]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "best speciality coffee shops Fulham Putney"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Dining & Pier)",
+          "text": "Fulham cafe's request to open until 1am some nights is granted - residents left 'shocked' - My London"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Events & Parks)",
+          "text": "Fulham cafe's request to open until 1am some nights is granted - residents left 'shocked' - My London"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[coffee, cafe, cafes]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[cafe, cafes]"
+        }
+      ]
+    },
+    {
+      "tagId": "waterfront_riverside",
+      "label": "Waterfront & Riverside",
+      "type": "core",
+      "category": "nature_water",
+      "casScore": 50,
+      "breakdown": {
+        "search": 0,
+        "gemini": 86,
+        "editorial": 39,
+        "social": 83
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Fulham and Putney, London (SW6/SW15) r... [riverside, river thames]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Fulham and Putney events December 2026 winter riverside"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Fulham or Putney London for a rel... [riverside, boat, riverside walks]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "best places to stay Fulham Putney riverside hotel"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, riverside pubs, specialit... [riverside, boat]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "new restaurant openings Fulham Putney riverside pubs"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best hidden gems, gardens and quiet Thames ... [riverside, river thames]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What winter events, markets or seasonal experiences are ... [riverside, riverside walks]"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Dining & Pier)",
+          "text": "CHRISTMAS RETURNS TO THE RIVER THAMES AS FULHAM PIER UNVEILS ITS 2026 FESTIVE SEASONAL ESCAPE - London Post"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Dining & Pier)",
+          "text": "Fulham Pier: Inside London’s New Riverside Destination And Luxury Hotel - Forbes"
+        }
+      ]
+    },
+    {
+      "tagId": "seasonal_walks_views",
+      "label": "Seasonal Walks & Views",
+      "type": "pulse",
+      "category": "atmosphere_rhythm",
+      "casScore": 38,
+      "breakdown": {
+        "search": 0,
+        "gemini": 52,
+        "editorial": 94,
+        "social": 17
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Fulham and Putney, London (SW6/SW15) r... [winter, christmas]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Fulham and Putney events December 2026 winter riverside"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What winter events, markets or seasonal experiences are ... [winter, christmas]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Christmas market Fulham Palace 2026"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Fulham December events 2026 winter market"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Putney December events 2026 winter market"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Christmas events Putney London December 2026"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Dining & Pier)",
+          "text": "CHRISTMAS RETURNS TO THE RIVER THAMES AS FULHAM PIER UNVEILS ITS 2026 FESTIVE SEASONAL ESCAPE - London Post"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Dining & Pier)",
+          "text": "AMANDA HOLDEN AND MARK WRIGHT LAUNCH CHRISTMAS AT FULHAM PIER WITH LONDON’S FIRST GREAT REINDEER RIVER RACE! - Verge Magazine"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Dining & Pier)",
+          "text": "Fulham to host the Great Reindeer River Race to launch Christmas on the Thames - London Post"
+        }
+      ]
+    },
+    {
+      "tagId": "hidden_gems",
+      "label": "Hidden Gems",
+      "type": "pulse",
+      "category": "atmosphere_rhythm",
+      "casScore": 35,
+      "breakdown": {
+        "search": 0,
+        "gemini": 47,
+        "editorial": 6,
+        "social": 100
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Fulham and Putney, London (SW6/SW15) r... [crowd]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best hidden gems, gardens and quiet Thames ... [crowd, hidden gem, hidden gems]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "hidden gems gardens quiet Thames walks Fulham Putney London"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Fulham Putney hidden gems quiet walks gardens"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Dining & Pier)",
+          "text": "Ruth's, Putney, review: Your Instagram crush would like it here - London Evening Standard"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[tiktok, instagram, viral, crowd]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[tiktok, viral, hidden gem, hidden gems]"
+        }
+      ]
+    },
+    {
+      "tagId": "festivals_local_markets",
+      "label": "Festivals & Local Markets",
+      "type": "pulse",
+      "category": "atmosphere_rhythm",
+      "casScore": 26,
+      "breakdown": {
+        "search": 0,
+        "gemini": 47,
+        "editorial": 28,
+        "social": 33
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Fulham and Putney, London (SW6/SW15) r... [market, christmas market]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What winter events, markets or seasonal experiences are ... [market, christmas market]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Christmas market Fulham Palace 2026"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Fulham December events 2026 winter market"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Putney December events 2026 winter market"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Dining & Pier)",
+          "text": "NEWS: Riverside Market at Fulham Pier Launches New Line Up - Love London Love Culture"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Events & Parks)",
+          "text": "NEWS: Riverside Market at Fulham Pier Launches New Line Up - Love London Love Culture"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Events & Parks)",
+          "text": "Eat, shop and be merry at our Fulham Christmas market - London Borough of Hammersmith &amp; Fulham"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Events & Parks)",
+          "text": "Winter wonderland comes to Fulham Palace for Christmas fair - London Borough of Hammersmith &amp; Fulham"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[market]"
+        }
+      ]
+    },
+    {
+      "tagId": "quiet_escapes",
+      "label": "Quiet Escapes",
+      "type": "core",
+      "category": "stay_sanctuary",
+      "casScore": 19,
+      "breakdown": {
+        "search": 0,
+        "gemini": 45,
+        "editorial": 11,
+        "social": 17
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Fulham and Putney, London (SW6/SW15) r... [escape]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Fulham or Putney London for a rel... [sanctuary]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, riverside pubs, specialit... [tranquil]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best hidden gems, gardens and quiet Thames ... [peaceful, escape, tranquil]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What winter events, markets or seasonal experiences are ... [escape]"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Dining & Pier)",
+          "text": "CHRISTMAS RETURNS TO THE RIVER THAMES AS FULHAM PIER UNVEILS ITS 2026 FESTIVE SEASONAL ESCAPE - London Post"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Events & Parks)",
+          "text": "CHRISTMAS RETURNS TO THE RIVER THAMES AS FULHAM PIER UNVEILS ITS 2026 FESTIVE SEASONAL ESCAPE - London Post"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[escape]"
+        }
+      ]
+    },
+    {
+      "tagId": "independent_finds",
+      "label": "Independent Finds",
+      "type": "core",
+      "category": "makers_retail",
+      "casScore": 18,
+      "breakdown": {
+        "search": 0,
+        "gemini": 38,
+        "editorial": 0,
+        "social": 33
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Fulham or Putney London for a rel... [independent]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, riverside pubs, specialit... [artisan]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best hidden gems, gardens and quiet Thames ... [independent, bookshop]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What winter events, markets or seasonal experiences are ... [independent, artisan]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[independent]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[independent]"
+        }
+      ]
+    },
+    {
+      "tagId": "art_culture",
+      "label": "Art & Culture",
+      "type": "core",
+      "category": "culture_art",
+      "casScore": 16,
+      "breakdown": {
+        "search": 0,
+        "gemini": 32,
+        "editorial": 0,
+        "social": 33
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Fulham and Putney, London (SW6/SW15) r... [historic]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Fulham or Putney London for a rel... [historic]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best hidden gems, gardens and quiet Thames ... [historic]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What winter events, markets or seasonal experiences are ... [theatre, historic]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[historic]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[historic]"
+        }
+      ]
+    },
+    {
+      "tagId": "wellness_reset",
+      "label": "Wellness & Reset",
+      "type": "core",
+      "category": "wellness_restore",
+      "casScore": 16,
+      "breakdown": {
+        "search": 0,
+        "gemini": 26,
+        "editorial": 22,
+        "social": 17
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Fulham and Putney, London (SW6/SW15) r... [spa, wellness]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Fulham or Putney London for a rel... [spa]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best hidden gems, gardens and quiet Thames ... [spa]"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Dining & Pier)",
+          "text": "Sæl Spa at Fulham Pier, London - Hospitality Interiors"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Dining & Pier)",
+          "text": "New wellness destination planned for London’s Fulham Pier - European Spa Magazine"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Dining & Pier)",
+          "text": "NEWS: Sæl Spa to Open at Fulham Pier This Month - Love London Love Culture"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[spa]"
+        }
+      ]
+    },
+    {
+      "tagId": "whats_on_art_exhibitions",
+      "label": "What's On: Art & Exhibitions",
+      "type": "pulse",
+      "category": "culture_art",
+      "casScore": 16,
+      "breakdown": {
+        "search": 0,
+        "gemini": 46,
+        "editorial": 11,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Fulham and Putney, London (SW6/SW15) r... [event]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Fulham and Putney events December 2026 winter riverside"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Fulham Pier London opening date events"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What winter events, markets or seasonal experiences are ... [panto, event]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Fulham December events 2026 winter market"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Putney December events 2026 winter market"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Christmas events Putney London December 2026"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Events & Parks)",
+          "text": "Fulham Palace to glow with festive Christmas events - London Borough of Hammersmith &amp; Fulham"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Events & Parks)",
+          "text": "Go green at Fulham Palace family event - London Borough of Hammersmith &amp; Fulham"
+        }
+      ]
+    },
+    {
+      "tagId": "design_led_hotels",
+      "label": "Design-Led Hotels",
+      "type": "core",
+      "category": "stay_sanctuary",
+      "casScore": 12,
+      "breakdown": {
+        "search": 0,
+        "gemini": 40,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Fulham or Putney London for a rel... [boutique hotel, harbour hotel, where to stay]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "boutique hotels Putney London"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "boutique hotels Fulham London"
+        }
+      ]
+    },
+    {
+      "tagId": "hidden_courtyards",
+      "label": "Hidden Courtyards",
+      "type": "core",
+      "category": "makers_retail",
+      "casScore": 12,
+      "breakdown": {
+        "search": 0,
+        "gemini": 30,
+        "editorial": 0,
+        "social": 17
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What are the best hidden gems, gardens and quiet Thames ... [hidden gem, secret garden, secret gardens]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "hidden gems gardens quiet Thames walks Fulham Putney London"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Fulham Putney hidden gems quiet walks gardens"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[hidden gem]"
+        }
+      ]
+    },
+    {
+      "tagId": "slow_mornings",
+      "label": "Slow Mornings",
+      "type": "core",
+      "category": "atmosphere_rhythm",
+      "casScore": 10,
+      "breakdown": {
+        "search": 0,
+        "gemini": 19,
+        "editorial": 6,
+        "social": 17
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Fulham or Putney London for a rel... [brunch, morning walk]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, riverside pubs, specialit... [brunch]"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Dining & Pier)",
+          "text": "Lockdown Bakehouse's pastries and Australian brunches are coming to Putney - Hot Dinners"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[brunch]"
+        }
+      ]
+    },
+    {
+      "tagId": "late_night_music",
+      "label": "Late-Night Music",
+      "type": "core",
+      "category": "after_dark_social",
+      "casScore": 10,
+      "breakdown": {
+        "search": 0,
+        "gemini": 13,
+        "editorial": 11,
+        "social": 17
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Fulham and Putney, London (SW6/SW15) r... [jazz]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What winter events, markets or seasonal experiences are ... [live music]"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Dining & Pier)",
+          "text": "EFG London Jazz Festival Coming to Fulham Pier - FulhamSW6"
+        },
+        {
+          "source": "Google News UK (Fulham & Putney Dining & Pier)",
+          "text": "Fulham burger restaurant returns with another late night opening application - answer is still no - My London"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[live music]"
+        }
+      ]
+    },
+    {
+      "tagId": "new_noteworthy",
+      "label": "New & Noteworthy",
+      "type": "pulse",
+      "category": "food_drink",
+      "casScore": 5,
+      "breakdown": {
+        "search": 0,
+        "gemini": 18,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, riverside pubs, specialit... [new opening, new openings]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "new restaurant openings Fulham Putney riverside pubs"
+        }
+      ]
+    },
+    {
+      "tagId": "popups_supper_clubs",
+      "label": "Pop-Ups & Supper Clubs",
+      "type": "pulse",
+      "category": "after_dark_social",
+      "casScore": 4,
+      "breakdown": {
+        "search": 0,
+        "gemini": 13,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Fulham and Putney, London (SW6/SW15) r... [pop-up]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What winter events, markets or seasonal experiences are ... [pop-up]"
+        }
+      ]
+    },
+    {
+      "tagId": "rooftop_sunset_views",
+      "label": "Rooftop & Sunset Views",
+      "type": "core",
+      "category": "after_dark_social",
+      "casScore": 0,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": []
+    },
+    {
+      "tagId": "street_art_urban_culture",
+      "label": "Street Art & Urban Culture",
+      "type": "core",
+      "category": "culture_art",
+      "casScore": 0,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": []
+    }
+  ],
+  "rawGoogleSuggestQueries": [
+    "fulham london map",
+    "fulham london england",
+    "fulham london postcode",
+    "fulham london rent",
+    "fulham london weather",
+    "fulham london homes for sale",
+    "fulham london real estate",
+    "fulham london vs afc bournemouth",
+    "fulham london zone",
+    "fulham london afc bournemouth",
+    "putney london map",
+    "putney london england",
+    "putney london postcode",
+    "putney london homes for sale",
+    "putney london weather",
+    "putney london zone",
+    "putney london real estate",
+    "putney london weather forecast",
+    "putney london demographics",
+    "putney london property for sale",
+    "fulham london restaurants",
+    "fulham london food",
+    "fulham road london restaurants",
+    "fulham london best restaurants",
+    "fulham broadway restaurants london",
+    "is fulham a good place to stay in london",
+    "is fulham a good place to live in london",
+    "putney london pubs",
+    "is putney london a nice place to live",
+    "pubs along the thames in london",
+    "what part of london is putney",
+    "fulham pier london sw6 6hh",
+    "fulham pier london",
+    "fulham pier london sw6 6hh uk",
+    "fulham wharf london",
+    "fulham pier hotel london",
+    "fulham pier stevenage road london sw6",
+    "lighthouse social fulham pier london",
+    "where is fulham located in london",
+    "fulham london cafe",
+    "cafes to study in london",
+    "cafes in central london"
+  ]
+}

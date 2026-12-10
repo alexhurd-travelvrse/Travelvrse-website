@@ -1,0 +1,912 @@
+{
+  "auditDate": "2026-12-10",
+  "taxonomyVersion": "1.0.0",
+  "destination": {
+    "id": "borough-bermondsey",
+    "name": "Borough & Bermondsey, London",
+    "postcode": "SE1"
+  },
+  "weightsApplied": {
+    "search": 0.3,
+    "gemini": 0.3,
+    "editorial": 0.2,
+    "social": 0.2
+  },
+  "layersStatus": {
+    "googleSuggestUkCount": 68,
+    "gscRowsCount": 0,
+    "geminiGroundedRan": true,
+    "editorialRssMatches": 92,
+    "socialPulseRan": true
+  },
+  "geoCitationCounts": {
+    "boroughmarket.org.uk": 4,
+    "tui.co.uk": 1,
+    "trip.com": 1,
+    "bermondseystreet.london": 2,
+    "whitecube.com": 3,
+    "whitebankfineart.co.uk": 1,
+    "coolcuration.com": 1,
+    "bermondsey.london": 1,
+    "londontravelgeek.co.uk": 1,
+    "lockeliving.com": 1,
+    "timeout.com": 1,
+    "bespokehotels.com": 1,
+    "blackandgreenmagazine.com": 1,
+    "bermondseysquare.co.uk": 1,
+    "olivemagazine.com": 1,
+    "fluxx.digital": 1,
+    "hot-dinners.com": 2,
+    "coravin.com": 1,
+    "substack.com": 1,
+    "propercoffee.app": 1,
+    "londondecanted.com": 1,
+    "indiecoffeelondon.co.uk": 1,
+    "uk.com": 1,
+    "forbes.com": 1,
+    "designmynight.com": 1,
+    "mysova.co.uk": 1,
+    "quillwinebar.com": 1,
+    "thelondonmissive.uk": 1,
+    "shopportobello.co.uk": 1,
+    "londongentlemansguide.com": 1,
+    "everybodyhatesatourist.net": 1,
+    "crowd-pinch.com": 1,
+    "reddit.com": 2,
+    "londonxlondon.com": 1,
+    "oomphlondon.co.uk": 1,
+    "artdistance.com": 1,
+    "londontheinside.com": 1,
+    "bestchristmasmarkets.co.uk": 1,
+    "doubleskinnymacchiato.com": 1,
+    "secretldn.com": 1,
+    "culturecity.london": 1,
+    "newexhibitions.com": 1,
+    "outoftheofficeadventures.com": 1
+  },
+  "socialCitationCounts": {
+    "citynomads.com": 1,
+    "youtube.com": 11,
+    "thehungrysoles.com": 2,
+    "tiktok.com": 1
+  },
+  "rankedTags": [
+    {
+      "tagId": "festivals_local_markets",
+      "label": "Festivals & Local Markets",
+      "type": "pulse",
+      "category": "atmosphere_rhythm",
+      "casScore": 81,
+      "breakdown": {
+        "search": 100,
+        "gemini": 82,
+        "editorial": 100,
+        "social": 33
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "borough market london hours"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "borough market london opening times"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "borough market london bridge"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "borough market london england"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "borough market london map"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "borough market london christmas"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "borough market london restaurants"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "borough market london location"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "borough market london food"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "borough market london timings"
+        }
+      ]
+    },
+    {
+      "tagId": "food_drink_finds",
+      "label": "Food & Drink Finds",
+      "type": "core",
+      "category": "food_drink",
+      "casScore": 60,
+      "breakdown": {
+        "search": 42,
+        "gemini": 99,
+        "editorial": 38,
+        "social": 50
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "borough market london restaurants"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "borough market london food"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "bermondsey street london restaurants"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "bermondsey street london bridge restaurants"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "bermondsey street london food"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "bermondsey london restaurants"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "bermondsey london food"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "bermondsey london best restaurants"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "restaurants bermondsey london bridge"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "london restaurants london"
+        }
+      ]
+    },
+    {
+      "tagId": "great_coffee",
+      "label": "Great Coffee",
+      "type": "core",
+      "category": "food_drink",
+      "casScore": 51,
+      "breakdown": {
+        "search": 32,
+        "gemini": 72,
+        "editorial": 16,
+        "social": 83
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "bermondsey coffee shops"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "bermondsey coffee"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "bermondsey coffee roasters"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "bermondsey coffee place"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "coffee bermondsey street"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "bermondsey street coffee shops"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "bermondsey monmouth coffee"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "bermondsey best coffee"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "bermondsey locke coffee"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "bermondsey corner coffee"
+        }
+      ]
+    },
+    {
+      "tagId": "hidden_gems",
+      "label": "Hidden Gems",
+      "type": "pulse",
+      "category": "atmosphere_rhythm",
+      "casScore": 43,
+      "breakdown": {
+        "search": 13,
+        "gemini": 63,
+        "editorial": 0,
+        "social": 100
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "bermondsey hidden gems"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "hidden gems outside london"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Borough and Bermondsey, London (SE1) r... [crowd]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I enjoy Borough Market and Bermondsey without get... [crowd, hidden gem, hidden gems]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter markets, galleries (like White ... [crowd, hidden gem, hidden gems]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "hidden gems Borough Bermondsey SE1 London"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[tiktok, instagram, viral]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[tiktok, viral, crowd, hidden gem]"
+        }
+      ]
+    },
+    {
+      "tagId": "art_culture",
+      "label": "Art & Culture",
+      "type": "core",
+      "category": "culture_art",
+      "casScore": 40,
+      "breakdown": {
+        "search": 0,
+        "gemini": 100,
+        "editorial": 1,
+        "social": 50
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Borough and Bermondsey, London (SE1) r... [gallery, historic, contemporary art]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "White Cube Bermondsey exhibitions December 2026"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Borough or Bermondsey London for ... [museum, architecture, historic]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, speciality coffee roaster... [historic]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I enjoy Borough Market and Bermondsey without get... [architecture, historic]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter markets, galleries (like White ... [gallery, museum, historic]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "White Cube Bermondsey exhibitions events"
+        },
+        {
+          "source": "Google News UK (Borough & Bermondsey Winter & Art)",
+          "text": "Borough Market: Why popular bakery claims its being forced to leave historic London market - The Independent"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[gallery, historic, contemporary art, galleries]"
+        }
+      ]
+    },
+    {
+      "tagId": "seasonal_walks_views",
+      "label": "Seasonal Walks & Views",
+      "type": "pulse",
+      "category": "atmosphere_rhythm",
+      "casScore": 34,
+      "breakdown": {
+        "search": 39,
+        "gemini": 61,
+        "editorial": 3,
+        "social": 17
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "borough market london christmas"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "borough market christmas 2026"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "borough market christmas market"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "borough market christmas opening times"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "borough market christmas hours"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "borough market christmas lights"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "borough market christmas pudding"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "borough market christmas opening"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "borough market christmas eve"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "borough market christmas time"
+        }
+      ]
+    },
+    {
+      "tagId": "independent_finds",
+      "label": "Independent Finds",
+      "type": "core",
+      "category": "makers_retail",
+      "casScore": 30,
+      "breakdown": {
+        "search": 0,
+        "gemini": 73,
+        "editorial": 8,
+        "social": 33
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Borough and Bermondsey, London (SE1) r... [independent, bookshop, artisan]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Borough or Bermondsey London for ... [independent, artisan]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, speciality coffee roaster... [independent, artisan]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I enjoy Borough Market and Bermondsey without get... [independent, artisan]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter markets, galleries (like White ... [artisan]"
+        },
+        {
+          "source": "Google News UK (Borough & Bermondsey Food)",
+          "text": "CNN war correspondent sues Borough Market for £1.7m after slipping on food - The Independent"
+        },
+        {
+          "source": "Google News UK (Borough & Bermondsey Food)",
+          "text": "Making too much dough? Why Bread Ahead’s success at London’s Borough Market now has traders worried - The Independent"
+        },
+        {
+          "source": "Google News UK (Borough & Bermondsey Winter & Art)",
+          "text": "Making too much dough? Why Bread Ahead’s success at London’s Borough Market now has traders worried - The Independent"
+        },
+        {
+          "source": "Google News UK (Borough & Bermondsey Winter & Art)",
+          "text": "Bread Ahead bakery claims it has to leave London’s Borough Market for being ‘too successful’ - The Independent"
+        },
+        {
+          "source": "Google News UK (Borough & Bermondsey Winter & Art)",
+          "text": "CNN war correspondent sues Borough Market for £1.7m after slipping on food - The Independent"
+        }
+      ]
+    },
+    {
+      "tagId": "parks_green_spaces",
+      "label": "Parks & Green Spaces",
+      "type": "core",
+      "category": "nature_water",
+      "casScore": 25,
+      "breakdown": {
+        "search": 3,
+        "gemini": 59,
+        "editorial": 0,
+        "social": 33
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "london bridge hotels with parking"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Borough and Bermondsey, London (SE1) r... [park, walk]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Borough or Bermondsey London for ... [walk]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, speciality coffee roaster... [walk]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I enjoy Borough Market and Bermondsey without get... [walk]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter markets, galleries (like White ... [park, green, walk]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[walk]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[walk]"
+        }
+      ]
+    },
+    {
+      "tagId": "whats_on_art_exhibitions",
+      "label": "What's On: Art & Exhibitions",
+      "type": "pulse",
+      "category": "culture_art",
+      "casScore": 20,
+      "breakdown": {
+        "search": 0,
+        "gemini": 60,
+        "editorial": 8,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Borough and Bermondsey, London (SE1) r... [exhibition, winter show, event]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Bermondsey Street winter events London SE1"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Borough Market winter December 2026 events"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "White Cube Bermondsey exhibitions December 2026"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter markets, galleries (like White ... [exhibition]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "White Cube Bermondsey exhibitions events"
+        },
+        {
+          "source": "Google News UK (Borough & Bermondsey Winter & Art)",
+          "text": "Exhibition | Anselm Kiefer, 'Des Malers Atelier' at White Cube, Bermondsey, London, United Kingdom - Ocula"
+        },
+        {
+          "source": "Google News UK (Borough & Bermondsey Winter & Art)",
+          "text": "Exhibition | Gabriel Orozco, 'Chronotopic' at White Cube, Bermondsey, London, United Kingdom - Ocula"
+        },
+        {
+          "source": "Google News UK (Borough & Bermondsey Winter & Art)",
+          "text": "Borough Market Opens After-Hours Event For An Evening of Seafood - London On The Inside"
+        },
+        {
+          "source": "Google News UK (Borough & Bermondsey Winter & Art)",
+          "text": "Exhibition | Minoru Nomata, 'Lithographs 1988–1998' at White Cube, Bermondsey, London, United Kingdom - Ocula"
+        }
+      ]
+    },
+    {
+      "tagId": "wellness_reset",
+      "label": "Wellness & Reset",
+      "type": "core",
+      "category": "wellness_restore",
+      "casScore": 19,
+      "breakdown": {
+        "search": 3,
+        "gemini": 37,
+        "editorial": 3,
+        "social": 33
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "london bridge hotels with spa"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Borough and Bermondsey, London (SE1) r... [spa]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Borough or Bermondsey London for ... [spa]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, speciality coffee roaster... [spa]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I enjoy Borough Market and Bermondsey without get... [spa]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter markets, galleries (like White ... [spa]"
+        },
+        {
+          "source": "Google News UK (Borough & Bermondsey Food)",
+          "text": "A new ‘authentic’ Spanish bar in Borough will have £2.50 beers - Time Out Worldwide"
+        },
+        {
+          "source": "Google News UK (Borough & Bermondsey Food)",
+          "text": "Cervecería Los Primos replaces Parrillan in Borough Yards, going for a Spanish neighbourhood bar vibe - Hot Dinners"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[spa]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[spa]"
+        }
+      ]
+    },
+    {
+      "tagId": "hidden_courtyards",
+      "label": "Hidden Courtyards",
+      "type": "core",
+      "category": "makers_retail",
+      "casScore": 18,
+      "breakdown": {
+        "search": 6,
+        "gemini": 43,
+        "editorial": 0,
+        "social": 17
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "bermondsey hidden gems"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "hidden gems outside london"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I enjoy Borough Market and Bermondsey without get... [hidden gem, alley]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter markets, galleries (like White ... [hidden gem, hidden courtyard, alley]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "hidden gems Borough Bermondsey SE1 London"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[hidden gem]"
+        }
+      ]
+    },
+    {
+      "tagId": "quiet_escapes",
+      "label": "Quiet Escapes",
+      "type": "core",
+      "category": "stay_sanctuary",
+      "casScore": 11,
+      "breakdown": {
+        "search": 0,
+        "gemini": 37,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "How do I enjoy Borough Market and Bermondsey without get... [escape, calm]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter markets, galleries (like White ... [peaceful, escape, escape the crowds]"
+        }
+      ]
+    },
+    {
+      "tagId": "waterfront_riverside",
+      "label": "Waterfront & Riverside",
+      "type": "core",
+      "category": "nature_water",
+      "casScore": 9,
+      "breakdown": {
+        "search": 0,
+        "gemini": 29,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Borough and Bermondsey, London (SE1) r... [riverside]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Borough or Bermondsey London for ... [riverside]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I enjoy Borough Market and Bermondsey without get... [riverside]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter markets, galleries (like White ... [riverside]"
+        }
+      ]
+    },
+    {
+      "tagId": "popups_supper_clubs",
+      "label": "Pop-Ups & Supper Clubs",
+      "type": "pulse",
+      "category": "after_dark_social",
+      "casScore": 8,
+      "breakdown": {
+        "search": 0,
+        "gemini": 15,
+        "editorial": 0,
+        "social": 17
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Borough and Bermondsey, London (SE1) r... [pop-up]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter markets, galleries (like White ... [pop-up]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[pop up]"
+        }
+      ]
+    },
+    {
+      "tagId": "design_led_hotels",
+      "label": "Design-Led Hotels",
+      "type": "core",
+      "category": "stay_sanctuary",
+      "casScore": 7,
+      "breakdown": {
+        "search": 0,
+        "gemini": 24,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_search_query",
+          "text": "design hotels bermondsey london borough market"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "best boutique hotels borough bermondsey london foodie design"
+        }
+      ]
+    },
+    {
+      "tagId": "slow_mornings",
+      "label": "Slow Mornings",
+      "type": "core",
+      "category": "atmosphere_rhythm",
+      "casScore": 3,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0,
+        "social": 17
+      },
+      "sampleEvidence": [
+        {
+          "source": "social_pulse",
+          "text": "[morning coffee]"
+        }
+      ]
+    },
+    {
+      "tagId": "rooftop_sunset_views",
+      "label": "Rooftop & Sunset Views",
+      "type": "core",
+      "category": "after_dark_social",
+      "casScore": 2,
+      "breakdown": {
+        "search": 0,
+        "gemini": 7,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Borough or Bermondsey London for ... [rooftop]"
+        }
+      ]
+    },
+    {
+      "tagId": "late_night_music",
+      "label": "Late-Night Music",
+      "type": "core",
+      "category": "after_dark_social",
+      "casScore": 2,
+      "breakdown": {
+        "search": 0,
+        "gemini": 7,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Borough and Bermondsey, London (SE1) r... [jazz]"
+        }
+      ]
+    },
+    {
+      "tagId": "new_noteworthy",
+      "label": "New & Noteworthy",
+      "type": "pulse",
+      "category": "food_drink",
+      "casScore": 2,
+      "breakdown": {
+        "search": 0,
+        "gemini": 6,
+        "editorial": 1,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_search_query",
+          "text": "new restaurant openings Borough Bermondsey London 2025 2026"
+        },
+        {
+          "source": "Google News UK (Borough & Bermondsey Food)",
+          "text": "Borough Market's Roast branches out to Shoreditch for its first new restaurant in over 20 years - Hot Dinners"
+        }
+      ]
+    },
+    {
+      "tagId": "street_art_urban_culture",
+      "label": "Street Art & Urban Culture",
+      "type": "core",
+      "category": "culture_art",
+      "casScore": 0,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": []
+    }
+  ],
+  "rawGoogleSuggestQueries": [
+    "borough market london hours",
+    "borough market london opening times",
+    "borough market london bridge",
+    "borough market london england",
+    "borough market london map",
+    "borough market london christmas",
+    "borough market london restaurants",
+    "borough market london location",
+    "borough market london food",
+    "borough market london timings",
+    "bermondsey street london bridge",
+    "bermondsey street london restaurants",
+    "bermondsey street london for sale",
+    "bermondsey street london map",
+    "bermondsey street london",
+    "bermondsey street london postcode",
+    "bermondsey street london bridge restaurants",
+    "bermondsey street london se1",
+    "bermondsey street london food",
+    "bermondsey street london uk",
+    "bermondsey london restaurants",
+    "bermondsey london food",
+    "bermondsey london best restaurants",
+    "restaurants bermondsey london bridge",
+    "london restaurants london",
+    "london restaurants",
+    "borough market christmas 2026",
+    "borough market christmas market",
+    "borough market christmas opening times",
+    "borough market christmas hours",
+    "borough market christmas lights",
+    "borough market christmas pudding",
+    "borough market christmas opening",
+    "borough market christmas eve",
+    "borough market christmas time",
+    "borough market christmas sandwich",
+    "bermondsey coffee shops",
+    "bermondsey coffee",
+    "bermondsey coffee roasters",
+    "bermondsey coffee place",
+    "coffee bermondsey street",
+    "bermondsey street coffee shops",
+    "bermondsey monmouth coffee",
+    "bermondsey best coffee",
+    "bermondsey locke coffee",
+    "bermondsey corner coffee",
+    "london bridge hotels limited",
+    "london bridge hotels",
+    "london bridge hotels cheap",
+    "london bridge hotels near",
+    "london bridge hotels 5 star",
+    "london bridge hotels with spa",
+    "london bridge hotels with parking",
+    "london bridge hotels lake havasu",
+    "tower bridge hotels",
+    "london bridge accommodation",
+    "maltby street market london",
+    "maltby street market reviews",
+    "maltby street market map",
+    "maltby street market opening times",
+    "maltby street market christmas",
+    "maltby street market restaurants",
+    "maltby street market nearest tube",
+    "maltby street market hours",
+    "maltby street market food",
+    "maltby street market vs borough market",
+    "bermondsey hidden gems",
+    "hidden gems outside london"
+  ]
+}

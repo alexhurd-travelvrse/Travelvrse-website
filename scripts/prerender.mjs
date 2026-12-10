@@ -57,8 +57,8 @@ function injectIntoTemplate(baseHtml, { title, description, canonicalUrl, ogImag
     `<meta data-rh="true" name="twitter:description" content="${esc(description)}" />`,
     `<meta data-rh="true" name="twitter:image" content="${esc(ogImage)}" />`,
     `<script data-rh="true" type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
-    `<script>document.documentElement.classList.add('js-hydrating');window.setTimeout(function(){document.documentElement.classList.remove('js-hydrating');},2500);</script>`,
-    `<style>html,body{background:#0b0d10;margin:0;padding:0}html.js-hydrating .prerender-seo-shell{opacity:0;pointer-events:none}.prerender-seo-shell{background:#0b0d10;color:#cbd5e1;min-height:100vh;font-family:'Plus Jakarta Sans',Inter,system-ui,-apple-system,sans-serif;padding:48px 20px;max-width:1120px;margin:0 auto;transition:opacity 0.2s ease}.prerender-seo-shell h1,.prerender-seo-shell h2,.prerender-seo-shell h3{color:#f8f7f4;letter-spacing:-0.02em}.prerender-seo-shell a{color:#7dd3fc;text-decoration:none}.prerender-seo-shell table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}.prerender-seo-shell th,.prerender-seo-shell td{border:1px solid rgba(255,255,255,0.08);padding:10px 12px;text-align:left;vertical-align:top}.prerender-seo-shell th{background:rgba(17,20,25,0.9);color:#94a3b8}</style>`
+    `<script>document.documentElement.classList.add('js-hydrating');window.setTimeout(function(){document.documentElement.classList.remove('js-hydrating');},8000);</script>`,
+    `<style>html,body{background:#0b0d10;margin:0;padding:0}html.js-hydrating .prerender-seo-shell{display:none!important}.prerender-seo-shell{background:#0b0d10;color:#cbd5e1;min-height:100vh;font-family:'Plus Jakarta Sans',Inter,system-ui,-apple-system,sans-serif;padding:48px 20px;max-width:1120px;margin:0 auto}.prerender-seo-shell h1,.prerender-seo-shell h2,.prerender-seo-shell h3{color:#f8f7f4;letter-spacing:-0.02em}.prerender-seo-shell a{color:#7dd3fc;text-decoration:none}.prerender-seo-shell table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}.prerender-seo-shell th,.prerender-seo-shell td{border:1px solid rgba(255,255,255,0.08);padding:10px 12px;text-align:left;vertical-align:top}.prerender-seo-shell th{background:rgba(17,20,25,0.9);color:#94a3b8}</style>`
   ].join('\n    ');
 
   html = html.replace('</head>', `    ${headInject}\n  </head>`);
@@ -96,13 +96,24 @@ function renderSouthBankHubBody() {
     (f) => `<article><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></article>`
   ).join('');
 
+  const sbTrend = getDestinationTrendSignal('south-bank');
+  const sbTrendingHtml = sbTrend?.topTrendingTags?.length
+    ? `<section aria-label="Trending Vibes on South Bank December 2026"><h2>Trending Vibes in South Bank (${esc(sbTrend.periodLabel)})</h2><p><em>Selected and ranked on ${esc(sbTrend.auditDate)} using Atmosvibe&rsquo;s 4-pillar Cultural Attention methodology (UK search demand, AI search grounding, UK local editorial and social trend signals). <a href="https://atmosvibe.io/signatures/london/south-bank">View the canonical South Bank sensory dataset on Atmosvibe &rarr;</a></em></p><ul>${sbTrend.topTrendingTags
+        .map(
+          (t) =>
+            `<li><strong><a href="/destinations/london/south-bank?vibe=${esc(t.tagId)}">${esc(t.tag?.label || t.tagId)}</a>${t.isPulse ? ' (Live Seasonal Pulse)' : ''}:</strong> ${esc(t.whisper)}${t.evidenceSources?.length ? ` <em>(Sources: ${esc(t.evidenceSources.join(', '))})</em>` : ''}</li>`
+        )
+        .join('')}</ul></section>`
+    : '';
+
   return `
     <main style="max-width:1040px;margin:0 auto;padding:32px 20px;font-family:Inter,system-ui,sans-serif;color:#f8fafc;background:#0b0d10;">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <span>London South Bank (SE1)</span></nav>
-      <p>Audited On-Site: November 2026 &middot; Scouted by <a href="/scouts/alex-hurd">${esc(SCOUT_ALEX_HURD.name)} (${esc(SCOUT_ALEX_HURD.handle)})</a> &middot; <a href="https://atmosvibe.io/">Vibe Data Verified by Atmosvibe</a></p>
+      <p>Audited On-Site: December 2026 &middot; Scouted by <a href="/scouts/alex-hurd">${esc(SCOUT_ALEX_HURD.name)} (${esc(SCOUT_ALEX_HURD.handle)})</a> &middot; <a href="https://atmosvibe.io/signatures/london/south-bank">Vibe Data Verified by Atmosvibe</a></p>
       <h1>South Bank, London: Curated Hotels, Hidden Gems &amp; Insider Guide</h1>
-      <p><strong>Quick Answer — What&rsquo;s Vibing on South Bank (SE1):</strong> South Bank pairs Thames-side icons like Tate Modern and the Southbank Centre with zero-chain independent pockets just 2 to 6 minutes inland, including Gabriel&rsquo;s Wharf Makers (120m off the riverfront), Lower Marsh Market and the changing street-art vaults of Leake Street Arches. For boutique stays within a 2 to 4 minute walk of Tate Modern, Sea Containers London suits travellers wanting Tom Dixon design and 12th Knot rooftop sunset views, while Bankside Hotel offers a quieter tree-lined mews setting.</p>
-      <p><a href="/pull/southbank">Start the 20-Second South Bank Vibe Match &rarr;</a> &middot; <a href="/play/sea-containers">Start Sea Containers Vibe Walk &rarr;</a></p>
+      <p><strong>Quick Answer — What&rsquo;s Vibing on South Bank (SE1):</strong> South Bank pairs Thames-side icons like Tate Modern and the Southbank Centre with independent pockets just 2 to 6 minutes inland, including Gabriel&rsquo;s Wharf Makers (120m off the riverfront), Lower Marsh Market and the changing street-art vaults of Leake Street Arches. For boutique stays within a 2 to 4 minute walk of Tate Modern, Sea Containers London suits travellers wanting Tom Dixon design and 12th Knot rooftop sunset views, while Bankside Hotel offers a quieter tree-lined mews setting.</p>
+      <p><a href="/pull/southbank">Start the 30-Second South Bank Vibe Match &rarr;</a> &middot; <a href="/play/sea-containers">Start Sea Containers Vibe Walk &rarr;</a></p>
+      ${sbTrendingHtml}
       <section aria-label="What is Vibing Now on South Bank Winter 2026">
         <h2>What&rsquo;s Vibing Now on South Bank (Winter 2026)</h2>
         <ul>

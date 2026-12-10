@@ -103,6 +103,191 @@ const DESTINATION_CONFIGS = {
         url: 'https://news.google.com/rss/search?q=%22Richmond%22+London+(%22Christmas+at+Kew%22+OR+market+OR+exhibition+OR+%22Richmond+Park%22+OR+walk)&hl=en-GB&gl=GB&ceid=GB:en'
       }
     ]
+  },
+  'south-bank': {
+    id: 'south-bank',
+    name: 'South Bank, London',
+    postcode: 'SE1',
+    entityTerms: ['south bank', 'southbank', 'bankside', 'tate modern', 'waterloo', 'bfi', 'sea containers', 'gabriel', 'lower marsh', 'leake street'],
+    searchSeeds: [
+      'south bank london ',
+      'south bank london christmas ',
+      'south bank london restaurants ',
+      'south bank london things to do ',
+      'south bank london hotels ',
+      'south bank london hidden ',
+      'southbank centre winter ',
+      'bankside london cafes '
+    ],
+    geminiPrompts: [
+      'What is vibing on London South Bank (SE1) right now in December 2026? Focus on winter markets, exhibitions, new openings and atmosphere.',
+      'Where should I stay on London South Bank or Bankside for a boutique, rooftop or quiet design weekend?',
+      'What are the best independent restaurants, cafes, rooftop bars and hidden gems on South Bank London right now?',
+      'How do I enjoy South Bank London without getting stuck in crowded tourist chains along Queen Walk?',
+      'What are the best winter walks, art exhibitions and evening spots on South Bank London (SE1)?'
+    ],
+    socialPrompts: [
+      'What specific spots, winter markets, rooftops, cafes or hidden gems on London South Bank are trending on TikTok and Instagram Reels in late 2025 and 2026? Exclude Reddit and Spotify.',
+      'What London South Bank and Bankside experiences, food spots or winter trails are YouTube travel vloggers and TikTok creators featuring most right now? Exclude Reddit and Spotify.'
+    ],
+    rssFeeds: [
+      {
+        name: 'Google News UK (South Bank Winter & Culture)',
+        url: 'https://news.google.com/rss/search?q=(%22South+Bank%22+OR+%22Southbank+Centre%22)+London+(winter+OR+market+OR+Tate+OR+BFI+OR+exhibition)&hl=en-GB&gl=GB&ceid=GB:en'
+      },
+      {
+        name: 'Google News UK (South Bank Dining & Hotels)',
+        url: 'https://news.google.com/rss/search?q=(%22South+Bank%22+OR+Bankside)+London+(restaurant+OR+hotel+OR+bar+OR+cafe+OR+opening)&hl=en-GB&gl=GB&ceid=GB:en'
+      }
+    ]
+  },
+  'fulham-putney': {
+    id: 'fulham-putney',
+    name: 'Fulham & Putney, London',
+    postcode: 'SW6 / SW15',
+    entityTerms: ['fulham', 'putney', 'bishop', 'palace', 'parsons green', 'thames', 'embankment', 'fulham pier', 'barnes'],
+    searchSeeds: [
+      'fulham london ',
+      'putney london ',
+      'fulham london restaurants ',
+      'putney london pubs ',
+      'fulham pier london ',
+      'putney embankment walks ',
+      'fulham london cafes ',
+      'putney london christmas '
+    ],
+    geminiPrompts: [
+      'What is vibing in Fulham and Putney, London (SW6/SW15) right now in December 2026? Focus on Fulham Pier, riverside spots, seasonal events and local atmosphere.',
+      'Where should I stay in Fulham or Putney London for a relaxed riverside or neighbourhood boutique weekend?',
+      'What are the best restaurants, riverside pubs, speciality coffee shops and new openings in Fulham and Putney right now?',
+      'What are the best hidden gems, gardens and quiet Thames walks in Fulham and Putney London?',
+      'What winter events, markets or seasonal experiences are happening in Fulham and Putney London in December 2026?'
+    ],
+    socialPrompts: [
+      'What specific spots, cafes, riverside pubs, Fulham Pier venues or walks in Fulham and Putney London are trending on TikTok and Instagram Reels right now? Exclude Reddit and Spotify.',
+      'What Fulham and Putney London hidden gems, food spots or riverside itineraries are YouTube and TikTok creators featuring most right now? Exclude Reddit and Spotify.'
+    ],
+    rssFeeds: [
+      {
+        name: 'Google News UK (Fulham & Putney Dining & Pier)',
+        url: 'https://news.google.com/rss/search?q=(Fulham+OR+Putney)+London+(restaurant+OR+%22Fulham+Pier%22+OR+pub+OR+cafe+OR+hotel)&hl=en-GB&gl=GB&ceid=GB:en'
+      },
+      {
+        name: 'Google News UK (Fulham & Putney Events & Parks)',
+        url: 'https://news.google.com/rss/search?q=(Fulham+OR+Putney)+London+(Christmas+OR+market+OR+%22Fulham+Palace%22+OR+walk+OR+park)&hl=en-GB&gl=GB&ceid=GB:en'
+      }
+    ]
+  },
+  'borough-bermondsey': {
+    id: 'borough-bermondsey',
+    name: 'Borough & Bermondsey, London',
+    postcode: 'SE1',
+    entityTerms: ['borough', 'bermondsey', 'maltby', 'shard', 'london bridge', 'white cube', 'beer mile', 'monmouth', 'vinegar yard'],
+    searchSeeds: [
+      'borough market london ',
+      'bermondsey street london ',
+      'bermondsey london restaurants ',
+      'borough market christmas ',
+      'bermondsey coffee ',
+      'london bridge hotels ',
+      'maltby street market ',
+      'bermondsey hidden gems '
+    ],
+    geminiPrompts: [
+      'What is vibing in Borough and Bermondsey, London (SE1) right now in December 2026? Focus on food markets, Bermondsey Street, galleries and winter atmosphere.',
+      'Where should I stay in Borough or Bermondsey London for a boutique foodie or design-led weekend?',
+      'What are the best restaurants, speciality coffee roasteries, wine bars and new openings in Borough and Bermondsey right now?',
+      'How do I enjoy Borough Market and Bermondsey without getting stuck in peak weekend tourist crowds?',
+      'What are the best winter markets, galleries (like White Cube) and hidden gems in Borough and Bermondsey SE1?'
+    ],
+    socialPrompts: [
+      'What specific food stalls, restaurants, cafes, wine bars or galleries in Borough Market and Bermondsey London are trending on TikTok and Instagram Reels right now? Exclude Reddit and Spotify.',
+      'What Borough and Bermondsey London hidden gems, Maltby Street spots or winter food crawls are YouTube and TikTok creators featuring most right now? Exclude Reddit and Spotify.'
+    ],
+    rssFeeds: [
+      {
+        name: 'Google News UK (Borough & Bermondsey Food)',
+        url: 'https://news.google.com/rss/search?q=(%22Borough+Market%22+OR+%22Bermondsey+Street%22)+London+(restaurant+OR+food+OR+coffee+OR+bar+OR+opening)&hl=en-GB&gl=GB&ceid=GB:en'
+      },
+      {
+        name: 'Google News UK (Borough & Bermondsey Winter & Art)',
+        url: 'https://news.google.com/rss/search?q=(%22Borough+Market%22+OR+Bermondsey)+London+(Christmas+OR+market+OR+%22White+Cube%22+OR+exhibition+OR+hotel)&hl=en-GB&gl=GB&ceid=GB:en'
+      }
+    ]
+  },
+  soho: {
+    id: 'soho',
+    name: 'Soho, London',
+    postcode: 'W1',
+    entityTerms: ['soho', 'carnaby', 'berwick', 'ronnie scott', 'wardour', 'dean street', 'old compton', 'kingley court', 'soho square'],
+    searchSeeds: [
+      'soho london ',
+      'soho london restaurants ',
+      'soho london bars ',
+      'soho london christmas ',
+      'soho london hotels ',
+      'soho london live music ',
+      'soho london cafes ',
+      'soho london hidden '
+    ],
+    geminiPrompts: [
+      'What is vibing in Soho, London (W1) right now in December 2026? Focus on Carnaby Christmas lights, dining openings, listening bars and nightlife.',
+      'Where should I stay in Soho London for a design-led boutique hotel that still offers quiet sleep?',
+      'What are the best restaurants, coffee shops, cocktail bars and new openings in Soho London right now?',
+      'What are the best live music venues, vinyl shops, jazz clubs and late-night spots in Soho London?',
+      'What are the best hidden courtyards, morning quiet spots and independent shops in Soho London W1?'
+    ],
+    socialPrompts: [
+      'What specific restaurants, bars, listening bars, Carnaby Christmas lights or cafes in Soho London are trending on TikTok and Instagram Reels right now? Exclude Reddit and Spotify.',
+      'What Soho London hidden gems, late-night music spots or winter itineraries are YouTube and TikTok creators featuring most right now? Exclude Reddit and Spotify.'
+    ],
+    rssFeeds: [
+      {
+        name: 'Google News UK (Soho Dining & Nightlife)',
+        url: 'https://news.google.com/rss/search?q=%22Soho%22+London+(restaurant+OR+bar+OR+cafe+OR+hotel+OR+opening+OR+jazz)&hl=en-GB&gl=GB&ceid=GB:en'
+      },
+      {
+        name: 'Google News UK (Soho Christmas & Culture)',
+        url: 'https://news.google.com/rss/search?q=(%22Soho%22+OR+%22Carnaby%22)+London+(Christmas+OR+lights+OR+music+OR+theatre+OR+vinyl)&hl=en-GB&gl=GB&ceid=GB:en'
+      }
+    ]
+  },
+  shoreditch: {
+    id: 'shoreditch',
+    name: 'Shoreditch, London',
+    postcode: 'E1 / E2',
+    entityTerms: ['shoreditch', 'redchurch', 'brick lane', 'columbia road', 'spitalfields', 'hoxton', 'bethnal green', 'boxpark', 'old street'],
+    searchSeeds: [
+      'shoreditch london ',
+      'shoreditch london restaurants ',
+      'shoreditch london hotels ',
+      'shoreditch london coffee ',
+      'shoreditch london street art ',
+      'shoreditch london rooftop ',
+      'shoreditch london christmas ',
+      'columbia road flower market '
+    ],
+    geminiPrompts: [
+      'What is vibing in Shoreditch, London (E1/E2) right now in December 2026? Focus on Redchurch Street, Columbia Road Christmas Wednesdays, new openings and design.',
+      'Where should I stay in Shoreditch London for a design-led boutique hotel or rooftop sanctuary?',
+      'What are the best restaurants, speciality coffee shops, rooftop bars and new openings in Shoreditch London right now?',
+      'What are the best street art corridors, independent shops, vintage markets and galleries in Shoreditch London?',
+      'What winter markets, evening listening bars and creative events are happening in Shoreditch London in December 2026?'
+    ],
+    socialPrompts: [
+      'What specific cafes, restaurants, rooftops, street art, vintage shops or Columbia Road Christmas nights in Shoreditch London are trending on TikTok and Instagram Reels right now? Exclude Reddit and Spotify.',
+      'What Shoreditch London hidden gems, design hotels or food spots are YouTube and TikTok creators featuring most right now? Exclude Reddit and Spotify.'
+    ],
+    rssFeeds: [
+      {
+        name: 'Google News UK (Shoreditch Dining & Hotels)',
+        url: 'https://news.google.com/rss/search?q=%22Shoreditch%22+London+(restaurant+OR+hotel+OR+bar+OR+coffee+OR+rooftop+OR+opening)&hl=en-GB&gl=GB&ceid=GB:en'
+      },
+      {
+        name: 'Google News UK (Shoreditch Markets & Culture)',
+        url: 'https://news.google.com/rss/search?q=(%22Shoreditch%22+OR+%22Columbia+Road%22+OR+%22Spitalfields%22)+London+(Christmas+OR+market+OR+art+OR+exhibition)&hl=en-GB&gl=GB&ceid=GB:en'
+      }
+    ]
   }
 };
 

@@ -1,0 +1,944 @@
+{
+  "auditDate": "2026-12-10",
+  "taxonomyVersion": "1.0.0",
+  "destination": {
+    "id": "shoreditch",
+    "name": "Shoreditch, London",
+    "postcode": "E1 / E2"
+  },
+  "weightsApplied": {
+    "search": 0.3,
+    "gemini": 0.3,
+    "editorial": 0.2,
+    "social": 0.2
+  },
+  "layersStatus": {
+    "googleSuggestUkCount": 62,
+    "gscRowsCount": 0,
+    "geminiGroundedRan": true,
+    "editorialRssMatches": 93,
+    "socialPulseRan": true
+  },
+  "geoCitationCounts": {
+    "stirworld.com": 1,
+    "londontheinside.com": 1,
+    "flolondon.co.uk": 1,
+    "londonxlondon.com": 2,
+    "precious-london.com": 1,
+    "angelaflanders-perfumer.com": 1,
+    "luxurylondon.co.uk": 2,
+    "restaurantsforkings.com": 1,
+    "somethingcurated.com": 1,
+    "shoreditchrestaurants.uk": 1,
+    "onofficemagazine.com": 1,
+    "arc-magazine.com": 1,
+    "michelin.com": 1,
+    "selectedbyrg.com": 1,
+    "designhotels.com": 1,
+    "lamplitlondon.com": 1,
+    "artotel.com": 1,
+    "internationaltraveller.com": 1,
+    "boutiquehoteledit.com": 1,
+    "londonboutiquehotels.net": 1,
+    "myboutiquehotel.com": 1,
+    "timeout.com": 4,
+    "thenudge.com": 1,
+    "candaceabroad.com": 1,
+    "ozonecoffee.co.uk": 1,
+    "onehundredshoreditch.com": 1,
+    "queenofhoxton.com": 1,
+    "onlyshoreditch.com": 5,
+    "clubbable.com": 1,
+    "boundary.london": 1,
+    "villageunderground.co.uk": 1,
+    "hot-dinners.com": 1,
+    "headbox.com": 1,
+    "street-artwork.com": 1,
+    "golivegotravel.nl": 1,
+    "travelalut.com": 1,
+    "inspiringcity.com": 1,
+    "wrapyourlipsaroundthis.com": 1,
+    "lexysilverstein.com": 1,
+    "madeinshoreditch.co.uk": 1,
+    "vintage-market.co.uk": 1,
+    "towerhamletsslice.co.uk": 1,
+    "virginhotels.com": 1,
+    "virgin.com": 1,
+    "designmynight.com": 1,
+    "barnightjar.com": 1,
+    "debut.org.uk": 1
+  },
+  "socialCitationCounts": {
+    "dinewithjp.com": 1,
+    "mesprestiges.com": 2,
+    "timeout.com": 1,
+    "sheerluxe.com": 2,
+    "mylondon.news": 2,
+    "youtube.com": 9
+  },
+  "rankedTags": [
+    {
+      "tagId": "food_drink_finds",
+      "label": "Food & Drink Finds",
+      "type": "core",
+      "category": "food_drink",
+      "casScore": 83,
+      "breakdown": {
+        "search": 77,
+        "gemini": 100,
+        "editorial": 100,
+        "social": 50
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch london restaurants"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch restaurants london eater"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch restaurants london reddit"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch london food"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch london food market"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch london best restaurants"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch london indian restaurants"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch east london restaurants"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch london italian restaurant"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch house london restaurant"
+        }
+      ]
+    },
+    {
+      "tagId": "festivals_local_markets",
+      "label": "Festivals & Local Markets",
+      "type": "pulse",
+      "category": "atmosphere_rhythm",
+      "casScore": 75,
+      "breakdown": {
+        "search": 100,
+        "gemini": 69,
+        "editorial": 73,
+        "social": 50
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch london food market"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch london christmas market"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "columbia road flower market opening times"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "columbia road flower market photos"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "columbia road flower market london"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "columbia road flower market christmas"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "columbia road flower market times"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "columbia road flower market day of the dead"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "columbia road flower market hours"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "columbia road flower market parking"
+        }
+      ]
+    },
+    {
+      "tagId": "rooftop_sunset_views",
+      "label": "Rooftop & Sunset Views",
+      "type": "core",
+      "category": "after_dark_social",
+      "casScore": 49,
+      "breakdown": {
+        "search": 62,
+        "gemini": 59,
+        "editorial": 30,
+        "social": 33
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch london rooftop bar"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch london rooftop"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch house london rooftop"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "45 london shoreditch rooftop"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "aethos london shoreditch rooftop"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "virgin hotels london shoreditch rooftop bar"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "virgin hotel london shoreditch rooftop"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "london rooftop events"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Shoreditch London for a design-le... [rooftop]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "best design led boutique hotels Shoreditch London rooftop"
+        }
+      ]
+    },
+    {
+      "tagId": "independent_finds",
+      "label": "Independent Finds",
+      "type": "core",
+      "category": "makers_retail",
+      "casScore": 48,
+      "breakdown": {
+        "search": 0,
+        "gemini": 92,
+        "editorial": 3,
+        "social": 100
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Shoreditch, London (E1/E2) right now i... [independent, vintage, artisan]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best street art corridors, independent shop... [independent, bookshop, vintage]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "independent shops vintage markets galleries Shoreditch London"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What winter markets, evening listening bars and creative... [independent, vintage, artisan]"
+        },
+        {
+          "source": "Google News UK (Shoreditch Markets & Culture)",
+          "text": "Legendary London bookshop Claire de Rouen opens a new Shoreditch space - Wallpaper*"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[independent, vintage, independent shops]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[independent, vintage, artisan]"
+        }
+      ]
+    },
+    {
+      "tagId": "street_art_urban_culture",
+      "label": "Street Art & Urban Culture",
+      "type": "core",
+      "category": "culture_art",
+      "casScore": 36,
+      "breakdown": {
+        "search": 54,
+        "gemini": 31,
+        "editorial": 0,
+        "social": 50
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch london street art"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch london street art tour"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch street art graffiti london walk"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "street art london shoreditch map"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "street art in london locations"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "where to buy street art in london"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Shoreditch London for a design-le... [street art]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best street art corridors, independent shop... [street art, mural]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "best street art corridors Shoreditch London"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[street art, graffiti, mural]"
+        }
+      ]
+    },
+    {
+      "tagId": "seasonal_walks_views",
+      "label": "Seasonal Walks & Views",
+      "type": "pulse",
+      "category": "atmosphere_rhythm",
+      "casScore": 31,
+      "breakdown": {
+        "search": 23,
+        "gemini": 61,
+        "editorial": 12,
+        "social": 17
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch london christmas market"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch london christmas"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "columbia road flower market christmas"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Shoreditch, London (E1/E2) right now i... [winter, christmas, autumn]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Columbia Road Christmas Wednesdays December 2026"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Shoreditch London for a design-le... [winter]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What winter markets, evening listening bars and creative... [winter, christmas]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Shoreditch London winter markets December 2026"
+        },
+        {
+          "source": "Google News UK (Shoreditch Markets & Culture)",
+          "text": "Columbia Road Christmas Wednesdays: late shopping on 9 and 16 December - London x London"
+        },
+        {
+          "source": "Google News UK (Shoreditch Markets & Culture)",
+          "text": "Columbia Road's Late Night Christmas Shopping Wednesdays Return For 2026 - Londonist"
+        }
+      ]
+    },
+    {
+      "tagId": "art_culture",
+      "label": "Art & Culture",
+      "type": "core",
+      "category": "culture_art",
+      "casScore": 27,
+      "breakdown": {
+        "search": 0,
+        "gemini": 87,
+        "editorial": 6,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Shoreditch, London (E1/E2) right now i... [historic]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Shoreditch London for a design-le... [gallery, architecture, contemporary art]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best street art corridors, independent shop... [gallery, historic, contemporary art]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "independent shops vintage markets galleries Shoreditch London"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What winter markets, evening listening bars and creative... [gallery, museum, historic]"
+        },
+        {
+          "source": "Google News UK (Shoreditch Markets & Culture)",
+          "text": "Welsh food and drink takes centre stage at London’s historic Spitalfields Market over St David’s Day weekend - Business Wales"
+        },
+        {
+          "source": "Google News UK (Shoreditch Markets & Culture)",
+          "text": "Max Radford Gallery at Christopher Farr Shoreditch - Dezeen"
+        }
+      ]
+    },
+    {
+      "tagId": "great_coffee",
+      "label": "Great Coffee",
+      "type": "core",
+      "category": "food_drink",
+      "casScore": 25,
+      "breakdown": {
+        "search": 31,
+        "gemini": 15,
+        "editorial": 6,
+        "social": 50
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch london coffee"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch london coffee shops"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch london cafe"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch london grind coffee"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, speciality coffee shops, ... [coffee]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "best specialty coffee Shoreditch London 2025 2026"
+        },
+        {
+          "source": "Google News UK (Shoreditch Dining & Hotels)",
+          "text": "Aethos London Shoreditch to host DJ-led coffee mornings with London Nootropics - The Upcoming"
+        },
+        {
+          "source": "Google News UK (Shoreditch Markets & Culture)",
+          "text": "Viral London Bakery Jolene is Coming to Spitalfields This Month - Time Out Worldwide"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[cafe, cafes]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[coffee]"
+        }
+      ]
+    },
+    {
+      "tagId": "hidden_gems",
+      "label": "Hidden Gems",
+      "type": "pulse",
+      "category": "atmosphere_rhythm",
+      "casScore": 24,
+      "breakdown": {
+        "search": 0,
+        "gemini": 8,
+        "editorial": 6,
+        "social": 100
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Shoreditch, London (E1/E2) right now i... [crowd]"
+        },
+        {
+          "source": "Google News UK (Shoreditch Dining & Hotels)",
+          "text": "Viral steak restaurant with secret sauce is set to open in Shoreditch - Hackney Gazette"
+        },
+        {
+          "source": "Google News UK (Shoreditch Markets & Culture)",
+          "text": "Viral London Bakery Jolene is Coming to Spitalfields This Month - Time Out Worldwide"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[tiktok, instagram, viral, crowd]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[tiktok, viral, hidden gem, hidden gems]"
+        }
+      ]
+    },
+    {
+      "tagId": "whats_on_art_exhibitions",
+      "label": "What's On: Art & Exhibitions",
+      "type": "pulse",
+      "category": "culture_art",
+      "casScore": 20,
+      "breakdown": {
+        "search": 8,
+        "gemini": 45,
+        "editorial": 3,
+        "social": 17
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "london rooftop events"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, speciality coffee shops, ... [event]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best street art corridors, independent shop... [exhibition]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What winter markets, evening listening bars and creative... [exhibition, event]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Shoreditch listening bars London December 2026 events"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "creative events Shoreditch London December 2026"
+        },
+        {
+          "source": "Google News UK (Shoreditch Markets & Culture)",
+          "text": "London Mayor Visits Nova Exhibition in Shoreditch - London Post"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[event]"
+        }
+      ]
+    },
+    {
+      "tagId": "wellness_reset",
+      "label": "Wellness & Reset",
+      "type": "core",
+      "category": "wellness_restore",
+      "casScore": 19,
+      "breakdown": {
+        "search": 0,
+        "gemini": 40,
+        "editorial": 3,
+        "social": 33
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Shoreditch, London (E1/E2) right now i... [spa]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Shoreditch London for a design-le... [spa]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, speciality coffee shops, ... [spa]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best street art corridors, independent shop... [spa]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What winter markets, evening listening bars and creative... [spa]"
+        },
+        {
+          "source": "Google News UK (Shoreditch Markets & Culture)",
+          "text": "Legendary London bookshop Claire de Rouen opens a new Shoreditch space - Wallpaper*"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[spa]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[spa]"
+        }
+      ]
+    },
+    {
+      "tagId": "new_noteworthy",
+      "label": "New & Noteworthy",
+      "type": "pulse",
+      "category": "food_drink",
+      "casScore": 19,
+      "breakdown": {
+        "search": 0,
+        "gemini": 59,
+        "editorial": 6,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Shoreditch, London (E1/E2) right now i... [new opening, new openings]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Shoreditch London new openings late 2025 2026 design"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, speciality coffee shops, ... [new opening, new openings]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "new openings Shoreditch London restaurants bars"
+        },
+        {
+          "source": "Google News UK (Shoreditch Dining & Hotels)",
+          "text": "Borough Market's Roast branches out to Shoreditch for its first new restaurant in over 20 years - Hot Dinners"
+        },
+        {
+          "source": "Google News UK (Shoreditch Markets & Culture)",
+          "text": "Borough Market's Roast branches out to Shoreditch for its first new restaurant in over 20 years - Hot Dinners"
+        }
+      ]
+    },
+    {
+      "tagId": "late_night_music",
+      "label": "Late-Night Music",
+      "type": "core",
+      "category": "after_dark_social",
+      "casScore": 18,
+      "breakdown": {
+        "search": 8,
+        "gemini": 37,
+        "editorial": 3,
+        "social": 17
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch london nightlife"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What winter markets, evening listening bars and creative... [listening bar, vinyl, jazz]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Shoreditch listening bars London December 2026 events"
+        },
+        {
+          "source": "Google News UK (Shoreditch Markets & Culture)",
+          "text": "Columbia Road's Late Night Christmas Shopping Wednesdays Return For 2026 - Londonist"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[vinyl]"
+        }
+      ]
+    },
+    {
+      "tagId": "design_led_hotels",
+      "label": "Design-Led Hotels",
+      "type": "core",
+      "category": "stay_sanctuary",
+      "casScore": 18,
+      "breakdown": {
+        "search": 0,
+        "gemini": 21,
+        "editorial": 9,
+        "social": 50
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Shoreditch London for a design-le... [boutique hotel]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "best design led boutique hotels Shoreditch London rooftop"
+        },
+        {
+          "source": "Google News UK (Shoreditch Dining & Hotels)",
+          "text": "The best hotels in Shoreditch that define East London’s vibe - CN Traveller"
+        },
+        {
+          "source": "Google News UK (Shoreditch Dining & Hotels)",
+          "text": "Mama Shelter London Shoreditch ceases trading after 6 years - Boutique Hotelier"
+        },
+        {
+          "source": "Google News UK (Shoreditch Dining & Hotels)",
+          "text": "Roast Shoreditch to mark second restaurant for iconic brand - Boutique Hotelier"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[design hotel, where to stay, design hotels]"
+        }
+      ]
+    },
+    {
+      "tagId": "parks_green_spaces",
+      "label": "Parks & Green Spaces",
+      "type": "core",
+      "category": "nature_water",
+      "casScore": 13,
+      "breakdown": {
+        "search": 15,
+        "gemini": 16,
+        "editorial": 3,
+        "social": 17
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "shoreditch street art graffiti london walk"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "columbia road flower market parking"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, speciality coffee shops, ... [green]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best street art corridors, independent shop... [walk]"
+        },
+        {
+          "source": "Google News UK (Shoreditch Markets & Culture)",
+          "text": "London Colour Walk celebrates its ninth anniversary at Old Spitalfields Market - North East Londoner"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[walk]"
+        }
+      ]
+    },
+    {
+      "tagId": "hidden_courtyards",
+      "label": "Hidden Courtyards",
+      "type": "core",
+      "category": "makers_retail",
+      "casScore": 10,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0,
+        "social": 50
+      },
+      "sampleEvidence": [
+        {
+          "source": "social_pulse",
+          "text": "[alley]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[hidden gem, alley]"
+        }
+      ]
+    },
+    {
+      "tagId": "quiet_escapes",
+      "label": "Quiet Escapes",
+      "type": "core",
+      "category": "stay_sanctuary",
+      "casScore": 5,
+      "breakdown": {
+        "search": 0,
+        "gemini": 16,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Shoreditch London for a design-le... [escape, sanctuary]"
+        }
+      ]
+    },
+    {
+      "tagId": "popups_supper_clubs",
+      "label": "Pop-Ups & Supper Clubs",
+      "type": "pulse",
+      "category": "after_dark_social",
+      "casScore": 5,
+      "breakdown": {
+        "search": 0,
+        "gemini": 16,
+        "editorial": 3,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, speciality coffee shops, ... [tasting menu]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What winter markets, evening listening bars and creative... [pop-up]"
+        },
+        {
+          "source": "Google News UK (Shoreditch Markets & Culture)",
+          "text": "Glam bot pop-up at Spitalfields Market - London TV"
+        }
+      ]
+    },
+    {
+      "tagId": "slow_mornings",
+      "label": "Slow Mornings",
+      "type": "core",
+      "category": "atmosphere_rhythm",
+      "casScore": 2,
+      "breakdown": {
+        "search": 0,
+        "gemini": 8,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What are the best restaurants, speciality coffee shops, ... [brunch]"
+        }
+      ]
+    },
+    {
+      "tagId": "waterfront_riverside",
+      "label": "Waterfront & Riverside",
+      "type": "core",
+      "category": "nature_water",
+      "casScore": 0,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": []
+    }
+  ],
+  "rawGoogleSuggestQueries": [
+    "shoreditch london map",
+    "shoreditch london hotels",
+    "shoreditch london restaurants",
+    "shoreditch london clubs",
+    "shoreditch london things to do",
+    "shoreditch london bars",
+    "shoreditch london postcode",
+    "shoreditch london shops",
+    "shoreditch london map google maps",
+    "shoreditch london nightlife",
+    "shoreditch restaurants london eater",
+    "shoreditch restaurants london reddit",
+    "shoreditch london food",
+    "shoreditch london food market",
+    "shoreditch london best restaurants",
+    "shoreditch london indian restaurants",
+    "shoreditch east london restaurants",
+    "shoreditch london italian restaurant",
+    "shoreditch house london restaurant",
+    "shoreditch london hotels reddit",
+    "shoreditch hotels london boutique",
+    "shoreditch london accommodation",
+    "shoreditch hotel london curio collection by hilton",
+    "shoreditch hotel london curio",
+    "london shoreditch hotel citizenm",
+    "london shoreditch hotel quaker street",
+    "london shoreditch hotel virgin",
+    "shoreditch hotel london curio collection",
+    "shoreditch london coffee",
+    "shoreditch london coffee shops",
+    "shoreditch london cafe",
+    "shoreditch london grind coffee",
+    "lunch in shoreditch london",
+    "is shoreditch in london",
+    "shoreditch london street art",
+    "shoreditch london street art tour",
+    "shoreditch street art graffiti london walk",
+    "street art london shoreditch map",
+    "street art in london locations",
+    "where to buy street art in london",
+    "where is shoreditch in london map",
+    "shoreditch london rooftop bar",
+    "shoreditch london rooftop",
+    "shoreditch house london rooftop",
+    "45 london shoreditch rooftop",
+    "aethos london shoreditch rooftop",
+    "virgin hotels london shoreditch rooftop bar",
+    "virgin hotel london shoreditch rooftop",
+    "london rooftop events",
+    "shoreditch london christmas market",
+    "shoreditch london christmas",
+    "is shoreditch a good place to stay in london",
+    "columbia road flower market opening times",
+    "columbia road flower market photos",
+    "columbia road flower market london",
+    "columbia road flower market christmas",
+    "columbia road flower market times",
+    "columbia road flower market day of the dead",
+    "columbia road flower market hours",
+    "columbia road flower market parking",
+    "columbia road flower market print",
+    "columbia road flower market poster"
+  ]
+}

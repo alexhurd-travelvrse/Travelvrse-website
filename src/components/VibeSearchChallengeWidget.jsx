@@ -18,6 +18,9 @@ import { loadPortableVibeProfile, savePortableTripContext, computeTripDates, get
 import { trackCoreFunnelEvent } from '../services/vibeIntentTelemetry';
 import MobileVibePullChallenge from './MobileVibePullChallenge';
 import VibeConfirmationBoard from './VibeConfirmationBoard';
+import InlineVibeMatchTeaser from './InlineVibeMatchTeaser';
+import { getDestinationTrendSignal } from '../data/atmosvibeTrendSignals';
+import { ATMOSVIBE_NEIGHBOURHOODS } from '../data/atmosvibeNeighbourhoods';
 
 // Comprehensive DESTINATION-LEVEL Database (Focusing on the neighborhood, not a single hotel)
 const DESTINATION_DATABASE = {
@@ -795,6 +798,22 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
 
   // Shared Trip Context (Date, Nights, Party Size) — track whether user explicitly entered dates
   const [tripContext, setTripContext] = useState(() => loadPortableVibeProfile()?.tripContext || getDefaultTripContext());
+  const southBankTrendSignal = useMemo(() => getDestinationTrendSignal('south-bank'), []);
+  const [activeTrendTag, setActiveTrendTag] = useState(() => {
+    if (typeof window === 'undefined') return null;
+    const p = new URLSearchParams(window.location.search).get('vibe');
+    return p || null;
+  });
+  const [sbSavedProfile, setSbSavedProfile] = useState(() => loadPortableVibeProfile('southbank'));
+  const handleSelectSbTrendTag = (tagId) => {
+    setActiveTrendTag(tagId || null);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      if (tagId) url.searchParams.set('vibe', tagId);
+      else url.searchParams.delete('vibe');
+      window.history.replaceState({}, '', url.toString());
+    }
+  };
   const [datesUserEntered, setDatesUserEntered] = useState(() => Boolean(loadPortableVibeProfile()?.tripContext?.travelWindow === 'custom'));
 
   const updateDesktopTrip = (patch) => {
@@ -1989,6 +2008,48 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
               liveHotelsById={sbLiveHotels}
               tripContext={tripContext}
               loadingRates={false}
+              trendSignal={southBankTrendSignal}
+              activeTrendTag={activeTrendTag}
+              onSelectTrendTag={handleSelectSbTrendTag}
+              beforeGridSlot={
+                southBankTrendSignal && ATMOSVIBE_NEIGHBOURHOODS.southbank ? (
+                  <InlineVibeMatchTeaser
+                    hood={{
+                      ...ATMOSVIBE_NEIGHBOURHOODS.southbank,
+                      slug: 'south-bank',
+                      storyBeats: {
+                        ...ATMOSVIBE_NEIGHBOURHOODS.southbank.storyBeats,
+                        culture: {
+                          ...ATMOSVIBE_NEIGHBOURHOODS.southbank.storyBeats.culture,
+                          left: { ...ATMOSVIBE_NEIGHBOURHOODS.southbank.storyBeats.culture.left, id: 'brutalist_culture', photo: '/media/southbank/tate-modern.jpg', whisper: 'Turbine Hall scale, riverfront brutalism and iconic riverside art.' },
+                          right: { ...ATMOSVIBE_NEIGHBOURHOODS.southbank.storyBeats.culture.right, id: 'hidden_energy', photo: '/media/southbank/leake-street.jpg', whisper: '300m underground street-art vaults and independent arches 6 minutes inland.' }
+                        },
+                        time: {
+                          ...ATMOSVIBE_NEIGHBOURHOODS.southbank.storyBeats.time,
+                          left: { ...ATMOSVIBE_NEIGHBOURHOODS.southbank.storyBeats.time.left, id: 'first_light', photo: '/media/southbank/southbank-hero-sunlit.jpg', whisper: 'Uncrowded 8:30am Thames walkways and single-origin flat whites.' },
+                          right: { ...ATMOSVIBE_NEIGHBOURHOODS.southbank.storyBeats.time.right, id: 'golden_hour', photo: '/media/southbank/pull-rooftop-buzz.jpg', whisper: 'Amber reflections over St Paul’s and golden-hour riverfront terraces.' }
+                        },
+                        wander: {
+                          ...ATMOSVIBE_NEIGHBOURHOODS.southbank.storyBeats.wander,
+                          left: { ...ATMOSVIBE_NEIGHBOURHOODS.southbank.storyBeats.wander.left, id: 'indie_makers', photo: '/media/southbank/gabriels-wharf.jpg', whisper: 'Independent maker studios and courtyard cafés 2 minutes off Queen’s Walk.' },
+                          right: { ...ATMOSVIBE_NEIGHBOURHOODS.southbank.storyBeats.wander.right, id: 'river_promenade', photo: '/media/southbank/southbank-hero-sunlit.jpg', whisper: 'Open-air antique bookstalls beneath Waterloo Bridge and riverfront buzz.' }
+                        }
+                      }
+                    }}
+                    trendSignal={southBankTrendSignal}
+                    savedProfile={sbSavedProfile}
+                    tripContext={tripContext}
+                    onMatchComplete={({ savedProfile: nextProfile, matchedTrendTag }) => {
+                      if (nextProfile) setSbSavedProfile(nextProfile);
+                      if (matchedTrendTag) handleSelectSbTrendTag(matchedTrendTag);
+                      setTimeout(() => {
+                        const el = document.getElementById('vcb-board-grid');
+                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }, 120);
+                    }}
+                  />
+                ) : null
+              }
               onUpdateTrip={(patch) => {
                 const nextNights = patch.nights ?? tripContext.nights;
                 const nextCheckin = patch.checkin ?? tripContext.checkin;

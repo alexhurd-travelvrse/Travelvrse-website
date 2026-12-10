@@ -288,7 +288,7 @@ export function buildSouthBankHubJsonLd() {
         '@type': 'WebPage',
         '@id': `${CANONICAL_URLS.southBankHub}#webpage`,
         url: CANONICAL_URLS.southBankHub,
-        name: 'South Bank, London: Curated Hotels, Hidden Gems & Insider Guide (2026) | Travelvrse',
+        name: "What's Vibing in South Bank, London (SE1) — Hotels, Hidden Gems & Insider Guide (2026) | Travelvrse",
         dateModified: '2026-12-10',
         about: { '@id': `${CANONICAL_URLS.southBankHub}#destination` },
         publisher: { '@id': `${SITE_ORIGIN}/#organization` },

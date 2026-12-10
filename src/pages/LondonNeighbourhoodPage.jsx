@@ -176,8 +176,8 @@ export default function LondonNeighbourhoodPage() {
   };
 
   const canonicalUrl = `https://www.travelvrse.com/destinations/london/${hood.slug}`;
-  const pageTitle = `${hood.fullTitle}: Vibe-First Travel Guide, Stays & Local Gems (2026) | Travelvrse`;
-  const pageDesc = `${hood.tagline} Verified Atmosvibe neighbourhood signature, boutique stays, walks and independent local gems in ${hood.postcode}.`;
+  const pageTitle = `What's Vibing in ${hood.fullTitle} — Local Gems, Stays & Insider Guide (2026) | Travelvrse`;
+  const pageDesc = `Discover what is vibey in ${hood.cityName}, London (${hood.postcode}): ${hood.tagline} Field-checked local gems, boutique stays and walks.`;
 
   const jsonLd = {
     '@context': 'https://schema.org',

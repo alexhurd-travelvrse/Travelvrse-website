@@ -110,7 +110,7 @@ function renderSouthBankHubBody() {
     <main style="max-width:1040px;margin:0 auto;padding:32px 20px;font-family:Inter,system-ui,sans-serif;color:#f8fafc;background:#0b0d10;">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <span>London South Bank (SE1)</span></nav>
       <p>Audited On-Site: December 2026 &middot; Scouted by <a href="/scouts/alex-hurd">${esc(SCOUT_ALEX_HURD.name)} (${esc(SCOUT_ALEX_HURD.handle)})</a> &middot; <a href="https://atmosvibe.io/signatures/london/south-bank">Vibe Data Verified by Atmosvibe</a></p>
-      <h1>South Bank, London: Curated Hotels, Hidden Gems &amp; Insider Guide</h1>
+      <h1>What&rsquo;s Vibing in South Bank, London (SE1) &mdash; Hotels, Hidden Gems &amp; Insider Guide</h1>
       <p><strong>Quick Answer — What&rsquo;s Vibing on South Bank (SE1):</strong> South Bank pairs Thames-side icons like Tate Modern and the Southbank Centre with independent pockets just 2 to 6 minutes inland, including Gabriel&rsquo;s Wharf Makers (120m off the riverfront), Lower Marsh Market and the changing street-art vaults of Leake Street Arches. For boutique stays within a 2 to 4 minute walk of Tate Modern, Sea Containers London suits travellers wanting Tom Dixon design and 12th Knot rooftop sunset views, while Bankside Hotel offers a quieter tree-lined mews setting.</p>
       <p><a href="/pull/southbank">Start the 30-Second South Bank Vibe Match &rarr;</a> &middot; <a href="/play/sea-containers">Start Sea Containers Vibe Walk &rarr;</a></p>
       ${sbTrendingHtml}
@@ -250,9 +250,9 @@ function renderScoutProfileBody() {
 const ROUTES = [
   {
     routePath: 'destinations/london/south-bank',
-    title: 'South Bank, London: Curated Hotels, Hidden Gems & Insider Guide (2026) | Travelvrse',
+    title: "What's Vibing in South Bank, London (SE1) — Hotels, Hidden Gems & Insider Guide (2026) | Travelvrse",
     description:
-      'On-site verified guide to London’s South Bank (SE1). Compare Sea Containers London and Bankside Hotel, discover zero-chain local gems like Gabriel’s Wharf, and explore timed walks.',
+      'Discover what is vibey in South Bank, London (SE1): compare Sea Containers London and Bankside Hotel, explore independent hidden gems like Gabriel’s Wharf, and follow timed walks.',
     canonicalUrl: CANONICAL_URLS.southBankHub,
     jsonLd: buildSouthBankHubJsonLd(),
     bodyHtml: renderSouthBankHubBody()

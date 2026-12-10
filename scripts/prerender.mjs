@@ -278,8 +278,8 @@ const ROUTES = [
     routePath: 'pull/southbank',
     title: 'South Bank, London Vibe Match — Feel the Place Before You Book | Travelvrse',
     description:
-      'Take the 20-second South Bank Vibe Match: 4 visual trade-offs to discover how you want London’s South Bank to feel, explore curated SE1 hotels near Tate Modern, and unlock a stay credit.',
-    canonicalUrl: 'https://www.travelvrse.com/pull/southbank',
+      'Take the 30-second South Bank Vibe Match: 4 visual trade-offs to discover how you want London’s South Bank to feel and explore curated SE1 hotels near Tate Modern.',
+    canonicalUrl: CANONICAL_URLS.southBankHub,
     ogImage: 'https://www.travelvrse.com/media/southbank/pull-golden-hour.jpg',
     jsonLd: {
       '@context': 'https://schema.org',

@@ -222,6 +222,17 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
       intentTags: ['fulham_pier_food', 'bridge_sunset', 'boathouse_bar'],
       nominatedBy: '@AlexCulture',
       isFree: true
+    },
+    {
+      id: 'fp-winter-towpath-dusk',
+      slot: 'Dec Dusk',
+      timeWindow: '15:30–16:30 · Winter',
+      walkFromAnchor: '1 min from Fulham Pier',
+      title: 'Follow the flat winter Thames towpath west toward Hammersmith',
+      why: 'Crisp river air, historic rowing clubs lit up at dusk and wide open West London skies.',
+      intentTags: ['palace_winter_walk', 'bridge_sunset', 'rowing_water'],
+      nominatedBy: '@AlexCulture',
+      isFree: true
     }
   ],
 
@@ -278,6 +289,17 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
       title: 'Catch the Shard glowing above Borough’s Victorian iron viaducts',
       why: 'Classic old-meets-new London framing right as the market shutters drop and wine bars light up.',
       intentTags: ['shard_dusk', 'borough_feast', 'beer_mile'],
+      nominatedBy: '@AlexCulture',
+      isFree: true
+    },
+    {
+      id: 'bb-borough-festive-morning',
+      slot: 'Dec Mornings',
+      timeWindow: '09:30–10:30 · Wed–Fri',
+      walkFromAnchor: '2 min from London Bridge',
+      title: 'Walk beneath Borough Market’s festive December garlands before the rush',
+      why: 'See the Victorian ironwork dressed for winter with fresh pastries and mulled cider before midday crowds arrive.',
+      intentTags: ['borough_festive_market', 'borough_stalls', 'borough_feast'],
       nominatedBy: '@AlexCulture',
       isFree: true
     }
@@ -338,6 +360,17 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
       intentTags: ['west_end_stage', 'old_compton_bars', 'neon_dusk'],
       nominatedBy: '@AlexCulture',
       isFree: true
+    },
+    {
+      id: 'sh-carnaby-winter-lights',
+      slot: 'Dec Dusk',
+      timeWindow: '16:30–17:45 · Weekdays',
+      walkFromAnchor: '2 min off Berwick Street',
+      title: 'Walk under the Carnaby Street Christmas lights before evening crowds',
+      why: 'Catch Soho’s signature winter light installation just after dusk, then duck 40 metres into Kingly Court.',
+      intentTags: ['carnaby_winter_lights', 'kingly_courtyard', 'neon_dusk'],
+      nominatedBy: '@AlexCulture',
+      isFree: true
     }
   ],
 
@@ -394,6 +427,17 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
       title: 'Pick up a hot salt-beef or cream-cheese beigel on Brick Lane',
       why: 'A genuine East End institution since 1974 — best eaten warm while wandering the vintage alleys.',
       intentTags: ['brick_lane_spice', 'shoreditch_dusk', 'listening_rooftop'],
+      nominatedBy: '@AlexCulture',
+      isFree: true
+    },
+    {
+      id: 'sd-columbia-christmas-wed',
+      slot: 'Dec Wednesdays',
+      timeWindow: '17:00–21:00 · Dec Weds',
+      walkFromAnchor: '8 min from Redchurch Street',
+      title: 'Catch Columbia Road Christmas Wednesdays with carols & late-night shops',
+      why: 'Fairy-lit Victorian independent shopfronts, live carol singing, makers and mulled wine every Wednesday in December.',
+      intentTags: ['columbia_christmas_night', 'columbia_morning', 'spitalfields_makers'],
       nominatedBy: '@AlexCulture',
       isFree: true
     }

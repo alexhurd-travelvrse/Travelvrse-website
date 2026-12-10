@@ -241,6 +241,7 @@ export default function LondonNeighbourhoodPage() {
           cityName={hood.cityName}
           postcode={hood.postcode}
           matchSlug={hood.matchSlug || hood.slug}
+          layoutMode={hood.slug === 'richmond' ? 'destination' : 'classic'}
           picks={picks}
           gems={hood.gems || []}
           stays={hood.stays || []}

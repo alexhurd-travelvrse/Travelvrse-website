@@ -22,6 +22,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: false,
         velocity: 'steady',
         confidence: 'high',
+        tilePhoto: '/media/london/richmond/b1-left.jpg',
+        photoKeywords: ['garden', 'park', 'view', 'meadow', 'river', 'exterior', 'nature', 'terrace'],
         whisper:
           'Richmond Park’s dawn red deer, Petersham Meadows and Kew Gardens rank #1 across Search, AI, Editorial and Social — start at Richmond Gate before 9am.',
         evidenceSources: ['Google UK Search', 'Gemini GEO', 'UK Editorial', 'Social Pulse'],
@@ -40,6 +42,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: false,
         velocity: 'rising',
         confidence: 'high',
+        tilePhoto: '/media/london/richmond/b3-right.jpg',
+        photoKeywords: ['restaurant', 'dining', 'bar', 'lounge', 'breakfast', 'food', 'cafe', 'terrace'],
         whisper:
           'From Tower House’s glass-roofed fire cooking on Bridge Street to Noci, Mignonette Bistro and quiet riverside pubs, Richmond’s dining scene is surging.',
         evidenceSources: ['Google UK Search', 'Gemini GEO', 'Olive Magazine', 'Social Pulse'],
@@ -58,6 +62,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: true,
         velocity: 'rising',
         confidence: 'high',
+        tilePhoto: '/seasonal/richmond/kew-winter-lights.jpg',
+        photoKeywords: ['view', 'river', 'balcony', 'terrace', 'evening', 'exterior', 'facade'],
         whisper:
           'Christmas at Kew’s 3km light trail (through 3 Jan) and winter dusk views from Richmond Hill are leading December demand — pair with a quiet hilltop or river stay.',
         evidenceSources: ['Google UK Search', 'Kew Gardens', 'Time Out', 'Social Pulse'],
@@ -76,6 +82,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: true,
         velocity: 'rising',
         confidence: 'high',
+        tilePhoto: '/media/london/richmond/b3-left.jpg',
+        photoKeywords: ['lobby', 'lounge', 'boutique', 'design', 'suite', 'room', 'interior'],
         whisper:
           'Paved Court and Peggy Jean’s river barge are peaking on social feeds — pair them with quieter Brewers Lane and The Coach & Horses just 60 metres across the Green.',
         evidenceSources: ['Social Pulse', 'Gemini GEO', 'Visit Richmond'],
@@ -94,6 +102,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: true,
         velocity: 'rising',
         confidence: 'high',
+        tilePhoto: '/seasonal/richmond/richmond-festive-market.jpg',
+        photoKeywords: ['bar', 'lounge', 'restaurant', 'lobby', 'evening', 'exterior'],
         whisper:
           'Richmond Artisan Market at Heron Square (every December weekend) and Hampton Court Palace Festive Fayre are driving a sharp December UK search spike.',
         evidenceSources: ['Google UK Search', 'MyRichmond', 'Social Pulse'],

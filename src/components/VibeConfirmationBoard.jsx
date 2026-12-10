@@ -201,9 +201,23 @@ export default function VibeConfirmationBoard({
   trendSignal = null,
   activeTrendTag = null,
   onSelectTrendTag = null,
-  beforeGridSlot = null
+  beforeGridSlot = null,
+  layoutMode = 'classic'
 }) {
+  const isDestinationDeck = layoutMode === 'destination';
   const spotifyPlayer = useSpotifyPlayer();
+  const [hasScrolledPastHero, setHasScrolledPastHero] = useState(false);
+
+  useEffect(() => {
+    if (!isDestinationDeck || typeof window === 'undefined') {
+      setHasScrolledPastHero(true);
+      return;
+    }
+    const onScroll = () => setHasScrolledPastHero(window.scrollY > 220);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [isDestinationDeck]);
 
   // Swappable index per slot (a -> f) + swap counters for BI telemetry
   const [slotIdx, setSlotIdx] = useState({
@@ -343,8 +357,24 @@ export default function VibeConfirmationBoard({
         ? stay.photos
         : [{ url: stay.photo || heroPhoto, caption: stay.name }];
     const rankedPhotos = rankPhotosByVibe ? rankPhotosByVibe(rawPhotos, picks) : rawPhotos;
-    const baseRate = Number(live.liveRate || live.retailRate || stay.fallbackRetail || stay.nightlyRate || 245);
-    const isUpgraded = tier === 'upgraded';
+    // Dynamic Vibe-Matched Photography (honest match only — never fake a label!)
+    let selectedPhoto = rankedPhotos[isUpgraded && rankedPhotos.length > 1 ? 1 : 0] || rankedPhotos[0];
+    let vibePhotoLabel = null;
+    if (isDestinationDeck && activeTrendObj?.photoKeywords?.length && rankedPhotos.length > 0) {
+      const kws = activeTrendObj.photoKeywords;
+      const matched = rankedPhotos.find((p) => {
+        const cap = String(p?.caption || '').toLowerCase();
+        return kws.some((kw) => cap.includes(kw));
+      });
+      if (matched) {
+        selectedPhoto = matched;
+        vibePhotoLabel = `Showing for: ${activeTrendObj.tag?.label || activeTrendObj.tagId}`;
+      } else {
+        selectedPhoto = rankedPhotos[0];
+      }
+    }
+    const baseRate = Number(live.liveRate || live.retailRate || stay.fallbackRetail || stay.nightlyRate || stay.indicativeRate || 245);
+    const isUpgraded = tier === 'upgraded' && !isDestinationDeck;
     const nightlyRate = isUpgraded ? Math.round(baseRate * 1.28) : baseRate;
     const roomTitle = isUpgraded
       ? (stay.upgradedRoomName || 'River / City View Balcony Suite')
@@ -362,7 +392,8 @@ export default function VibeConfirmationBoard({
       roomTitle,
       perks,
       photos: rankedPhotos,
-      heroImg: rankedPhotos[isUpgraded && rankedPhotos.length > 1 ? 1 : 0]?.url || rankedPhotos[0]?.url || heroPhoto
+      vibePhotoLabel,
+      heroImg: selectedPhoto?.url || rankedPhotos[0]?.url || heroPhoto
     };
   };
 
@@ -471,21 +502,24 @@ export default function VibeConfirmationBoard({
     } catch {}
   };
 
-  const makeSwipeHandlers = (slot, total) => ({
-    onTouchStart: (e) => {
-      const t = e.touches[0];
-      touchStartRef.current = { x: t.clientX, y: t.clientY };
-    },
-    onTouchEnd: (e) => {
-      if (total <= 1) return;
-      const t = e.changedTouches[0];
-      const dx = t.clientX - touchStartRef.current.x;
-      const dy = t.clientY - touchStartRef.current.y;
-      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-        handleSwap(slot, total, dx < 0 ? 1 : -1);
+  const makeSwipeHandlers = (slot, total) => {
+    if (isDestinationDeck) return {};
+    return {
+      onTouchStart: (e) => {
+        const t = e.touches[0];
+        touchStartRef.current = { x: t.clientX, y: t.clientY };
+      },
+      onTouchEnd: (e) => {
+        if (total <= 1) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - touchStartRef.current.x;
+        const dy = t.clientY - touchStartRef.current.y;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+          handleSwap(slot, total, dx < 0 ? 1 : -1);
+        }
       }
-    }
-  });
+    };
+  };
 
   const handlePlayMusic = () => {
     triggerVibeHaptic('tap');
@@ -576,7 +610,9 @@ export default function VibeConfirmationBoard({
                 borderRadius: '999px'
               }}
             >
-              {letter} · {isUpgraded ? 'Upgraded Stay' : 'Normal Stay'}
+              {isDestinationDeck
+                ? '02 · Your Stay'
+                : `${letter} · ${isUpgraded ? 'Upgraded Stay' : 'Normal Stay'}`}
             </span>
             {activeTrendObj && activeTrendObj.slotPreferences?.[slotKey] === stay.id && (
               <span className="vcb-matched-badge">Matched</span>
@@ -593,6 +629,12 @@ export default function VibeConfirmationBoard({
 
             <div style={{ position: 'absolute', bottom: '12px', left: '14px', right: '14px', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '8px' }}>
               <div>
+                {stay.vibePhotoLabel && (
+                  <div className="vcb-photo-vibe-label">
+                    <Sparkles size={10} />
+                    <span>{stay.vibePhotoLabel}</span>
+                  </div>
+                )}
                 <div style={{ fontSize: '11px', fontWeight: 600, color: isUpgraded ? '#e6c587' : 'rgba(248, 247, 244, 0.72)' }}>
                   {stay.roomTitle}
                 </div>
@@ -685,7 +727,7 @@ export default function VibeConfirmationBoard({
           </div>
         </div>
 
-        {renderSwapBar(slotKey, slotIdx[slotKey], stayItems.length, isUpgraded ? 'Swap Upgrade' : 'Swap Stay')}
+        {renderSwapBar(slotKey, slotIdx[slotKey], stayItems.length, isDestinationDeck ? 'Explore another stay' : (isUpgraded ? 'Swap Upgrade' : 'Swap Stay'))}
       </article>
     );
   };
@@ -709,7 +751,11 @@ export default function VibeConfirmationBoard({
             </Link>
           </div>
           <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(26px, 3.6vw, 38px)', fontWeight: 500, margin: 0, lineHeight: 1.1, letterSpacing: '-0.02em', color: '#f8f7f4' }}>
-            Your curated {cityName} <em style={{ fontStyle: 'italic', color: '#e6c587' }}>trip board</em>
+            {isDestinationDeck ? (
+              <>Find your kind of <em style={{ fontStyle: 'italic', color: '#e6c587' }}>{cityName}</em></>
+            ) : (
+              <>Your curated {cityName} <em style={{ fontStyle: 'italic', color: '#e6c587' }}>trip board</em></>
+            )}
           </h1>
         </div>
 
@@ -739,46 +785,88 @@ export default function VibeConfirmationBoard({
         </button>
       </div>
 
-      {/* UNIFIED TOP 5 CAS VIBE FILTER BAR (driven by live 4-pillar Atmosvibe CAS) */}
+      {/* IN DESTINATION DECK MODE: Put Inline Beat 01 Vibe Match cleanly above the Visual Vibe Story Tiles */}
+      {isDestinationDeck && beforeGridSlot}
+
+      {/* UNIFIED TOP 5 CAS VIBE SELECTOR (Visual Story Tiles in Destination Deck mode, sleek pills in Classic mode) */}
       {trendSignal?.topTrendingTags?.length > 0 && (
-        <div className="vcb-trend-bar" aria-label={`Filter by vibe in ${cityName}`}>
+        <div className="vcb-trend-bar" aria-label={`Trending vibes in ${cityName}`}>
           <div className="vcb-trend-bar-head">
             <span className="vcb-trend-eyebrow">
               <Sparkles size={12} />
-              <span>Filter by Vibe · {cityName} · {trendSignal.periodLabel}</span>
+              <span>{isDestinationDeck ? `Trending in ${cityName} · ${trendSignal.periodLabel}` : `Filter by Vibe · ${cityName} · ${trendSignal.periodLabel}`}</span>
             </span>
             <span className="vcb-trend-attr">
               <span className="vcb-pulse-dot" aria-hidden="true" /> Live Dec Pulse · Powered by Atmosvibe
             </span>
           </div>
 
-          <div className="vcb-trend-pills" role="tablist" aria-label="Filter by vibe">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={!activeTrendTag}
-              className={`vcb-trend-pill ${!activeTrendTag ? 'is-active' : ''}`}
-              onClick={() => handleSelectTrendPill(null)}
-            >
-              All Vibes
-            </button>
-            {trendSignal.topTrendingTags.map((item) => {
-              const isActive = activeTrendTag === item.tagId;
-              return (
-                <button
-                  key={item.tagId}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  className={`vcb-trend-pill ${isActive ? 'is-active' : ''}`}
-                  onClick={() => handleSelectTrendPill(item.tagId)}
-                >
-                  {item.isPulse && <span className="vcb-pulse-dot" aria-hidden="true" />}
-                  <span>{item.tag?.label || item.tagId}</span>
-                </button>
-              );
-            })}
-          </div>
+          {isDestinationDeck ? (
+            <div className="vcb-story-strip" role="tablist" aria-label="Choose a destination vibe">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={!activeTrendTag}
+                className={`vcb-story-tile ${!activeTrendTag ? 'is-active' : ''}`}
+                onClick={() => handleSelectTrendPill(null)}
+              >
+                <img src={heroPhoto} alt={`All ${cityName} vibes`} />
+                <div className="vcb-story-tile-scrim" />
+                <span className="vcb-story-tile-label">All {cityName} Vibes</span>
+              </button>
+              {trendSignal.topTrendingTags.map((item) => {
+                const isActive = activeTrendTag === item.tagId;
+                return (
+                  <button
+                    key={item.tagId}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`vcb-story-tile ${isActive ? 'is-active' : ''}`}
+                    onClick={() => handleSelectTrendPill(item.tagId)}
+                  >
+                    <img src={item.tilePhoto || heroPhoto} alt={item.tag?.label || item.tagId} />
+                    <div className="vcb-story-tile-scrim" />
+                    {item.isPulse && (
+                      <span className="vcb-story-tile-pulse">
+                        <span className="vcb-pulse-dot" aria-hidden="true" />
+                        <span>Pulse</span>
+                      </span>
+                    )}
+                    <span className="vcb-story-tile-label">{item.tag?.label || item.tagId}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="vcb-trend-pills" role="tablist" aria-label="Filter by vibe">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={!activeTrendTag}
+                className={`vcb-trend-pill ${!activeTrendTag ? 'is-active' : ''}`}
+                onClick={() => handleSelectTrendPill(null)}
+              >
+                All Vibes
+              </button>
+              {trendSignal.topTrendingTags.map((item) => {
+                const isActive = activeTrendTag === item.tagId;
+                return (
+                  <button
+                    key={item.tagId}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`vcb-trend-pill ${isActive ? 'is-active' : ''}`}
+                    onClick={() => handleSelectTrendPill(item.tagId)}
+                  >
+                    {item.isPulse && <span className="vcb-pulse-dot" aria-hidden="true" />}
+                    <span>{item.tag?.label || item.tagId}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           {activeTrendObj && (
             <div className="vcb-trend-whisper">
@@ -793,19 +881,21 @@ export default function VibeConfirmationBoard({
         </div>
       )}
 
-      {/* OPTIONAL INLINE BEAT 01 VIBE MATCH TEASER */}
-      {beforeGridSlot}
+      {/* IN CLASSIC MODE: Inline Beat 01 sits right above the 6-card grid */}
+      {!isDestinationDeck && beforeGridSlot}
 
-      {/* 6-CARD RESPONSIVE GRID (a -> f) */}
-      <div id="vcb-board-grid" className="vcb-grid">
-        {/* a) VIBE - LOCAL GEM */}
+      {/* RESPONSIVE DECK GRID (4 Primary Containers 2x2 in Destination Deck mode | 6 Cards 3x2 in Classic mode) */}
+      <div id="vcb-board-grid" className={`vcb-grid ${isDestinationDeck ? 'vcb-grid-destination' : ''}`}>
+        {/* 01 / a) SELECTED VIBE DISCOVERY (LOCAL GEM) */}
         <article className="vcb-card" {...makeSwipeHandlers('vibe_gem', gemItems.length)}>
           <div>
             <div className="vcb-photo-stage">
               <img src={activeGem.photo || activeGem.image || heroPhoto} alt={activeGem.name} />
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,13,16,0.4) 0%, rgba(11,13,16,0.06) 45%, rgba(17,20,25,0.92) 100%)', pointerEvents: 'none' }} />
               <span style={{ position: 'absolute', top: '12px', left: '12px', fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', background: 'rgba(11, 13, 16, 0.78)', border: '1px solid rgba(110, 231, 183, 0.45)', color: '#6ee7b7', padding: '4px 10px', borderRadius: '999px' }}>
-                a · Vibe · Local Gem
+                {isDestinationDeck
+                  ? `01 · ${activeTrendObj?.tag?.label || 'Local Discovery'}`
+                  : 'a · Vibe · Local Gem'}
               </span>
               {activeTrendObj && activeTrendObj.slotPreferences?.vibe_gem === activeGem.id && (
                 <span className="vcb-matched-badge">Matched</span>
@@ -833,16 +923,17 @@ export default function VibeConfirmationBoard({
               </p>
             </div>
           </div>
-          {renderSwapBar('vibe_gem', slotIdx.vibe_gem, gemItems.length, 'Swap Local Gem')}
+          {renderSwapBar('vibe_gem', slotIdx.vibe_gem, gemItems.length, isDestinationDeck ? 'Explore another spot' : 'Swap Local Gem')}
         </article>
 
-        {/* b) UPGRADED STAY */}
+        {/* 02 / b) STAY (Single swappable Stay container in Destination Deck mode; Upgraded Stay in Classic mode) */}
         {renderStayCard(activeUpgradedStay, 'upgraded', 'upgraded_stay', 'b')}
 
-        {/* c) NORMAL STAY */}
-        {renderStayCard(activeNormalStay, 'normal', 'normal_stay', 'c')}
+        {/* c) NORMAL STAY (Classic / White-Label Hotel mode only) */}
+        {!isDestinationDeck && renderStayCard(activeNormalStay, 'normal', 'normal_stay', 'c')}
 
-        {/* d) HOTEL ONSITE ATTRACTIONS */}
+        {/* d) HOTEL ONSITE ATTRACTIONS (Classic / White-Label Hotel mode only) */}
+        {!isDestinationDeck && (
         <article className="vcb-card" {...makeSwipeHandlers('hotel_onsite', onsiteItems.length)}>
           <div>
             <div className="vcb-photo-stage">
@@ -900,15 +991,16 @@ export default function VibeConfirmationBoard({
           </div>
           {renderSwapBar('hotel_onsite', slotIdx.hotel_onsite, onsiteItems.length, 'Swap Onsite Spot')}
         </article>
+        )}
 
-        {/* e) TOUR */}
+        {/* 03 / e) TOUR */}
         <article className="vcb-card" {...makeSwipeHandlers('tour', tourItems.length)}>
           <div>
             <div className="vcb-photo-stage">
               <img src={activeTour.photo || activeTour.image || heroPhoto} alt={activeTour.name || activeTour.title} />
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,13,16,0.4) 0%, rgba(11,13,16,0.06) 45%, rgba(17,20,25,0.92) 100%)', pointerEvents: 'none' }} />
               <span style={{ position: 'absolute', top: '12px', left: '12px', fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', background: 'rgba(11, 13, 16, 0.78)', border: '1px solid rgba(125, 211, 252, 0.4)', color: '#7dd3fc', padding: '4px 10px', borderRadius: '999px' }}>
-                e · Local Tour
+                {isDestinationDeck ? '03 · Explore' : 'e · Local Tour'}
               </span>
               {activeTrendObj && activeTrendObj.slotPreferences?.tour === activeTour.id && (
                 <span className="vcb-matched-badge">Matched</span>
@@ -953,7 +1045,7 @@ export default function VibeConfirmationBoard({
               <img src={activeMusic.photo || heroPhoto} alt={activeMusic.title} />
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,13,16,0.45) 0%, rgba(11,13,16,0.2) 45%, rgba(17,20,25,0.95) 100%)', pointerEvents: 'none' }} />
               <span style={{ position: 'absolute', top: '12px', left: '12px', fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', background: 'rgba(11, 13, 16, 0.78)', border: '1px solid rgba(30, 215, 96, 0.45)', color: '#1ed760', padding: '4px 10px', borderRadius: '999px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                <Music size={10} /> f · Music
+                <Music size={10} /> {isDestinationDeck ? '04 · Listen' : 'f · Music'}
               </span>
               <button
                 type="button"
@@ -1029,42 +1121,46 @@ export default function VibeConfirmationBoard({
         </article>
       </div>
 
-      {/* STICKY BOTTOM "YOUR TRIP" BAR */}
-      {stickyStay && (
+      {/* STICKY BOTTOM "YOUR TRIP" BAR (Hero-first: appears after scrolling past hero in Destination Deck mode) */}
+      {stickyStay && (!isDestinationDeck || (hasScrolledPastHero && !hotelDrawer && !showDatesSheet)) && (
         <div className="vcb-sticky-bar">
           <div className="vcb-sticky-inner">
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
               <div>
-                <div style={{ fontSize: '10.5px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: selectedTier === 'upgraded' ? '#e6c587' : 'rgba(248, 247, 244, 0.56)' }}>
-                  {selectedTier === 'upgraded' ? 'Upgraded Stay Selected' : 'Normal Stay Selected'}
+                <div style={{ fontSize: '10.5px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: selectedTier === 'upgraded' || isDestinationDeck ? '#e6c587' : 'rgba(248, 247, 244, 0.56)' }}>
+                  {isDestinationDeck
+                    ? 'Your Matched Stay'
+                    : (selectedTier === 'upgraded' ? 'Upgraded Stay Selected' : 'Normal Stay Selected')}
                 </div>
                 <div style={{ fontSize: '14px', fontWeight: 600, color: '#f8f7f4' }}>
                   {stickyStay.name} · <strong>£{stickyStay.nightlyRate}/nt</strong>
                 </div>
               </div>
 
-              <div style={{ display: 'inline-flex', gap: '6px', background: 'rgba(255,255,255,0.05)', padding: '3px', borderRadius: '999px', border: '1px solid rgba(255,255,255,0.1)' }}>
-                {['upgraded', 'normal'].map((t) => (
-                  <button
-                    key={t}
-                    type="button"
-                    onClick={() => setSelectedTier(t)}
-                    style={{
-                      minHeight: 0,
-                      padding: '5px 11px',
-                      borderRadius: '999px',
-                      border: 'none',
-                      background: selectedTier === t ? '#ffffff' : 'transparent',
-                      color: selectedTier === t ? '#0b0d10' : 'rgba(248, 247, 244, 0.72)',
-                      fontSize: '11px',
-                      fontWeight: 600,
-                      cursor: 'pointer'
-                    }}
-                  >
-                    {t === 'upgraded' ? 'Upgraded' : 'Normal'}
-                  </button>
-                ))}
-              </div>
+              {!isDestinationDeck && (
+                <div style={{ display: 'inline-flex', gap: '6px', background: 'rgba(255,255,255,0.05)', padding: '3px', borderRadius: '999px', border: '1px solid rgba(255,255,255,0.1)' }}>
+                  {['upgraded', 'normal'].map((t) => (
+                    <button
+                      key={t}
+                      type="button"
+                      onClick={() => setSelectedTier(t)}
+                      style={{
+                        minHeight: 0,
+                        padding: '5px 11px',
+                        borderRadius: '999px',
+                        border: 'none',
+                        background: selectedTier === t ? '#ffffff' : 'transparent',
+                        color: selectedTier === t ? '#0b0d10' : 'rgba(248, 247, 244, 0.72)',
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        cursor: 'pointer'
+                      }}
+                    >
+                      {t === 'upgraded' ? 'Upgraded' : 'Normal'}
+                    </button>
+                  ))}
+                </div>
+              )}
 
               <span style={{ fontSize: '12px', color: 'rgba(248, 247, 244, 0.64)' }}>
                 ♥ {totalLikedCount} liked

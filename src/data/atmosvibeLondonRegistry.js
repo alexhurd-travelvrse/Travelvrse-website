@@ -293,8 +293,20 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
     ],
     faqs: [
       {
-        q: 'How do I experience Richmond without getting stuck in crowded screen-tourism queues?',
-        a: 'Walk Paved Court at 9:30am while independent shutters open, cross 60 metres over Richmond Green to The Coach & Horses for a quieter pint, and follow the flat 15-minute Thames Path to Petersham Meadows.'
+        q: 'How do I enjoy Richmond without getting stuck in the Ted Lasso crowds?',
+        a: 'Walk Paved Court at 9:30am as independent shutters open, cross 60 metres over Richmond Green to The Coach & Horses for a quieter pint, explore Brewers Lane and Golden Court, and follow the flat 15-minute Thames Path to Petersham Meadows.'
+      },
+      {
+        q: 'Where should I stay in Richmond for Christmas at Kew?',
+        a: 'Stay at The Petersham Hotel or Harbour Hotel on Richmond Hill for quiet park-and-river mornings before heading to Kew Gardens (10 minutes by car or one District Line / Overground stop from Richmond Station) for the 3km illuminated winter light trail running through 3 January 2027.'
+      },
+      {
+        q: 'When are the Richmond Christmas markets and festive fairs in December 2026?',
+        a: 'Richmond Artisan Market at Heron Square runs every Saturday and Sunday in December (10:30–16:00) beside Richmond Bridge with independent makers, winter crafts and street food, alongside Hampton Court Palace Festive Fayre (11–13 December) and Kew Village Market.'
+      },
+      {
+        q: 'What are the best restaurants and new openings in Richmond right now?',
+        a: 'Standouts right now include Tower House on Bridge Street (Mediterranean fire cooking under a retracting glass roof), Noci on Hill Rise for fresh handmade pasta, Michelin Bib Gourmand Mignonette Bistro on Kew Road, plus classics like Petersham Nurseries and The Dysart Petersham.'
       },
       {
         q: 'Is Richmond Hill or Richmond Riverside better to stay in?',
@@ -305,8 +317,8 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         a: 'Between 07:45 and 09:00 via Richmond Gate — the red and fallow deer graze near the open meadows in morning mist before weekend cyclists and cars arrive.'
       },
       {
-        q: 'What are the best free, non-bookable things to do in Richmond TW9?',
-        a: 'Stand at Terrace Gardens for England’s only legally protected view, stroll the flat towpath to Petersham Meadows, browse 3.5m-wide Paved Court and watch the Thames tide rise at Richmond Bridge.'
+        q: 'What are the best free things to do in Richmond?',
+        a: 'Stand at Terrace Gardens for England’s only legally protected view, stroll the flat towpath to Petersham Meadows, browse 3.5m-wide Paved Court and Brewers Lane, and watch the Thames tide rise at Richmond Bridge.'
       },
       {
         q: 'How easy is it to reach Central London from Richmond?',

@@ -275,6 +275,14 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         image: '/media/london/richmond/b3-left.jpg'
       },
       {
+        id: 'heron-square-market-tw9',
+        name: 'Richmond Artisan Market at Heron Square',
+        walkTime: '2 min from Richmond Bridge',
+        badge: 'Dec Weekends',
+        desc: 'Open every Saturday and Sunday in December (10:30–16:00) with ethical small businesses, winter skincare, artisan jewellery, street food and fresh bakes.',
+        image: '/media/london/richmond/b1-right.jpg'
+      },
+      {
         id: 'petersham-meadows-tw9',
         name: 'Petersham Meadows & Nurseries Path',
         walkTime: '15 min flat towpath walk',

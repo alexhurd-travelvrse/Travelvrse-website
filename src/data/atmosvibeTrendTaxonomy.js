@@ -162,13 +162,13 @@ export const CORE_VIBE_TAGS = [
 
 export const PULSE_VIBE_TAGS = [
   {
-    id: 'viral_spots_hidden_gems',
-    label: 'Viral Spots & Hidden Gems',
-    description: 'Screen-tourism landmarks, social-media hotspots and quieter local alternatives nearby.',
+    id: 'hidden_gems',
+    label: 'Hidden Gems',
+    description: 'Less obvious local alternatives, tucked-away spots and quieter counter-currents to viral hotspots.',
     type: 'pulse',
     lifecycle: 'active',
     category: 'atmosphere_rhythm',
-    searchAliases: ['viral spots', 'film locations', 'hidden gems near', 'less crowded alternatives'],
+    searchAliases: ['hidden gems', 'hidden gems near', 'less crowded alternatives', 'local secrets', 'film locations'],
     sensoryAxes: ['dispersion', 'culturalDepth'],
     slotAffinity: { a: 0.95, b: 0.4, c: 0.5, d: 0.3, e: 0.9, f: 0.4 }
   },

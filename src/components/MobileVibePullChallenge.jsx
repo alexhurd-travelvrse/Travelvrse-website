@@ -6,6 +6,7 @@ import { fetchLiveSouthBankNuiteeFeeds } from '../services/nuiteeLiveFeedService
 import { savePortableVibeProfile, savePortableTripContext, computeTripDates, getDefaultTripContext, trackPullFunnelEvent } from '../services/vibeProfileStore';
 import { trackCoreFunnelEvent } from '../services/vibeIntentTelemetry';
 import { ATMOSVIBE_NEIGHBOURHOODS, computeAtmosvibeVector } from '../data/atmosvibeNeighbourhoods';
+import { getDestinationTrendSignal } from '../data/atmosvibeTrendSignals';
 import { writeAtmosvibeIntent } from '../services/atmosvibeIntentService';
 import mediaCredits from '../data/mediaCredits.json';
 import { useSpotifyPlayer } from '../context/SpotifyPlayerContext';
@@ -336,11 +337,13 @@ function getArchetype(picks) {
 // Dynamically sync any additional Atmosvibe neighbourhood into Vibe Match
 Object.values(ATMOSVIBE_NEIGHBOURHOODS).forEach((hood) => {
   if (CHALLENGE_DESTINATIONS[hood.id] || !hood.storyBeats || !hood.stays) return;
+  const trendSignal = getDestinationTrendSignal(hood.slug || hood.id);
   const beatKeys = ['culture', 'time', 'wander', 'sleep'];
   const steps = beatKeys.map((k) => {
-    const b = hood.storyBeats[k];
+    const b = k === 'sleep' && trendSignal?.liveBeat04 ? trendSignal.liveBeat04 : hood.storyBeats[k];
     return {
       id: k,
+      storyWhisper: b.storyWhisper,
       type: b.type || 'pull',
       holdBackCreator: Boolean(b.holdBackCreator),
       left: {
@@ -1390,7 +1393,7 @@ export default function MobileVibePullChallenge({
               letterSpacing: '-0.015em',
               lineHeight: 1.28
             }}>
-              {atmosHood?.storyBeats?.[activeStep.id]?.storyWhisper || 'Which scene feels more like your trip?'}
+              {activeStep.storyWhisper || atmosHood?.storyBeats?.[activeStep.id]?.storyWhisper || 'Which scene feels more like your trip?'}
             </div>
           </div>
 

@@ -7,75 +7,66 @@
     "postcode": "TW9"
   },
   "weightsApplied": {
-    "search": 1,
-    "gemini": 0,
-    "editorial": 0
+    "search": 0.3,
+    "gemini": 0.3,
+    "editorial": 0.2,
+    "social": 0.2
   },
   "layersStatus": {
     "googleSuggestUkCount": 65,
     "gscRowsCount": 0,
-    "geminiGroundedRan": false,
-    "geminiSkipReason": "GEMINI_API_KEY not found in .env or environment",
-    "editorialRssMatches": 0
+    "geminiGroundedRan": true,
+    "editorialRssMatches": 81,
+    "socialPulseRan": true
   },
-  "geoCitationCounts": {},
+  "geoCitationCounts": {
+    "lamplitlondon.com": 3,
+    "whatsoninrichmond.com": 2,
+    "nationaltrust.org.uk": 1,
+    "myrichmond.london": 1,
+    "visitrichmond.co.uk": 2,
+    "themirrorcafe.co.uk": 2,
+    "candaceabroad.com": 1,
+    "luxuriate.life": 1,
+    "lizearlewellbeing.com": 1,
+    "myboutiquehotel.com": 1,
+    "dutchbloggeronthemove.com": 1,
+    "theselwyn.com": 1,
+    "orangetreerichmond.co.uk": 1,
+    "binghamriverhouse.com": 1,
+    "olivemagazine.com": 1,
+    "timeout.com": 1,
+    "wrapyourlipsaroundthis.com": 1,
+    "richmondonline.co.uk": 1,
+    "thenookblog.com": 1,
+    "visitbritain.com": 1,
+    "travelcurious.com": 1,
+    "askmaggie.co.uk": 1,
+    "artdistance.com": 1,
+    "theresident.co.uk": 1,
+    "getsurrey.co.uk": 1,
+    "travelvrse.com": 1,
+    "culturecalling.com": 1
+  },
+  "socialCitationCounts": {
+    "youtube.com": 6,
+    "tiktok.com": 2,
+    "jobtoday.com": 1,
+    "londonxlondon.com": 1,
+    "trip.com": 1
+  },
   "rankedTags": [
-    {
-      "tagId": "food_drink_finds",
-      "label": "Food & Drink Finds",
-      "type": "core",
-      "category": "food_drink",
-      "casScore": 100,
-      "breakdown": {
-        "search": 100,
-        "gemini": 0,
-        "editorial": 0
-      },
-      "sampleEvidence": [
-        {
-          "source": "google_suggest_uk",
-          "text": "richmond london restaurants"
-        },
-        {
-          "source": "google_suggest_uk",
-          "text": "richmond london best restaurants"
-        },
-        {
-          "source": "google_suggest_uk",
-          "text": "richmond london best pubs"
-        },
-        {
-          "source": "google_suggest_uk",
-          "text": "richmond london best food"
-        },
-        {
-          "source": "google_suggest_uk",
-          "text": "richmond london restaurants river"
-        },
-        {
-          "source": "google_suggest_uk",
-          "text": "richmond restaurants london ontario"
-        },
-        {
-          "source": "google_suggest_uk",
-          "text": "richmond london food"
-        },
-        {
-          "source": "google_suggest_uk",
-          "text": "richmond london food places"
-        }
-      ]
-    },
     {
       "tagId": "parks_green_spaces",
       "label": "Parks & Green Spaces",
       "type": "core",
       "category": "nature_water",
-      "casScore": 100,
+      "casScore": 99,
       "breakdown": {
         "search": 100,
-        "gemini": 0,
-        "editorial": 0
+        "gemini": 95,
+        "editorial": 100,
+        "social": 100
       },
       "sampleEvidence": [
         {
@@ -109,28 +100,61 @@
         {
           "source": "google_suggest_uk",
           "text": "richmond london hotels with parking"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Richmond, London right now in December... [richmond park, deer, kew gardens]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Richmond, London for a quiet bout... [richmond park, deer, kew gardens]"
         }
       ]
     },
     {
-      "tagId": "festivals_local_markets",
-      "label": "Festivals & Local Markets",
-      "type": "pulse",
-      "category": "atmosphere_rhythm",
+      "tagId": "food_drink_finds",
+      "label": "Food & Drink Finds",
+      "type": "core",
+      "category": "food_drink",
       "casScore": 83,
       "breakdown": {
-        "search": 83,
-        "gemini": 0,
-        "editorial": 0
+        "search": 100,
+        "gemini": 100,
+        "editorial": 13,
+        "social": 100
       },
       "sampleEvidence": [
         {
           "source": "google_suggest_uk",
-          "text": "richmond london christmas market 2026"
+          "text": "richmond london restaurants"
         },
         {
           "source": "google_suggest_uk",
-          "text": "supermarkets in richmond london"
+          "text": "richmond london best restaurants"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london best pubs"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london best food"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london restaurants river"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond restaurants london ontario"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london food"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london food places"
         },
         {
           "source": "google_suggest_uk",
@@ -138,15 +162,7 @@
         },
         {
           "source": "google_suggest_uk",
-          "text": "richmond london christmas market"
-        },
-        {
-          "source": "google_suggest_uk",
-          "text": "richmond london christmas market 2025"
-        },
-        {
-          "source": "google_suggest_uk",
-          "text": "where are london christmas markets"
+          "text": "richmond london italian restaurants"
         }
       ]
     },
@@ -155,11 +171,12 @@
       "label": "Seasonal Walks & Views",
       "type": "pulse",
       "category": "atmosphere_rhythm",
-      "casScore": 75,
+      "casScore": 56,
       "breakdown": {
         "search": 75,
-        "gemini": 0,
-        "editorial": 0
+        "gemini": 52,
+        "editorial": 5,
+        "social": 83
       },
       "sampleEvidence": [
         {
@@ -193,6 +210,14 @@
         {
           "source": "google_suggest_uk",
           "text": "richmond park london christmas"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "where are london christmas markets"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Richmond, London right now in December... [christmas at kew, winter, christmas]"
         }
       ]
     },
@@ -201,11 +226,12 @@
       "label": "Great Coffee",
       "type": "core",
       "category": "food_drink",
-      "casScore": 33,
+      "casScore": 51,
       "breakdown": {
         "search": 33,
-        "gemini": 0,
-        "editorial": 0
+        "gemini": 80,
+        "editorial": 2,
+        "social": 83
       },
       "sampleEvidence": [
         {
@@ -219,28 +245,34 @@
         {
           "source": "google_suggest_uk",
           "text": "richmond park london cafe"
-        }
-      ]
-    },
-    {
-      "tagId": "design_led_hotels",
-      "label": "Design-Led Hotels",
-      "type": "core",
-      "category": "stay_sanctuary",
-      "casScore": 17,
-      "breakdown": {
-        "search": 17,
-        "gemini": 0,
-        "editorial": 0
-      },
-      "sampleEvidence": [
-        {
-          "source": "google_suggest_uk",
-          "text": "richmond london best hotels"
         },
         {
-          "source": "google_suggest_uk",
-          "text": "where to stay in richmond london"
+          "source": "gemini_answer",
+          "text": "What is vibing in Richmond, London right now in December... [cafe]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "new restaurants cafes Richmond London 2026"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best new restaurants, independent cafes, an... [coffee, cafe, cafes]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "new independent cafes Richmond London food spots"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I experience Richmond, London without getting stu... [coffee, cafe, cafes]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter walks, parks, and hidden gems i... [cafe, cafes]"
+        },
+        {
+          "source": "Google News UK (Richmond Dining & Openings)",
+          "text": "The Robin Cafe - Review - Richmond - London - The Infatuation"
         }
       ]
     },
@@ -249,11 +281,12 @@
       "label": "Viral Spots & Hidden Gems",
       "type": "pulse",
       "category": "atmosphere_rhythm",
-      "casScore": 17,
+      "casScore": 46,
       "breakdown": {
         "search": 17,
-        "gemini": 0,
-        "editorial": 0
+        "gemini": 59,
+        "editorial": 15,
+        "social": 100
       },
       "sampleEvidence": [
         {
@@ -263,6 +296,410 @@
         {
           "source": "google_suggest_uk",
           "text": "things to do in richmond london ted lasso"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Richmond, London right now in December... [paved court, crowd]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I experience Richmond, London without getting stu... [ted lasso, paved court, crowd]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Richmond London avoid crowds Ted Lasso spots alternative"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter walks, parks, and hidden gems i... [ted lasso, paved court, crowd]"
+        },
+        {
+          "source": "Google News UK (Richmond Dining & Openings)",
+          "text": "I visited Richmond for Ted Lasso filming spots but stumbled upon a spectacular restaurant instead - My London"
+        },
+        {
+          "source": "Google News UK (Richmond Dining & Openings)",
+          "text": "Exact Ted Lasso filming locations in the London borough of Richmond - The Independent"
+        },
+        {
+          "source": "Google News UK (Richmond Dining & Openings)",
+          "text": "Ted Lasso Filming Locations Video: Richmond Tour, London - Secret London"
+        },
+        {
+          "source": "Google News UK (Richmond Dining & Openings)",
+          "text": "How ‘Ted Lasso’ turned a charming London suburb into a tourist hotspot - CNN"
+        }
+      ]
+    },
+    {
+      "tagId": "waterfront_riverside",
+      "label": "Waterfront & Riverside",
+      "type": "core",
+      "category": "nature_water",
+      "casScore": 44,
+      "breakdown": {
+        "search": 0,
+        "gemini": 78,
+        "editorial": 2,
+        "social": 100
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Richmond, London right now in December... [riverside, riverside walks]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Richmond, London for a quiet bout... [riverside, towpath]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "best boutique hotels Richmond London riverside wellness"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best new restaurants, independent cafes, an... [riverside, richmond bridge]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I experience Richmond, London without getting stu... [riverside, towpath, white cross]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter walks, parks, and hidden gems i... [riverside, towpath, richmond bridge]"
+        },
+        {
+          "source": "Google News UK (Richmond Dining & Openings)",
+          "text": "A taste of the Med at Richmond Bridge - Hardens"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[riverside, river thames, richmond bridge]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[riverside, river thames, towpath, white cross]"
+        }
+      ]
+    },
+    {
+      "tagId": "festivals_local_markets",
+      "label": "Festivals & Local Markets",
+      "type": "pulse",
+      "category": "atmosphere_rhythm",
+      "casScore": 43,
+      "breakdown": {
+        "search": 83,
+        "gemini": 12,
+        "editorial": 5,
+        "social": 67
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london christmas market 2026"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "supermarkets in richmond london"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london food market"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london christmas market"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london christmas market 2025"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "where are london christmas markets"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Richmond, London right now in December... [hampton court]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter walks, parks, and hidden gems i... [fair]"
+        },
+        {
+          "source": "Google News UK (Richmond Events & Kew)",
+          "text": "South London Christmas tree market opens Friday as others planned in Peckham, Richmond, Wimbledon - My London"
+        },
+        {
+          "source": "Google News UK (Richmond Events & Kew)",
+          "text": "East Sheen community market returns this June - London Borough of Richmond upon Thames"
+        }
+      ]
+    },
+    {
+      "tagId": "independent_finds",
+      "label": "Independent Finds",
+      "type": "core",
+      "category": "makers_retail",
+      "casScore": 39,
+      "breakdown": {
+        "search": 0,
+        "gemini": 72,
+        "editorial": 2,
+        "social": 83
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Richmond, London right now in December... [independent, paved court, brewers lane]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best new restaurants, independent cafes, an... [independent, brewers lane]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "new independent cafes Richmond London food spots"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I experience Richmond, London without getting stu... [independent, paved court, bookshop]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter walks, parks, and hidden gems i... [independent, paved court, bookshop]"
+        },
+        {
+          "source": "Google News UK (Richmond Dining & Openings)",
+          "text": "Exact Ted Lasso filming locations in the London borough of Richmond - The Independent"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[independent, vintage, artisan]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[independent, vintage]"
+        }
+      ]
+    },
+    {
+      "tagId": "art_culture",
+      "label": "Art & Culture",
+      "type": "core",
+      "category": "culture_art",
+      "casScore": 31,
+      "breakdown": {
+        "search": 0,
+        "gemini": 55,
+        "editorial": 5,
+        "social": 67
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Richmond, London right now in December... [theatre, richmond theatre, ham house]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best new restaurants, independent cafes, an... [historic]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I experience Richmond, London without getting stu... [ham house, historic]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter walks, parks, and hidden gems i... [ham house, historic, turner]"
+        },
+        {
+          "source": "Google News UK (Richmond Dining & Openings)",
+          "text": "First look inside London Museum and its treasures - including signs from lost icons - Richmond &amp; Twickenham Times"
+        },
+        {
+          "source": "Google News UK (Richmond Events & Kew)",
+          "text": "Ronald Moody: Sculpting Life opens at Orleans House Gallery this October - London Borough of Richmond upon Thames"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[contemporary art]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[ham house, historic, turner]"
+        }
+      ]
+    },
+    {
+      "tagId": "hidden_courtyards",
+      "label": "Hidden Courtyards",
+      "type": "core",
+      "category": "makers_retail",
+      "casScore": 25,
+      "breakdown": {
+        "search": 0,
+        "gemini": 60,
+        "editorial": 0,
+        "social": 33
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Richmond, London right now in December... [paved court, brewers lane]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best new restaurants, independent cafes, an... [brewers lane]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I experience Richmond, London without getting stu... [alley, paved court, off the beaten path]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter walks, parks, and hidden gems i... [hidden gem, secret garden, alley]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "hidden gems richmond london tw9 winter"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[hidden gem]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[hidden gem]"
+        }
+      ]
+    },
+    {
+      "tagId": "quiet_escapes",
+      "label": "Quiet Escapes",
+      "type": "core",
+      "category": "stay_sanctuary",
+      "casScore": 24,
+      "breakdown": {
+        "search": 0,
+        "gemini": 55,
+        "editorial": 3,
+        "social": 33
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Richmond, London for a quiet bout... [peaceful, escape, calm]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best new restaurants, independent cafes, an... [escape]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I experience Richmond, London without getting stu... [peaceful, escape, tranquil]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter walks, parks, and hidden gems i... [peaceful, escape]"
+        },
+        {
+          "source": "Google News UK (Richmond Dining & Openings)",
+          "text": "5 Must‑See Experiences in Richmond, England: London’s Most Charming Village Escape - Stories From Hilton"
+        },
+        {
+          "source": "Google News UK (Richmond Events & Kew)",
+          "text": "5 Must‑See Experiences in Richmond, England: London’s Most Charming Village Escape - Stories From Hilton"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[escape]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[escape]"
+        }
+      ]
+    },
+    {
+      "tagId": "new_noteworthy",
+      "label": "New & Noteworthy",
+      "type": "pulse",
+      "category": "food_drink",
+      "casScore": 16,
+      "breakdown": {
+        "search": 0,
+        "gemini": 38,
+        "editorial": 5,
+        "social": 17
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_search_query",
+          "text": "new restaurants cafes Richmond London 2026"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best new restaurants, independent cafes, an... [new opening, new restaurant, tower house]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "best new restaurants Richmond London 2025 2026"
+        },
+        {
+          "source": "Google News UK (Richmond Dining & Openings)",
+          "text": "Tower House, Richmond Restaurant Review: A beauty of a Mediterranean-inspired restaurant by the Thames - Time Out Worldwide"
+        },
+        {
+          "source": "Google News UK (Richmond Dining & Openings)",
+          "text": "The team behind Notting Hill's Gold set their sights on Richmond with Tower house - Hot Dinners"
+        },
+        {
+          "source": "Google News UK (Richmond Dining & Openings)",
+          "text": "New mediterranean restaurant Tower House to open in Richmond this November - Richmond Nub News"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[tower house]"
+        }
+      ]
+    },
+    {
+      "tagId": "design_led_hotels",
+      "label": "Design-Led Hotels",
+      "type": "core",
+      "category": "stay_sanctuary",
+      "casScore": 15,
+      "breakdown": {
+        "search": 17,
+        "gemini": 33,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london best hotels"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "where to stay in richmond london"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Richmond, London right now in December... [bingham riverhouse]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Richmond, London for a quiet bout... [bingham riverhouse, harbour hotel]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "quiet boutique hotel Richmond upon Thames"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "best boutique hotels Richmond London riverside wellness"
         }
       ]
     },
@@ -271,16 +708,76 @@
       "label": "What's On: Art & Exhibitions",
       "type": "pulse",
       "category": "culture_art",
-      "casScore": 8,
+      "casScore": 15,
       "breakdown": {
         "search": 8,
-        "gemini": 0,
-        "editorial": 0
+        "gemini": 28,
+        "editorial": 2,
+        "social": 17
       },
       "sampleEvidence": [
         {
           "source": "google_suggest_uk",
           "text": "richmond london christmas events"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Richmond, London right now in December... [panto, jack and the beanstalk, event]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Richmond London events December 2026"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "Richmond upon Thames Christmas events 2026"
+        },
+        {
+          "source": "Google News UK (Richmond Events & Kew)",
+          "text": "Ronald Moody: Sculpting Life opens at Orleans House Gallery this October - London Borough of Richmond upon Thames"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[event]"
+        }
+      ]
+    },
+    {
+      "tagId": "wellness_reset",
+      "label": "Wellness & Reset",
+      "type": "core",
+      "category": "wellness_restore",
+      "casScore": 14,
+      "breakdown": {
+        "search": 0,
+        "gemini": 35,
+        "editorial": 2,
+        "social": 17
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Richmond, London for a quiet bout... [spa, wellness, sauna]"
+        },
+        {
+          "source": "gemini_search_query",
+          "text": "best boutique hotels Richmond London riverside wellness"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "How do I experience Richmond, London without getting stu... [spa]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best winter walks, parks, and hidden gems i... [spa]"
+        },
+        {
+          "source": "Google News UK (Richmond Dining & Openings)",
+          "text": "Richmond Council exploring possibility of opening electric outdoor saunas to generate income - My London"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[spa]"
         }
       ]
     },
@@ -289,26 +786,73 @@
       "label": "Slow Mornings",
       "type": "core",
       "category": "atmosphere_rhythm",
-      "casScore": 0,
+      "casScore": 12,
       "breakdown": {
         "search": 0,
-        "gemini": 0,
-        "editorial": 0
+        "gemini": 18,
+        "editorial": 0,
+        "social": 33
       },
-      "sampleEvidence": []
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Richmond, London right now in December... [breakfast]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "Where should I stay in Richmond, London for a quiet bout... [morning walk]"
+        },
+        {
+          "source": "gemini_answer",
+          "text": "What are the best new restaurants, independent cafes, an... [breakfast]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[brunch]"
+        },
+        {
+          "source": "social_pulse",
+          "text": "[brunch]"
+        }
+      ]
     },
     {
-      "tagId": "independent_finds",
-      "label": "Independent Finds",
+      "tagId": "street_art_urban_culture",
+      "label": "Street Art & Urban Culture",
       "type": "core",
-      "category": "makers_retail",
-      "casScore": 0,
+      "category": "culture_art",
+      "casScore": 2,
       "breakdown": {
         "search": 0,
-        "gemini": 0,
-        "editorial": 0
+        "gemini": 6,
+        "editorial": 0,
+        "social": 0
       },
-      "sampleEvidence": []
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Richmond, London right now in December... [skate]"
+        }
+      ]
+    },
+    {
+      "tagId": "popups_supper_clubs",
+      "label": "Pop-Ups & Supper Clubs",
+      "type": "pulse",
+      "category": "after_dark_social",
+      "casScore": 2,
+      "breakdown": {
+        "search": 0,
+        "gemini": 6,
+        "editorial": 0,
+        "social": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "gemini_answer",
+          "text": "What is vibing in Richmond, London right now in December... [pop-up]"
+        }
+      ]
     },
     {
       "tagId": "rooftop_sunset_views",
@@ -319,20 +863,8 @@
       "breakdown": {
         "search": 0,
         "gemini": 0,
-        "editorial": 0
-      },
-      "sampleEvidence": []
-    },
-    {
-      "tagId": "quiet_escapes",
-      "label": "Quiet Escapes",
-      "type": "core",
-      "category": "stay_sanctuary",
-      "casScore": 0,
-      "breakdown": {
-        "search": 0,
-        "gemini": 0,
-        "editorial": 0
+        "editorial": 0,
+        "social": 0
       },
       "sampleEvidence": []
     },
@@ -345,98 +877,8 @@
       "breakdown": {
         "search": 0,
         "gemini": 0,
-        "editorial": 0
-      },
-      "sampleEvidence": []
-    },
-    {
-      "tagId": "art_culture",
-      "label": "Art & Culture",
-      "type": "core",
-      "category": "culture_art",
-      "casScore": 0,
-      "breakdown": {
-        "search": 0,
-        "gemini": 0,
-        "editorial": 0
-      },
-      "sampleEvidence": []
-    },
-    {
-      "tagId": "waterfront_riverside",
-      "label": "Waterfront & Riverside",
-      "type": "core",
-      "category": "nature_water",
-      "casScore": 0,
-      "breakdown": {
-        "search": 0,
-        "gemini": 0,
-        "editorial": 0
-      },
-      "sampleEvidence": []
-    },
-    {
-      "tagId": "hidden_courtyards",
-      "label": "Hidden Courtyards",
-      "type": "core",
-      "category": "makers_retail",
-      "casScore": 0,
-      "breakdown": {
-        "search": 0,
-        "gemini": 0,
-        "editorial": 0
-      },
-      "sampleEvidence": []
-    },
-    {
-      "tagId": "street_art_urban_culture",
-      "label": "Street Art & Urban Culture",
-      "type": "core",
-      "category": "culture_art",
-      "casScore": 0,
-      "breakdown": {
-        "search": 0,
-        "gemini": 0,
-        "editorial": 0
-      },
-      "sampleEvidence": []
-    },
-    {
-      "tagId": "wellness_reset",
-      "label": "Wellness & Reset",
-      "type": "core",
-      "category": "wellness_restore",
-      "casScore": 0,
-      "breakdown": {
-        "search": 0,
-        "gemini": 0,
-        "editorial": 0
-      },
-      "sampleEvidence": []
-    },
-    {
-      "tagId": "new_noteworthy",
-      "label": "New & Noteworthy",
-      "type": "pulse",
-      "category": "food_drink",
-      "casScore": 0,
-      "breakdown": {
-        "search": 0,
-        "gemini": 0,
-        "editorial": 0
-      },
-      "sampleEvidence": []
-    },
-    {
-      "tagId": "popups_supper_clubs",
-      "label": "Pop-Ups & Supper Clubs",
-      "type": "pulse",
-      "category": "after_dark_social",
-      "casScore": 0,
-      "breakdown": {
-        "search": 0,
-        "gemini": 0,
-        "editorial": 0
+        "editorial": 0,
+        "social": 0
       },
       "sampleEvidence": []
     }

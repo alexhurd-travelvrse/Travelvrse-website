@@ -326,6 +326,19 @@
   font-weight: 700;
 }
 
+.vcb-pulse-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #e6c587;
+  flex-shrink: 0;
+}
+
+.vcb-trend-pill.is-active .vcb-pulse-dot {
+  background: #0b0d10;
+}
+
 .vcb-trend-whisper {
   margin: 12px 0 0 0;
   padding-top: 11px;

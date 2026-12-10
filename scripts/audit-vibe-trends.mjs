@@ -56,7 +56,7 @@ const TAG_MATCH_PATTERNS = {
   street_art_urban_culture: ['street art', 'graffiti', 'mural', 'skate'],
   wellness_reset: ['spa', 'wellness', 'sauna', 'yoga', 'bhuti', 'sound bath', 'harbour spa', 'massage', 'reset'],
   parks_green_spaces: ['richmond park', 'deer', 'kew gardens', 'isabella plantation', 'petersham meadows', 'terrace gardens', 'park', 'green', 'walk'],
-  viral_spots_hidden_gems: ['ted lasso', 'prince\'s head', 'princes head', 'paved court', 'peggy jean', 'tiktok', 'instagram', 'viral', 'crowd', 'film location'],
+  hidden_gems: ['ted lasso', 'prince\'s head', 'princes head', 'paved court', 'peggy jean', 'tiktok', 'instagram', 'viral', 'crowd', 'film location', 'hidden gem'],
   seasonal_walks_views: ['christmas at kew', 'kew lights', 'winter', 'christmas', 'light trail', 'richmond hill view', 'protected view', 'autumn', 'sunset walk', 'frost'],
   new_noteworthy: ['new opening', 'new restaurant', 'tower house', 'noci', 'mignonette', 'just opened', 'hottest new', 'bib gourmand'],
   whats_on_art_exhibitions: ['exhibition', 'winter show', 'orleans house', 'whats on', 'what\'s on', 'panto', 'jack and the beanstalk', 'event'],
@@ -89,10 +89,19 @@ const DESTINATION_CONFIGS = {
       'How do I experience Richmond, London without getting stuck in crowded Ted Lasso tourist queues?',
       'What are the best winter walks, parks, and hidden gems in Richmond, London (TW9)?'
     ],
+    socialPrompts: [
+      'What specific spots, cafes, restaurants, markets or walks in Richmond, London are currently trending on TikTok and Instagram Reels in late 2025 and 2026? Exclude Reddit and Spotify.',
+      'What Richmond, London hidden gems, viral food spots, seasonal lights or day-trip itineraries are YouTube travel vloggers and TikTok creators featuring most right now? Exclude Reddit and Spotify.'
+    ],
     rssFeeds: [
-      { name: 'Londonist', url: 'https://londonist.com/feed' },
-      { name: 'IanVisits', url: 'https://www.ianvisits.co.uk/articles/feed/' },
-      { name: 'Eater London', url: 'https://london.eater.com/rss/index.xml' }
+      {
+        name: 'Google News UK (Richmond Dining & Openings)',
+        url: 'https://news.google.com/rss/search?q=%22Richmond%22+London+(restaurant+OR+cafe+OR+hotel+OR+pub+OR+opening)&hl=en-GB&gl=GB&ceid=GB:en'
+      },
+      {
+        name: 'Google News UK (Richmond Events & Kew)',
+        url: 'https://news.google.com/rss/search?q=%22Richmond%22+London+(%22Christmas+at+Kew%22+OR+market+OR+exhibition+OR+%22Richmond+Park%22+OR+walk)&hl=en-GB&gl=GB&ceid=GB:en'
+      }
     ]
   }
 };
@@ -260,26 +269,29 @@ async function main() {
 
   console.log(`\n=== Atmosvibe CAS Audit: ${cfg.name} (${cfg.postcode}) | Taxonomy v${TREND_TAXONOMY_VERSION} ===\n`);
 
-  // Run all 3 layers in parallel
-  const [suggestQueries, gscRows, geminiAudit, rssItems] = await Promise.all([
+  // Run all 4 layers in parallel
+  const [suggestQueries, gscRows, geminiAudit, socialAudit, rssItems] = await Promise.all([
     fetchGoogleSearchSuggest(cfg.searchSeeds),
     Promise.resolve(loadGscCsv(slug)),
     runGeminiGroundedAudit(cfg.geminiPrompts),
+    runGeminiGroundedAudit(cfg.socialPrompts || []),
     fetchEditorialRssSignals(cfg.rssFeeds, cfg.entityTerms)
   ]);
 
-  console.log(`[1/3 Search Demand] Google UK Autocomplete queries: ${suggestQueries.length} | GSC rows: ${gscRows.length}`);
-  console.log(`[2/3 Gemini GEO]    ${geminiAudit.skipped ? `SKIPPED (${geminiAudit.reason})` : `Completed ${geminiAudit.results.length} grounded prompts (${geminiAudit.webSearchQueries.length} live search queries)`}`);
-  console.log(`[3/3 Editorial RSS] Matched destination articles: ${rssItems.length}`);
+  console.log(`[1/4 Search Demand] Google UK Autocomplete queries: ${suggestQueries.length} | GSC rows: ${gscRows.length}`);
+  console.log(`[2/4 Gemini GEO]    ${geminiAudit.skipped ? `SKIPPED (${geminiAudit.reason})` : `Completed ${geminiAudit.results.length} grounded prompts (${geminiAudit.webSearchQueries.length} live search queries)`}`);
+  console.log(`[3/4 Editorial RSS] Matched Richmond editorial articles: ${rssItems.length}`);
+  console.log(`[4/4 Social Pulse]  ${socialAudit.skipped ? `SKIPPED (${socialAudit.reason})` : `Completed ${socialAudit.results.length} TikTok/IG/YouTube grounded prompts (${socialAudit.webSearchQueries.length} live search queries)`}`);
 
   const rawSearch = {};
   const rawGemini = {};
   const rawEditorial = {};
+  const rawSocial = {};
   const evidenceByTag = {};
 
   const addEvidence = (tagId, source, text) => {
     if (!evidenceByTag[tagId]) evidenceByTag[tagId] = [];
-    if (evidenceByTag[tagId].length < 8) {
+    if (evidenceByTag[tagId].length < 10) {
       evidenceByTag[tagId].push({ source, text: String(text).slice(0, 140) });
     }
   };
@@ -308,7 +320,7 @@ async function main() {
       const answerHits = scoreTextAgainstTags(r.text, 1.2);
       for (const [tagId, h] of Object.entries(answerHits)) {
         rawGemini[tagId] = (rawGemini[tagId] || 0) + h.points;
-        addEvidence(tagId, 'gemini_answer', `${r.prompt.slice(0, 60)}... [${h.terms.slice(0, 3).join(', ')}]`);
+        addEvidence(tagId, 'gemini_answer', `${r.prompt.slice(0, 56)}... [${h.terms.slice(0, 3).join(', ')}]`);
       }
       for (const gq of r.webSearchQueries || []) {
         const qHits = scoreTextAgainstTags(gq, 1);
@@ -320,7 +332,7 @@ async function main() {
     }
   }
 
-  // Score Editorial RSS
+  // Score Editorial RSS (Google News UK Richmond Editorial)
   for (const item of rssItems) {
     const hits = scoreTextAgainstTags(`${item.title} ${item.snippet}`, 1.5);
     for (const [tagId, h] of Object.entries(hits)) {
@@ -329,29 +341,50 @@ async function main() {
     }
   }
 
+  // Score Social Pulse (TikTok / Instagram / YouTube grounded discovery)
+  if (!socialAudit.skipped) {
+    for (const r of socialAudit.results) {
+      if (r.error) continue;
+      const socialHits = scoreTextAgainstTags(r.text, 1.2);
+      for (const [tagId, h] of Object.entries(socialHits)) {
+        rawSocial[tagId] = (rawSocial[tagId] || 0) + h.points;
+        addEvidence(tagId, 'social_pulse', `[${h.terms.slice(0, 4).join(', ')}]`);
+      }
+    }
+  }
+
   const normSearch = normaliseTo100(rawSearch);
   const normGemini = normaliseTo100(rawGemini);
   const normEditorial = normaliseTo100(rawEditorial);
+  const normSocial = normaliseTo100(rawSocial);
 
-  // Dynamic weighting depending on which layers ran cleanly
-  const hasGemini = !geminiAudit.skipped && Object.keys(rawGemini).length > 0;
-  const hasEditorial = Object.keys(rawEditorial).length > 0;
-  const wSearch = hasGemini ? (hasEditorial ? 0.40 : 0.50) : (hasEditorial ? 0.70 : 1.0);
-  const wGemini = hasGemini ? (hasEditorial ? 0.35 : 0.50) : 0;
-  const wEditorial = hasEditorial ? (hasGemini ? 0.25 : 0.30) : 0;
+  // Clean 4-pillar weighting: Search 30% + Gemini GEO 30% + Editorial 20% + Social 20%
+  // (Automatically re-normalises if any pillar had 0 data)
+  const rawWeights = {
+    search: Object.keys(rawSearch).length > 0 ? 0.30 : 0,
+    gemini: Object.keys(rawGemini).length > 0 ? 0.30 : 0,
+    editorial: Object.keys(rawEditorial).length > 0 ? 0.20 : 0,
+    social: Object.keys(rawSocial).length > 0 ? 0.20 : 0
+  };
+  const totalW = Object.values(rawWeights).reduce((a, b) => a + b, 0) || 1;
+  const wSearch = +(rawWeights.search / totalW).toFixed(2);
+  const wGemini = +(rawWeights.gemini / totalW).toFixed(2);
+  const wEditorial = +(rawWeights.editorial / totalW).toFixed(2);
+  const wSocial = +(rawWeights.social / totalW).toFixed(2);
 
   const rankedTags = ALL_VIBE_TAGS.map((tag) => {
     const s = normSearch[tag.id] || 0;
     const g = normGemini[tag.id] || 0;
     const e = normEditorial[tag.id] || 0;
-    const casScore = Math.round(s * wSearch + g * wGemini + e * wEditorial);
+    const soc = normSocial[tag.id] || 0;
+    const casScore = Math.round(s * wSearch + g * wGemini + e * wEditorial + soc * wSocial);
     return {
       tagId: tag.id,
       label: tag.label,
       type: tag.type,
       category: tag.category,
       casScore,
-      breakdown: { search: s, gemini: g, editorial: e },
+      breakdown: { search: s, gemini: g, editorial: e, social: soc },
       sampleEvidence: evidenceByTag[tag.id] || []
     };
   }).sort((a, b) => b.casScore - a.casScore);
@@ -360,15 +393,16 @@ async function main() {
     auditDate: new Date().toISOString().slice(0, 10),
     taxonomyVersion: TREND_TAXONOMY_VERSION,
     destination: { id: cfg.id, name: cfg.name, postcode: cfg.postcode },
-    weightsApplied: { search: wSearch, gemini: wGemini, editorial: wEditorial },
+    weightsApplied: { search: wSearch, gemini: wGemini, editorial: wEditorial, social: wSocial },
     layersStatus: {
       googleSuggestUkCount: suggestQueries.length,
       gscRowsCount: gscRows.length,
-      geminiGroundedRan: hasGemini,
-      geminiSkipReason: geminiAudit.skipped ? geminiAudit.reason : null,
-      editorialRssMatches: rssItems.length
+      geminiGroundedRan: Object.keys(rawGemini).length > 0,
+      editorialRssMatches: rssItems.length,
+      socialPulseRan: Object.keys(rawSocial).length > 0
     },
     geoCitationCounts: geminiAudit.citations || {},
+    socialCitationCounts: socialAudit.citations || {},
     rankedTags,
     rawGoogleSuggestQueries: suggestQueries
   };
@@ -377,14 +411,14 @@ async function main() {
   const outPath = path.join(DATA_DIR, `cas-audit-${slug}.json`);
   fs.writeFileSync(outPath, JSON.stringify(output, null, 2), 'utf8');
 
-  console.log('\n--- TOP 10 CULTURAL ATTENTION SCORE (CAS) TAGS ---');
-  rankedTags.slice(0, 10).forEach((t, i) => {
+  console.log('\n--- TOP 12 CULTURAL ATTENTION SCORE (CAS) TAGS (4-PILLAR) ---');
+  rankedTags.slice(0, 12).forEach((t, i) => {
     console.log(
-      `${String(i + 1).padStart(2, ' ')}. ${t.label.padEnd(28, ' ')} [${t.type.padEnd(5, ' ')}] CAS: ${String(t.casScore).padStart(3, ' ')}  (Search: ${String(t.breakdown.search).padStart(3, ' ')} | Gemini: ${String(t.breakdown.gemini).padStart(3, ' ')} | Editorial: ${String(t.breakdown.editorial).padStart(3, ' ')})`
+      `${String(i + 1).padStart(2, ' ')}. ${t.label.padEnd(28, ' ')} [${t.type.padEnd(5, ' ')}] CAS: ${String(t.casScore).padStart(3, ' ')}  (Search:${String(t.breakdown.search).padStart(3, ' ')} | Gemini:${String(t.breakdown.gemini).padStart(3, ' ')} | Edit:${String(t.breakdown.editorial).padStart(3, ' ')} | Social:${String(t.breakdown.social).padStart(3, ' ')})`
     );
   });
 
-  if (hasGemini && Object.keys(geminiAudit.citations).length > 0) {
+  if (Object.keys(geminiAudit.citations).length > 0) {
     console.log('\n--- GEMINI GEO CITATION SHARE ---');
     Object.entries(geminiAudit.citations)
       .sort((a, b) => b[1] - a[1])

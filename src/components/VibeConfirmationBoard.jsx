@@ -739,18 +739,20 @@ export default function VibeConfirmationBoard({
         </button>
       </div>
 
-      {/* TOP 3 TRENDING VIBES STRIP (when live Atmosvibe signal exists for this neighbourhood) */}
+      {/* UNIFIED TOP 5 CAS VIBE FILTER BAR (driven by live 4-pillar Atmosvibe CAS) */}
       {trendSignal?.topTrendingTags?.length > 0 && (
-        <div className="vcb-trend-bar" aria-label={`Trending vibes in ${cityName}`}>
+        <div className="vcb-trend-bar" aria-label={`Filter by vibe in ${cityName}`}>
           <div className="vcb-trend-bar-head">
             <span className="vcb-trend-eyebrow">
               <Sparkles size={12} />
-              <span>Trending in {cityName} · {trendSignal.periodLabel}</span>
+              <span>Filter by Vibe · {cityName} · {trendSignal.periodLabel}</span>
             </span>
-            <span className="vcb-trend-attr">Powered by Atmosvibe Pulse</span>
+            <span className="vcb-trend-attr">
+              <span className="vcb-pulse-dot" aria-hidden="true" /> Live Dec Pulse · Powered by Atmosvibe
+            </span>
           </div>
 
-          <div className="vcb-trend-pills" role="tablist" aria-label="Filter by trending vibe">
+          <div className="vcb-trend-pills" role="tablist" aria-label="Filter by vibe">
             <button
               type="button"
               role="tab"
@@ -760,7 +762,7 @@ export default function VibeConfirmationBoard({
             >
               All Vibes
             </button>
-            {trendSignal.topTrendingTags.map((item, idx) => {
+            {trendSignal.topTrendingTags.map((item) => {
               const isActive = activeTrendTag === item.tagId;
               return (
                 <button
@@ -771,7 +773,7 @@ export default function VibeConfirmationBoard({
                   className={`vcb-trend-pill ${isActive ? 'is-active' : ''}`}
                   onClick={() => handleSelectTrendPill(item.tagId)}
                 >
-                  <span className="vcb-trend-pill-num">0{idx + 1}</span>
+                  {item.isPulse && <span className="vcb-pulse-dot" aria-hidden="true" />}
                   <span>{item.tag?.label || item.tagId}</span>
                 </button>
               );

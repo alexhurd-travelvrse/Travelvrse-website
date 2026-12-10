@@ -227,7 +227,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         category: 'Seasonal Evening Walk',
         duration: '90 mins • Timed Entry (Dec – 3 Jan)',
         price: 32,
-        image: '/media/london/richmond/b2-right.jpg',
+        image: '/seasonal/richmond/kew-winter-lights.jpg',
         whyShort: 'Over one million lights and 30 installations including Squidsoup’s Infinite Choir at the Treetop Walkway and the Palm House Pond finale.'
       },
       {
@@ -280,7 +280,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         walkTime: '2 min from Richmond Bridge',
         badge: 'Dec Weekends',
         desc: 'Open every Saturday and Sunday in December (10:30–16:00) with ethical small businesses, winter skincare, artisan jewellery, street food and fresh bakes.',
-        image: '/media/london/richmond/b1-right.jpg'
+        image: '/seasonal/richmond/richmond-festive-market.jpg'
       },
       {
         id: 'petersham-meadows-tw9',

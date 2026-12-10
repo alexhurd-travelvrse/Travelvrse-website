@@ -586,6 +586,14 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         a: 'Choose Fulham Pier for modern riverfront design and dining right on the water; choose Putney (The Lodge) for leafy residential streets and quick access to Putney Embankment.'
       },
       {
+        q: 'What is worth eating and drinking at Fulham Pier and Putney Embankment right now?',
+        a: 'Fulham Pier’s riverside dining hall and sunset terrace sit right on the Thames path, paired with historic Putney Embankment pubs, Parsons Green neighbourhood bistros and independent morning coffee spots along New King’s Road.'
+      },
+      {
+        q: 'What are the best winter walks and seasonal spots in Fulham & Putney in December?',
+        a: 'Start with a quiet morning loop through Fulham Palace’s walled botanical garden and Bishops Park, then follow the flat Thames towpath from Putney Bridge west toward Hammersmith Bridge for golden-hour river reflections.'
+      },
+      {
         q: 'Can you take the river boat into central London from Putney?',
         a: 'Yes — Uber Boat by Thames Clippers runs from Putney Pier straight down the Thames past Chelsea, Westminster and South Bank.'
       }
@@ -842,6 +850,14 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         a: 'Visit White Cube Bermondsey (free museum-scale contemporary art), step into Southwark Cathedral’s quiet courtyard garden 30 seconds off Borough Market, and walk Shad Thames at dusk.'
       },
       {
+        q: 'When is Borough Market best to visit in December 2026?',
+        a: 'Visit Borough Market between 09:30 and 11:00 on Wednesday or Thursday to see the festive garlands and artisan stalls before midday crowds build, then walk 8 minutes east to Maltby Street’s Ropewalk arches or Bermondsey Street’s natural wine bars.'
+      },
+      {
+        q: 'Where can I find the best speciality coffee and contemporary art in Bermondsey SE1?',
+        a: 'Pair morning espresso at Monmouth Coffee, WatchHouse or Bermondsey’s railway-arch roasteries with free museum-scale contemporary exhibitions at White Cube Bermondsey (144–152 Bermondsey Street).'
+      },
+      {
         q: 'Which hotel fits quiet design travellers in Bermondsey?',
         a: 'Bermondsey Square Hotel puts you right beside White Cube and independent roasters; The Dixon offers bold Edwardian architecture 5 minutes from Shad Thames.'
       }
@@ -1096,6 +1112,14 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         a: 'Walk Gerrard Street under the Chinatown lanterns at dusk, catch live basement jazz near Frith Street or grab counter dining in Kingly Court.'
       },
       {
+        q: 'Where are the best late-night music venues and listening bars in Soho W1?',
+        a: 'Soho’s late-night music culture centres around Ronnie Scott’s on Frith Street, intimate subterranean listening bars off Wardour and Dean Street, and Berwick Street’s independent vinyl shops by day.'
+      },
+      {
+        q: 'When is the best time to see the Carnaby Street Christmas lights in Soho?',
+        a: 'Walk Carnaby Street just after dusk (16:30–18:00) on a weekday before evening theatre crowds arrive, then duck 40 metres into Kingly Court’s three-storey courtyard for independent dining and cocktails.'
+      },
+      {
         q: 'Which Soho hotel suits design lovers vs. film & culture travellers?',
         a: 'The Soho Hotel features two private screening rooms and quiet mews luxury; Broadwick Soho leans into maximalist interiors and rooftop Flute Bar views.'
       }
@@ -1348,6 +1372,14 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
       {
         q: 'How do Redchurch Townhouse and Boundary Shoreditch compare?',
         a: 'Redchurch Townhouse offers warm mid-century rooms right on Redchurch Street with Cecconi’s downstairs; Boundary Shoreditch features individually themed designer loft rooms and a year-round rooftop.'
+      },
+      {
+        q: 'What are Columbia Road Christmas Wednesdays in Shoreditch?',
+        a: 'Every Wednesday evening in December, Columbia Road’s Victorian independent shops stay open late with fairy lights, carol singing, independent makers and mulled wine — one of East London’s most atmospheric winter nights.'
+      },
+      {
+        q: 'Which Shoreditch rooftops and dining spots are best in winter?',
+        a: 'Boundary Shoreditch’s heated glass-roofed winter orangery offers City skyline views year-round, while Redchurch Street’s wood-fired kitchens, Brat and Dishoom anchor Shoreditch’s top dining picks.'
       },
       {
         q: 'Is Shoreditch easy to reach from central London and Eurostar?',

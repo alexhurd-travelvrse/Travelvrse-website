@@ -249,6 +249,14 @@ export const SOUTHBANK_INSIDER_FAQS = [
     a: "South Bank has two standout windows: 08:30–10:30 AM for peaceful riverside walks, uncrowded Tate Modern turbine views, and single-origin flat whites; and 17:00–19:30 for golden hour amber reflections over St Paul’s Cathedral, riverside aperitivo terraces, and evening BFI film screenings."
   },
   {
+    q: "When is the Southbank Centre Winter Market and Winter Light trail open in December 2026?",
+    a: "Southbank Centre’s Winter Market runs along Queen’s Walk through late December with riverside street food and craft chalets, while the free outdoor Winter Light art exhibition illuminates the riverfront nightly from dusk through 10 January 2027. Visit before 16:30 on weekdays or slip 2 minutes east to Gabriel’s Wharf to avoid peak crowds."
+  },
+  {
+    q: "What are the best restaurants and bars on South Bank away from tourist chains?",
+    a: "Skip the Queen’s Walk chains and head to Lyaness or 12th Knot rooftop at Sea Containers, Art Yard Bar & Kitchen at Bankside Hotel, Caravan’s new railway-arch flagship beside Royal Festival Hall, or the independent cafés and bistros along Lower Marsh 5 minutes inland."
+  },
+  {
     q: "Are there free cultural hidden gems on South Bank besides Tate Modern?",
     a: "Yes. Inside BFI Southbank (Belvedere Rd, SE1 8XT), the BFI Mediatheque offers free private viewing booths with 10,000+ archived British films. Under Waterloo Bridge, the daily outdoor Waterloo Book Market sells antique prints and rare paperbacks, and 6 minutes inland, the 300-meter Leake Street Graffiti Tunnel (SE1 7NN) showcases constantly evolving street art."
   }

@@ -374,10 +374,10 @@ const ROUTES = [
       )
       .join('');
     const trendingHtml = trendSignal?.topTrendingTags?.length
-      ? `<h2>Trending Vibes in ${esc(hood.cityName)} (${esc(trendSignal.periodLabel)})</h2><ul>${trendSignal.topTrendingTags
+      ? `<h2>Trending Vibes in ${esc(hood.cityName)} (${esc(trendSignal.periodLabel)})</h2><p><em>Selected and ranked on ${esc(trendSignal.auditDate)} using Atmosvibe&rsquo;s 4-pillar Cultural Attention methodology (UK search demand, AI search grounding, UK local editorial and social trend signals). <a href="https://atmosvibe.io/signatures/london/${esc(hood.slug)}">View the canonical ${esc(hood.cityName)} sensory dataset on Atmosvibe &rarr;</a></em></p><ul>${trendSignal.topTrendingTags
           .map(
             (t) =>
-              `<li><strong><a href="/destinations/london/${esc(hood.slug)}?vibe=${esc(t.tagId)}">${esc(t.tag?.label || t.tagId)}</a>:</strong> ${esc(t.whisper)}</li>`
+              `<li><strong><a href="/destinations/london/${esc(hood.slug)}?vibe=${esc(t.tagId)}">${esc(t.tag?.label || t.tagId)}</a>${t.isPulse ? ' (Live Seasonal Pulse)' : ''}:</strong> ${esc(t.whisper)}${t.evidenceSources?.length ? ` <em>(Sources: ${esc(t.evidenceSources.join(', '))})</em>` : ''}</li>`
           )
           .join('')}</ul>`
       : '';

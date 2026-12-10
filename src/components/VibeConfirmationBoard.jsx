@@ -357,6 +357,7 @@ export default function VibeConfirmationBoard({
         ? stay.photos
         : [{ url: stay.photo || heroPhoto, caption: stay.name }];
     const rankedPhotos = rankPhotosByVibe ? rankPhotosByVibe(rawPhotos, picks) : rawPhotos;
+    const isUpgraded = tier === 'upgraded' && !isDestinationDeck;
     // Dynamic Vibe-Matched Photography (honest match only — never fake a label!)
     let selectedPhoto = rankedPhotos[isUpgraded && rankedPhotos.length > 1 ? 1 : 0] || rankedPhotos[0];
     let vibePhotoLabel = null;
@@ -374,7 +375,6 @@ export default function VibeConfirmationBoard({
       }
     }
     const baseRate = Number(live.liveRate || live.retailRate || stay.fallbackRetail || stay.nightlyRate || stay.indicativeRate || 245);
-    const isUpgraded = tier === 'upgraded' && !isDestinationDeck;
     const nightlyRate = isUpgraded ? Math.round(baseRate * 1.28) : baseRate;
     const roomTitle = isUpgraded
       ? (stay.upgradedRoomName || 'River / City View Balcony Suite')

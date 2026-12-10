@@ -94,7 +94,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
       timeWindow: '12:00–22:30',
       walkFromAnchor: '60m across Richmond Green',
       title: 'Cross Richmond Green to The Coach & Horses (29 The Green)',
-      why: '60 metres from the busiest screen-tourism pub queues — proper pints, quiet tables and local character.',
+      why: '60 metres from the busiest Ted Lasso pub queues — proper pints, quiet tables and local character.',
       intentTags: ['georgian_green', 'fireside_pub'],
       nominatedBy: '@AlexCulture',
       isFree: true
@@ -140,6 +140,17 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
       title: 'Enter Richmond Park via Richmond Gate at first light',
       why: 'Red deer grazing in low mist beneath ancient oaks before weekend cyclists and cars arrive.',
       intentTags: ['deer_park', 'towpath_dawn', 'glasshouse_calm'],
+      nominatedBy: '@AlexCulture',
+      isFree: true
+    },
+    {
+      id: 'rm-heron-square-market',
+      slot: 'Dec Weekends',
+      timeWindow: 'Sat & Sun · 10:30–16:00',
+      walkFromAnchor: '2 min from Richmond Bridge',
+      title: 'Browse Richmond Artisan Market at Heron Square',
+      why: 'Free weekend market beside the river with independent makers, winter skincare, artisan jewellery, street food and fresh bakes.',
+      intentTags: ['festive_artisan_markets', 'paved_court', 'georgian_green'],
       nominatedBy: '@AlexCulture',
       isFree: true
     },

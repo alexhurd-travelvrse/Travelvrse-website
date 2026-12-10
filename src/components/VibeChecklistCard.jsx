@@ -73,7 +73,7 @@ export default function VibeChecklistCard({
 
   return (
     <section
-      aria-label={`${neighbourhoodName} Non-Bookable Vibe Checklist`}
+      aria-label={`${neighbourhoodName} Local Rituals & Vibe Checklist`}
       style={{
         background: 'linear-gradient(145deg, rgba(11, 19, 36, 0.96) 0%, rgba(7, 17, 32, 0.96) 100%)',
         border: '1px solid rgba(52, 211, 153, 0.28)',
@@ -102,7 +102,7 @@ export default function VibeChecklistCard({
             color: '#34d399',
             marginBottom: '4px'
           }}>
-            <Sparkles size={12} /> Free &amp; Non-Bookable Moments · Not On Any OTA
+            <Sparkles size={12} /> No Ticket Needed · Local Rituals
           </span>
           <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 900, color: '#ffffff' }}>
             Your {neighbourhoodName} Vibe Checklist ({tickedCount}/{visibleItems.length} saved)

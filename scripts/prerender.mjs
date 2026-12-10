@@ -413,7 +413,7 @@ const ROUTES = [
           {
             '@type': 'ItemList',
             '@id': `${canonicalUrl}#vibe-checklist`,
-            name: `${hood.fullTitle} Non-Bookable Vibe Checklist`,
+            name: `${hood.fullTitle} Local Rituals & Vibe Checklist`,
             itemListElement: checklistItems.map((c, idx) => ({
               '@type': 'ListItem',
               position: idx + 1,

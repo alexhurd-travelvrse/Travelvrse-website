@@ -186,7 +186,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
           label: 'QUIET & FILM',
           subLabel: 'Slow moments',
           whisper: 'Free archival cinema at BFI followed by deep acoustic sleep calm.',
-          photo: '/media/southbank/bfi-mediatheque.jpg',
+          photo: '/media/southbank/tate-modern.jpg',
           subCategory: 'acoustic_quiet_retreat',
           dispersionType: 'spatial_dispersion',
           corridorId: 'bfi-mediatheque',
@@ -305,7 +305,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
         walkTime: '3 min from Waterloo Bridge',
         badge: 'Free Archival Cinema',
         desc: 'Free private viewing booths with 10,000+ archived British films inside BFI Southbank — calm cultural shelter on rainy afternoons.',
-        image: '/media/southbank/bfi-mediatheque.jpg'
+        image: '/media/southbank/tate-modern.jpg'
       },
       {
         id: 'leake-street',

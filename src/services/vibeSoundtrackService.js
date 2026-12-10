@@ -164,11 +164,16 @@ const SOUNDTRACK_CATALOG = {
  * Right-side picks across the 4 beats correlate with higher evening/buzz energy; left-side with calm/insider sanctuary.
  */
 export function resolveVibeSoundtrack(cityKey = 'southbank', picks = []) {
-  const normalizedKey = String(cityKey || 'southbank').toLowerCase().replace(/^london-/, '');
+  const normalizedKey = String(cityKey || 'southbank')
+    .toLowerCase()
+    .replace(/^london-/, '')
+    .replace(/^south-bank$/, 'southbank');
   const entry = SOUNDTRACK_CATALOG[normalizedKey] || SOUNDTRACK_CATALOG.southbank;
 
   let mood = 'buzz';
-  if (Array.isArray(picks) && picks.length > 0) {
+  if (picks === 'calm' || picks === 'buzz') {
+    mood = picks;
+  } else if (Array.isArray(picks) && picks.length > 0) {
     const rightCount = picks.filter((p) => p?.side === 'right').length;
     mood = rightCount >= 2 ? 'buzz' : 'calm';
   }

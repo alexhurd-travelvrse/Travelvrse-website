@@ -15,7 +15,12 @@ import { fetchLiveLondonNuiteeFeeds } from '../services/nuiteeLiveFeedService';
 export default function LondonNeighbourhoodPage() {
   const { slug } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
-  const hood = ATMOSVIBE_NEIGHBOURHOODS[slug];
+  const hood = useMemo(() => {
+    if (ATMOSVIBE_NEIGHBOURHOODS[slug]) return ATMOSVIBE_NEIGHBOURHOODS[slug];
+    return Object.values(ATMOSVIBE_NEIGHBOURHOODS).find(
+      (h) => h.slug === slug || h.neighbourhoodSlug === slug
+    );
+  }, [slug]);
   const trendSignal = useMemo(() => (hood ? getDestinationTrendSignal(hood.slug) : null), [hood]);
   const [activeTrendTag, setActiveTrendTag] = useState(null);
   const [savedProfile, setSavedProfile] = useState(null);
@@ -235,7 +240,7 @@ export default function LondonNeighbourhoodPage() {
           cityKey={hood.id}
           cityName={hood.cityName}
           postcode={hood.postcode}
-          matchSlug={hood.slug}
+          matchSlug={hood.matchSlug || hood.slug}
           picks={picks}
           gems={hood.gems || []}
           stays={hood.stays || []}

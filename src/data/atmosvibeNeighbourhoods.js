@@ -9,6 +9,7 @@
  */
 
 import { ATMOSVIBE_LONDON_EXPANSION } from './atmosvibeLondonRegistry.js';
+import { SOUTHBANK_INSIDER_FAQS } from './southBankCanonicalData.js';
 
 export const ATMOSVIBE_SCHEMA_VERSION = 'atmosvibe.intent.v1';
 
@@ -58,13 +59,25 @@ export const ATMOSVIBE_ARCHETYPES = {
 export const ATMOSVIBE_NEIGHBOURHOODS = {
   southbank: {
     id: 'southbank',
+    slug: 'south-bank',
+    matchSlug: 'southbank',
     citySlug: 'london',
     neighbourhoodSlug: 'south-bank',
     postcode: 'SE1',
     cityName: 'South Bank',
     fullTitle: 'South Bank, London (SE1)',
+    shortCode: 'SE1',
+    badge: 'RIVERFRONT CULTURE',
     seasonLabel: 'Winter 2026 Edition',
-    lastFieldAudit: '2026-11-26',
+    lastFieldAudit: '2026-12-10',
+    heroPhoto: '/media/southbank/southbank-hero-sunlit.jpg',
+    tagline: 'Brutalist riverfront culture, independent maker courtyards, archival cinema and golden-hour terraces.',
+    creator: {
+      name: 'Alex Hurd',
+      firstName: 'Alex',
+      handle: '@AlexCulture',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200'
+    },
 
     // SUPPLY TRUTH: Field-verified Destination Vibe Signature (0-100)
     supplySignature: {
@@ -91,15 +104,21 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
         storyWhisper: 'Which side of South Bank draws you in?',
         category: 'culture_art',
         left: {
+          id: 'brutalist_culture',
           label: 'ICONIC CULTURE',
           subLabel: 'Tate Modern',
+          whisper: 'Turbine Hall scale, riverfront brutalism and world-class modern art.',
+          photo: '/media/southbank/tate-modern.jpg',
           subCategory: 'blockbuster_exhibition',
           dispersionType: 'honey_pot',
           vectorDelta: { culturalDepth: +18, dispersion: -10, designEdge: +10 }
         },
         right: {
+          id: 'hidden_energy',
           label: 'HIDDEN ENERGY',
           subLabel: 'Leake Street',
+          whisper: '300m underground street-art vaults and independent arches 6 minutes inland.',
+          photo: '/media/southbank/leake-street.jpg',
           subCategory: 'underground_street_art',
           dispersionType: 'spatial_dispersion',
           corridorId: 'leake-street',
@@ -111,15 +130,21 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
         storyWhisper: 'When would you want the river to be yours?',
         category: 'atmosphere_rhythm',
         left: {
+          id: 'first_light',
           label: 'FIRST LIGHT',
           subLabel: '8:30am mist',
+          whisper: 'Uncrowded Thames walkways, rowers and single-origin flat whites.',
+          photo: '/media/southbank/southbank-hero-sunlit.jpg',
           subCategory: 'morning_river_calm',
           dispersionType: 'temporal_dispersion',
           vectorDelta: { diurnalPeak: -22, acousticCalm: +16, dispersion: +12 }
         },
         right: {
+          id: 'golden_hour',
           label: 'CITY GLOW',
           subLabel: '6pm winter light',
+          whisper: 'Amber reflections over St Paul’s and golden-hour riverfront terraces.',
+          photo: '/media/southbank/pull-rooftop-buzz.jpg',
           subCategory: 'twilight_waterfront',
           dispersionType: 'temporal_dispersion',
           vectorDelta: { diurnalPeak: +24, designEdge: +8, spendEthos: +10 }
@@ -130,16 +155,22 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
         storyWhisper: 'Where would you rather lose an hour?',
         category: 'makers_retail',
         left: {
+          id: 'indie_makers',
           label: 'HIDDEN LANES',
           subLabel: "Gabriel's Wharf",
+          whisper: 'Independent craft studios and courtyard cafés 2 minutes off Queen’s Walk.',
+          photo: '/media/southbank/gabriels-wharf.jpg',
           subCategory: 'zero_chain_courtyard',
           dispersionType: 'spatial_dispersion',
           corridorId: 'gabriels-wharf',
           vectorDelta: { dispersion: +28, culturalDepth: +10, acousticCalm: +10 }
         },
         right: {
+          id: 'river_promenade',
           label: 'WINTER BUZZ',
           subLabel: 'Southbank Winter Market',
+          whisper: 'Festive riverfront chalets, antique bookstalls and lively Thames energy.',
+          photo: '/seasonal/richmond/richmond-festive-market.jpg',
           subCategory: 'seasonal_street_market',
           dispersionType: 'honey_pot',
           vectorDelta: { dispersion: -16, diurnalPeak: +10, acousticCalm: -14 }
@@ -151,22 +182,150 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
         category: 'stay_sanctuary',
         isTrendingSlot: true,
         left: {
+          id: 'southbank_quiet_sanctuary',
           label: 'QUIET & FILM',
           subLabel: 'Slow moments',
+          whisper: 'Free archival cinema at BFI followed by deep acoustic sleep calm.',
+          photo: '/media/southbank/bfi-mediatheque.jpg',
           subCategory: 'acoustic_quiet_retreat',
           dispersionType: 'spatial_dispersion',
           corridorId: 'bfi-mediatheque',
           vectorDelta: { acousticCalm: +26, culturalDepth: +12, spendEthos: +6 }
         },
         right: {
+          id: 'southbank_winter_market',
           label: 'FIRESIDE & BAR',
           subLabel: 'Warm company',
+          whisper: 'Candlelit cocktails at 12th Knot rooftop and glowing winter river views.',
+          photo: '/media/southbank/pull-rooftop-buzz.jpg',
           subCategory: 'craft_cocktail_bar',
           dispersionType: 'honey_pot',
           vectorDelta: { acousticCalm: -20, diurnalPeak: +18, spendEthos: +16, designEdge: +12 }
         }
       }
     },
+
+    stays: [
+      {
+        id: 'sea-containers',
+        nuiteeHotelId: 'lp73eb3',
+        name: 'Sea Containers London',
+        walkability: '2 min to Gabriel’s Wharf • 4 min to Tate Modern',
+        bestFor: 'Tom Dixon Design & 12th Knot Rooftop Sunsets',
+        indicativeRate: 247,
+        vibeMatchBase: 97,
+        image: '/media/southbank/pull-rooftop-buzz.jpg',
+        loveThisIf: 'You want iconic riverfront design, sunset cocktails at 12th Knot rooftop, Lyaness mixology and an on-site Curzon cinema.',
+        avoidThisIf: 'You want a whisper-quiet residential lane — weekend evenings in the lobby and rooftop bar are lively.',
+        vibeWalk: { enabled: true, url: '/play/sea-containers' }
+      },
+      {
+        id: 'bankside-hotel',
+        nuiteeHotelId: 'lpfc870',
+        name: 'Bankside Hotel, Autograph Collection',
+        walkability: '3 min to Tate Modern • 4 min to Blackfriars',
+        bestFor: 'Quiet Tree-Lined Mews & Art-Filled Calm',
+        indicativeRate: 292,
+        vibeMatchBase: 95,
+        image: '/media/southbank/tate-modern.jpg',
+        loveThisIf: 'You want an intimate, design-led boutique stay tucked on a peaceful cultural street with a live Makers Studio.',
+        avoidThisIf: 'You want direct Thames frontage from your bedroom window.',
+        vibeWalk: null
+      },
+      {
+        id: 'hoxton-southwark',
+        nuiteeHotelId: 'lp20e425',
+        name: 'The Hoxton, Southwark',
+        walkability: '5 min to Tate Modern • 6 min to Borough Market',
+        bestFor: 'Creative Lobby Buzz & Seabird Rooftop Views',
+        indicativeRate: 218,
+        vibeMatchBase: 93,
+        image: '/media/southbank/southbank-hero-sunlit.jpg',
+        loveThisIf: 'You want an industrial-chic neighbourhood hangout with Seabird rooftop seafood and quick walks to both South Bank and Borough.',
+        avoidThisIf: 'You prefer oversized luxury suites over smart compact boutique rooms.',
+        vibeWalk: null
+      },
+      {
+        id: 'citizenm-bankside',
+        nuiteeHotelId: 'lp70f2e',
+        name: 'citizenM London Bankside',
+        walkability: '2 min to Tate Modern • 5 min to Borough Market',
+        bestFor: 'Smart Design Value & Art-Book Living Room',
+        indicativeRate: 189,
+        vibeMatchBase: 91,
+        image: '/media/southbank/gabriels-wharf.jpg',
+        loveThisIf: 'You want museum-steps location, Vitra-furnished lounges and crisp soundproofed rooms at a sharper nightly rate.',
+        avoidThisIf: 'You need large wardrobes or traditional full-service bellhop luxury.',
+        vibeWalk: null
+      }
+    ],
+
+    tours: [
+      {
+        id: 'southbank-cultural-trail',
+        name: 'South Bank Architecture, Tate & Winter Light Walk',
+        category: 'Curator Cultural Walk',
+        duration: '2 hrs • Small Group',
+        price: 28,
+        image: '/media/southbank/tate-modern.jpg',
+        whyShort: 'Connects brutalist riverfront landmarks, Tate Modern’s Turbine Hall and Southbank Centre’s Winter Light trail with local stories.'
+      },
+      {
+        id: 'gabriels-wharf-makers',
+        name: 'Gabriel’s Wharf & Lower Marsh Independent Makers Trail',
+        category: 'Hidden Lanes Walk',
+        duration: '90 mins • Self-Guided',
+        price: 16,
+        image: '/media/southbank/gabriels-wharf.jpg',
+        whyShort: 'Steps 2–5 minutes inland from Queen’s Walk crowds into independent craft studios, printmakers and Lower Marsh cafés.'
+      },
+      {
+        id: 'leake-street-underground',
+        name: 'Leake Street Graffiti Tunnel & Waterloo Vaults Walk',
+        category: 'Urban Culture Walk',
+        duration: '90 mins • Small Group',
+        price: 24,
+        image: '/media/southbank/leake-street.jpg',
+        whyShort: 'Explores London’s 300-metre legal street-art tunnel beneath Waterloo Station and the independent arch bars around it.'
+      }
+    ],
+
+    gems: [
+      {
+        id: 'gabriels-wharf',
+        name: "Gabriel's Wharf Artisan Courtyard",
+        walkTime: '2 min off Queen’s Walk',
+        badge: 'Independent Courtyard',
+        desc: 'Riverside courtyard of independent craft workshops, leatherworkers, printmakers and courtyard cafés with no high-street chains.',
+        image: '/media/southbank/gabriels-wharf.jpg'
+      },
+      {
+        id: 'bfi-mediatheque',
+        name: 'BFI Southbank Mediatheque',
+        walkTime: '3 min from Waterloo Bridge',
+        badge: 'Free Archival Cinema',
+        desc: 'Free private viewing booths with 10,000+ archived British films inside BFI Southbank — calm cultural shelter on rainy afternoons.',
+        image: '/media/southbank/bfi-mediatheque.jpg'
+      },
+      {
+        id: 'leake-street',
+        name: 'Leake Street Graffiti Tunnel',
+        walkTime: '6 min inland from the river',
+        badge: 'Street Art Vaults',
+        desc: 'Constantly evolving 300-metre street-art tunnel beneath Waterloo arches surrounded by independent bars and coffee spots.',
+        image: '/media/southbank/leake-street.jpg'
+      },
+      {
+        id: 'waterloo-bookmarket',
+        name: 'Southbank Centre Book Market',
+        walkTime: '1 min under Waterloo Bridge',
+        badge: 'Daily Open-Air',
+        desc: 'Sheltered outdoor stalls selling second-hand classics, vintage prints and antique London maps right beside the Thames.',
+        image: '/media/southbank/southbank-hero-sunlit.jpg'
+      }
+    ],
+
+    faqs: SOUTHBANK_INSIDER_FAQS,
 
     // Illustrative 30-Day Benchmark (clearly labelled in Dashboard — never presented as live count!)
     illustrativeBenchmark: {

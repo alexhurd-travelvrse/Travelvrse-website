@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Check, Footprints, RefreshCw, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Check, Footprints, Music, Pause, Play, RefreshCw, Sparkles, X } from 'lucide-react';
 import { savePortableVibeProfile } from '../services/vibeProfileStore';
 import { trackCoreFunnelEvent } from '../services/vibeIntentTelemetry';
 import { writeAtmosvibeIntent } from '../services/atmosvibeIntentService';
 import { triggerVibeHaptic } from '../services/vibeSoundtrackService';
 import { getCanonicalTagById } from '../data/atmosvibeTrendTaxonomy';
+import { useSpotifyPlayer } from '../context/SpotifyPlayerContext';
 
 /**
  * Inline Beat 01 Visual Teaser (Option A) + Seamless 4-Beat Modal + Scroll-Triggered Sticky Pill (Option C)
@@ -24,10 +25,30 @@ export default function InlineVibeMatchTeaser({
   onMatchComplete
 }) {
   const teaserRef = useRef(null);
+  const spotifyPlayer = useSpotifyPlayer();
   const [modalOpen, setModalOpen] = useState(false);
   const [activeBeatIdx, setActiveBeatIdx] = useState(0);
   const [draftPicks, setDraftPicks] = useState([]);
   const [showStickyPill, setShowStickyPill] = useState(false);
+
+  // Keep Spotify soundtrack synced for ALL 6 neighbourhoods whenever the 4-beat Vibe Match modal opens
+  useEffect(() => {
+    if (modalOpen && hood?.id && spotifyPlayer?.activateNeighbourhood) {
+      spotifyPlayer.activateNeighbourhood(hood.id, { autoOpenDesktop: false });
+    }
+  }, [modalOpen, hood?.id, spotifyPlayer?.activateNeighbourhood]);
+
+  const isSpotifyPlaying = Boolean(spotifyPlayer?.isPlaying && spotifyPlayer?.activeCityKey === hood?.id);
+  const handleToggleSpotify = () => {
+    triggerVibeHaptic('tap');
+    if (!spotifyPlayer) return;
+    if (spotifyPlayer.activeCityKey === hood?.id && spotifyPlayer.hasStartedPlayback) {
+      spotifyPlayer.togglePlay();
+    } else {
+      spotifyPlayer.activateNeighbourhood(hood.id, { mood: 'buzz', autoOpenDesktop: true });
+      spotifyPlayer.openDock({ manual: true });
+    }
+  };
 
   const beats = useMemo(() => {
     if (!hood?.storyBeats) return [];
@@ -260,14 +281,38 @@ export default function InlineVibeMatchTeaser({
                   {currentBeat.storyWhisper}
                 </h2>
               </div>
-              <button
-                type="button"
-                className="vcb-match-close-btn"
-                aria-label="Close Vibe Match"
-                onClick={() => setModalOpen(false)}
-              >
-                <X size={18} />
-              </button>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+                <button
+                  type="button"
+                  onClick={handleToggleSpotify}
+                  style={{
+                    minHeight: '34px',
+                    padding: '6px 12px',
+                    borderRadius: '999px',
+                    background: isSpotifyPlaying ? 'rgba(30, 215, 96, 0.16)' : 'rgba(255, 255, 255, 0.06)',
+                    border: isSpotifyPlaying ? '1px solid rgba(30, 215, 96, 0.5)' : '1px solid rgba(255, 255, 255, 0.14)',
+                    color: isSpotifyPlaying ? '#1ed760' : '#f8f7f4',
+                    fontSize: '11.5px',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px'
+                  }}
+                >
+                  {isSpotifyPlaying ? <Pause size={12} /> : <Play size={12} />}
+                  <Music size={12} />
+                  <span>{isSpotifyPlaying ? 'Pause Vibe' : 'Soundtrack'}</span>
+                </button>
+                <button
+                  type="button"
+                  className="vcb-match-close-btn"
+                  aria-label="Close Vibe Match"
+                  onClick={() => setModalOpen(false)}
+                >
+                  <X size={18} />
+                </button>
+              </div>
             </div>
 
             <div className="vcb-match-progress" aria-hidden="true">

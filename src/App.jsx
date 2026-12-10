@@ -256,7 +256,7 @@ const App = () => {
             <Route path="/cookie-policy" element={<CookiePolicyPage />} />
             <Route path="/credits" element={<PhotoCreditsPage />} />
             {/* Public Canonical SEO & GEO Destination Hubs, Comparisons & Verified Scouts */}
-            <Route path="/destinations/london/south-bank" element={<VibeDirectoryPage isPrivateDemo={false} />} />
+            {/* Canonical Public Destination Guides — Unified Richmond Template across ALL 6 London Neighbourhoods */}
             <Route path="/destinations/london/:slug" element={<LondonNeighbourhoodPage />} />
             <Route path="/compare/sea-containers-vs-bankside-hotel" element={<CompareHotelsPage />} />
             <Route path="/scouts/alex-hurd" element={<ScoutProfilePage />} />

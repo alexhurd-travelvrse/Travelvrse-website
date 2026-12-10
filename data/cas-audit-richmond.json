@@ -1,0 +1,511 @@
+{
+  "auditDate": "2026-12-10",
+  "taxonomyVersion": "1.0.0",
+  "destination": {
+    "id": "richmond",
+    "name": "Richmond, London",
+    "postcode": "TW9"
+  },
+  "weightsApplied": {
+    "search": 1,
+    "gemini": 0,
+    "editorial": 0
+  },
+  "layersStatus": {
+    "googleSuggestUkCount": 65,
+    "gscRowsCount": 0,
+    "geminiGroundedRan": false,
+    "geminiSkipReason": "GEMINI_API_KEY not found in .env or environment",
+    "editorialRssMatches": 0
+  },
+  "geoCitationCounts": {},
+  "rankedTags": [
+    {
+      "tagId": "food_drink_finds",
+      "label": "Food & Drink Finds",
+      "type": "core",
+      "category": "food_drink",
+      "casScore": 100,
+      "breakdown": {
+        "search": 100,
+        "gemini": 0,
+        "editorial": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london restaurants"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london best restaurants"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london best pubs"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london best food"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london restaurants river"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond restaurants london ontario"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london food"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london food places"
+        }
+      ]
+    },
+    {
+      "tagId": "parks_green_spaces",
+      "label": "Parks & Green Spaces",
+      "type": "core",
+      "category": "nature_water",
+      "casScore": 100,
+      "breakdown": {
+        "search": 100,
+        "gemini": 0,
+        "editorial": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london walks"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london walking tour"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london circular walk"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london river walk"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond park london walk"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond park london christmas"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond park london cafe"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london hotels with parking"
+        }
+      ]
+    },
+    {
+      "tagId": "festivals_local_markets",
+      "label": "Festivals & Local Markets",
+      "type": "pulse",
+      "category": "atmosphere_rhythm",
+      "casScore": 83,
+      "breakdown": {
+        "search": 83,
+        "gemini": 0,
+        "editorial": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london christmas market 2026"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "supermarkets in richmond london"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london food market"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london christmas market"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london christmas market 2025"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "where are london christmas markets"
+        }
+      ]
+    },
+    {
+      "tagId": "seasonal_walks_views",
+      "label": "Seasonal Walks & Views",
+      "type": "pulse",
+      "category": "atmosphere_rhythm",
+      "casScore": 75,
+      "breakdown": {
+        "search": 75,
+        "gemini": 0,
+        "editorial": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london christmas market 2026"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "things to do in richmond london at christmas"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london christmas market"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london christmas lights"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london christmas market 2025"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london christmas"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london christmas events"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond park london christmas"
+        }
+      ]
+    },
+    {
+      "tagId": "great_coffee",
+      "label": "Great Coffee",
+      "type": "core",
+      "category": "food_drink",
+      "casScore": 33,
+      "breakdown": {
+        "search": 33,
+        "gemini": 0,
+        "editorial": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london cafes"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london coffee shops"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond park london cafe"
+        }
+      ]
+    },
+    {
+      "tagId": "design_led_hotels",
+      "label": "Design-Led Hotels",
+      "type": "core",
+      "category": "stay_sanctuary",
+      "casScore": 17,
+      "breakdown": {
+        "search": 17,
+        "gemini": 0,
+        "editorial": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london best hotels"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "where to stay in richmond london"
+        }
+      ]
+    },
+    {
+      "tagId": "viral_spots_hidden_gems",
+      "label": "Viral Spots & Hidden Gems",
+      "type": "pulse",
+      "category": "atmosphere_rhythm",
+      "casScore": 17,
+      "breakdown": {
+        "search": 17,
+        "gemini": 0,
+        "editorial": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london ted lasso"
+        },
+        {
+          "source": "google_suggest_uk",
+          "text": "things to do in richmond london ted lasso"
+        }
+      ]
+    },
+    {
+      "tagId": "whats_on_art_exhibitions",
+      "label": "What's On: Art & Exhibitions",
+      "type": "pulse",
+      "category": "culture_art",
+      "casScore": 8,
+      "breakdown": {
+        "search": 8,
+        "gemini": 0,
+        "editorial": 0
+      },
+      "sampleEvidence": [
+        {
+          "source": "google_suggest_uk",
+          "text": "richmond london christmas events"
+        }
+      ]
+    },
+    {
+      "tagId": "slow_mornings",
+      "label": "Slow Mornings",
+      "type": "core",
+      "category": "atmosphere_rhythm",
+      "casScore": 0,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0
+      },
+      "sampleEvidence": []
+    },
+    {
+      "tagId": "independent_finds",
+      "label": "Independent Finds",
+      "type": "core",
+      "category": "makers_retail",
+      "casScore": 0,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0
+      },
+      "sampleEvidence": []
+    },
+    {
+      "tagId": "rooftop_sunset_views",
+      "label": "Rooftop & Sunset Views",
+      "type": "core",
+      "category": "after_dark_social",
+      "casScore": 0,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0
+      },
+      "sampleEvidence": []
+    },
+    {
+      "tagId": "quiet_escapes",
+      "label": "Quiet Escapes",
+      "type": "core",
+      "category": "stay_sanctuary",
+      "casScore": 0,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0
+      },
+      "sampleEvidence": []
+    },
+    {
+      "tagId": "late_night_music",
+      "label": "Late-Night Music",
+      "type": "core",
+      "category": "after_dark_social",
+      "casScore": 0,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0
+      },
+      "sampleEvidence": []
+    },
+    {
+      "tagId": "art_culture",
+      "label": "Art & Culture",
+      "type": "core",
+      "category": "culture_art",
+      "casScore": 0,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0
+      },
+      "sampleEvidence": []
+    },
+    {
+      "tagId": "waterfront_riverside",
+      "label": "Waterfront & Riverside",
+      "type": "core",
+      "category": "nature_water",
+      "casScore": 0,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0
+      },
+      "sampleEvidence": []
+    },
+    {
+      "tagId": "hidden_courtyards",
+      "label": "Hidden Courtyards",
+      "type": "core",
+      "category": "makers_retail",
+      "casScore": 0,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0
+      },
+      "sampleEvidence": []
+    },
+    {
+      "tagId": "street_art_urban_culture",
+      "label": "Street Art & Urban Culture",
+      "type": "core",
+      "category": "culture_art",
+      "casScore": 0,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0
+      },
+      "sampleEvidence": []
+    },
+    {
+      "tagId": "wellness_reset",
+      "label": "Wellness & Reset",
+      "type": "core",
+      "category": "wellness_restore",
+      "casScore": 0,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0
+      },
+      "sampleEvidence": []
+    },
+    {
+      "tagId": "new_noteworthy",
+      "label": "New & Noteworthy",
+      "type": "pulse",
+      "category": "food_drink",
+      "casScore": 0,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0
+      },
+      "sampleEvidence": []
+    },
+    {
+      "tagId": "popups_supper_clubs",
+      "label": "Pop-Ups & Supper Clubs",
+      "type": "pulse",
+      "category": "after_dark_social",
+      "casScore": 0,
+      "breakdown": {
+        "search": 0,
+        "gemini": 0,
+        "editorial": 0
+      },
+      "sampleEvidence": []
+    }
+  ],
+  "rawGoogleSuggestQueries": [
+    "richmond london weather",
+    "richmond london ted lasso",
+    "richmond london england",
+    "richmond london houses for sale",
+    "richmond london map",
+    "richmond london postcode",
+    "richmond london restaurants",
+    "richmond london uk",
+    "richmond london christmas market 2026",
+    "richmond london real estate",
+    "richmond london best restaurants",
+    "richmond london best pubs",
+    "richmond london best hotels",
+    "richmond london best food",
+    "richmond london best lunch",
+    "richmond best london borough",
+    "richmond london good place to live",
+    "supermarkets in richmond london",
+    "richmond london crime rate",
+    "things to do in richmond london this weekend",
+    "things to do in richmond london ted lasso",
+    "things to do in richmond london with kids",
+    "things to do in richmond london at christmas",
+    "things to do in richmond london uk",
+    "things to do in richmond london",
+    "things to do in richmond london today",
+    "things to do in richmond london for adults",
+    "things to do in richmond london reddit",
+    "things to see in richmond london",
+    "where to stay in richmond london",
+    "places to stay in richmond london",
+    "how to get to richmond from london",
+    "richmond london restaurants river",
+    "richmond restaurants london ontario",
+    "richmond london food",
+    "richmond london food places",
+    "richmond london food market",
+    "richmond london italian restaurants",
+    "richmond hill london restaurants",
+    "richmond row london restaurants",
+    "richmond london walks",
+    "richmond london walking tour",
+    "richmond london tours",
+    "richmond london circular walk",
+    "richmond london river walk",
+    "richmond park london walk",
+    "is richmond london a good place to live",
+    "how far is richmond upon thames from london",
+    "what zone is richmond in london",
+    "richmond london christmas market",
+    "richmond london christmas lights",
+    "richmond london christmas market 2025",
+    "richmond london christmas",
+    "richmond london christmas events",
+    "richmond park london christmas",
+    "where are london christmas markets",
+    "richmond london cafes",
+    "richmond london coffee shops",
+    "richmond park london cafe",
+    "richmond london hotels",
+    "richmond london hotels with parking",
+    "richmond london accommodation",
+    "richmond london uk hotels",
+    "richmond hill london hotels",
+    "richmond street london ontario hotels"
+  ]
+}

@@ -11,6 +11,31 @@ import { ATMOSVIBE_LONDON_EXPANSION } from '../data/atmosvibeLondonRegistry';
 
 const LOCAL_STREAM_KEY = 'atmosvibe_live_intent_stream_v1';
 const SESSION_ID_KEY = 'atmosvibe_anon_session_v1';
+const AUTOMATED_UA_RE = /(headlesschrome|phantomjs|playwright|puppeteer|selenium|webdriver|lighthouse|pagespeed|ptst|bot|crawler|spider|scrapy|curl|wget|python-requests|httpclient|gptbot|oai-searchbot|perplexitybot|claudebot|anthropic-ai)/i;
+
+export function isAutomatedBrowserClient() {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
+  try {
+    if (navigator.webdriver === true) return true;
+    const ua = String(navigator.userAgent || '');
+    if (!ua || AUTOMATED_UA_RE.test(ua)) return true;
+    if (
+      window.__playwright ||
+      window.__pw_manual ||
+      window.__nightmare ||
+      window._phantom ||
+      window.callPhantom ||
+      window.domAutomation ||
+      window.domAutomationController
+    ) {
+      return true;
+    }
+    if (window.outerWidth === 0 && window.outerHeight === 0) return true;
+  } catch {
+    return false;
+  }
+  return false;
+}
 
 export function normaliseNeighbourhoodId(raw) {
   const clean = String(raw || 'south-bank')
@@ -79,6 +104,11 @@ export function clearLocalAtmosvibeStream(neighbourhoodId = null) {
 }
 
 export async function writeAtmosvibeIntent(payload) {
+  // Never let headless crawlers or automated browsers pollute CVIS / CIS commercial intent metrics
+  if (isAutomatedBrowserClient()) {
+    return { ok: true, quarantined: true, reason: 'automated_browser' };
+  }
+
   const normId = normaliseNeighbourhoodId(
     payload?.location?.neighbourhoodId || payload?.neighbourhoodSlug || payload?.cityKey || 'south-bank'
   );
@@ -88,6 +118,13 @@ export async function writeAtmosvibeIntent(payload) {
     sessionId: payload?.sessionId || getOrCreateSessionId(),
     timestamp: new Date().toISOString(),
     ...payload,
+    verification: {
+      ...(payload?.verification || {}),
+      humanSignals: {
+        webdriverDetected: typeof navigator !== 'undefined' && navigator.webdriver === true,
+        ...(payload?.verification?.humanSignals || {})
+      }
+    },
     location: {
       city: 'london',
       neighbourhood: normId,

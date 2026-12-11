@@ -111,8 +111,35 @@ const OwnerModeBanner = () => {
   );
 };
 
+const AUTOMATED_UA_RE = /(headlesschrome|phantomjs|playwright|puppeteer|selenium|webdriver|lighthouse|pagespeed|ptst|bot|crawler|spider|scrapy|curl|wget|python-requests|httpclient|gptbot|oai-searchbot|perplexitybot|claudebot|anthropic-ai)/i;
+
+const isAutomatedBrowser = () => {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
+  try {
+    if (navigator.webdriver === true) return true;
+    const ua = String(navigator.userAgent || '');
+    if (!ua || AUTOMATED_UA_RE.test(ua)) return true;
+    if (
+      window.__playwright ||
+      window.__pw_manual ||
+      window.__nightmare ||
+      window._phantom ||
+      window.callPhantom ||
+      window.domAutomation ||
+      window.domAutomationController
+    ) {
+      return true;
+    }
+    if (window.outerWidth === 0 && window.outerHeight === 0) return true;
+  } catch {
+    return false;
+  }
+  return false;
+};
+
 const shouldDropAnalyticsEvent = () => {
   if (typeof window === 'undefined') return false;
+  if (isAutomatedBrowser()) return true;
   const hostname = (window.location.hostname || '').toLowerCase();
   if (
     hostname === 'localhost' ||

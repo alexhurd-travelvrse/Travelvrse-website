@@ -172,6 +172,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: false,
         velocity: 'rising',
         confidence: 'high',
+        tilePhoto: '/media/southbank/pull-rooftop-buzz.jpg',
+        photoKeywords: ['restaurant', 'dining', 'bar', 'lounge', 'rooftop', 'cocktail', 'breakfast'],
         whisper:
           'Skip the riverfront chains — South Bank’s dining demand is clustering around Lower Marsh independents, Lyaness botanical cocktails and Bankside’s Art Yard.',
         evidenceSources: ['Google UK Search', 'Gemini GEO', 'UK Editorial', 'Social Pulse'],
@@ -190,6 +192,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: true,
         velocity: 'rising',
         confidence: 'high',
+        tilePhoto: '/seasonal/richmond/richmond-festive-market.jpg',
+        photoKeywords: ['bar', 'lounge', 'terrace', 'evening', 'river', 'view'],
         whisper:
           'Southbank Centre’s Winter Market chalets along Queen’s Walk are peaking in UK search — pair them with Gabriel’s Wharf 2 minutes east for calmer independent craft.',
         evidenceSources: ['Google UK Search', 'Southbank Centre', 'Time Out', 'UK Editorial'],
@@ -208,6 +212,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: true,
         velocity: 'rising',
         confidence: 'high',
+        tilePhoto: '/media/southbank/pull-golden-hour.jpg',
+        photoKeywords: ['view', 'river', 'balcony', 'terrace', 'skyline', 'sunset', 'exterior'],
         whisper:
           'Southbank Centre’s free Winter Light exhibition and golden-hour views toward St Paul’s are driving December evening footfall along the Thames.',
         evidenceSources: ['Google UK Search', 'Southbank Centre', 'Gemini GEO', 'Social Pulse'],
@@ -226,6 +232,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: false,
         velocity: 'steady',
         confidence: 'high',
+        tilePhoto: '/media/southbank/tate-modern.jpg',
+        photoKeywords: ['design', 'lobby', 'interior', 'art', 'suite', 'room'],
         whisper:
           'Tate Modern’s Turbine Hall, BFI Southbank’s free Mediatheque film booths and the National Theatre anchor South Bank’s cultural identity.',
         evidenceSources: ['Gemini GEO', 'UK Editorial', 'Social Pulse'],
@@ -244,6 +252,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: true,
         velocity: 'rising',
         confidence: 'high',
+        tilePhoto: '/media/southbank/gabriels-wharf.jpg',
+        photoKeywords: ['courtyard', 'quiet', 'boutique', 'lounge', 'room', 'interior'],
         whisper:
           'Two minutes inland from Queen’s Walk crowds sit Leake Street’s 300m street-art tunnel, Waterloo Book Market and Gabriel’s Wharf makers.',
         evidenceSources: ['Social Pulse', 'Gemini GEO', 'Travelvrse Field Notes'],
@@ -308,6 +318,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: false,
         velocity: 'rising',
         confidence: 'high',
+        tilePhoto: '/media/london/fulham-putney/b3-right.jpg',
+        photoKeywords: ['restaurant', 'dining', 'bar', 'lounge', 'breakfast', 'terrace'],
         whisper:
           'Fulham Pier’s new riverside dining hall, historic Putney Embankment pubs and Parsons Green neighbourhood bistros dominate SW6/SW15 demand.',
         evidenceSources: ['Google UK Search', 'Fulham Pier', 'Gemini GEO', 'Social Pulse'],
@@ -326,6 +338,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: false,
         velocity: 'steady',
         confidence: 'high',
+        tilePhoto: '/media/london/fulham-putney/b1-right.jpg',
+        photoKeywords: ['garden', 'park', 'view', 'exterior', 'terrace', 'river'],
         whisper:
           'Fulham Palace’s walled botanical garden and Bishops Park’s riverside plane trees offer one of West London’s calmest winter walks.',
         evidenceSources: ['Gemini GEO', 'UK Editorial', 'Social Pulse'],
@@ -344,6 +358,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: false,
         velocity: 'rising',
         confidence: 'high',
+        tilePhoto: '/media/london/fulham-putney/b2-left.jpg',
+        photoKeywords: ['cafe', 'coffee', 'breakfast', 'lounge', 'lobby', 'dining'],
         whisper:
           'Independent espresso bars along Putney Embankment and New King’s Road power the early-morning rowing and dog-walker ritual.',
         evidenceSources: ['Google UK Search', 'Gemini GEO', 'Social Pulse'],
@@ -362,6 +378,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: false,
         velocity: 'steady',
         confidence: 'high',
+        tilePhoto: '/media/london/fulham-putney/b1-left.jpg',
+        photoKeywords: ['river', 'water', 'view', 'balcony', 'terrace', 'marina', 'harbour'],
         whisper:
           'Historic rowing clubs, Putney Bridge dusk reflections and Fulham Pier’s open Thames terrace define SW6/SW15’s waterfront rhythm.',
         evidenceSources: ['Gemini GEO', 'UK Editorial', 'Social Pulse'],
@@ -380,6 +398,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: true,
         velocity: 'rising',
         confidence: 'high',
+        tilePhoto: '/media/london/fulham-putney/b2-right.jpg',
+        photoKeywords: ['view', 'sunset', 'terrace', 'balcony', 'river', 'exterior'],
         whisper:
           'Crisp winter towpath walks from Putney Bridge to Hammersmith and festive seasonal events at Fulham Palace lead December coverage.',
         evidenceSources: ['UK Editorial', 'Gemini GEO', 'Know Fulham'],
@@ -448,6 +468,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: true,
         velocity: 'rising',
         confidence: 'high',
+        tilePhoto: '/seasonal/richmond/richmond-festive-market.jpg',
+        photoKeywords: ['bar', 'restaurant', 'lounge', 'lobby', 'evening', 'dining'],
         whisper:
           'Borough Market’s festive December decorations and Maltby Street’s weekend railway arches are #1 in SE1 across Search, AI and UK Editorial.',
         evidenceSources: ['Google UK Search', 'Borough Market', 'UK Editorial', 'Gemini GEO'],
@@ -466,6 +488,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: false,
         velocity: 'rising',
         confidence: 'high',
+        tilePhoto: '/media/london/borough-bermondsey/b3-right.jpg',
+        photoKeywords: ['restaurant', 'dining', 'bar', 'wine', 'breakfast', 'lounge'],
         whisper:
           'Bermondsey Street’s independent tapas bars, natural wine counters and the Bermondsey Beer Mile give food lovers an authentic alternative to peak market queues.',
         evidenceSources: ['Gemini GEO', 'Google UK Search', 'Hot Dinners', 'Social Pulse'],
@@ -484,6 +508,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: false,
         velocity: 'steady',
         confidence: 'high',
+        tilePhoto: '/media/london/borough-bermondsey/b2-left.jpg',
+        photoKeywords: ['cafe', 'coffee', 'breakfast', 'lobby', 'lounge'],
         whisper:
           'Monmouth Coffee, WatchHouse and Bermondsey’s railway-arch roasteries make SE1 one of London’s strongest speciality coffee corridors.',
         evidenceSources: ['Social Pulse', 'Gemini GEO', 'Google UK Search'],
@@ -502,6 +528,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: true,
         velocity: 'rising',
         confidence: 'high',
+        tilePhoto: '/media/london/borough-bermondsey/b3-left.jpg',
+        photoKeywords: ['boutique', 'design', 'courtyard', 'interior', 'suite', 'room'],
         whisper:
           'Walk 8 minutes east of Borough Market crowds to Maltby Street’s Ropewalk arches and Bermondsey Square’s Friday antiques market.',
         evidenceSources: ['Social Pulse', 'Gemini GEO', 'Bermondsey Street'],
@@ -520,6 +548,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: false,
         velocity: 'steady',
         confidence: 'high',
+        tilePhoto: '/media/london/borough-bermondsey/b1-right.jpg',
+        photoKeywords: ['design', 'art', 'lobby', 'interior', 'suite', 'gallery'],
         whisper:
           'White Cube Bermondsey’s free museum-scale contemporary exhibitions and the Fashion & Textile Museum anchor SE1’s quieter cultural side.',
         evidenceSources: ['Gemini GEO', 'White Cube', 'Social Pulse'],
@@ -588,6 +618,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: false,
         velocity: 'rising',
         confidence: 'high',
+        tilePhoto: '/media/london/soho/b3-left.jpg',
+        photoKeywords: ['restaurant', 'dining', 'bar', 'lounge', 'breakfast', 'cocktail'],
         whisper:
           'Counter dining on Frith and Dean Street, Chinatown late-night noodles and Kingly Court’s three-storey courtyard lead W1 demand.',
         evidenceSources: ['Google UK Search', 'Gemini GEO', 'UK Editorial', 'Social Pulse'],
@@ -606,6 +638,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: false,
         velocity: 'rising',
         confidence: 'high',
+        tilePhoto: '/media/london/soho/b1-left.jpg',
+        photoKeywords: ['bar', 'lounge', 'evening', 'cocktail', 'night', 'rooftop', 'design'],
         whisper:
           'Ronnie Scott’s basement jazz, Berwick Street vinyl shops and subterranean listening bars score 100 across both Search and Gemini in Soho.',
         evidenceSources: ['Google UK Search', 'Gemini GEO', 'Time Out', 'Social Pulse'],
@@ -624,6 +658,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: true,
         velocity: 'rising',
         confidence: 'high',
+        tilePhoto: '/media/london/soho/b2-right.jpg',
+        photoKeywords: ['view', 'terrace', 'balcony', 'exterior', 'evening', 'skyline'],
         whisper:
           'Carnaby Street’s illuminated Christmas installations and Soho’s glowing evening side streets are peaking across December search and Reels.',
         evidenceSources: ['Google UK Search', 'Social Pulse', 'This Is Soho'],
@@ -642,6 +678,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: false,
         velocity: 'steady',
         confidence: 'high',
+        tilePhoto: '/media/london/soho/b1-right.jpg',
+        photoKeywords: ['design', 'art', 'lobby', 'interior', 'cinema', 'suite'],
         whisper:
           'Independent screening rooms, West End studio theatres and The Photographers’ Gallery anchor Soho’s cultural calendar.',
         evidenceSources: ['UK Editorial', 'Social Pulse', 'Gemini GEO'],
@@ -660,6 +698,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: true,
         velocity: 'rising',
         confidence: 'high',
+        tilePhoto: '/media/london/soho/b2-left.jpg',
+        photoKeywords: ['courtyard', 'quiet', 'boutique', 'room', 'suite', 'interior'],
         whisper:
           'Step 40 metres off Carnaby crowds into Kingly Court, Soho Square’s morning benches and Berwick Street’s indie record crates.',
         evidenceSources: ['Social Pulse', 'Gemini GEO', 'Google UK Search'],
@@ -728,6 +768,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: false,
         velocity: 'rising',
         confidence: 'high',
+        tilePhoto: '/media/london/shoreditch/b3-right.jpg',
+        photoKeywords: ['restaurant', 'dining', 'bar', 'lounge', 'breakfast', 'kitchen'],
         whisper:
           'Redchurch Street’s wood-fired kitchens, Brat, Dishoom and Brick Lane’s independent bakeries make E1/E2 London’s highest-energy dining hub.',
         evidenceSources: ['Google UK Search', 'Gemini GEO', 'UK Editorial', 'Time Out'],
@@ -746,6 +788,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: true,
         velocity: 'rising',
         confidence: 'high',
+        tilePhoto: '/seasonal/richmond/richmond-festive-market.jpg',
+        photoKeywords: ['bar', 'lounge', 'lobby', 'terrace', 'evening'],
         whisper:
           'Columbia Road Christmas Wednesdays (carols, fairy-lit independent shops & late-night mulled wine) and Old Spitalfields Market lead December search.',
         evidenceSources: ['Google UK Search', 'Only Shoreditch', 'UK Editorial', 'Social Pulse'],
@@ -764,6 +808,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: false,
         velocity: 'steady',
         confidence: 'high',
+        tilePhoto: '/media/london/shoreditch/b2-right.jpg',
+        photoKeywords: ['rooftop', 'terrace', 'view', 'skyline', 'balcony', 'sunset'],
         whisper:
           'Heated winter rooftop orangery at Boundary and East End skyline decks frame City dusk views without West End formality.',
         evidenceSources: ['Google UK Search', 'Gemini GEO', 'UK Editorial'],
@@ -782,6 +828,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: false,
         velocity: 'rising',
         confidence: 'high',
+        tilePhoto: '/media/london/shoreditch/b1-right.jpg',
+        photoKeywords: ['design', 'boutique', 'lobby', 'interior', 'suite', 'room'],
         whisper:
           'Redchurch Street’s independent perfumers, ceramics studios and Columbia Road’s vintage stores dominate Gemini and Social discovery.',
         evidenceSources: ['Social Pulse', 'Gemini GEO', 'Luxury London'],
@@ -800,6 +848,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: false,
         velocity: 'steady',
         confidence: 'high',
+        tilePhoto: '/media/london/shoreditch/b1-left.jpg',
+        photoKeywords: ['design', 'loft', 'industrial', 'lobby', 'bar', 'interior'],
         whisper:
           'Constantly shifting murals along Rivington Street, Hanbury Street and Brick Lane’s back alleys keep Shoreditch’s creative pulse unmistakable.',
         evidenceSources: ['Google UK Search', 'Social Pulse', 'Gemini GEO'],

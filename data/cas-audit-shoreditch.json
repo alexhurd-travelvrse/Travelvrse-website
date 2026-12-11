@@ -243,8 +243,8 @@
       ]
     },
     {
-      "tagId": "independent_finds",
-      "label": "Independent Finds",
+      "tagId": "indie_shops",
+      "label": "Indie Shops",
       "type": "core",
       "category": "makers_retail",
       "casScore": 48,
@@ -940,5 +940,177 @@
     "columbia road flower market parking",
     "columbia road flower market print",
     "columbia road flower market poster"
-  ]
+  ],
+  "accommodationAudit": {
+    "auditedAt": "2026-12-11",
+    "methodology": "equal_seed_5v5_search_breadth_plus_unified_rss_share",
+    "equalSeedSearch": {
+      "seedsPerSide": 5,
+      "experienceQueryCount": 36,
+      "stayQueryCount": 27,
+      "experienceSharePct": 57,
+      "staySharePct": 43,
+      "sampleExperienceQueries": [
+        "shoreditch london things to do",
+        "things to do near shoreditch london",
+        "things to do in shoreditch london today",
+        "best things to do shoreditch london",
+        "things to do in shoreditch london for adults"
+      ],
+      "sampleStayQueries": [
+        "shoreditch london hotels",
+        "shoreditch london hotels reddit",
+        "shoreditch hotels london boutique",
+        "shoreditch london accommodation",
+        "shoreditch hotel london curio collection by hilton"
+      ]
+    },
+    "unifiedEditorial": {
+      "totalArticlesSampled": 60,
+      "experienceMatches": 35,
+      "stayMatches": 18,
+      "experienceSharePct": 66,
+      "staySharePct": 34
+    },
+    "totalUkStayFormatQueries": 61,
+    "hotelsSharePct": 31,
+    "altStaySharePct": 43,
+    "formats": [
+      {
+        "id": "hotels_boutique",
+        "label": "Hotels & Boutique Stays",
+        "shortLabel": "Hotels",
+        "color": "#38bdf8",
+        "ukQueryCount": 19,
+        "editorialCount": 48,
+        "sampleQueries": [
+          "shoreditch london hotels",
+          "shoreditch london hotels reddit",
+          "shoreditch hotels london boutique",
+          "shoreditch london accommodation",
+          "shoreditch hotel london curio collection by hilton",
+          "shoreditch hotel london curio"
+        ],
+        "sampleHeadlines": [
+          "The definitive guide to London’s best hotels - Time Out Worldwide",
+          "The best hotels in Shoreditch that define East London’s vibe - CN Traveller",
+          "Aethos chooses Shoreditch for its first London Hotel - CC/magazine"
+        ],
+        "sharePct": 31
+      },
+      {
+        "id": "airbnb_aparthotels",
+        "label": "Airbnb & Aparthotels",
+        "shortLabel": "Airbnb / Apt",
+        "color": "#fb7185",
+        "ukQueryCount": 17,
+        "editorialCount": 1,
+        "sampleQueries": [
+          "airbnb shoreditch london uk",
+          "airbnb shoreditch london",
+          "cheap airbnb shoreditch london",
+          "is airbnb legal in london",
+          "london airbnb rules",
+          "aparthotel shoreditch london"
+        ],
+        "sampleHeadlines": [
+          "17 of the best Airbnbs in London, including a stay featured in Love Actually - Gourmet Traveller"
+        ],
+        "sharePct": 28
+      },
+      {
+        "id": "hostels_budget",
+        "label": "Hostels & Budget Stays",
+        "shortLabel": "Hostels / Budget",
+        "color": "#a78bfa",
+        "ukQueryCount": 9,
+        "editorialCount": 0,
+        "sampleQueries": [
+          "hostels shoreditch london",
+          "is shoreditch a good place to stay in london",
+          "lunch in shoreditch london",
+          "is shoreditch in london",
+          "are hostels safe in london",
+          "cheap hotels shoreditch london"
+        ],
+        "sampleHeadlines": [],
+        "sharePct": 15
+      },
+      {
+        "id": "bnb_inns",
+        "label": "B&Bs & Pubs with Rooms",
+        "shortLabel": "B&Bs / Inns",
+        "color": "#fbbf24",
+        "ukQueryCount": 9,
+        "editorialCount": 1,
+        "sampleQueries": [
+          "bed and breakfast shoreditch london",
+          "brunch in shoreditch london",
+          "lunch in shoreditch london",
+          "where is shoreditch in london",
+          "is shoreditch a good place to stay in london",
+          "b&b shoreditch london"
+        ],
+        "sampleHeadlines": [
+          "Mitsu plans to mix the style of an East Tokyo izakaya with an East London vibe, taking over from Nobu Shoreditch - Hot Dinners"
+        ],
+        "sharePct": 15
+      },
+      {
+        "id": "spa_resort",
+        "label": "Spa & Resort Stays",
+        "shortLabel": "Spa / Resort",
+        "color": "#34d399",
+        "ukQueryCount": 7,
+        "editorialCount": 0,
+        "sampleQueries": [
+          "spa hotel london shoreditch",
+          "spa hotels near shoreditch london",
+          "virgin hotel london shoreditch spa",
+          "nobu hotel london shoreditch spa",
+          "spa near shoreditch",
+          "spa hotels 2 hours from london"
+        ],
+        "sampleHeadlines": [],
+        "sharePct": 11
+      }
+    ],
+    "proximityQueries": [
+      {
+        "seed": "hotels near brick lane",
+        "suggestions": [
+          "hotels near brick lane",
+          "hotels on brick lane london",
+          "hotels on brick lane",
+          "accommodation near brick lane",
+          "cheap hotels near brick lane"
+        ]
+      },
+      {
+        "seed": "hotels near shoreditch high street",
+        "suggestions": [
+          "hotels near shoreditch high street",
+          "hotels near shoreditch high street station",
+          "hotels near the strand london",
+          "hotels near bond street london",
+          "hotels near bond street"
+        ]
+      },
+      {
+        "seed": "hotels near old street",
+        "suggestions": [
+          "hotels near old street",
+          "hotels near old street london",
+          "hotels near old street station london",
+          "hotels near old street station",
+          "hotels near old street tube station"
+        ]
+      }
+    ],
+    "vibePositioning": {
+      "top5ActiveVibesAvg": 58,
+      "stayLedVibesAvg": 12,
+      "gapPts": 46
+    }
+  }
 }

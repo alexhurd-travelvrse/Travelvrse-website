@@ -43,7 +43,7 @@ loadDotEnv();
 // Richmond-specific entity & keyword expanders mapped strictly to our 20 Canonical Tag IDs
 const TAG_MATCH_PATTERNS = {
   slow_mornings: ['slow morning', 'breakfast', 'brunch', 'early walk', 'morning walk', 'quiet cafe', 'morning coffee'],
-  independent_finds: ['independent', 'boutique shop', 'paved court', 'brewers lane', 'golden court', 'bookshop', 'vintage', 'artisan', 'makers'],
+  indie_shops: ['independent', 'boutique shop', 'paved court', 'brewers lane', 'golden court', 'bookshop', 'vintage', 'artisan', 'makers'],
   rooftop_sunset_views: ['rooftop', 'skyline bar', 'sunset drinks', 'terrace bar'],
   quiet_escapes: ['quiet hotel', 'peaceful', 'escape', 'tranquil', 'sanctuary', 'calm', 'relaxing stay', 'petersham hotel'],
   late_night_music: ['listening bar', 'vinyl', 'live music', 'jazz', 'nightlife', 'late night'],

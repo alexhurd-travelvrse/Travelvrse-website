@@ -422,6 +422,8 @@ export default function VibeConfirmationBoard({
     });
   }, [activeTrendObj, gemItems, stayItems, onsiteItems, tourItems, musicItems]);
 
+  const effectiveActiveTag = activeTrendTag || trendSignal?.topTrendingTags?.[0]?.tagId || null;
+
   const handleSelectTrendPill = (tagId) => {
     triggerVibeHaptic('tap');
     const nextTag = tagId || null;
@@ -441,6 +443,17 @@ export default function VibeConfirmationBoard({
       trend_tag: nextTag || 'all',
       device: getDeviceBucket()
     });
+    if (nextTag) {
+      try {
+        writeAtmosvibeIntent({
+          eventType: 'vibe_tile_select',
+          cityKey,
+          neighbourhoodSlug: slug,
+          activeTrendTag: nextTag,
+          slot: 'vibe_selector'
+        });
+      } catch {}
+    }
   };
 
   // Active item for each of the 6 slots (a -> f)
@@ -454,9 +467,23 @@ export default function VibeConfirmationBoard({
   const handleSwap = (slot, total, dir) => {
     if (total <= 1) return;
     triggerVibeHaptic('tap');
+    const prevIndex = slotIdx[slot] || 0;
+    const nextIndex = (prevIndex + dir + total) % total;
+    const slotListMap = {
+      vibe_gem: gemItems,
+      upgraded_stay: stayItems,
+      normal_stay: stayItems,
+      hotel_onsite: onsiteItems,
+      tour: tourItems,
+      music: musicItems
+    };
+    const list = slotListMap[slot] || [];
+    const fromItem = list[prevIndex % Math.max(1, list.length)];
+    const toItem = list[nextIndex % Math.max(1, list.length)];
+
     setSlotIdx((prev) => ({
       ...prev,
-      [slot]: (prev[slot] + dir + total) % total
+      [slot]: nextIndex
     }));
     setSwapCounts((prev) => ({
       ...prev,
@@ -469,6 +496,19 @@ export default function VibeConfirmationBoard({
       direction: dir > 0 ? 'next' : 'prev',
       device: getDeviceBucket()
     });
+    try {
+      writeAtmosvibeIntent({
+        eventType: 'card_swap',
+        cityKey,
+        neighbourhoodSlug: slug,
+        activeTrendTag: effectiveActiveTag,
+        slot: slot === 'upgraded_stay' || slot === 'normal_stay' ? 'stay' : slot,
+        fromEntityId: fromItem?.id || fromItem?.name || fromItem?.title || null,
+        fromEntityName: fromItem?.name || fromItem?.title || null,
+        entityId: toItem?.id || toItem?.name || toItem?.title || null,
+        entityName: toItem?.name || toItem?.title || null
+      });
+    } catch {}
   };
 
   const handleToggleLike = (slot, itemId, itemName) => {
@@ -494,10 +534,14 @@ export default function VibeConfirmationBoard({
     trackCoreFunnelEvent('vcb_card_like', telemetryPayload);
     try {
       writeAtmosvibeIntent({
-        eventType: 'confirm_board_like',
+        eventType: 'card_like',
         cityKey,
         neighbourhoodSlug: slug,
-        ...telemetryPayload
+        activeTrendTag: effectiveActiveTag,
+        slot: slot === 'upgraded_stay' || slot === 'normal_stay' ? 'stay' : slot,
+        entityId: itemId,
+        entityName: itemName,
+        liked: nextLiked
       });
     } catch {}
   };
@@ -670,6 +714,17 @@ export default function VibeConfirmationBoard({
                   triggerVibeHaptic('tap');
                   setSelectedTier(tier);
                   setHotelDrawer({ tier, photoIdx: 0 });
+                  try {
+                    writeAtmosvibeIntent({
+                      eventType: 'view_availability',
+                      cityKey,
+                      neighbourhoodSlug: slug,
+                      activeTrendTag: effectiveActiveTag,
+                      slot: 'stay',
+                      entityId: stay.id,
+                      entityName: stay.name
+                    });
+                  } catch {}
                 }}
                 style={{
                   minHeight: '42px',
@@ -697,6 +752,22 @@ export default function VibeConfirmationBoard({
                   triggerVibeHaptic('tap');
                   setSelectedTier(tier);
                   setShowDatesSheet(true);
+                  try {
+                    writeAtmosvibeIntent({
+                      eventType: 'add_dates',
+                      cityKey,
+                      neighbourhoodSlug: slug,
+                      activeTrendTag: effectiveActiveTag,
+                      slot: 'stay',
+                      entityId: stay.id,
+                      entityName: stay.name,
+                      tripIntent: {
+                        checkin: tripContext.checkin || null,
+                        nights: tripContext.nights || 2,
+                        guests: tripContext.guests || 2
+                      }
+                    });
+                  } catch {}
                 }}
                 style={{
                   minHeight: '42px',
@@ -1187,7 +1258,23 @@ export default function VibeConfirmationBoard({
               </button>
               <button
                 type="button"
-                onClick={() => setHotelDrawer({ tier: selectedTier, photoIdx: 0 })}
+                onClick={() => {
+                  setHotelDrawer({ tier: selectedTier, photoIdx: 0 });
+                  const stickyStay = selectedTier === 'upgraded' ? activeUpgradedStay : activeNormalStay;
+                  if (stickyStay) {
+                    try {
+                      writeAtmosvibeIntent({
+                        eventType: 'view_availability',
+                        cityKey,
+                        neighbourhoodSlug: slug,
+                        activeTrendTag: effectiveActiveTag,
+                        slot: 'stay',
+                        entityId: stickyStay.id,
+                        entityName: stickyStay.name
+                      });
+                    } catch {}
+                  }
+                }}
                 style={{
                   minHeight: '42px',
                   padding: '9px 20px',
@@ -1379,7 +1466,25 @@ export default function VibeConfirmationBoard({
                 Change Dates
               </button>
               <Link
-                to={`/booking/confirm?hotel=${encodeURIComponent(drawerStay.id || drawerStay.name)}&tier=${hotelDrawer.tier}&checkin=${encodeURIComponent(tripContext.checkin || '')}&nights=${tripContext.nights || 2}&guests=${tripContext.guests || 2}`}
+                to={`/booking/confirm?hotel=${encodeURIComponent(drawerStay.id || drawerStay.name)}&tier=${hotelDrawer.tier}&checkin=${encodeURIComponent(tripContext.checkin || '')}&nights=${tripContext.nights || 2}&guests=${tripContext.guests || 2}&vibe=${encodeURIComponent(effectiveActiveTag || '')}&hood=${encodeURIComponent(slug)}`}
+                onClick={() => {
+                  try {
+                    writeAtmosvibeIntent({
+                      eventType: 'booking_click',
+                      cityKey,
+                      neighbourhoodSlug: slug,
+                      activeTrendTag: effectiveActiveTag,
+                      slot: 'stay',
+                      entityId: drawerStay.id || drawerStay.name,
+                      entityName: drawerStay.name,
+                      tripIntent: {
+                        checkin: tripContext.checkin || null,
+                        nights: tripContext.nights || 2,
+                        guests: tripContext.guests || 2
+                      }
+                    });
+                  } catch {}
+                }}
                 style={{
                   flex: 1.3,
                   minHeight: '44px',

@@ -149,6 +149,7 @@ export default function InlineVibeMatchTeaser({
           eventType: 'inline_vibe_match_complete',
           cityKey: hood.id,
           neighbourhoodSlug: hood.slug,
+          activeTrendTag: matchedTrendTag,
           matchedTrendTag,
           picks: nextPicks
         });

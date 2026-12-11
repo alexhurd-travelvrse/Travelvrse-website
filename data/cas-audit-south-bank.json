@@ -378,8 +378,8 @@
       ]
     },
     {
-      "tagId": "independent_finds",
-      "label": "Independent Finds",
+      "tagId": "indie_shops",
+      "label": "Indie Shops",
       "type": "core",
       "category": "makers_retail",
       "casScore": 36,
@@ -966,5 +966,165 @@
     "bankside cafe london",
     "food places central london halal",
     "brunch spots london halal"
-  ]
+  ],
+  "accommodationAudit": {
+    "auditedAt": "2026-12-11",
+    "methodology": "equal_seed_5v5_search_breadth_plus_unified_rss_share",
+    "equalSeedSearch": {
+      "seedsPerSide": 5,
+      "experienceQueryCount": 36,
+      "stayQueryCount": 17,
+      "experienceSharePct": 68,
+      "staySharePct": 32,
+      "sampleExperienceQueries": [
+        "south bank london things to do",
+        "south bank london things to do this weekend",
+        "south bank london what to see",
+        "free things to do south bank london",
+        "free things to do south bank london for families"
+      ],
+      "sampleStayQueries": [
+        "south bank london hotels",
+        "south bank london hotels cheap",
+        "south bank london accommodation",
+        "best south bank london hotels",
+        "south bank london student accommodation"
+      ]
+    },
+    "unifiedEditorial": {
+      "totalArticlesSampled": 60,
+      "experienceMatches": 26,
+      "stayMatches": 10,
+      "experienceSharePct": 72,
+      "staySharePct": 28
+    },
+    "totalUkStayFormatQueries": 28,
+    "hotelsSharePct": 46,
+    "altStaySharePct": 22,
+    "formats": [
+      {
+        "id": "hotels_boutique",
+        "label": "Hotels & Boutique Stays",
+        "shortLabel": "Hotels",
+        "color": "#38bdf8",
+        "ukQueryCount": 13,
+        "editorialCount": 41,
+        "sampleQueries": [
+          "south bank london hotels",
+          "south bank london hotels cheap",
+          "south bank london accommodation",
+          "best south bank london hotels",
+          "south bank london student accommodation",
+          "britannia south bank london accommodation"
+        ],
+        "sampleHeadlines": [
+          "HOTEL REVIEW: Hilton London Bankside – One of London’s Better Hiltons? With a Stay in the Moomin Suite - Turning Left For Less -",
+          "Bankside Hotel, Autograph Collection – Hotel Review - The Luxury Editor",
+          "Hotel Review: Hilton London Bankside, Bankside in London - Luxury Lifestyle Magazine"
+        ],
+        "sharePct": 46
+      },
+      {
+        "id": "spa_resort",
+        "label": "Spa & Resort Stays",
+        "shortLabel": "Spa / Resort",
+        "color": "#34d399",
+        "ukQueryCount": 7,
+        "editorialCount": 0,
+        "sampleQueries": [
+          "hotel south bank london",
+          "marriott hotel south bank london",
+          "hilton hotel south bank london",
+          "mercure hotel south bank london",
+          "bankside hotel south bank london",
+          "cheap hotel south bank london"
+        ],
+        "sampleHeadlines": [],
+        "sharePct": 25
+      },
+      {
+        "id": "airbnb_aparthotels",
+        "label": "Airbnb & Aparthotels",
+        "shortLabel": "Airbnb / Apt",
+        "color": "#fb7185",
+        "ukQueryCount": 3,
+        "editorialCount": 1,
+        "sampleQueries": [
+          "airbnb south bank london",
+          "apartments south bank london",
+          "serviced apartments southbank london"
+        ],
+        "sampleHeadlines": [
+          "The best aparthotels in London - The Telegraph"
+        ],
+        "sharePct": 11
+      },
+      {
+        "id": "hostels_budget",
+        "label": "Hostels & Budget Stays",
+        "shortLabel": "Hostels / Budget",
+        "color": "#a78bfa",
+        "ukQueryCount": 3,
+        "editorialCount": 0,
+        "sampleQueries": [
+          "cheap hotels south bank london",
+          "hotels south bank london",
+          "hotels south bank london england"
+        ],
+        "sampleHeadlines": [],
+        "sharePct": 11
+      },
+      {
+        "id": "bnb_inns",
+        "label": "B&Bs & Pubs with Rooms",
+        "shortLabel": "B&Bs / Inns",
+        "color": "#fbbf24",
+        "ukQueryCount": 2,
+        "editorialCount": 0,
+        "sampleQueries": [
+          "air b and b south bank london",
+          "is south bank london safe"
+        ],
+        "sampleHeadlines": [],
+        "sharePct": 7
+      }
+    ],
+    "proximityQueries": [
+      {
+        "seed": "hotels near tate modern",
+        "suggestions": [
+          "hotels near tate modern",
+          "hotels near tate modern london",
+          "accommodation near tate modern",
+          "hotels near tate gallery london",
+          "hotels near tate gallery"
+        ]
+      },
+      {
+        "seed": "hotels near waterloo station",
+        "suggestions": [
+          "hotels near waterloo station",
+          "hotels near waterloo station london",
+          "hotels near waterloo station uk",
+          "hotels around waterloo station",
+          "hotels at waterloo station"
+        ]
+      },
+      {
+        "seed": "hotels near london eye",
+        "suggestions": [
+          "hotels near london eye",
+          "hotels near london eye and big ben",
+          "hotels near london eye cheap",
+          "hotels near london eye with balcony",
+          "hotels near london eye premier inn"
+        ]
+      }
+    ],
+    "vibePositioning": {
+      "top5ActiveVibesAvg": 61,
+      "stayLedVibesAvg": 10,
+      "gapPts": 51
+    }
+  }
 }

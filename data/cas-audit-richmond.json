@@ -438,8 +438,8 @@
       ]
     },
     {
-      "tagId": "independent_finds",
-      "label": "Independent Finds",
+      "tagId": "indie_shops",
+      "label": "Indie Shops",
       "type": "core",
       "category": "makers_retail",
       "casScore": 39,
@@ -949,5 +949,182 @@
     "richmond london uk hotels",
     "richmond hill london hotels",
     "richmond street london ontario hotels"
-  ]
+  ],
+  "accommodationAudit": {
+    "auditedAt": "2026-12-11",
+    "methodology": "equal_seed_5v5_search_breadth_plus_unified_rss_share",
+    "equalSeedSearch": {
+      "seedsPerSide": 5,
+      "experienceQueryCount": 40,
+      "stayQueryCount": 21,
+      "experienceSharePct": 66,
+      "staySharePct": 34,
+      "sampleExperienceQueries": [
+        "richmond london things to do",
+        "richmond london things to see",
+        "richmond park london things to do",
+        "richmond hill london things to do",
+        "things to do near richmond london"
+      ],
+      "sampleStayQueries": [
+        "richmond london hotels",
+        "richmond london hotels with parking",
+        "richmond london accommodation",
+        "richmond london best hotels",
+        "richmond london uk hotels"
+      ]
+    },
+    "unifiedEditorial": {
+      "totalArticlesSampled": 60,
+      "experienceMatches": 35,
+      "stayMatches": 0,
+      "experienceSharePct": 100,
+      "staySharePct": 0
+    },
+    "totalUkStayFormatQueries": 44,
+    "hotelsSharePct": 25,
+    "altStaySharePct": 36,
+    "formats": [
+      {
+        "id": "airbnb_aparthotels",
+        "label": "Airbnb & Aparthotels",
+        "shortLabel": "Airbnb / Apt",
+        "color": "#fb7185",
+        "ukQueryCount": 12,
+        "editorialCount": 5,
+        "sampleQueries": [
+          "airbnb richmond london",
+          "airbnb richmond park london",
+          "cheap airbnb richmond london",
+          "airbnb richmond hill london",
+          "best airbnb richmond london",
+          "london airbnb rules"
+        ],
+        "sampleHeadlines": [
+          "Heading To London On A Shoestring? Here's Our Top Cheap Airbnb Picks - The Urban List",
+          "The 'Ted Lasso' Pub Is Hitting Airbnb If You Believe You Deserve an AFC Richmond-Themed London Stay - Concrete Playground",
+          "Give Mae the evening off and spend the night at Ted Lasso’s favourite pub - Airbnb Newsroom"
+        ],
+        "sharePct": 27
+      },
+      {
+        "id": "hotels_boutique",
+        "label": "Hotels & Boutique Stays",
+        "shortLabel": "Hotels",
+        "color": "#38bdf8",
+        "ukQueryCount": 11,
+        "editorialCount": 38,
+        "sampleQueries": [
+          "richmond london hotels",
+          "richmond london hotels with parking",
+          "richmond london accommodation",
+          "richmond london best hotels",
+          "richmond london uk hotels",
+          "richmond hill london hotels"
+        ],
+        "sampleHeadlines": [
+          "16 of the coolest hotels in London - The Times",
+          "Hotel Indigo Kingston: new base for London business trips - Travelling for Business",
+          "Richmond Harbour Hotel, London review - CN Traveller"
+        ],
+        "sharePct": 25
+      },
+      {
+        "id": "spa_resort",
+        "label": "Spa & Resort Stays",
+        "shortLabel": "Spa / Resort",
+        "color": "#34d399",
+        "ukQueryCount": 9,
+        "editorialCount": 2,
+        "sampleQueries": [
+          "spa hotel richmond london",
+          "luxury hotel richmond london",
+          "spa hotels near richmond london",
+          "richmond harbour hotel & spa richmond london england",
+          "harbour hotel and spa richmond london",
+          "hotel richmond london"
+        ],
+        "sampleHeadlines": [
+          "Bingham Riverhouse, Richmond: A luxury countryside retreat without leaving London - London Evening Standard",
+          "IHG Hotels & Resorts expands UK&I Luxury & Lifestyle portfolio with signing of Hotel Indigo London – Kingston - WebWire"
+        ],
+        "sharePct": 20
+      },
+      {
+        "id": "bnb_inns",
+        "label": "B&Bs & Pubs with Rooms",
+        "shortLabel": "B&Bs / Inns",
+        "color": "#fbbf24",
+        "ukQueryCount": 8,
+        "editorialCount": 1,
+        "sampleQueries": [
+          "bed and breakfast richmond london",
+          "bed and breakfast richmond london uk",
+          "pubs with rooms richmond london",
+          "pub accommodation richmond london",
+          "pub restaurants london",
+          "pub near bank station london"
+        ],
+        "sampleHeadlines": [
+          "A winner’s Q&A: Fiona Thompson, Principal, Richmond International - Hotel Designs"
+        ],
+        "sharePct": 18
+      },
+      {
+        "id": "hostels_budget",
+        "label": "Hostels & Budget Stays",
+        "shortLabel": "Hostels / Budget",
+        "color": "#a78bfa",
+        "ukQueryCount": 4,
+        "editorialCount": 1,
+        "sampleQueries": [
+          "hostel richmond london",
+          "cheap hotels richmond london",
+          "cheap accommodation richmond london",
+          "budget hotels richmond london"
+        ],
+        "sampleHeadlines": [
+          "The best budget hotels in London for 2023 - The Telegraph"
+        ],
+        "sharePct": 9
+      }
+    ],
+    "proximityQueries": [
+      {
+        "seed": "hotels near richmond park",
+        "suggestions": [
+          "hotels near richmond park",
+          "hotels near richmond park london",
+          "hotels near richmond park london uk",
+          "accommodation near richmond park",
+          "spa hotel near richmond park"
+        ]
+      },
+      {
+        "seed": "hotels near kew gardens",
+        "suggestions": [
+          "hotels near kew gardens",
+          "hotels near kew gardens london",
+          "hotels near kew gardens with parking",
+          "hotels near kew gardens tube station",
+          "hotels near kew gardens uk"
+        ]
+      },
+      {
+        "seed": "hotels near richmond station",
+        "suggestions": [
+          "hotels near richmond station",
+          "hotels near richmond station london",
+          "accommodation near richmond station",
+          "hotels near richmond train station",
+          "hotels near richmond tube station"
+        ]
+      }
+    ],
+    "vibePositioning": {
+      "top5ActiveVibesAvg": 67,
+      "stayLedVibesAvg": 20,
+      "gapPts": 47
+    }
+  }
 }

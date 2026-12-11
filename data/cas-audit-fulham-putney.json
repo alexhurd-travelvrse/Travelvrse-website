@@ -485,8 +485,8 @@
       ]
     },
     {
-      "tagId": "independent_finds",
-      "label": "Independent Finds",
+      "tagId": "indie_shops",
+      "label": "Indie Shops",
       "type": "core",
       "category": "makers_retail",
       "casScore": 18,
@@ -898,5 +898,177 @@
     "fulham london cafe",
     "cafes to study in london",
     "cafes in central london"
-  ]
+  ],
+  "accommodationAudit": {
+    "auditedAt": "2026-12-11",
+    "methodology": "equal_seed_5v5_search_breadth_plus_unified_rss_share",
+    "equalSeedSearch": {
+      "seedsPerSide": 5,
+      "experienceQueryCount": 16,
+      "stayQueryCount": 19,
+      "experienceSharePct": 46,
+      "staySharePct": 54,
+      "sampleExperienceQueries": [
+        "fulham london things to do",
+        "things to do near fulham london",
+        "best things to do in fulham london",
+        "fun things to do in fulham london",
+        "is fulham a good place to live in london"
+      ],
+      "sampleStayQueries": [
+        "fulham london hotels",
+        "fulham london accommodation",
+        "london fulham hotel premier inn",
+        "london fulham hotel reviews",
+        "london fulham hotel tripadvisor"
+      ]
+    },
+    "unifiedEditorial": {
+      "totalArticlesSampled": 60,
+      "experienceMatches": 29,
+      "stayMatches": 6,
+      "experienceSharePct": 83,
+      "staySharePct": 17
+    },
+    "totalUkStayFormatQueries": 35,
+    "hotelsSharePct": 34,
+    "altStaySharePct": 51,
+    "formats": [
+      {
+        "id": "hotels_boutique",
+        "label": "Hotels & Boutique Stays",
+        "shortLabel": "Hotels",
+        "color": "#38bdf8",
+        "ukQueryCount": 12,
+        "editorialCount": 43,
+        "sampleQueries": [
+          "fulham london hotels",
+          "fulham london accommodation",
+          "london fulham hotel premier inn",
+          "london fulham hotel reviews",
+          "london fulham hotel tripadvisor",
+          "fulham road london hotels"
+        ],
+        "sampleHeadlines": [
+          "Fulham Pier Hotel Review - Condé Nast Traveler",
+          "Fulham Pier, London – Hotel Review - CN Traveller",
+          "The swish London hotel — in a surprising location - The Times"
+        ],
+        "sharePct": 34
+      },
+      {
+        "id": "airbnb_aparthotels",
+        "label": "Airbnb & Aparthotels",
+        "shortLabel": "Airbnb / Apt",
+        "color": "#fb7185",
+        "ukQueryCount": 11,
+        "editorialCount": 4,
+        "sampleQueries": [
+          "airbnb fulham london",
+          "airbnb fulham road london",
+          "airbnb fulham broadway london",
+          "airbnb fulham palace road london",
+          "is airbnb legal in london",
+          "london airbnb rules"
+        ],
+        "sampleHeadlines": [
+          "New Aparthotel Opens on North End Road - FulhamSW6",
+          "My Favorite Airbnb: A 19th-Century Stone Lodge in Southwest London - Condé Nast Traveler",
+          "This London AirBnb has been rated as one of the best in the world - London Evening Standard"
+        ],
+        "sharePct": 31
+      },
+      {
+        "id": "hostels_budget",
+        "label": "Hostels & Budget Stays",
+        "shortLabel": "Hostels / Budget",
+        "color": "#a78bfa",
+        "ukQueryCount": 7,
+        "editorialCount": 1,
+        "sampleQueries": [
+          "hostel fulham london",
+          "is fulham a good place to stay in london",
+          "are hostels safe in london",
+          "is fulham a good place to live in london",
+          "cheap hotels fulham london",
+          "cheap hotels fulham broadway london"
+        ],
+        "sampleHeadlines": [
+          "West London residents fear homeless hostel will turn neighbourhood into a 'ghetto' - My London"
+        ],
+        "sharePct": 20
+      },
+      {
+        "id": "bnb_inns",
+        "label": "B&Bs & Pubs with Rooms",
+        "shortLabel": "B&Bs / Inns",
+        "color": "#fbbf24",
+        "ukQueryCount": 5,
+        "editorialCount": 3,
+        "sampleQueries": [
+          "bed and breakfast fulham london",
+          "b&b fulham london",
+          "air b and b fulham london",
+          "is fulham a good place to stay in london",
+          "is fulham a good place to live in london"
+        ],
+        "sampleHeadlines": [
+          "The Premier Inn on Putney Bridge is closing in June - Putney.news",
+          "Whitbread unveils first hub by Premier Inn hotel outside central London - Whitbread",
+          "Heathrow Airport Holiday Inn used as coronavirus quarantine centre breaks silence - My London"
+        ],
+        "sharePct": 14
+      },
+      {
+        "id": "spa_resort",
+        "label": "Spa & Resort Stays",
+        "shortLabel": "Spa / Resort",
+        "color": "#34d399",
+        "ukQueryCount": 0,
+        "editorialCount": 1,
+        "sampleQueries": [],
+        "sampleHeadlines": [
+          "‘I stayed at London’s new urban resort hotel next door to a major football stadium’ - Hackney Gazette"
+        ],
+        "sharePct": 0
+      }
+    ],
+    "proximityQueries": [
+      {
+        "seed": "hotels near fulham broadway",
+        "suggestions": [
+          "hotels near fulham broadway",
+          "hotels near fulham broadway station",
+          "hotels near fulham broadway tube station",
+          "hotels near fulham road london",
+          "hotels near fulham road"
+        ]
+      },
+      {
+        "seed": "hotels near putney bridge",
+        "suggestions": [
+          "hotels near putney bridge",
+          "hotels near putney bridge london",
+          "hotels near putney bridge tube station",
+          "hotels near pulteney bridge bath",
+          "accommodation near putney bridge"
+        ]
+      },
+      {
+        "seed": "hotels near stamford bridge",
+        "suggestions": [
+          "hotels near stamford bridge",
+          "hotels near stamford bridge stadium",
+          "hotels near stamford bridge york",
+          "hotels near stamford bridge stadium london",
+          "hotels near stamford bridge yorkshire"
+        ]
+      }
+    ],
+    "vibePositioning": {
+      "top5ActiveVibesAvg": 58,
+      "stayLedVibesAvg": 16,
+      "gapPts": 42
+    }
+  }
 }

@@ -29,12 +29,12 @@ export const CORE_VIBE_TAGS = [
     slotAffinity: { a: 0.9, b: 0.4, c: 0.4, d: 0.2, e: 0.7, f: 0.3 }
   },
   {
-    id: 'independent_finds',
-    label: 'Independent Finds',
-    description: 'Independent shops, local makers, vintage stores, craft studios and unusual finds.',
+    id: 'indie_shops',
+    label: 'Indie Shops',
+    description: 'Independent shops, local makers, vintage stores, bookshops and craft studios.',
     type: 'core',
     category: 'makers_retail',
-    searchAliases: ['independent shops', 'local makers', 'vintage shops', 'hidden local gems'],
+    searchAliases: ['independent shops', 'local makers', 'vintage shops', 'independent boutiques'],
     sensoryAxes: ['dispersion', 'culturalDepth'],
     slotAffinity: { a: 0.95, b: 0.3, c: 0.4, d: 0.2, e: 0.75, f: 0.2 }
   },

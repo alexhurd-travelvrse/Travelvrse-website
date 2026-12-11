@@ -390,8 +390,8 @@
       ]
     },
     {
-      "tagId": "independent_finds",
-      "label": "Independent Finds",
+      "tagId": "indie_shops",
+      "label": "Indie Shops",
       "type": "core",
       "category": "makers_retail",
       "casScore": 30,
@@ -908,5 +908,160 @@
     "maltby street market vs borough market",
     "bermondsey hidden gems",
     "hidden gems outside london"
-  ]
+  ],
+  "accommodationAudit": {
+    "auditedAt": "2026-12-11",
+    "methodology": "equal_seed_5v5_search_breadth_plus_unified_rss_share",
+    "equalSeedSearch": {
+      "seedsPerSide": 5,
+      "experienceQueryCount": 21,
+      "stayQueryCount": 14,
+      "experienceSharePct": 60,
+      "staySharePct": 40,
+      "sampleExperienceQueries": [
+        "borough market london things to do",
+        "london things to do near borough market",
+        "what to do at borough market london",
+        "what is borough market in london",
+        "borough market london restaurants"
+      ],
+      "sampleStayQueries": [
+        "borough market london hotels",
+        "hotels near borough market london",
+        "best hotels near borough market london",
+        "hotels close to borough market london",
+        "cheap hotels near borough market london"
+      ]
+    },
+    "unifiedEditorial": {
+      "totalArticlesSampled": 60,
+      "experienceMatches": 56,
+      "stayMatches": 1,
+      "experienceSharePct": 98,
+      "staySharePct": 2
+    },
+    "totalUkStayFormatQueries": 19,
+    "hotelsSharePct": 53,
+    "altStaySharePct": 47,
+    "formats": [
+      {
+        "id": "hotels_boutique",
+        "label": "Hotels & Boutique Stays",
+        "shortLabel": "Hotels",
+        "color": "#38bdf8",
+        "ukQueryCount": 10,
+        "editorialCount": 29,
+        "sampleQueries": [
+          "borough market london hotels",
+          "hotels near borough market london",
+          "best hotels near borough market london",
+          "hotels close to borough market london",
+          "cheap hotels near borough market london",
+          "marriott hotels near borough market london"
+        ],
+        "sampleHeadlines": [
+          "Borough Market stalwart Roast to double up with Shoreditch hotel restaurant - restaurantonline.co.uk",
+          "A Huge New Hotel Next to Borough Market Will Have a ‘Sky Bar’ and Roof Terrace - Time Out Worldwide",
+          "Second outpost of Roast to open within Virgin Hotels London Shoreditch - The Caterer"
+        ],
+        "sharePct": 53
+      },
+      {
+        "id": "airbnb_aparthotels",
+        "label": "Airbnb & Aparthotels",
+        "shortLabel": "Airbnb / Apt",
+        "color": "#fb7185",
+        "ukQueryCount": 5,
+        "editorialCount": 1,
+        "sampleQueries": [
+          "airbnb borough market london",
+          "what to do at borough market london",
+          "what is borough market in london",
+          "apartments near borough market london",
+          "what part of london is borough market"
+        ],
+        "sampleHeadlines": [
+          "Disused park near London’s historic Borough Market transformed into thriving urban community allotment by ‘Airbnb for garden space’ AllotMe - London Post"
+        ],
+        "sharePct": 26
+      },
+      {
+        "id": "hostels_budget",
+        "label": "Hostels & Budget Stays",
+        "shortLabel": "Hostels / Budget",
+        "color": "#a78bfa",
+        "ukQueryCount": 4,
+        "editorialCount": 0,
+        "sampleQueries": [
+          "cheap hotels near borough market london",
+          "hotels borough market london",
+          "what to do at borough market london",
+          "what is borough market in london"
+        ],
+        "sampleHeadlines": [],
+        "sharePct": 21
+      },
+      {
+        "id": "spa_resort",
+        "label": "Spa & Resort Stays",
+        "shortLabel": "Spa / Resort",
+        "color": "#34d399",
+        "ukQueryCount": 0,
+        "editorialCount": 0,
+        "sampleQueries": [],
+        "sampleHeadlines": [],
+        "sharePct": 0
+      },
+      {
+        "id": "bnb_inns",
+        "label": "B&Bs & Pubs with Rooms",
+        "shortLabel": "B&Bs / Inns",
+        "color": "#fbbf24",
+        "ukQueryCount": 0,
+        "editorialCount": 1,
+        "sampleQueries": [],
+        "sampleHeadlines": [
+          "Residence Inn London Bridge - Time Out Worldwide"
+        ],
+        "sharePct": 0
+      }
+    ],
+    "proximityQueries": [
+      {
+        "seed": "hotels near borough market",
+        "suggestions": [
+          "hotels near borough market",
+          "hotels near borough market london",
+          "hotels near borough market with parking",
+          "accommodation near borough market london",
+          "accommodation near borough market"
+        ]
+      },
+      {
+        "seed": "hotels near london bridge",
+        "suggestions": [
+          "hotels near london bridge",
+          "hotels near london bridge station",
+          "hotels near london bridge hospital",
+          "hotels near london bridge train station",
+          "hotels near london bridge lake havasu"
+        ]
+      },
+      {
+        "seed": "hotels near bermondsey street",
+        "suggestions": [
+          "hotels near bermondsey street london",
+          "hotels near bermondsey street",
+          "hotels near bond street",
+          "hotels near bond street london",
+          "hotels near bond street station"
+        ]
+      }
+    ],
+    "vibePositioning": {
+      "top5ActiveVibesAvg": 55,
+      "stayLedVibesAvg": 9,
+      "gapPts": 46
+    }
+  }
 }

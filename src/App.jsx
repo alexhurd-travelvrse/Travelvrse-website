@@ -6,6 +6,7 @@ import ConsumerHomeSections from './components/ConsumerHomeSections';
 import Footer from './components/Footer';
 import MarketplacePage from './pages/MarketplacePage';
 import PartnerPage from './pages/PartnerPage';
+import PartnerTrendsPage from './pages/PartnerTrendsPage';
 import AboutPage from './pages/AboutPage';
 import CreatorPage from './pages/CreatorPage';
 import BarcelonaPage from './pages/BarcelonaPage';
@@ -288,6 +289,7 @@ const App = () => {
             <Route path="/demo/joystick" element={<LightweightMobileChallengeDemo />} />
             <Route path="/marketplace" element={<MarketplacePage />} />
             <Route path="/partner" element={<PartnerPage />} />
+            <Route path="/partner/trends" element={<PartnerTrendsPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/creator" element={<CreatorPage />} />
             <Route path="/creator-portal" element={<Navigate to="/" replace />} />

@@ -557,8 +557,8 @@
       ]
     },
     {
-      "tagId": "independent_finds",
-      "label": "Independent Finds",
+      "tagId": "indie_shops",
+      "label": "Indie Shops",
       "type": "core",
       "category": "makers_retail",
       "casScore": 12,
@@ -831,5 +831,180 @@
     "hidden soho london",
     "history of soho london",
     "soho house london contact"
-  ]
+  ],
+  "accommodationAudit": {
+    "auditedAt": "2026-12-11",
+    "methodology": "equal_seed_5v5_search_breadth_plus_unified_rss_share",
+    "equalSeedSearch": {
+      "seedsPerSide": 5,
+      "experienceQueryCount": 41,
+      "stayQueryCount": 37,
+      "experienceSharePct": 53,
+      "staySharePct": 47,
+      "sampleExperienceQueries": [
+        "soho london things to do",
+        "soho london things to do at night",
+        "soho london things to do for couples",
+        "soho london things to see",
+        "soho london best things to do"
+      ],
+      "sampleStayQueries": [
+        "soho london hotels",
+        "soho london hotels reddit",
+        "soho london hotels luxury",
+        "soho london hotels cheap",
+        "soho london hotels marriott"
+      ]
+    },
+    "unifiedEditorial": {
+      "totalArticlesSampled": 60,
+      "experienceMatches": 39,
+      "stayMatches": 10,
+      "experienceSharePct": 80,
+      "staySharePct": 20
+    },
+    "totalUkStayFormatQueries": 76,
+    "hotelsSharePct": 29,
+    "altStaySharePct": 53,
+    "formats": [
+      {
+        "id": "hotels_boutique",
+        "label": "Hotels & Boutique Stays",
+        "shortLabel": "Hotels",
+        "color": "#38bdf8",
+        "ukQueryCount": 22,
+        "editorialCount": 51,
+        "sampleQueries": [
+          "soho london hotels",
+          "soho london hotels reddit",
+          "soho london hotels luxury",
+          "soho london hotels cheap",
+          "soho london hotels marriott",
+          "soho london hotels top rated"
+        ],
+        "sampleHeadlines": [
+          "Inside London’s new riverside hotel from the founder of Soho House - The Telegraph",
+          "I stay in London budget hotels every week and I’ve found a £65 a night gem - The Independent",
+          "“I spent 3 nights in a cupboard-sized London hotel room – even my 6ft 2 boyfriend says it’s a budget winner” - Cosmopolitan"
+        ],
+        "sharePct": 29
+      },
+      {
+        "id": "hostels_budget",
+        "label": "Hostels & Budget Stays",
+        "shortLabel": "Hostels / Budget",
+        "color": "#a78bfa",
+        "ukQueryCount": 21,
+        "editorialCount": 2,
+        "sampleQueries": [
+          "hostels soho london",
+          "yha soho london",
+          "youth hostel soho london",
+          "best hostels in soho london",
+          "lunch in soho london",
+          "soho in london stands for"
+        ],
+        "sampleHeadlines": [
+          "I stay in London budget hotels every week and I’ve found a £65 a night gem - The Independent",
+          "‘My Soho flat feels like a hostel because of short-term lets’ - London Evening Standard"
+        ],
+        "sharePct": 28
+      },
+      {
+        "id": "airbnb_aparthotels",
+        "label": "Airbnb & Aparthotels",
+        "shortLabel": "Airbnb / Apt",
+        "color": "#fb7185",
+        "ukQueryCount": 19,
+        "editorialCount": 1,
+        "sampleQueries": [
+          "airbnb soho london uk",
+          "airbnb soho london",
+          "air b and b soho london",
+          "airbnb london soho area",
+          "cheap airbnb soho london",
+          "best airbnb soho london"
+        ],
+        "sampleHeadlines": [
+          "The best Airbnbs in London for 2026: from Mayfair luxury to East London warehouses - Red magazine"
+        ],
+        "sharePct": 25
+      },
+      {
+        "id": "bnb_inns",
+        "label": "B&Bs & Pubs with Rooms",
+        "shortLabel": "B&Bs / Inns",
+        "color": "#fbbf24",
+        "ukQueryCount": 9,
+        "editorialCount": 2,
+        "sampleQueries": [
+          "bed and breakfast soho london",
+          "breakfast in soho london",
+          "london brunch soho",
+          "pub accommodation soho london",
+          "old pubs in soho london",
+          "pub restaurants london"
+        ],
+        "sampleHeadlines": [
+          "“I spent 3 nights in a cupboard-sized London hotel room – even my 6ft 2 boyfriend says it’s a budget winner” - Cosmopolitan",
+          "Here's everything you need to know about St Clement, the hot new riverside hotel from Soho House's Nick Jones - Hot Dinners"
+        ],
+        "sharePct": 12
+      },
+      {
+        "id": "spa_resort",
+        "label": "Spa & Resort Stays",
+        "shortLabel": "Spa / Resort",
+        "color": "#34d399",
+        "ukQueryCount": 5,
+        "editorialCount": 0,
+        "sampleQueries": [
+          "spa hotel soho london",
+          "luxury hotel soho london",
+          "spa hotels near soho london",
+          "lumi spa at courthouse hotel soho london",
+          "spa hotels 2 hours from london"
+        ],
+        "sampleHeadlines": [],
+        "sharePct": 7
+      }
+    ],
+    "proximityQueries": [
+      {
+        "seed": "hotels near soho london",
+        "suggestions": [
+          "hotels near soho london",
+          "hotels near soho london uk",
+          "accommodation near soho london",
+          "best hotels near soho london",
+          "cheap hotels near soho london"
+        ]
+      },
+      {
+        "seed": "hotels near carnaby street",
+        "suggestions": [
+          "hotels near carnaby street london",
+          "hotels near carnaby street",
+          "hotels on carnaby street",
+          "cheap hotels near carnaby street",
+          "best hotels near carnaby street"
+        ]
+      },
+      {
+        "seed": "hotels near oxford circus",
+        "suggestions": [
+          "hotels near oxford circus",
+          "hotels near oxford circus london",
+          "hotels near oxford circus station london",
+          "hotels near oxford circus station",
+          "hotels near oxford circus tube"
+        ]
+      }
+    ],
+    "vibePositioning": {
+      "top5ActiveVibesAvg": 56,
+      "stayLedVibesAvg": 11,
+      "gapPts": 45
+    }
+  }
 }

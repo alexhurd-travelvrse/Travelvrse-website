@@ -13,9 +13,33 @@
 
 const memoryStore = new Map(); // neighbourhoodId -> Array<record>
 const ipRateWindows = new Map(); // ip -> Array<timestampMs>
-const MAX_RECORDS = 250;
+const MAX_RECORDS = 500;
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000; // 1 hour
-const MAX_WRITES_PER_IP_PER_HOUR = 5;
+const MAX_WRITES_PER_IP_PER_HOUR = 60;
+
+const ALLOWED_DECK_EVENTS = new Set([
+  'vibe_tile_select',
+  'card_swap',
+  'card_like',
+  'card_save',
+  'inline_vibe_match_complete',
+  'view_availability',
+  'add_dates',
+  'booking_click',
+  'completed_booking',
+  'vibe_match_complete'
+]);
+
+function normaliseNeighbourhoodId(raw) {
+  const clean = String(raw || 'south-bank')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9-_]/g, '');
+  if (clean === 'southbank' || clean === 'south_bank' || clean === 'south-bank') return 'south-bank';
+  if (clean === 'fulham' || clean === 'putney' || clean === 'fulham_putney') return 'fulham-putney';
+  if (clean === 'borough' || clean === 'bermondsey' || clean === 'borough_bermondsey') return 'borough-bermondsey';
+  return clean || 'south-bank';
+}
 
 const BOT_UA_RE = /(bot|crawler|spider|headless|playwright|puppeteer|selenium|phantomjs|webdriver|curl|wget|python-requests|httpclient|scrapy|gptbot|oai-searchbot|perplexitybot|claudebot|anthropic-ai)/i;
 const ALLOWED_ORIGIN_RE = /^https?:\/\/((www\.)?travelvrse\.com|([a-z0-9-]+\.)?vercel\.app|localhost(:\d+)?|127\.0\.0\.1(:\d+)?)$/i;
@@ -148,12 +172,16 @@ export default async function handler(req, res) {
       }
 
       const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-      const neighbourhoodId = String(body?.location?.neighbourhoodId || body?.neighbourhoodId || 'southbank')
-        .toLowerCase()
-        .replace(/[^a-z0-9-_]/g, '');
+      const neighbourhoodId = normaliseNeighbourhoodId(
+        body?.location?.neighbourhoodId || body?.neighbourhoodId || body?.neighbourhoodSlug || body?.cityKey || 'south-bank'
+      );
 
-      if (!body.vibeVector || typeof body.vibeVector !== 'object') {
-        return res.status(400).json({ ok: false, error: 'Missing vibeVector in atmosvibe.intent.v1 payload' });
+      const eventType = typeof body.eventType === 'string' ? body.eventType.slice(0, 64) : 'vibe_match_complete';
+      const hasVibeVector = Boolean(body.vibeVector && typeof body.vibeVector === 'object');
+      const isAllowedDeckEvent = ALLOWED_DECK_EVENTS.has(eventType);
+
+      if (!hasVibeVector && !isAllowedDeckEvent) {
+        return res.status(400).json({ ok: false, error: 'Missing vibeVector or recognised eventType in atmosvibe.intent.v1 payload' });
       }
 
       // Layer 2 & 3: Silent behavioral/kinematic verification & quarantine (zero CAPTCHA friction for humans)
@@ -166,7 +194,7 @@ export default async function handler(req, res) {
         });
       }
 
-      // Layer 4: Per-IP sliding-window rate limit (max 5 verified write-backs / IP / hour)
+      // Layer 4: Per-IP sliding-window rate limit (max 60 verified write-backs / IP / hour)
       const clientIp = getClientIp(req);
       if (!checkRateLimit(clientIp)) {
         return res.status(429).json({
@@ -179,12 +207,13 @@ export default async function handler(req, res) {
         schemaVersion: body.schemaVersion || 'atmosvibe.intent.v1',
         eventId: body.eventId || `av_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`,
         timestamp: body.timestamp || new Date().toISOString(),
+        eventType,
         verificationStatus: 'verified_human',
         location: {
           neighbourhoodId,
           city: body?.location?.city || 'london',
-          neighbourhood: body?.location?.neighbourhood || 'south-bank',
-          postcode: body?.location?.postcode || 'SE1'
+          neighbourhood: body?.location?.neighbourhood || neighbourhoodId,
+          postcode: body?.location?.postcode || null
         },
         tier: body.tier || 'tier1_solo',
         attribution: {
@@ -192,8 +221,18 @@ export default async function handler(req, res) {
           creatorHandle: body?.attribution?.creatorHandle || null,
           partnerId: body?.attribution?.partnerId || null
         },
-        vibeVector: body.vibeVector,
-        archetype: body.archetype || 'curious_all_rounder',
+        vibeVector: hasVibeVector ? body.vibeVector : null,
+        archetype: body.archetype || null,
+        interaction: {
+          activeTrendTag: body?.activeTrendTag || body?.interaction?.activeTrendTag || null,
+          slot: body?.slot || body?.interaction?.slot || null,
+          entityId: body?.entityId || body?.interaction?.entityId || null,
+          entityName: body?.entityName || body?.interaction?.entityName || null,
+          fromEntityId: body?.fromEntityId || body?.interaction?.fromEntityId || null,
+          fromEntityName: body?.fromEntityName || body?.interaction?.fromEntityName || null,
+          liked: typeof body?.liked === 'boolean' ? body.liked : (typeof body?.interaction?.liked === 'boolean' ? body.interaction.liked : null),
+          picks: body?.picks || body?.interaction?.picks || null
+        },
         dispersionSignal: {
           willingToDisperse: Boolean(body?.dispersionSignal?.willingToDisperse),
           selectedCorridors: Array.isArray(body?.dispersionSignal?.selectedCorridors)
@@ -230,9 +269,7 @@ export default async function handler(req, res) {
   }
 
   if (req.method === 'GET') {
-    const neighbourhoodId = String(req.query?.neighbourhood || 'southbank')
-      .toLowerCase()
-      .replace(/[^a-z0-9-_]/g, '');
+    const neighbourhoodId = normaliseNeighbourhoodId(req.query?.neighbourhood || 'south-bank');
 
     const persistedRecords = await readFromUpstash(neighbourhoodId);
     const records = persistedRecords || memoryStore.get(neighbourhoodId) || [];
@@ -242,7 +279,7 @@ export default async function handler(req, res) {
       neighbourhoodId,
       storageMode: persistedRecords ? 'upstash_redis' : 'edge_memory',
       totalLiveSessions: records.length,
-      records: records.slice(0, 100)
+      records: records.slice(0, 200)
     });
   }
 

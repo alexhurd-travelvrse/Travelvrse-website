@@ -823,7 +823,7 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         }
       },
       {
-        tagId: 'independent_finds',
+        tagId: 'indie_shops',
         casScore: 48,
         isPulse: false,
         velocity: 'rising',
@@ -896,10 +896,10 @@ export const ATMOSVIBE_TREND_SIGNALS = {
     },
     beatChoiceToTrendTag: {
       street_murals: 'street_art_urban_culture',
-      redchurch_studios: 'independent_finds',
+      redchurch_studios: 'indie_shops',
       columbia_morning: 'festivals_local_markets',
       shoreditch_dusk: 'rooftop_sunset_views',
-      spitalfields_makers: 'independent_finds',
+      spitalfields_makers: 'indie_shops',
       brick_lane_spice: 'food_drink_finds',
       columbia_christmas_night: 'festivals_local_markets',
       shoreditch_heated_rooftop: 'rooftop_sunset_views'

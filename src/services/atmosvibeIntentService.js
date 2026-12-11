@@ -5,35 +5,102 @@
  */
 
 import { ATMOSVIBE_SCHEMA_VERSION, ATMOSVIBE_AXES } from '../data/atmosvibeNeighbourhoods';
+import { ATMOSVIBE_CAS_SNAPSHOTS } from '../data/atmosvibeCasSnapshots';
+import { VIBE_TAG_BY_ID } from '../data/atmosvibeTrendTaxonomy';
+import { ATMOSVIBE_LONDON_EXPANSION } from '../data/atmosvibeLondonRegistry';
 
 const LOCAL_STREAM_KEY = 'atmosvibe_live_intent_stream_v1';
+const SESSION_ID_KEY = 'atmosvibe_anon_session_v1';
 
-export function readLocalAtmosvibeStream(neighbourhoodId = 'southbank') {
+export function normaliseNeighbourhoodId(raw) {
+  const clean = String(raw || 'south-bank')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9-_]/g, '');
+  if (clean === 'southbank' || clean === 'south_bank' || clean === 'south-bank') return 'south-bank';
+  if (clean === 'fulham' || clean === 'putney' || clean === 'fulham_putney') return 'fulham-putney';
+  if (clean === 'borough' || clean === 'bermondsey' || clean === 'borough_bermondsey') return 'borough-bermondsey';
+  return clean || 'south-bank';
+}
+
+export function getOrCreateSessionId() {
+  if (typeof window === 'undefined') return 'ssr_session';
+  try {
+    let existing = sessionStorage.getItem(SESSION_ID_KEY);
+    if (!existing) {
+      existing = `sess_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      sessionStorage.setItem(SESSION_ID_KEY, existing);
+    }
+    return existing;
+  } catch {
+    return `sess_${Date.now().toString(36)}`;
+  }
+}
+
+export function readLocalAtmosvibeStream(neighbourhoodId = 'south-bank') {
   if (typeof window === 'undefined') return [];
   try {
+    const target = normaliseNeighbourhoodId(neighbourhoodId);
     const raw = localStorage.getItem(LOCAL_STREAM_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter((r) => (r?.location?.neighbourhoodId || 'southbank') === neighbourhoodId);
+    return parsed.filter((r) => {
+      const recId = normaliseNeighbourhoodId(
+        r?.location?.neighbourhoodId || r?.neighbourhoodSlug || r?.cityKey || 'south-bank'
+      );
+      return recId === target;
+    });
   } catch {
     return [];
   }
 }
 
+export function clearLocalAtmosvibeStream(neighbourhoodId = null) {
+  if (typeof window === 'undefined') return;
+  try {
+    if (!neighbourhoodId) {
+      localStorage.removeItem(LOCAL_STREAM_KEY);
+      return;
+    }
+    const target = normaliseNeighbourhoodId(neighbourhoodId);
+    const raw = JSON.parse(localStorage.getItem(LOCAL_STREAM_KEY) || '[]');
+    if (!Array.isArray(raw)) return;
+    const kept = raw.filter((r) => {
+      const recId = normaliseNeighbourhoodId(
+        r?.location?.neighbourhoodId || r?.neighbourhoodSlug || r?.cityKey || 'south-bank'
+      );
+      return recId !== target;
+    });
+    localStorage.setItem(LOCAL_STREAM_KEY, JSON.stringify(kept));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
 export async function writeAtmosvibeIntent(payload) {
+  const normId = normaliseNeighbourhoodId(
+    payload?.location?.neighbourhoodId || payload?.neighbourhoodSlug || payload?.cityKey || 'south-bank'
+  );
   const record = {
     schemaVersion: ATMOSVIBE_SCHEMA_VERSION,
     eventId: `av_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+    sessionId: payload?.sessionId || getOrCreateSessionId(),
     timestamp: new Date().toISOString(),
-    ...payload
+    ...payload,
+    location: {
+      city: 'london',
+      neighbourhood: normId,
+      ...(payload?.location || {}),
+      neighbourhoodId: normId
+    }
   };
 
   // Mirror locally for instant live demo feedback
   if (typeof window !== 'undefined') {
     try {
       const existing = JSON.parse(localStorage.getItem(LOCAL_STREAM_KEY) || '[]');
-      const next = [record, ...(Array.isArray(existing) ? existing : [])].slice(0, 100);
+      const next = [record, ...(Array.isArray(existing) ? existing : [])].slice(0, 300);
       localStorage.setItem(LOCAL_STREAM_KEY, JSON.stringify(next));
     } catch {
       // Ignore storage quota issues
@@ -61,8 +128,9 @@ export async function writeAtmosvibeIntent(payload) {
   return { ok: true, localOnly: true, eventId: record.eventId };
 }
 
-export async function fetchAtmosvibeLiveRecords(neighbourhoodId = 'southbank') {
-  const localRecords = readLocalAtmosvibeStream(neighbourhoodId);
+export async function fetchAtmosvibeLiveRecords(neighbourhoodId = 'south-bank') {
+  const normId = normaliseNeighbourhoodId(neighbourhoodId);
+  const localRecords = readLocalAtmosvibeStream(normId);
   const isLocalViteOnly =
     typeof window !== 'undefined' &&
     (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
@@ -70,7 +138,7 @@ export async function fetchAtmosvibeLiveRecords(neighbourhoodId = 'southbank') {
     return { records: localRecords, storageMode: 'local_browser' };
   }
   try {
-    const res = await fetch(`/api/atmosvibe-intent?neighbourhood=${encodeURIComponent(neighbourhoodId)}`);
+    const res = await fetch(`/api/atmosvibe-intent?neighbourhood=${encodeURIComponent(normId)}`);
     if (!res.ok) return { records: localRecords, storageMode: 'local_browser' };
     const data = await res.json();
     const serverRecords = Array.isArray(data?.records) ? data.records : [];
@@ -93,7 +161,8 @@ export async function fetchAtmosvibeLiveRecords(neighbourhoodId = 'southbank') {
  * Aggregate raw `atmosvibe.intent.v1` records into Supply vs. Demand dashboard metrics
  */
 export function aggregateAtmosvibeRecords(records = []) {
-  const n = records.length;
+  const vectorRecords = records.filter((r) => r?.vibeVector && typeof r.vibeVector === 'object');
+  const n = vectorRecords.length;
   if (n === 0) {
     return null;
   }
@@ -110,7 +179,7 @@ export function aggregateAtmosvibeRecords(records = []) {
   const partyCounts = { solo: 0, couple: 0, friends: 0, family: 0 };
   const windowCounts = { this_weekend: 0, next_month: 0, in_2_months: 0, custom: 0 };
 
-  records.forEach((r) => {
+  vectorRecords.forEach((r) => {
     ATMOSVIBE_AXES.forEach((a) => {
       axisSums[a.key] += Number(r?.vibeVector?.[a.key] ?? 50);
     });
@@ -172,5 +241,278 @@ export function aggregateAtmosvibeRecords(records = []) {
     topCategoryPulse,
     partyCounts,
     windowCounts
+  };
+}
+
+const EVENT_WEIGHTS = {
+  vibe_tile_select: { scoreType: 'cvis', weight: 0.15, level: 1 },
+  card_swap: { scoreType: 'cvis', weight: 0.25, level: 2 },
+  card_like: { scoreType: 'cvis', weight: 0.35, level: 3 },
+  card_save: { scoreType: 'cvis', weight: 0.50, level: 4 },
+  inline_vibe_match_complete: { scoreType: 'cvis', weight: 0.45, level: 3 },
+  vibe_match_complete: { scoreType: 'cvis', weight: 0.45, level: 3 },
+  add_dates: { scoreType: 'cis', weight: 0.65, level: 5 },
+  view_availability: { scoreType: 'cis', weight: 0.75, level: 6 },
+  booking_click: { scoreType: 'cis', weight: 0.85, level: 7 },
+  completed_booking: { scoreType: 'cis', weight: 1.00, level: 8 }
+};
+
+/**
+ * Compute live CAS x CVIS x CIS Partner & DMO Flywheel Metrics
+ * Combines real 4-pillar CAS snapshot with live captured Travelvrse behavioural events.
+ */
+export function computePartnerFlywheelMetrics(slug = 'richmond', records = []) {
+  const normSlug = normaliseNeighbourhoodId(slug);
+  const snapshot = ATMOSVIBE_CAS_SNAPSHOTS[normSlug] || ATMOSVIBE_CAS_SNAPSHOTS.richmond;
+  const hood = ATMOSVIBE_LONDON_EXPANSION[normSlug] || null;
+
+  const funnel = {
+    vibeTileSelects: 0,
+    vibeMatchCompletions: 0,
+    swaps: 0,
+    likes: 0,
+    saves: 0,
+    addDates: 0,
+    roomViews: 0,
+    bookingClicks: 0,
+    completedBookings: 0,
+    totalEvents: records.length
+  };
+
+  const sessionSet = new Set();
+  const tagStats = {};
+  (snapshot?.rankedTags || []).forEach((t) => {
+    tagStats[t.tagId] = {
+      tagId: t.tagId,
+      label: VIBE_TAG_BY_ID[t.tagId]?.label || t.label,
+      type: t.type,
+      category: t.category,
+      casScore: t.casScore || 0,
+      cvisRaw: 0,
+      cisRaw: 0,
+      cvisEvents: 0,
+      cisEvents: 0,
+      tileSelects: 0,
+      likes: 0,
+      swaps: 0,
+      addDates: 0,
+      roomViews: 0,
+      bookingClicks: 0,
+      completedBookings: 0
+    };
+  });
+
+  // Pre-seed Hotel Partner Stay Matrix with all curated stays in this neighbourhood
+  const stayMap = {};
+  (hood?.stays || []).forEach((s) => {
+    const id = s.id || s.name;
+    stayMap[id] = {
+      id,
+      name: s.name,
+      likes: 0,
+      swapsTo: 0,
+      swapsAway: 0,
+      roomViews: 0,
+      addDates: 0,
+      bookingClicks: 0,
+      completedBookings: 0,
+      vibeCounts: {}
+    };
+  });
+
+  const ensureStay = (id, name) => {
+    if (!id && !name) return null;
+    const cleanId = String(id || name).trim();
+    const cleanName = String(name || id).replace(/\s*\((upgraded|normal|stay)\)\s*$/i, '').trim();
+    if (!stayMap[cleanId]) {
+      stayMap[cleanId] = {
+        id: cleanId,
+        name: cleanName,
+        likes: 0,
+        swapsTo: 0,
+        swapsAway: 0,
+        roomViews: 0,
+        addDates: 0,
+        bookingClicks: 0,
+        completedBookings: 0,
+        vibeCounts: {}
+      };
+    }
+    return stayMap[cleanId];
+  };
+
+  const beat4Map = {};
+
+  records.forEach((rec) => {
+    if (rec?.sessionId) sessionSet.add(rec.sessionId);
+    const evType = rec?.eventType || (rec?.vibeVector ? 'vibe_match_complete' : 'card_like');
+    const inter = rec?.interaction || {};
+    const activeTag = rec?.activeTrendTag || inter.activeTrendTag || null;
+    const slot = rec?.slot || inter.slot || null;
+    const entityId = rec?.entityId || inter.entityId || null;
+    const entityName = rec?.entityName || inter.entityName || null;
+    const fromEntityId = rec?.fromEntityId || inter.fromEntityId || null;
+    const fromEntityName = rec?.fromEntityName || inter.fromEntityName || null;
+    const liked = typeof rec?.liked === 'boolean' ? rec.liked : inter.liked;
+    const picks = rec?.picks || inter.picks || null;
+
+    // 1. Funnel counts
+    if (evType === 'vibe_tile_select') funnel.vibeTileSelects += 1;
+    else if (evType === 'inline_vibe_match_complete' || evType === 'vibe_match_complete') funnel.vibeMatchCompletions += 1;
+    else if (evType === 'card_swap') funnel.swaps += 1;
+    else if (evType === 'card_like') {
+      if (liked !== false) funnel.likes += 1;
+    } else if (evType === 'card_save') funnel.saves += 1;
+    else if (evType === 'add_dates') funnel.addDates += 1;
+    else if (evType === 'view_availability') funnel.roomViews += 1;
+    else if (evType === 'booking_click') funnel.bookingClicks += 1;
+    else if (evType === 'completed_booking') funnel.completedBookings += 1;
+
+    // 2. Tag-level CVIS / CIS attribution
+    const rule = EVENT_WEIGHTS[evType];
+    const targetTagIds = [];
+    if (activeTag && tagStats[activeTag]) targetTagIds.push(activeTag);
+    if (Array.isArray(picks)) {
+      picks.forEach((p, idx) => {
+        if (p?.trendTagId && tagStats[p.trendTagId] && !targetTagIds.includes(p.trendTagId)) {
+          targetTagIds.push(p.trendTagId);
+        }
+        // Track Beat 04 live showdown split
+        if (idx === 3 || p?.stepId === 'sleep') {
+          const bKey = p?.label || p?.choiceId || 'Choice';
+          beat4Map[bKey] = (beat4Map[bKey] || 0) + 1;
+        }
+      });
+    }
+
+    if (rule && targetTagIds.length > 0 && !(evType === 'card_like' && liked === false)) {
+      targetTagIds.forEach((tid) => {
+        const ts = tagStats[tid];
+        if (!ts) return;
+        if (rule.scoreType === 'cvis') {
+          ts.cvisRaw += rule.weight;
+          ts.cvisEvents += 1;
+        } else {
+          ts.cisRaw += rule.weight;
+          ts.cisEvents += 1;
+        }
+        if (evType === 'vibe_tile_select') ts.tileSelects += 1;
+        if (evType === 'card_like') ts.likes += 1;
+        if (evType === 'card_swap') ts.swaps += 1;
+        if (evType === 'add_dates') ts.addDates += 1;
+        if (evType === 'view_availability') ts.roomViews += 1;
+        if (evType === 'booking_click') ts.bookingClicks += 1;
+        if (evType === 'completed_booking') ts.completedBookings += 1;
+      });
+    }
+
+    // 3. Hotel Partner Stay Swap & Commercial Matrix
+    const isStaySlot = slot === 'stay' || slot === 'upgraded_stay' || slot === 'normal_stay';
+    if (isStaySlot || evType === 'view_availability' || evType === 'add_dates' || evType === 'booking_click' || evType === 'completed_booking') {
+      const targetStay = ensureStay(entityId, entityName);
+      if (targetStay) {
+        if (evType === 'card_like' && liked !== false) targetStay.likes += 1;
+        if (evType === 'card_swap') targetStay.swapsTo += 1;
+        if (evType === 'view_availability') targetStay.roomViews += 1;
+        if (evType === 'add_dates') targetStay.addDates += 1;
+        if (evType === 'booking_click') targetStay.bookingClicks += 1;
+        if (evType === 'completed_booking') targetStay.completedBookings += 1;
+        if (activeTag) {
+          targetStay.vibeCounts[activeTag] = (targetStay.vibeCounts[activeTag] || 0) + 1;
+        }
+      }
+      if (evType === 'card_swap' && (fromEntityId || fromEntityName)) {
+        const lostStay = ensureStay(fromEntityId, fromEntityName);
+        if (lostStay) lostStay.swapsAway += 1;
+      }
+    }
+  });
+
+  // Normalise CVIS and CIS to 0-100 across active tags (null when 0 live events)
+  const tagList = Object.values(tagStats);
+  const maxCvisRaw = Math.max(0, ...tagList.map((t) => t.cvisRaw));
+  const maxCisRaw = Math.max(0, ...tagList.map((t) => t.cisRaw));
+
+  const tagMetrics = tagList.map((t) => {
+    const cvisScore = maxCvisRaw > 0 && t.cvisRaw > 0 ? Math.min(100, Math.round((t.cvisRaw / maxCvisRaw) * 100)) : null;
+    const cisScore = maxCisRaw > 0 && t.cisRaw > 0 ? Math.min(100, Math.round((t.cisRaw / maxCisRaw) * 100)) : null;
+    const totalTagEvents = t.cvisEvents + t.cisEvents;
+    const commercialRatePct = totalTagEvents > 0 ? Math.round((t.cisEvents / totalTagEvents) * 100) : null;
+
+    // Determine Hype vs. Intent 2x2 Quadrant
+    const combinedIntent = cisScore !== null && cvisScore !== null
+      ? Math.round(cisScore * 0.65 + cvisScore * 0.35)
+      : (cisScore ?? cvisScore);
+
+    let quadrant = 'awaiting_live_intent';
+    if (combinedIntent !== null) {
+      const highHype = t.casScore >= 45;
+      const highIntent = combinedIntent >= 50;
+      if (highHype && highIntent) quadrant = 'proven_demand';
+      else if (highHype && !highIntent) quadrant = 'hype_without_conversion';
+      else if (!highHype && highIntent) quadrant = 'under_the_radar';
+      else quadrant = 'weak_demand';
+    }
+
+    return {
+      ...t,
+      cvisScore,
+      cisScore,
+      combinedIntent,
+      totalTagEvents,
+      commercialRatePct,
+      quadrant
+    };
+  }).sort((a, b) => {
+    const cisDiff = (b.cisScore ?? -1) - (a.cisScore ?? -1);
+    if (cisDiff !== 0) return cisDiff;
+    const cvisDiff = (b.cvisScore ?? -1) - (a.cvisScore ?? -1);
+    if (cvisDiff !== 0) return cvisDiff;
+    return b.casScore - a.casScore;
+  });
+
+  const stayMatrix = Object.values(stayMap).map((s) => {
+    const totalSwaps = s.swapsTo + s.swapsAway;
+    const netSwapWinPct = totalSwaps > 0 ? Math.round((s.swapsTo / totalSwaps) * 100) : null;
+    const topVibeEntry = Object.entries(s.vibeCounts).sort((a, b) => b[1] - a[1])[0];
+    const topVibeTag = topVibeEntry ? (VIBE_TAG_BY_ID[topVibeEntry[0]]?.label || topVibeEntry[0]) : null;
+    const commercialSignals = s.roomViews + s.addDates + s.bookingClicks + s.completedBookings;
+    const totalSignals = s.likes + s.swapsTo + commercialSignals;
+    return {
+      ...s,
+      netSwapWinPct,
+      topVibeTag,
+      commercialSignals,
+      totalSignals
+    };
+  }).sort((a, b) => b.commercialSignals - a.commercialSignals || b.totalSignals - a.totalSignals);
+
+  const beat4Total = Object.values(beat4Map).reduce((s, n) => s + n, 0);
+  const beat4Picks = Object.entries(beat4Map)
+    .map(([label, count]) => ({
+      label,
+      count,
+      pct: beat4Total > 0 ? Math.round((count / beat4Total) * 100) : 0
+    }))
+    .sort((a, b) => b.count - a.count);
+
+  const quadrants = {
+    proven_demand: tagMetrics.filter((t) => t.quadrant === 'proven_demand'),
+    hype_without_conversion: tagMetrics.filter((t) => t.quadrant === 'hype_without_conversion'),
+    under_the_radar: tagMetrics.filter((t) => t.quadrant === 'under_the_radar'),
+    weak_demand: tagMetrics.filter((t) => t.quadrant === 'weak_demand')
+  };
+
+  return {
+    neighbourhoodSlug: normSlug,
+    totalEvents: records.length,
+    uniqueSessions: sessionSet.size || (records.length > 0 ? 1 : 0),
+    commercialEventsTotal: funnel.addDates + funnel.roomViews + funnel.bookingClicks + funnel.completedBookings,
+    funnel,
+    tagMetrics,
+    quadrants,
+    stayMatrix,
+    beat4Split: { total: beat4Total, picks: beat4Picks },
+    recentEvents: records.slice(0, 12)
   };
 }

@@ -22,7 +22,7 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: false,
         velocity: 'steady',
         confidence: 'high',
-        tilePhoto: '/media/london/richmond/b1-left.jpg',
+        tilePhoto: '/seasonal/richmond/richmond-park-deer.jpg',
         photoKeywords: ['garden', 'park', 'view', 'meadow', 'river', 'exterior', 'nature', 'terrace'],
         whisper:
           'Richmond Park’s dawn red deer, Petersham Meadows and Kew Gardens rank #1 across Search, AI, Editorial and Social — start at Richmond Gate before 9am.',
@@ -31,7 +31,7 @@ export const ATMOSVIBE_TREND_SIGNALS = {
           vibe_gem: 'petersham-meadows-tw9',
           upgraded_stay: 'harbour-hotel-richmond',
           normal_stay: 'the-petersham',
-          hotel_onsite: 'petersham-river-terrace',
+          hotel_onsite: 'harbour-spa-richmond',
           tour: 'richmond-park-dawn',
           music: 'calm'
         }
@@ -51,7 +51,7 @@ export const ATMOSVIBE_TREND_SIGNALS = {
           vibe_gem: 'tower-house-tw9',
           upgraded_stay: 'the-petersham',
           normal_stay: 'the-orange-tree',
-          hotel_onsite: 'richmond-hill-conservatory',
+          hotel_onsite: 'orange-tree-pub-bar',
           tour: 'richmond-beyond-screen',
           music: 'buzz'
         }
@@ -68,7 +68,7 @@ export const ATMOSVIBE_TREND_SIGNALS = {
           'Christmas at Kew’s 3km light trail (through 3 Jan) and winter dusk views from Richmond Hill are leading December demand — pair with a quiet hilltop or river stay.',
         evidenceSources: ['Google UK Search', 'Kew Gardens', 'Time Out', 'Social Pulse'],
         slotPreferences: {
-          vibe_gem: 'petersham-meadows-tw9',
+          vibe_gem: 'terrace-gardens-richmond-hill',
           upgraded_stay: 'the-petersham',
           normal_stay: 'harbour-hotel-richmond',
           hotel_onsite: 'petersham-river-terrace',
@@ -91,7 +91,7 @@ export const ATMOSVIBE_TREND_SIGNALS = {
           vibe_gem: 'paved-court-tw9',
           upgraded_stay: 'the-petersham',
           normal_stay: 'the-orange-tree',
-          hotel_onsite: 'richmond-hill-conservatory',
+          hotel_onsite: 'orange-tree-pub-bar',
           tour: 'richmond-beyond-screen',
           music: 'buzz'
         }
@@ -111,7 +111,7 @@ export const ATMOSVIBE_TREND_SIGNALS = {
           vibe_gem: 'heron-square-market-tw9',
           upgraded_stay: 'the-petersham',
           normal_stay: 'the-orange-tree',
-          hotel_onsite: 'richmond-hill-conservatory',
+          hotel_onsite: 'petersham-river-terrace',
           tour: 'richmond-beyond-screen',
           music: 'buzz'
         }
@@ -178,7 +178,7 @@ export const ATMOSVIBE_TREND_SIGNALS = {
           'Skip the riverfront chains — South Bank’s dining demand is clustering around Lower Marsh independents, Lyaness botanical cocktails and Bankside’s Art Yard.',
         evidenceSources: ['Google UK Search', 'Gemini GEO', 'UK Editorial', 'Social Pulse'],
         slotPreferences: {
-          vibe_gem: 'gabriels-wharf',
+          vibe_gem: 'lower-marsh-se1',
           upgraded_stay: 'sea-containers',
           normal_stay: 'bankside-hotel',
           hotel_onsite: 'sea-containers-lobby-bar',
@@ -218,7 +218,7 @@ export const ATMOSVIBE_TREND_SIGNALS = {
           'Southbank Centre’s free Winter Light exhibition and golden-hour views toward St Paul’s are driving December evening footfall along the Thames.',
         evidenceSources: ['Google UK Search', 'Southbank Centre', 'Gemini GEO', 'Social Pulse'],
         slotPreferences: {
-          vibe_gem: 'waterloo-bookmarket',
+          vibe_gem: 'tate-modern-winter-light',
           upgraded_stay: 'sea-containers',
           normal_stay: 'bankside-hotel',
           hotel_onsite: '12th-knot-rooftop',
@@ -241,7 +241,7 @@ export const ATMOSVIBE_TREND_SIGNALS = {
           vibe_gem: 'bfi-mediatheque',
           upgraded_stay: 'bankside-hotel',
           normal_stay: 'citizenm-bankside',
-          hotel_onsite: 'agua-spa-se1',
+          hotel_onsite: 'art-yard-bar-kitchen',
           tour: 'southbank-cultural-trail',
           music: 'calm'
         }
@@ -324,10 +324,10 @@ export const ATMOSVIBE_TREND_SIGNALS = {
           'Fulham Pier’s new riverside dining hall, historic Putney Embankment pubs and Parsons Green neighbourhood bistros dominate SW6/SW15 demand.',
         evidenceSources: ['Google UK Search', 'Fulham Pier', 'Gemini GEO', 'Social Pulse'],
         slotPreferences: {
-          vibe_gem: 'putney-boathouse-row',
-          upgraded_stay: 'chelsea-harbour-riverside',
-          normal_stay: 'the-lodge-putney',
-          hotel_onsite: 'fulham-pier-terrace',
+          vibe_gem: 'fulham-pier-deck',
+          upgraded_stay: 'aragon-house-fulham',
+          normal_stay: 'native-fulham',
+          hotel_onsite: 'aragon-walled-garden',
           tour: 'putney-to-hammersmith-walk',
           music: 'buzz'
         }
@@ -346,8 +346,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         slotPreferences: {
           vibe_gem: 'fulham-palace-gardens',
           upgraded_stay: 'chelsea-harbour-riverside',
-          normal_stay: 'the-lodge-putney',
-          hotel_onsite: 'putney-boathouse-bar',
+          normal_stay: 'native-fulham',
+          hotel_onsite: 'fulham-pier-terrace',
           tour: 'putney-to-hammersmith-walk',
           music: 'calm'
         }
@@ -366,7 +366,7 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         slotPreferences: {
           vibe_gem: 'putney-boathouse-row',
           upgraded_stay: 'the-lodge-putney',
-          normal_stay: 'chelsea-harbour-riverside',
+          normal_stay: 'native-fulham',
           hotel_onsite: 'putney-boathouse-bar',
           tour: 'putney-to-hammersmith-walk',
           music: 'calm'
@@ -384,10 +384,10 @@ export const ATMOSVIBE_TREND_SIGNALS = {
           'Historic rowing clubs, Putney Bridge dusk reflections and Fulham Pier’s open Thames terrace define SW6/SW15’s waterfront rhythm.',
         evidenceSources: ['Gemini GEO', 'UK Editorial', 'Social Pulse'],
         slotPreferences: {
-          vibe_gem: 'putney-boathouse-row',
+          vibe_gem: 'bishops-park-promenade',
           upgraded_stay: 'chelsea-harbour-riverside',
           normal_stay: 'the-lodge-putney',
-          hotel_onsite: 'fulham-pier-terrace',
+          hotel_onsite: 'chelsea-harbour-marina-bar',
           tour: 'thames-kayak-dusk',
           music: 'calm'
         }
@@ -404,11 +404,11 @@ export const ATMOSVIBE_TREND_SIGNALS = {
           'Crisp winter towpath walks from Putney Bridge to Hammersmith and festive seasonal events at Fulham Palace lead December coverage.',
         evidenceSources: ['UK Editorial', 'Gemini GEO', 'Know Fulham'],
         slotPreferences: {
-          vibe_gem: 'fulham-palace-gardens',
+          vibe_gem: 'putney-bridge-sunset-towpath',
           upgraded_stay: 'chelsea-harbour-riverside',
-          normal_stay: 'the-lodge-putney',
-          hotel_onsite: 'fulham-pier-terrace',
-          tour: 'putney-to-hammersmith-walk',
+          normal_stay: 'aragon-house-fulham',
+          hotel_onsite: 'chelsea-harbour-marina-bar',
+          tour: 'thames-kayak-dusk',
           music: 'calm'
         }
       }
@@ -474,10 +474,10 @@ export const ATMOSVIBE_TREND_SIGNALS = {
           'Borough Market’s festive December decorations and Maltby Street’s weekend railway arches are #1 in SE1 across Search, AI and UK Editorial.',
         evidenceSources: ['Google UK Search', 'Borough Market', 'UK Editorial', 'Gemini GEO'],
         slotPreferences: {
-          vibe_gem: 'maltby-street-ropewalk',
+          vibe_gem: 'borough-market-morning',
           upgraded_stay: 'the-dixon-tower-bridge',
-          normal_stay: 'bermondsey-square-hotel',
-          hotel_onsite: 'bermondsey-roastery-lounge',
+          normal_stay: 'native-bankside',
+          hotel_onsite: 'native-bankside-pantry',
           tour: 'bermondsey-makers-trail',
           music: 'buzz'
         }
@@ -514,9 +514,9 @@ export const ATMOSVIBE_TREND_SIGNALS = {
           'Monmouth Coffee, WatchHouse and Bermondsey’s railway-arch roasteries make SE1 one of London’s strongest speciality coffee corridors.',
         evidenceSources: ['Social Pulse', 'Gemini GEO', 'Google UK Search'],
         slotPreferences: {
-          vibe_gem: 'maltby-street-ropewalk',
+          vibe_gem: 'bermondsey-street-indie',
           upgraded_stay: 'bermondsey-square-hotel',
-          normal_stay: 'the-dixon-tower-bridge',
+          normal_stay: 'native-bankside',
           hotel_onsite: 'bermondsey-roastery-lounge',
           tour: 'bermondsey-makers-trail',
           music: 'calm'
@@ -534,9 +534,9 @@ export const ATMOSVIBE_TREND_SIGNALS = {
           'Walk 8 minutes east of Borough Market crowds to Maltby Street’s Ropewalk arches and Bermondsey Square’s Friday antiques market.',
         evidenceSources: ['Social Pulse', 'Gemini GEO', 'Bermondsey Street'],
         slotPreferences: {
-          vibe_gem: 'maltby-street-ropewalk',
+          vibe_gem: 'southwark-cathedral-garden',
           upgraded_stay: 'bermondsey-square-hotel',
-          normal_stay: 'the-dixon-tower-bridge',
+          normal_stay: 'native-bankside',
           hotel_onsite: 'bermondsey-roastery-lounge',
           tour: 'bermondsey-makers-trail',
           music: 'calm'
@@ -626,8 +626,8 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         slotPreferences: {
           vibe_gem: 'kingly-court-w1',
           upgraded_stay: 'broadwick-soho',
-          normal_stay: 'the-soho-hotel',
-          hotel_onsite: 'soho-courtyard-terrace',
+          normal_stay: 'mimis-hotel-soho',
+          hotel_onsite: 'dear-jackie-bar-jackie',
           tour: 'soho-music-vinyl-walk',
           music: 'buzz'
         }
@@ -644,10 +644,10 @@ export const ATMOSVIBE_TREND_SIGNALS = {
           'Ronnie Scott’s basement jazz, Berwick Street vinyl shops and subterranean listening bars score 100 across both Search and Gemini in Soho.',
         evidenceSources: ['Google UK Search', 'Gemini GEO', 'Time Out', 'Social Pulse'],
         slotPreferences: {
-          vibe_gem: 'berwick-street-records',
+          vibe_gem: 'ronnie-scotts-frith-st',
           upgraded_stay: 'broadwick-soho',
-          normal_stay: 'the-soho-hotel',
-          hotel_onsite: 'soho-vinyl-listening-bar',
+          normal_stay: 'mimis-hotel-soho',
+          hotel_onsite: 'hensons-bar-mimis',
           tour: 'soho-music-vinyl-walk',
           music: 'buzz'
         }
@@ -664,10 +664,10 @@ export const ATMOSVIBE_TREND_SIGNALS = {
           'Carnaby Street’s illuminated Christmas installations and Soho’s glowing evening side streets are peaking across December search and Reels.',
         evidenceSources: ['Google UK Search', 'Social Pulse', 'This Is Soho'],
         slotPreferences: {
-          vibe_gem: 'kingly-court-w1',
+          vibe_gem: 'gerrard-street-chinatown',
           upgraded_stay: 'broadwick-soho',
-          normal_stay: 'the-soho-hotel',
-          hotel_onsite: 'soho-courtyard-terrace',
+          normal_stay: 'the-resident-soho',
+          hotel_onsite: 'flute-rooftop-broadwick',
           tour: 'soho-music-vinyl-walk',
           music: 'buzz'
         }
@@ -684,10 +684,10 @@ export const ATMOSVIBE_TREND_SIGNALS = {
           'Independent screening rooms, West End studio theatres and The Photographers’ Gallery anchor Soho’s cultural calendar.',
         evidenceSources: ['UK Editorial', 'Social Pulse', 'Gemini GEO'],
         slotPreferences: {
-          vibe_gem: 'berwick-street-records',
+          vibe_gem: 'photographers-gallery-carnaby',
           upgraded_stay: 'the-soho-hotel',
-          normal_stay: 'broadwick-soho',
-          hotel_onsite: 'soho-vinyl-listening-bar',
+          normal_stay: 'the-resident-soho',
+          hotel_onsite: 'refuel-bar-screening-rooms',
           tour: 'soho-music-vinyl-walk',
           music: 'calm'
         }
@@ -704,10 +704,10 @@ export const ATMOSVIBE_TREND_SIGNALS = {
           'Step 40 metres off Carnaby crowds into Kingly Court, Soho Square’s morning benches and Berwick Street’s indie record crates.',
         evidenceSources: ['Social Pulse', 'Gemini GEO', 'Google UK Search'],
         slotPreferences: {
-          vibe_gem: 'kingly-court-w1',
+          vibe_gem: 'soho-square-bar-italia',
           upgraded_stay: 'the-soho-hotel',
-          normal_stay: 'broadwick-soho',
-          hotel_onsite: 'soho-courtyard-terrace',
+          normal_stay: 'the-resident-soho',
+          hotel_onsite: 'soho-resident-concierge-kitchen',
           tour: 'soho-music-vinyl-walk',
           music: 'calm'
         }
@@ -774,9 +774,9 @@ export const ATMOSVIBE_TREND_SIGNALS = {
           'Redchurch Street’s wood-fired kitchens, Brat, Dishoom and Brick Lane’s independent bakeries make E1/E2 London’s highest-energy dining hub.',
         evidenceSources: ['Google UK Search', 'Gemini GEO', 'UK Editorial', 'Time Out'],
         slotPreferences: {
-          vibe_gem: 'arnold-circus-e2',
+          vibe_gem: 'brick-lane-beigels-vintage',
           upgraded_stay: 'redchurch-townhouse',
-          normal_stay: 'boundary-shoreditch',
+          normal_stay: 'hoxton-shoreditch',
           hotel_onsite: 'redchurch-design-lobby',
           tour: 'shoreditch-street-art-design',
           music: 'buzz'
@@ -796,7 +796,7 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         slotPreferences: {
           vibe_gem: 'columbia-road-e2',
           upgraded_stay: 'boundary-shoreditch',
-          normal_stay: 'redchurch-townhouse',
+          normal_stay: 'citizenm-shoreditch',
           hotel_onsite: 'shoreditch-rooftop-deck',
           tour: 'shoreditch-street-art-design',
           music: 'buzz'
@@ -816,7 +816,7 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         slotPreferences: {
           vibe_gem: 'arnold-circus-e2',
           upgraded_stay: 'boundary-shoreditch',
-          normal_stay: 'redchurch-townhouse',
+          normal_stay: 'hoxton-shoreditch',
           hotel_onsite: 'shoreditch-rooftop-deck',
           tour: 'shoreditch-street-art-design',
           music: 'buzz'
@@ -834,9 +834,9 @@ export const ATMOSVIBE_TREND_SIGNALS = {
           'Redchurch Street’s independent perfumers, ceramics studios and Columbia Road’s vintage stores dominate Gemini and Social discovery.',
         evidenceSources: ['Social Pulse', 'Gemini GEO', 'Luxury London'],
         slotPreferences: {
-          vibe_gem: 'columbia-road-e2',
+          vibe_gem: 'redchurch-street-studios',
           upgraded_stay: 'redchurch-townhouse',
-          normal_stay: 'boundary-shoreditch',
+          normal_stay: 'citizenm-shoreditch',
           hotel_onsite: 'redchurch-design-lobby',
           tour: 'shoreditch-street-art-design',
           music: 'calm'
@@ -854,10 +854,10 @@ export const ATMOSVIBE_TREND_SIGNALS = {
           'Constantly shifting murals along Rivington Street, Hanbury Street and Brick Lane’s back alleys keep Shoreditch’s creative pulse unmistakable.',
         evidenceSources: ['Google UK Search', 'Social Pulse', 'Gemini GEO'],
         slotPreferences: {
-          vibe_gem: 'arnold-circus-e2',
-          upgraded_stay: 'redchurch-townhouse',
-          normal_stay: 'boundary-shoreditch',
-          hotel_onsite: 'redchurch-design-lobby',
+          vibe_gem: 'hanbury-street-murals',
+          upgraded_stay: 'hoxton-shoreditch',
+          normal_stay: 'citizenm-shoreditch',
+          hotel_onsite: 'citizenm-shoreditch-lounge',
           tour: 'shoreditch-street-art-design',
           music: 'buzz'
         }

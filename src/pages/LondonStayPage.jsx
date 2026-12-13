@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import Layout from '../components/Layout';
 import Footer from '../components/Footer';
-import { buildStayJsonLd, getStayBySlug } from '../data/buildDestinationJsonLd';
+import { buildStayFaqsList, buildStayJsonLd, buildStayMeta, getStayBySlug } from '../data/buildDestinationJsonLd';
 import { getComparisonForNeighbourhood } from '../data/londonComparisons';
 import { EDITORIAL_DISCLOSURE, SCOUT_ALEX_HURD, SITE_ORIGIN } from '../data/southBankCanonicalData';
 import { computeTripDates, getDefaultTripContext, savePortableTripContext } from '../services/vibeProfileStore';
@@ -28,6 +28,7 @@ export default function LondonStayPage() {
   const { slug, stayId } = useParams();
   const { hood, stay } = useMemo(() => getStayBySlug(slug, stayId), [slug, stayId]);
   const comparison = useMemo(() => (hood ? getComparisonForNeighbourhood(hood.slug) : null), [hood]);
+  const stayFaqs = useMemo(() => buildStayFaqsList(hood, stay), [hood, stay]);
   const jsonLd = useMemo(() => (hood && stay ? buildStayJsonLd(hood, stay) : null), [hood, stay]);
 
   const routeKey = `${slug || ''}:${stayId || ''}`;
@@ -153,8 +154,7 @@ export default function LondonStayPage() {
 
   const hubUrl = `/destinations/london/${hood.slug}`;
   const canonicalUrl = `${SITE_ORIGIN}${hubUrl}/stays/${stay.id}`;
-  const pageTitle = `${stay.name} Vibe Signature — ${hood.cityName}, London (${stay.postcode || hood.postcode}) | Travelvrse`;
-  const pageDesc = `${stay.bestFor} in ${hood.fullTitle}. ${stay.sleepAndSound?.headline || stay.loveThisIf} Indicative rate from £${stay.indicativeRate}/night.`;
+  const { title: pageTitle, description: pageDesc } = buildStayMeta(hood, stay);
   const ogImage = `${SITE_ORIGIN}${stay.image}`;
 
   const rawPhotos = liveHotel?.photos?.length
@@ -872,13 +872,13 @@ export default function LondonStayPage() {
           )}
 
           {/* Stay FAQs */}
-          {stay.faqs?.length > 0 && (
+          {stayFaqs.length > 0 && (
             <section style={{ background: '#111419', border: '1px solid rgba(255, 255, 255, 0.09)', borderRadius: '18px', padding: '22px' }}>
               <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '20px', fontWeight: 500, margin: '0 0 12px 0' }}>
                 Frequently asked questions about {stay.name}
               </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                {stay.faqs.map((f, idx) => (
+                {stayFaqs.map((f, idx) => (
                   <details
                     key={idx}
                     open={idx === 0}

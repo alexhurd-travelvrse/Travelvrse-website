@@ -14,12 +14,13 @@ import {
 } from 'lucide-react';
 import Layout from '../components/Layout';
 import Footer from '../components/Footer';
-import { buildPlaceJsonLd, getPlaceBySlug } from '../data/buildDestinationJsonLd';
+import { buildPlaceFaqsList, buildPlaceJsonLd, buildPlaceMeta, getPlaceBySlug } from '../data/buildDestinationJsonLd';
 import { EDITORIAL_DISCLOSURE, SCOUT_ALEX_HURD, SITE_ORIGIN } from '../data/southBankCanonicalData';
 
 export default function LondonPlacePage() {
   const { slug, gemId } = useParams();
   const { hood, gem } = useMemo(() => getPlaceBySlug(slug, gemId), [slug, gemId]);
+  const placeFaqs = useMemo(() => buildPlaceFaqsList(hood, gem), [hood, gem]);
   const jsonLd = useMemo(() => (hood && gem ? buildPlaceJsonLd(hood, gem) : null), [hood, gem]);
 
   useEffect(() => {
@@ -90,12 +91,11 @@ export default function LondonPlacePage() {
 
   const hubUrl = `/destinations/london/${hood.slug}`;
   const canonicalUrl = `${SITE_ORIGIN}${hubUrl}/places/${gem.id}`;
-  const pageTitle = `${gem.name} Vibe Signature — ${hood.cityName}, London (${gem.postcode || hood.postcode}) | Travelvrse`;
-  const pageDesc = `${gem.desc} Best time: ${gem.bestWindow}. Insider tip: ${gem.insiderTip}`;
+  const { title: pageTitle, description: pageDesc } = buildPlaceMeta(hood, gem);
   const ogImage = `${SITE_ORIGIN}${gem.image}`;
   const siblingGems = (hood.gems || []).filter((g) => g.id !== gem.id);
   const closestStays = hood.stays || [];
-  const matchPath = `/vibe-match/${hood.matchSlug || hood.slug}`;
+  const matchPath = hood.slug === 'south-bank' ? '/pull/southbank' : `/vibe-match/${hood.matchSlug || hood.slug}`;
 
   return (
     <Layout>
@@ -476,13 +476,13 @@ export default function LondonPlacePage() {
           )}
 
           {/* Local Gem FAQs */}
-          {gem.faqs?.length > 0 && (
+          {placeFaqs.length > 0 && (
             <section style={{ background: '#111419', border: '1px solid rgba(255, 255, 255, 0.09)', borderRadius: '18px', padding: '22px' }}>
               <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '20px', fontWeight: 500, margin: '0 0 12px 0' }}>
                 Frequently asked questions about {gem.name}
               </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                {gem.faqs.map((f, idx) => (
+                {placeFaqs.map((f, idx) => (
                   <details
                     key={idx}
                     open={idx === 0}

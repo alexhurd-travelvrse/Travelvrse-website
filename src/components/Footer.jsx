@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { LONDON_COMPARISONS } from '../data/londonComparisons';
 import './Footer.css';
 
 const Footer = () => {
@@ -28,7 +29,7 @@ const Footer = () => {
             <div style={{ maxWidth: '1160px', margin: '0 auto' }}>
                 <div style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
                     gap: '32px',
                     paddingBottom: '38px',
                     borderBottom: '1px solid rgba(255, 255, 255, 0.08)'
@@ -64,18 +65,31 @@ const Footer = () => {
                         </div>
                     </div>
 
-                    {/* Col 3: Vibe Match & Walks */}
+                    {/* Col 3: Compare Hotels */}
+                    <div>
+                        <div style={colTitleStyle}>Compare Hotels</div>
+                        <div style={linkListStyle}>
+                            {LONDON_COMPARISONS.map((c) => (
+                                <Link key={c.slug} to={`/compare/${c.slug}`} style={itemLinkStyle}>
+                                    {c.headline.split(':')[0]}
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Col 4: Vibe Match & Walks */}
                     <div>
                         <div style={colTitleStyle}>Interactive</div>
                         <div style={linkListStyle}>
-                            <Link to="/vibe-match/southbank?autostart=1" style={itemLinkStyle}>South Bank Vibe Match</Link>
+                            <Link to="/pull/southbank" style={itemLinkStyle}>South Bank Vibe Match</Link>
                             <a href="/play/sea-containers" style={itemLinkStyle}>South Bank Vibe Walk</a>
-                            <Link to="/compare/sea-containers-vs-bankside-hotel" style={itemLinkStyle}>Sea Containers vs Bankside</Link>
+                            <Link to="/vibe-match/richmond" style={itemLinkStyle}>Richmond Vibe Match</Link>
+                            <Link to="/vibe-match/soho" style={itemLinkStyle}>Soho Vibe Match</Link>
                             <Link to="/marketplace" style={itemLinkStyle}>All Destinations &amp; Walks</Link>
                         </div>
                     </div>
 
-                    {/* Col 4: Creators, Travel Brands & Legal */}
+                    {/* Col 5: Creators, Travel Brands & Legal */}
                     <div>
                         <div style={colTitleStyle}>Ecosystem &amp; Trust</div>
                         <div style={linkListStyle}>

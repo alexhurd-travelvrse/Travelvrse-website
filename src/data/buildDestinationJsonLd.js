@@ -22,6 +22,98 @@ export const LONDON_HUB_SLUGS = [
   'shoreditch'
 ];
 
+export const TRAVELVRSE_ORG_NODE = {
+  '@type': 'Organization',
+  '@id': `${SITE_ORIGIN}/#organization`,
+  name: 'Travelvrse',
+  url: SITE_ORIGIN,
+  logo: `${SITE_ORIGIN}/models/travelvrse_logo.png`,
+  sameAs: ['https://www.linkedin.com/company/travelvrse', 'https://travelvrse.substack.com']
+};
+
+export function truncateMeta(str = '', maxLen = 158) {
+  const clean = String(str).replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const slice = clean.slice(0, maxLen - 1);
+  const lastSpace = slice.lastIndexOf(' ');
+  const cut = lastSpace > maxLen * 0.6 ? slice.slice(0, lastSpace) : slice;
+  return `${cut.replace(/[.,;:—–-\s]+$/, '')}…`;
+}
+
+export function buildHubMeta(hood) {
+  if (!hood) return { title: 'Travelvrse', description: '' };
+  const areaCode = hood.shortCode || hood.postcode;
+  let title = `${hood.cityName} (${areaCode}) — Gems, Stays & Vibes | Travelvrse`;
+  if (title.length > 68) {
+    title = `${hood.cityName} (${areaCode}) Insider Guide | Travelvrse`;
+  }
+  if (title.length > 68) {
+    title = truncateMeta(`${hood.cityName} Insider Guide | Travelvrse`, 68);
+  }
+  const description = truncateMeta(
+    `${hood.cityName}, London (${hood.postcode}): ${hood.tagline} Field-checked stays, zero-chain gems & walks.`,
+    158
+  );
+  return { title, description };
+}
+
+export function buildStayMeta(hood, stay) {
+  if (!hood || !stay) return { title: 'Travelvrse', description: '' };
+  let title = `${stay.name} — ${hood.cityName} Stay | Travelvrse`;
+  if (title.length > 68) {
+    title = `${stay.name} Vibe Signature | Travelvrse`;
+  }
+  if (title.length > 68) {
+    title = `${stay.name} | Travelvrse`;
+  }
+  if (title.length > 68) {
+    title = truncateMeta(`${stay.name} | Travelvrse`, 68);
+  }
+  const description = truncateMeta(
+    `${stay.name} (${stay.postcode || hood.postcode}): ${stay.bestFor}. ${stay.sleepAndSound?.headline || stay.loveThisIf} From £${stay.indicativeRate}/nt.`,
+    158
+  );
+  return { title, description };
+}
+
+export function buildPlaceMeta(hood, gem) {
+  if (!hood || !gem) return { title: 'Travelvrse', description: '' };
+  let title = `${gem.name} — ${hood.cityName} Guide | Travelvrse`;
+  if (title.length > 68) {
+    title = `${gem.name} Signature | Travelvrse`;
+  }
+  if (title.length > 68) {
+    title = `${gem.name} | Travelvrse`;
+  }
+  if (title.length > 68) {
+    title = truncateMeta(`${gem.name} | Travelvrse`, 68);
+  }
+  const description = truncateMeta(
+    `${gem.name} (${gem.walkTime}): ${gem.desc} Best window: ${gem.bestWindow}.`,
+    158
+  );
+  return { title, description };
+}
+
+export function buildComparisonMeta(comparison) {
+  if (!comparison) return { title: 'Travelvrse', description: '' };
+  return {
+    title: truncateMeta(comparison.metaTitle, 68),
+    description: truncateMeta(comparison.metaDescription, 158)
+  };
+}
+
+export function buildVibeMatchMeta(hood) {
+  if (!hood) return { title: 'Travelvrse', description: '' };
+  const areaCode = hood.shortCode || hood.postcode;
+  const title = truncateMeta(`${hood.cityName} (${areaCode}) Vibe Match (20s) | Travelvrse`, 68);
+  const description = truncateMeta(
+    `4 quick visual trade-offs to match ${hood.fullTitle} (${hood.postcode}) to your mood & discover verified stays and independent local gems.`,
+    158
+  );
+  return { title, description };
+}
+
 export function getAllLondonNeighbourhoods() {
   return LONDON_HUB_SLUGS
     .map((slug) => getLondonNeighbourhoodBySlug(slug))
@@ -72,6 +164,61 @@ export function buildNeighbourhoodFaqsList(hood) {
   return [conversationalFaq, ...(hood.faqs || []), ...quizFaqs];
 }
 
+export function buildStayFaqsList(hood, stay) {
+  if (!hood || !stay) return [];
+  const faqs = [...(stay.faqs || [])];
+  if (faqs.length >= 2) return faqs;
+
+  const existingQuestions = faqs.map((f) => f.q.toLowerCase());
+  const hasSleepFaq = existingQuestions.some((q) => /sleep|quiet|noise|sound/.test(q));
+
+  if (!hasSleepFaq && stay.sleepAndSound) {
+    faqs.push({
+      q: `How quiet are rooms at ${stay.name} (${stay.postcode || hood.postcode}) at night?`,
+      a: `${stay.sleepAndSound.headline}. ${stay.sleepAndSound.bedroomQuiet} ${stay.sleepAndSound.roomTip || ''}`.trim()
+    });
+  }
+
+  if (faqs.length < 2) {
+    const venueList = (stay.onsiteVenues || []).map((v) => v.name).join(', ');
+    faqs.push({
+      q: `What is the best time of day and walkable vibe around ${stay.name}?`,
+      a: `Peak atmosphere hits during ${stay.bestWindow}.${venueList ? ` On-site highlights include ${venueList}.` : ''} Local pairing: ${stay.sixtyMetrePairing || stay.walkability}`
+    });
+  }
+
+  return faqs;
+}
+
+export function buildPlaceFaqsList(hood, gem) {
+  if (!hood || !gem) return [];
+  const faqs = [...(gem.faqs || [])];
+  if (faqs.length >= 2) return faqs;
+
+  const existingQuestions = faqs.map((f) => f.q.toLowerCase());
+  const hasWindowFaq = existingQuestions.some((q) => /best time|when|crowds|window/.test(q));
+
+  if (!hasWindowFaq) {
+    faqs.push({
+      q: `When is the best time to visit ${gem.name} in ${hood.cityName} without crowds?`,
+      a: `Aim for ${gem.bestWindow}. ${gem.timeOfDayShift?.morning || ''} Sound note: ${gem.soundAndAtmosphere?.headline || gem.desc}`.trim()
+    });
+  }
+
+  if (faqs.length < 2) {
+    faqs.push({
+      q: `What should first-time visitors know before heading to ${gem.name}?`,
+      a: `Local tip: ${gem.insiderTip} Good to know (skip if): ${gem.skipThisIf}`
+    });
+  }
+
+  return faqs;
+}
+
+export function buildComparisonFaqsList(comparison) {
+  return comparison?.faqs || [];
+}
+
 export function buildNeighbourhoodJsonLd(hood, { trendSignal = null, checklistItems = null } = {}) {
   if (!hood) return null;
   const canonicalUrl = `${SITE_ORIGIN}/destinations/london/${hood.slug}`;
@@ -79,8 +226,7 @@ export function buildNeighbourhoodJsonLd(hood, { trendSignal = null, checklistIt
   const trend = trendSignal || getDestinationTrendSignal(hood.slug);
   const checklist = checklistItems || ATMOSVIBE_CHECKLIST_POOLS[hood.id] || [];
   const faqsList = buildNeighbourhoodFaqsList(hood);
-  const title = `What's Vibing in ${hood.fullTitle} — Local Gems, Stays & Insider Guide (2026) | Travelvrse`;
-  const description = `Discover what is vibey in ${hood.cityName}, London (${hood.postcode}): ${hood.tagline} Field-checked local gems, boutique stays, walks and Atmosvibe verified neighbourhood guide.`;
+  const { title, description } = buildHubMeta(hood);
   const dateModified = trend?.auditDate || hood.lastFieldAudit || '2026-12-10';
 
   const stayNodes = (hood.stays || []).map((s) => {
@@ -150,26 +296,39 @@ export function buildNeighbourhoodJsonLd(hood, { trendSignal = null, checklistIt
     };
   });
 
-  const tourNodes = (hood.tours || []).map((t) => ({
-    '@type': 'TouristTrip',
-    '@id': `${canonicalUrl}#tour-${t.id}`,
-    name: t.name,
-    description: t.whyShort,
-    touristType: t.category,
-    ...(t.price
-      ? {
-          offers: {
-            '@type': 'Offer',
-            price: String(t.price),
-            priceCurrency: 'GBP'
+  const tourNodes = (hood.tours || []).map((t) => {
+    const tourProps = [
+      t.soundAndAtmosphere && { '@type': 'PropertyValue', name: 'Sound & Atmosphere', value: t.soundAndAtmosphere.headline },
+      t.designAndSetting && { '@type': 'PropertyValue', name: 'Design & Setting', value: t.designAndSetting.headline },
+      t.hostVibe && { '@type': 'PropertyValue', name: 'Host Vibe', value: `${t.hostVibe.welcomeStyle} — ${t.hostVibe.warmthVerdict}` },
+      t.bestWindow && { '@type': 'PropertyValue', name: 'Best Time of Day', value: t.bestWindow },
+      t.timeOfDayShift && { '@type': 'PropertyValue', name: 'Time-of-Day Shift', value: `${t.timeOfDayShift.morning} | ${t.timeOfDayShift.evening}` },
+      t.insiderTip && { '@type': 'PropertyValue', name: 'Local Insider Tip', value: t.insiderTip }
+    ].filter(Boolean);
+
+    return {
+      '@type': 'TouristTrip',
+      '@id': `${canonicalUrl}#tour-${t.id}`,
+      name: t.name,
+      description: t.whyShort,
+      touristType: t.category,
+      ...(t.price
+        ? {
+            offers: {
+              '@type': 'Offer',
+              price: String(t.price),
+              priceCurrency: 'GBP'
+            }
           }
-        }
-      : {})
-  }));
+        : {}),
+      ...(tourProps.length > 0 ? { additionalProperty: tourProps } : {})
+    };
+  });
 
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      TRAVELVRSE_ORG_NODE,
       {
         '@type': 'BreadcrumbList',
         '@id': `${canonicalUrl}#breadcrumb`,
@@ -249,6 +408,8 @@ export function buildStayJsonLd(hood, stay) {
   const sigUrl = `${ATMOSVIBE_ORIGIN}/signatures/london/${hood.slug}`;
   const trend = getDestinationTrendSignal(hood.slug);
   const dateModified = trend?.auditDate || hood.lastFieldAudit || '2026-12-10';
+  const { title, description } = buildStayMeta(hood, stay);
+  const faqsList = buildStayFaqsList(hood, stay);
 
   const additionalProps = [
     stay.sleepAndSound && {
@@ -286,6 +447,7 @@ export function buildStayJsonLd(hood, stay) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      TRAVELVRSE_ORG_NODE,
       {
         '@type': 'BreadcrumbList',
         '@id': `${stayUrl}#breadcrumb`,
@@ -299,8 +461,8 @@ export function buildStayJsonLd(hood, stay) {
         '@type': 'WebPage',
         '@id': `${stayUrl}#webpage`,
         url: stayUrl,
-        name: `${stay.name} Vibe Signature — Sleep & Sound, Design & Rates | Travelvrse`,
-        description: `${stay.bestFor} in ${hood.fullTitle}. ${stay.loveThisIf}`,
+        name: title,
+        description,
         dateModified,
         about: { '@id': `${stayUrl}#hotel` },
         publisher: { '@id': `${SITE_ORIGIN}/#organization` },
@@ -334,12 +496,12 @@ export function buildStayJsonLd(hood, stay) {
         })),
         additionalProperty: additionalProps
       },
-      ...(stay.faqs?.length
+      ...(faqsList.length > 0
         ? [
             {
               '@type': 'FAQPage',
               '@id': `${stayUrl}#faq`,
-              mainEntity: stay.faqs.map((f) => ({
+              mainEntity: faqsList.map((f) => ({
                 '@type': 'Question',
                 name: f.q,
                 acceptedAnswer: { '@type': 'Answer', text: f.a }
@@ -358,6 +520,8 @@ export function buildPlaceJsonLd(hood, gem) {
   const sigUrl = `${ATMOSVIBE_ORIGIN}/signatures/london/${hood.slug}`;
   const trend = getDestinationTrendSignal(hood.slug);
   const dateModified = trend?.auditDate || hood.lastFieldAudit || '2026-12-10';
+  const { title, description } = buildPlaceMeta(hood, gem);
+  const faqsList = buildPlaceFaqsList(hood, gem);
 
   const additionalProps = [
     gem.soundAndAtmosphere && {
@@ -395,6 +559,7 @@ export function buildPlaceJsonLd(hood, gem) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      TRAVELVRSE_ORG_NODE,
       {
         '@type': 'BreadcrumbList',
         '@id': `${placeUrl}#breadcrumb`,
@@ -408,8 +573,8 @@ export function buildPlaceJsonLd(hood, gem) {
         '@type': 'WebPage',
         '@id': `${placeUrl}#webpage`,
         url: placeUrl,
-        name: `${gem.name} Vibe Signature — ${hood.cityName} Insider Guide | Travelvrse`,
-        description: `${gem.desc} Best window: ${gem.bestWindow}.`,
+        name: title,
+        description,
         dateModified,
         about: { '@id': `${placeUrl}#place` },
         publisher: { '@id': `${SITE_ORIGIN}/#organization` },
@@ -436,12 +601,12 @@ export function buildPlaceJsonLd(hood, gem) {
         },
         additionalProperty: additionalProps
       },
-      ...(gem.faqs?.length
+      ...(faqsList.length > 0
         ? [
             {
               '@type': 'FAQPage',
               '@id': `${placeUrl}#faq`,
-              mainEntity: gem.faqs.map((f) => ({
+              mainEntity: faqsList.map((f) => ({
                 '@type': 'Question',
                 name: f.q,
                 acceptedAnswer: { '@type': 'Answer', text: f.a }
@@ -458,10 +623,13 @@ export function buildComparisonJsonLd(comparison, hood, stayA, stayB) {
   const hubUrl = `${SITE_ORIGIN}/destinations/london/${hood.slug}`;
   const compareUrl = `${SITE_ORIGIN}/compare/${comparison.slug}`;
   const sigUrl = `${ATMOSVIBE_ORIGIN}/signatures/london/${hood.slug}`;
+  const { title, description } = buildComparisonMeta(comparison);
+  const faqsList = buildComparisonFaqsList(comparison);
 
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      TRAVELVRSE_ORG_NODE,
       {
         '@type': 'BreadcrumbList',
         '@id': `${compareUrl}#breadcrumb`,
@@ -475,8 +643,8 @@ export function buildComparisonJsonLd(comparison, hood, stayA, stayB) {
         '@type': 'WebPage',
         '@id': `${compareUrl}#webpage`,
         url: compareUrl,
-        name: comparison.metaTitle,
-        description: comparison.metaDescription,
+        name: title,
+        description,
         about: { '@id': `${compareUrl}#article` },
         publisher: { '@id': `${SITE_ORIGIN}/#organization` },
         isBasedOn: { '@id': sigUrl }
@@ -485,12 +653,13 @@ export function buildComparisonJsonLd(comparison, hood, stayA, stayB) {
         '@type': 'Article',
         '@id': `${compareUrl}#article`,
         headline: comparison.headline,
-        description: comparison.metaDescription,
+        description,
+        image: comparison.ogImage || `${SITE_ORIGIN}${stayA.image}`,
         url: compareUrl,
         datePublished: '2026-11-18',
-        dateModified: '2026-12-10',
+        dateModified: '2026-12-13',
         author: { '@id': SCOUT_ALEX_HURD.id },
-        publisher: { '@type': 'Organization', name: 'Travelvrse', url: SITE_ORIGIN },
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` },
         isBasedOn: { '@id': sigUrl },
         about: [
           { '@type': 'Hotel', '@id': `${hubUrl}/stays/${stayA.id}#hotel`, name: stayA.name, url: `${hubUrl}/stays/${stayA.id}` },
@@ -503,7 +672,20 @@ export function buildComparisonJsonLd(comparison, hood, stayA, stayB) {
         name: SCOUT_ALEX_HURD.name,
         url: SCOUT_ALEX_HURD.url,
         jobTitle: SCOUT_ALEX_HURD.role
-      }
+      },
+      ...(faqsList.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              '@id': `${compareUrl}#faq`,
+              mainEntity: faqsList.map((f) => ({
+                '@type': 'Question',
+                name: f.q,
+                acceptedAnswer: { '@type': 'Answer', text: f.a }
+              }))
+            }
+          ]
+        : [])
     ]
   };
 }
@@ -511,14 +693,17 @@ export function buildComparisonJsonLd(comparison, hood, stayA, stayB) {
 export function buildVibeMatchJsonLd(hood, matchUrl) {
   const hubUrl = `${SITE_ORIGIN}/destinations/london/${hood.slug}`;
   const sigUrl = `${ATMOSVIBE_ORIGIN}/signatures/london/${hood.slug}`;
+  const { title, description } = buildVibeMatchMeta(hood);
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      TRAVELVRSE_ORG_NODE,
       {
         '@type': 'WebPage',
         '@id': `${matchUrl}#webpage`,
         url: matchUrl,
-        name: `${hood.fullTitle} Vibe Match — Feel the Place Before You Book | Travelvrse`,
+        name: title,
+        description,
         about: { '@id': `${matchUrl}#app` },
         publisher: { '@id': `${SITE_ORIGIN}/#organization` },
         isBasedOn: { '@id': sigUrl }

@@ -12,6 +12,7 @@ import { ATMOSVIBE_AXES } from '../data/atmosvibeNeighbourhoods';
 import { ATMOSVIBE_CHECKLIST_POOLS } from '../data/atmosvibeChecklists';
 import { getComparisonForNeighbourhood } from '../data/londonComparisons';
 import {
+  buildHubMeta,
   buildNeighbourhoodFaqsList,
   buildNeighbourhoodJsonLd,
   getLondonNeighbourhoodBySlug
@@ -220,8 +221,7 @@ export default function LondonNeighbourhoodPage() {
   };
 
   const canonicalUrl = `https://www.travelvrse.com/destinations/london/${hood.slug}`;
-  const pageTitle = `What's Vibing in ${hood.fullTitle} — Local Gems, Stays & Insider Guide (2026) | Travelvrse`;
-  const pageDesc = `Discover what is vibey in ${hood.cityName}, London (${hood.postcode}): ${hood.tagline} Field-checked local gems, boutique stays, walks and Atmosvibe verified neighbourhood guide.`;
+  const { title: pageTitle, description: pageDesc } = buildHubMeta(hood);
 
   return (
     <Layout>
@@ -786,14 +786,26 @@ export default function LondonNeighbourhoodPage() {
                       {tour.soundAndAtmosphere?.headline && (
                         <div><strong style={{ color: '#6ee7b7' }}>Atmosphere:</strong> {tour.soundAndAtmosphere.headline}</div>
                       )}
+                      {tour.designAndSetting?.headline && (
+                        <div><strong style={{ color: '#e6c587' }}>Design &amp; Setting:</strong> {tour.designAndSetting.headline}</div>
+                      )}
+                      {tour.timeOfDayShift && (
+                        <div><strong style={{ color: '#f8f7f4' }}>Time-of-Day Shift:</strong> {tour.timeOfDayShift.morning} · {tour.timeOfDayShift.evening}</div>
+                      )}
                       {tour.hostVibe?.warmthVerdict && (
                         <div><strong style={{ color: '#7dd3fc' }}>Host Vibe:</strong> {tour.hostVibe.warmthVerdict}</div>
                       )}
                       {tour.bestWindow && (
                         <div><strong style={{ color: '#f8f7f4' }}>Best Window:</strong> {tour.bestWindow}</div>
                       )}
+                      {tour.whoYoullMeet && (
+                        <div><strong style={{ color: '#7dd3fc' }}>Who You’ll Meet:</strong> {tour.whoYoullMeet}</div>
+                      )}
                       {tour.insiderTip && (
                         <div><strong style={{ color: '#e6c587' }}>Insider Tip:</strong> {tour.insiderTip}</div>
+                      )}
+                      {tour.skipThisIf && (
+                        <div style={{ color: 'rgba(248, 247, 244, 0.58)' }}><strong>Skip if:</strong> {tour.skipThisIf}</div>
                       )}
                     </div>
                   </article>

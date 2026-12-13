@@ -10,7 +10,12 @@ import {
   SOUTHBANK_HOTELS_CANONICAL
 } from '../data/southBankCanonicalData';
 import { LONDON_COMPARISONS, getLondonComparisonBySlug } from '../data/londonComparisons';
-import { buildComparisonJsonLd, getLondonNeighbourhoodBySlug } from '../data/buildDestinationJsonLd';
+import {
+  buildComparisonFaqsList,
+  buildComparisonJsonLd,
+  buildComparisonMeta,
+  getLondonNeighbourhoodBySlug
+} from '../data/buildDestinationJsonLd';
 import {
   ArrowRight,
   CalendarCheck,
@@ -39,6 +44,11 @@ export default function CompareHotelsPage() {
   const stayB = useMemo(
     () => (hood && comparison ? hood.stays.find((s) => s.id === comparison.stayBId) : null),
     [hood, comparison]
+  );
+  const comparisonFaqs = useMemo(() => buildComparisonFaqsList(comparison), [comparison]);
+  const { title: pageTitle, description: pageDesc } = useMemo(
+    () => (comparison ? buildComparisonMeta(comparison) : { title: 'Hotel Comparison | Travelvrse', description: '' }),
+    [comparison]
   );
   const jsonLd = useMemo(
     () => (comparison && hood && stayA && stayB ? buildComparisonJsonLd(comparison, hood, stayA, stayB) : null),
@@ -127,18 +137,18 @@ export default function CompareHotelsPage() {
   return (
     <Layout>
       <Helmet>
-        <title>{comparison.metaTitle}</title>
-        <meta name="description" content={comparison.metaDescription} />
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDesc} />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href={canonicalUrl} />
         <meta property="og:type" content="article" />
-        <meta property="og:title" content={comparison.metaTitle} />
-        <meta property="og:description" content={comparison.metaDescription} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDesc} />
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:image" content={comparison.ogImage} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={comparison.metaTitle} />
-        <meta name="twitter:description" content={comparison.metaDescription} />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={pageDesc} />
         <meta name="twitter:image" content={comparison.ogImage} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
@@ -473,7 +483,7 @@ export default function CompareHotelsPage() {
                 <ArrowRight size={15} />
               </Link>
               <Link
-                to={`/vibe-match/${hood.matchSlug || hood.slug}`}
+                to={hood.slug === 'south-bank' ? '/pull/southbank' : `/vibe-match/${hood.matchSlug || hood.slug}`}
                 style={{
                   background: 'rgba(255,255,255,0.08)',
                   border: '1px solid rgba(255,255,255,0.2)',
@@ -489,6 +499,44 @@ export default function CompareHotelsPage() {
               </Link>
             </div>
           </section>
+
+          {/* Comparison FAQ (Matches FAQPage JSON-LD 1:1) */}
+          {comparisonFaqs.length > 0 && (
+            <section
+              style={{
+                background: 'rgba(15, 23, 42, 0.72)',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                borderRadius: '16px',
+                padding: '20px',
+                marginBottom: '24px'
+              }}
+            >
+              <h2 style={{ fontSize: '18px', fontWeight: 800, margin: '0 0 12px 0', color: '#ffffff' }}>
+                Frequently Asked Questions: {stayA.name} vs. {stayB.name}
+              </h2>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                {comparisonFaqs.map((item, idx) => (
+                  <details
+                    key={idx}
+                    open={idx === 0}
+                    style={{
+                      background: 'rgba(255,255,255,0.03)',
+                      border: '1px solid rgba(255,255,255,0.09)',
+                      borderRadius: '12px',
+                      padding: '12px 14px'
+                    }}
+                  >
+                    <summary style={{ cursor: 'pointer', fontSize: '13.5px', fontWeight: 700, color: '#f8fafc' }}>
+                      {item.q}
+                    </summary>
+                    <p style={{ margin: '8px 0 0 0', fontSize: '13px', color: '#cbd5e1', lineHeight: 1.6 }}>
+                      {item.a}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* More London Hotel Comparisons */}
           {otherComparisons.length > 0 && (

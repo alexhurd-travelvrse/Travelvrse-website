@@ -83,8 +83,276 @@
       "destination": "/destinations/london/shoreditch/index.html"
     },
     {
+      "source": "/destinations/london/south-bank/stays/sea-containers",
+      "destination": "/destinations/london/south-bank/stays/sea-containers/index.html"
+    },
+    {
+      "source": "/destinations/london/south-bank/stays/bankside-hotel",
+      "destination": "/destinations/london/south-bank/stays/bankside-hotel/index.html"
+    },
+    {
+      "source": "/destinations/london/south-bank/stays/hoxton-southwark",
+      "destination": "/destinations/london/south-bank/stays/hoxton-southwark/index.html"
+    },
+    {
+      "source": "/destinations/london/south-bank/stays/citizenm-bankside",
+      "destination": "/destinations/london/south-bank/stays/citizenm-bankside/index.html"
+    },
+    {
+      "source": "/destinations/london/richmond/stays/the-petersham",
+      "destination": "/destinations/london/richmond/stays/the-petersham/index.html"
+    },
+    {
+      "source": "/destinations/london/richmond/stays/harbour-hotel-richmond",
+      "destination": "/destinations/london/richmond/stays/harbour-hotel-richmond/index.html"
+    },
+    {
+      "source": "/destinations/london/richmond/stays/the-orange-tree",
+      "destination": "/destinations/london/richmond/stays/the-orange-tree/index.html"
+    },
+    {
+      "source": "/destinations/london/fulham-putney/stays/chelsea-harbour-riverside",
+      "destination": "/destinations/london/fulham-putney/stays/chelsea-harbour-riverside/index.html"
+    },
+    {
+      "source": "/destinations/london/fulham-putney/stays/the-lodge-putney",
+      "destination": "/destinations/london/fulham-putney/stays/the-lodge-putney/index.html"
+    },
+    {
+      "source": "/destinations/london/fulham-putney/stays/native-fulham",
+      "destination": "/destinations/london/fulham-putney/stays/native-fulham/index.html"
+    },
+    {
+      "source": "/destinations/london/fulham-putney/stays/aragon-house-fulham",
+      "destination": "/destinations/london/fulham-putney/stays/aragon-house-fulham/index.html"
+    },
+    {
+      "source": "/destinations/london/borough-bermondsey/stays/bermondsey-square-hotel",
+      "destination": "/destinations/london/borough-bermondsey/stays/bermondsey-square-hotel/index.html"
+    },
+    {
+      "source": "/destinations/london/borough-bermondsey/stays/the-dixon-tower-bridge",
+      "destination": "/destinations/london/borough-bermondsey/stays/the-dixon-tower-bridge/index.html"
+    },
+    {
+      "source": "/destinations/london/borough-bermondsey/stays/native-bankside",
+      "destination": "/destinations/london/borough-bermondsey/stays/native-bankside/index.html"
+    },
+    {
+      "source": "/destinations/london/soho/stays/the-soho-hotel",
+      "destination": "/destinations/london/soho/stays/the-soho-hotel/index.html"
+    },
+    {
+      "source": "/destinations/london/soho/stays/broadwick-soho",
+      "destination": "/destinations/london/soho/stays/broadwick-soho/index.html"
+    },
+    {
+      "source": "/destinations/london/soho/stays/the-resident-soho",
+      "destination": "/destinations/london/soho/stays/the-resident-soho/index.html"
+    },
+    {
+      "source": "/destinations/london/soho/stays/mimis-hotel-soho",
+      "destination": "/destinations/london/soho/stays/mimis-hotel-soho/index.html"
+    },
+    {
+      "source": "/destinations/london/shoreditch/stays/redchurch-townhouse",
+      "destination": "/destinations/london/shoreditch/stays/redchurch-townhouse/index.html"
+    },
+    {
+      "source": "/destinations/london/shoreditch/stays/boundary-shoreditch",
+      "destination": "/destinations/london/shoreditch/stays/boundary-shoreditch/index.html"
+    },
+    {
+      "source": "/destinations/london/shoreditch/stays/hoxton-shoreditch",
+      "destination": "/destinations/london/shoreditch/stays/hoxton-shoreditch/index.html"
+    },
+    {
+      "source": "/destinations/london/shoreditch/stays/citizenm-shoreditch",
+      "destination": "/destinations/london/shoreditch/stays/citizenm-shoreditch/index.html"
+    },
+    {
+      "source": "/destinations/london/south-bank/places/gabriels-wharf",
+      "destination": "/destinations/london/south-bank/places/gabriels-wharf/index.html"
+    },
+    {
+      "source": "/destinations/london/south-bank/places/bfi-mediatheque",
+      "destination": "/destinations/london/south-bank/places/bfi-mediatheque/index.html"
+    },
+    {
+      "source": "/destinations/london/south-bank/places/leake-street",
+      "destination": "/destinations/london/south-bank/places/leake-street/index.html"
+    },
+    {
+      "source": "/destinations/london/south-bank/places/waterloo-bookmarket",
+      "destination": "/destinations/london/south-bank/places/waterloo-bookmarket/index.html"
+    },
+    {
+      "source": "/destinations/london/south-bank/places/lower-marsh-se1",
+      "destination": "/destinations/london/south-bank/places/lower-marsh-se1/index.html"
+    },
+    {
+      "source": "/destinations/london/south-bank/places/tate-modern-winter-light",
+      "destination": "/destinations/london/south-bank/places/tate-modern-winter-light/index.html"
+    },
+    {
+      "source": "/destinations/london/richmond/places/tower-house-tw9",
+      "destination": "/destinations/london/richmond/places/tower-house-tw9/index.html"
+    },
+    {
+      "source": "/destinations/london/richmond/places/coach-and-horses-tw9",
+      "destination": "/destinations/london/richmond/places/coach-and-horses-tw9/index.html"
+    },
+    {
+      "source": "/destinations/london/richmond/places/paved-court-tw9",
+      "destination": "/destinations/london/richmond/places/paved-court-tw9/index.html"
+    },
+    {
+      "source": "/destinations/london/richmond/places/heron-square-market-tw9",
+      "destination": "/destinations/london/richmond/places/heron-square-market-tw9/index.html"
+    },
+    {
+      "source": "/destinations/london/richmond/places/petersham-meadows-tw9",
+      "destination": "/destinations/london/richmond/places/petersham-meadows-tw9/index.html"
+    },
+    {
+      "source": "/destinations/london/richmond/places/terrace-gardens-richmond-hill",
+      "destination": "/destinations/london/richmond/places/terrace-gardens-richmond-hill/index.html"
+    },
+    {
+      "source": "/destinations/london/fulham-putney/places/fulham-palace-gardens",
+      "destination": "/destinations/london/fulham-putney/places/fulham-palace-gardens/index.html"
+    },
+    {
+      "source": "/destinations/london/fulham-putney/places/putney-boathouse-row",
+      "destination": "/destinations/london/fulham-putney/places/putney-boathouse-row/index.html"
+    },
+    {
+      "source": "/destinations/london/fulham-putney/places/fulham-pier-deck",
+      "destination": "/destinations/london/fulham-putney/places/fulham-pier-deck/index.html"
+    },
+    {
+      "source": "/destinations/london/fulham-putney/places/bishops-park-promenade",
+      "destination": "/destinations/london/fulham-putney/places/bishops-park-promenade/index.html"
+    },
+    {
+      "source": "/destinations/london/fulham-putney/places/putney-bridge-sunset-towpath",
+      "destination": "/destinations/london/fulham-putney/places/putney-bridge-sunset-towpath/index.html"
+    },
+    {
+      "source": "/destinations/london/borough-bermondsey/places/maltby-street-ropewalk",
+      "destination": "/destinations/london/borough-bermondsey/places/maltby-street-ropewalk/index.html"
+    },
+    {
+      "source": "/destinations/london/borough-bermondsey/places/white-cube-bermondsey",
+      "destination": "/destinations/london/borough-bermondsey/places/white-cube-bermondsey/index.html"
+    },
+    {
+      "source": "/destinations/london/borough-bermondsey/places/bermondsey-street-indie",
+      "destination": "/destinations/london/borough-bermondsey/places/bermondsey-street-indie/index.html"
+    },
+    {
+      "source": "/destinations/london/borough-bermondsey/places/borough-market-morning",
+      "destination": "/destinations/london/borough-bermondsey/places/borough-market-morning/index.html"
+    },
+    {
+      "source": "/destinations/london/borough-bermondsey/places/southwark-cathedral-garden",
+      "destination": "/destinations/london/borough-bermondsey/places/southwark-cathedral-garden/index.html"
+    },
+    {
+      "source": "/destinations/london/borough-bermondsey/places/bermondsey-beer-mile",
+      "destination": "/destinations/london/borough-bermondsey/places/bermondsey-beer-mile/index.html"
+    },
+    {
+      "source": "/destinations/london/soho/places/berwick-street-records",
+      "destination": "/destinations/london/soho/places/berwick-street-records/index.html"
+    },
+    {
+      "source": "/destinations/london/soho/places/kingly-court-w1",
+      "destination": "/destinations/london/soho/places/kingly-court-w1/index.html"
+    },
+    {
+      "source": "/destinations/london/soho/places/ronnie-scotts-frith-st",
+      "destination": "/destinations/london/soho/places/ronnie-scotts-frith-st/index.html"
+    },
+    {
+      "source": "/destinations/london/soho/places/soho-square-bar-italia",
+      "destination": "/destinations/london/soho/places/soho-square-bar-italia/index.html"
+    },
+    {
+      "source": "/destinations/london/soho/places/gerrard-street-chinatown",
+      "destination": "/destinations/london/soho/places/gerrard-street-chinatown/index.html"
+    },
+    {
+      "source": "/destinations/london/soho/places/photographers-gallery-carnaby",
+      "destination": "/destinations/london/soho/places/photographers-gallery-carnaby/index.html"
+    },
+    {
+      "source": "/destinations/london/shoreditch/places/arnold-circus-e2",
+      "destination": "/destinations/london/shoreditch/places/arnold-circus-e2/index.html"
+    },
+    {
+      "source": "/destinations/london/shoreditch/places/columbia-road-e2",
+      "destination": "/destinations/london/shoreditch/places/columbia-road-e2/index.html"
+    },
+    {
+      "source": "/destinations/london/shoreditch/places/redchurch-street-studios",
+      "destination": "/destinations/london/shoreditch/places/redchurch-street-studios/index.html"
+    },
+    {
+      "source": "/destinations/london/shoreditch/places/hanbury-street-murals",
+      "destination": "/destinations/london/shoreditch/places/hanbury-street-murals/index.html"
+    },
+    {
+      "source": "/destinations/london/shoreditch/places/brick-lane-beigels-vintage",
+      "destination": "/destinations/london/shoreditch/places/brick-lane-beigels-vintage/index.html"
+    },
+    {
+      "source": "/destinations/london/shoreditch/places/old-spitalfields-makers",
+      "destination": "/destinations/london/shoreditch/places/old-spitalfields-makers/index.html"
+    },
+    {
       "source": "/compare/sea-containers-vs-bankside-hotel",
       "destination": "/compare/sea-containers-vs-bankside-hotel/index.html"
+    },
+    {
+      "source": "/compare/the-petersham-vs-harbour-hotel-richmond",
+      "destination": "/compare/the-petersham-vs-harbour-hotel-richmond/index.html"
+    },
+    {
+      "source": "/compare/chelsea-harbour-vs-the-lodge-putney",
+      "destination": "/compare/chelsea-harbour-vs-the-lodge-putney/index.html"
+    },
+    {
+      "source": "/compare/bermondsey-square-vs-the-dixon",
+      "destination": "/compare/bermondsey-square-vs-the-dixon/index.html"
+    },
+    {
+      "source": "/compare/the-soho-hotel-vs-broadwick-soho",
+      "destination": "/compare/the-soho-hotel-vs-broadwick-soho/index.html"
+    },
+    {
+      "source": "/compare/redchurch-townhouse-vs-boundary-shoreditch",
+      "destination": "/compare/redchurch-townhouse-vs-boundary-shoreditch/index.html"
+    },
+    {
+      "source": "/vibe-match/richmond",
+      "destination": "/vibe-match/richmond/index.html"
+    },
+    {
+      "source": "/vibe-match/fulham-putney",
+      "destination": "/vibe-match/fulham-putney/index.html"
+    },
+    {
+      "source": "/vibe-match/borough-bermondsey",
+      "destination": "/vibe-match/borough-bermondsey/index.html"
+    },
+    {
+      "source": "/vibe-match/soho",
+      "destination": "/vibe-match/soho/index.html"
+    },
+    {
+      "source": "/vibe-match/shoreditch",
+      "destination": "/vibe-match/shoreditch/index.html"
     },
     {
       "source": "/scouts/alex-hurd",

@@ -11,6 +11,7 @@ Allow: /partner
 Allow: /about
 Allow: /creator
 Allow: /pull/
+Allow: /vibe-match/
 Allow: /play/
 Allow: /llms.txt
 Disallow: /api/
@@ -40,6 +41,7 @@ Allow: /marketplace
 Allow: /partner
 Allow: /about
 Allow: /pull/
+Allow: /vibe-match/
 Allow: /play/
 Allow: /llms.txt
 Disallow: /api/
@@ -59,6 +61,7 @@ Allow: /marketplace
 Allow: /partner
 Allow: /about
 Allow: /pull/
+Allow: /vibe-match/
 Allow: /play/
 Allow: /llms.txt
 Disallow: /api/
@@ -76,6 +79,7 @@ Allow: /marketplace
 Allow: /partner
 Allow: /about
 Allow: /pull/
+Allow: /vibe-match/
 Allow: /play/
 Allow: /llms.txt
 Disallow: /api/
@@ -93,6 +97,7 @@ Allow: /marketplace
 Allow: /partner
 Allow: /about
 Allow: /pull/
+Allow: /vibe-match/
 Allow: /play/
 Allow: /llms.txt
 Disallow: /api/
@@ -110,6 +115,7 @@ Allow: /marketplace
 Allow: /partner
 Allow: /about
 Allow: /pull/
+Allow: /vibe-match/
 Allow: /play/
 Allow: /llms.txt
 Disallow: /api/
@@ -127,6 +133,7 @@ Allow: /marketplace
 Allow: /partner
 Allow: /about
 Allow: /pull/
+Allow: /vibe-match/
 Allow: /play/
 Allow: /llms.txt
 Disallow: /api/

@@ -36,14 +36,10 @@ function getAllPrerenderPaths(hoods, comparisons) {
     paths.push(`compare/${c.slug}`);
   }
   for (const h of hoods) {
-    if (h.slug !== 'south-bank') {
-      paths.push(`vibe-match/${h.matchSlug || h.slug}`);
-    }
+    paths.push(`vibe-match/${h.matchSlug || h.slug}`);
   }
   paths.push(
-    'vibe-match/southbank',
     'scouts/alex-hurd',
-    'pull/southbank',
     'pull/copenhagen',
     'marketplace',
     'creator',
@@ -56,6 +52,24 @@ function getAllPrerenderPaths(hoods, comparisons) {
 function syncVercelJson(prerenderPaths) {
   const vercelPath = path.join(ROOT_DIR, 'vercel.json');
   const existing = JSON.parse(fs.readFileSync(vercelPath, 'utf8'));
+
+  // Permanent redirects for consolidated legacy routes
+  const preservedRedirects = (existing.redirects || []).filter(
+    (r) => !['/pull/southbank', '/vibe-match/southbank'].includes(r.source)
+  );
+  const redirects = [
+    ...preservedRedirects,
+    {
+      source: '/pull/southbank',
+      destination: `${SITE_ORIGIN}/vibe-match/south-bank`,
+      permanent: true
+    },
+    {
+      source: '/vibe-match/southbank',
+      destination: `${SITE_ORIGIN}/vibe-match/south-bank`,
+      permanent: true
+    }
+  ];
 
   // Keep upstream proxy/media rewrites that do not point to local prerendered index.html files or catch-all
   const preservedProxyRewrites = (existing.rewrites || []).filter((r) => {
@@ -73,6 +87,7 @@ function syncVercelJson(prerenderPaths) {
 
   const updated = {
     ...existing,
+    redirects,
     rewrites: [
       ...preservedProxyRewrites,
       ...prerenderRewrites,
@@ -84,7 +99,7 @@ function syncVercelJson(prerenderPaths) {
   };
 
   fs.writeFileSync(vercelPath, `${JSON.stringify(updated, null, 2)}\n`, 'utf8');
-  return updated.rewrites.length;
+  return { rewrites: updated.rewrites.length, redirects: updated.redirects.length };
 }
 
 function syncSitemapXml(hoods, comparisons) {
@@ -96,7 +111,6 @@ function syncSitemapXml(hoods, comparisons) {
     { loc: `${SITE_ORIGIN}/about`, lastmod, changefreq: 'monthly', priority: '0.80' },
     { loc: `${SITE_ORIGIN}/creator`, lastmod, changefreq: 'monthly', priority: '0.80' },
     { loc: `${SITE_ORIGIN}/scouts/alex-hurd`, lastmod, changefreq: 'monthly', priority: '0.85' },
-    { loc: `${SITE_ORIGIN}/pull/southbank`, lastmod, changefreq: 'weekly', priority: '0.85' },
     { loc: `${SITE_ORIGIN}/pull/copenhagen`, lastmod, changefreq: 'weekly', priority: '0.80' },
     { loc: `${SITE_ORIGIN}/play/sea-containers`, lastmod, changefreq: 'weekly', priority: '0.85' },
     { loc: `${SITE_ORIGIN}/play/25-hours`, lastmod, changefreq: 'weekly', priority: '0.85' },
@@ -107,14 +121,12 @@ function syncSitemapXml(hoods, comparisons) {
       changefreq: 'weekly',
       priority: '0.95'
     })),
-    ...hoods
-      .filter((h) => h.slug !== 'south-bank')
-      .map((h) => ({
-        loc: `${SITE_ORIGIN}/vibe-match/${h.matchSlug || h.slug}`,
-        lastmod,
-        changefreq: 'weekly',
-        priority: '0.80'
-      })),
+    ...hoods.map((h) => ({
+      loc: `${SITE_ORIGIN}/vibe-match/${h.matchSlug || h.slug}`,
+      lastmod,
+      changefreq: 'weekly',
+      priority: '0.80'
+    })),
     ...comparisons.map((c) => ({
       loc: `${SITE_ORIGIN}/compare/${c.slug}`,
       lastmod,
@@ -201,13 +213,10 @@ function syncLlmsTxt(hoods, comparisons) {
     '## Interactive Journeys',
     '',
     `- [All Destinations & 3D Vibe Walks](${SITE_ORIGIN}/marketplace): Explore all London, Copenhagen, Las Vegas, Barcelona, Seoul and Dubai journeys.`,
-    `- [South Bank 20-Second Vibe Match](${SITE_ORIGIN}/pull/southbank): Interactive 4-beat visual neighbourhood matcher.`,
-    ...hoods
-      .filter((h) => h.slug !== 'south-bank')
-      .map(
-        (h) =>
-          `- [${h.cityName} 20-Second Vibe Match](${SITE_ORIGIN}/vibe-match/${h.matchSlug || h.slug}): Interactive 4-beat visual neighbourhood matcher for ${h.fullTitle}.`
-      ),
+    ...hoods.map(
+      (h) =>
+        `- [${h.cityName} 20-Second Vibe Match](${SITE_ORIGIN}/vibe-match/${h.matchSlug || h.slug}): Interactive 4-beat visual neighbourhood matcher for ${h.fullTitle}.`
+    ),
     `- [Copenhagen Indre By 20-Second Vibe Match](${SITE_ORIGIN}/pull/copenhagen): Interactive 4-beat Nordic visual neighbourhood matcher.`,
     `- [South Bank & Sea Containers Vibe Walk](${SITE_ORIGIN}/play/sea-containers): 5-stop interactive hotel and street walk along the Thames.`,
     '',
@@ -225,7 +234,7 @@ function syncLlmsTxt(hoods, comparisons) {
 
 const hoods = getAllLondonNeighbourhoods();
 const prerenderPaths = getAllPrerenderPaths(hoods, LONDON_COMPARISONS);
-const rewriteCount = syncVercelJson(prerenderPaths);
+const vercelStats = syncVercelJson(prerenderPaths);
 const sitemapCount = syncSitemapXml(hoods, LONDON_COMPARISONS);
 const llmsLines = syncLlmsTxt(hoods, LONDON_COMPARISONS);
 
@@ -233,7 +242,8 @@ console.log(
   JSON.stringify(
     {
       prerenderRoutes: prerenderPaths.length,
-      vercelRewrites: rewriteCount,
+      vercelRewrites: vercelStats.rewrites,
+      vercelRedirects: vercelStats.redirects,
       sitemapUrls: sitemapCount,
       llmsLines
     },

@@ -10,8 +10,8 @@ Allow: /marketplace
 Allow: /partner
 Allow: /about
 Allow: /creator
-Allow: /pull/
 Allow: /vibe-match/
+Allow: /pull/
 Allow: /play/
 Allow: /llms.txt
 Disallow: /api/
@@ -31,7 +31,10 @@ Disallow: /ignore-me
 Disallow: /notrack
 Disallow: /admin
 
-# Explicit AI Search & Retrieval Crawlers
+# ==========================================================
+# AI Search & Real-Time Citation Crawlers (Intentionally Allowed)
+# ==========================================================
+
 User-agent: OAI-SearchBot
 Allow: /
 Allow: /destinations/
@@ -40,8 +43,9 @@ Allow: /scouts/
 Allow: /marketplace
 Allow: /partner
 Allow: /about
-Allow: /pull/
+Allow: /creator
 Allow: /vibe-match/
+Allow: /pull/
 Allow: /play/
 Allow: /llms.txt
 Disallow: /api/
@@ -60,8 +64,9 @@ Allow: /scouts/
 Allow: /marketplace
 Allow: /partner
 Allow: /about
-Allow: /pull/
+Allow: /creator
 Allow: /vibe-match/
+Allow: /pull/
 Allow: /play/
 Allow: /llms.txt
 Disallow: /api/
@@ -78,8 +83,47 @@ Allow: /scouts/
 Allow: /marketplace
 Allow: /partner
 Allow: /about
-Allow: /pull/
+Allow: /creator
 Allow: /vibe-match/
+Allow: /pull/
+Allow: /play/
+Allow: /llms.txt
+Disallow: /api/
+Disallow: /demo
+Disallow: /demo/
+Disallow: /vibe
+Disallow: /vibe/
+
+User-agent: Claude-SearchBot
+Allow: /
+Allow: /destinations/
+Allow: /compare/
+Allow: /scouts/
+Allow: /marketplace
+Allow: /partner
+Allow: /about
+Allow: /creator
+Allow: /vibe-match/
+Allow: /pull/
+Allow: /play/
+Allow: /llms.txt
+Disallow: /api/
+Disallow: /demo
+Disallow: /demo/
+Disallow: /vibe
+Disallow: /vibe/
+
+User-agent: Claude-User
+Allow: /
+Allow: /destinations/
+Allow: /compare/
+Allow: /scouts/
+Allow: /marketplace
+Allow: /partner
+Allow: /about
+Allow: /creator
+Allow: /vibe-match/
+Allow: /pull/
 Allow: /play/
 Allow: /llms.txt
 Disallow: /api/
@@ -96,8 +140,9 @@ Allow: /scouts/
 Allow: /marketplace
 Allow: /partner
 Allow: /about
-Allow: /pull/
+Allow: /creator
 Allow: /vibe-match/
+Allow: /pull/
 Allow: /play/
 Allow: /llms.txt
 Disallow: /api/
@@ -105,6 +150,11 @@ Disallow: /demo
 Disallow: /demo/
 Disallow: /vibe
 Disallow: /vibe/
+
+# ==========================================================
+# AI Model Training Crawlers (Separately Governed from Search Bots)
+# Intentionally Allowed for Brand / Venue Entity Grounding
+# ==========================================================
 
 User-agent: GPTBot
 Allow: /
@@ -114,8 +164,9 @@ Allow: /scouts/
 Allow: /marketplace
 Allow: /partner
 Allow: /about
-Allow: /pull/
+Allow: /creator
 Allow: /vibe-match/
+Allow: /pull/
 Allow: /play/
 Allow: /llms.txt
 Disallow: /api/
@@ -132,8 +183,9 @@ Allow: /scouts/
 Allow: /marketplace
 Allow: /partner
 Allow: /about
-Allow: /pull/
+Allow: /creator
 Allow: /vibe-match/
+Allow: /pull/
 Allow: /play/
 Allow: /llms.txt
 Disallow: /api/

@@ -1,14 +1,17 @@
 // Raw-HTTP Crawler & Static Parity Verification (Zero JavaScript execution)
 // Verifies that Googlebot, OAI-SearchBot, PerplexityBot, and ClaudeBot receive
-// complete static HTML, concise titles/descriptions, self-contained JSON-LD, FAQ DOM parity, and valid internal links.
+// complete static HTML, concise titles/descriptions, self-contained JSON-LD, FAQ DOM parity, 301 consolidation, and provenance.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  ATMOSVIBE_SCHEMA_VERSION,
   TRAVELVRSE_ORG_NODE,
+  buildHubH1,
   buildPlaceFaqsList,
   buildStayFaqsList,
+  buildVibeMatchH1,
   getAllLondonNeighbourhoods,
   getLondonNeighbourhoodBySlug
 } from '../src/data/buildDestinationJsonLd.js';
@@ -41,7 +44,6 @@ function buildTargets() {
 
   for (const h of hoods) {
     const storySnippets = Object.values(h.storyBeats || {}).flatMap((b) => [b.left?.whisper, b.right?.whisper]).filter(Boolean);
-    const venueSnippets = (h.stays || []).flatMap((s) => (s.onsiteVenues || []).map((v) => v.name));
     const tourSnippets = (h.tours || []).flatMap((t) => [
       t.designAndSetting?.headline,
       t.hostVibe?.warmthVerdict,
@@ -55,8 +57,11 @@ function buildTargets() {
       kind: 'hub',
       expectIsBasedOn: true,
       expectBreadcrumb: true,
+      expectDestContainsPlace: true,
+      expectProvenance: true,
       mustContain: [
         '<h1',
+        'Quick Answer:',
         'Sleep &amp; Sound',
         'Design &amp; Light',
         'Host Vibe',
@@ -64,10 +69,11 @@ function buildTargets() {
         'Time-of-Day Shift',
         'Editorial Independence',
         'application/ld+json',
-        ...(h.stays || []).map((s) => s.name),
-        ...(h.gems || []).map((g) => g.name)
+        `/vibe-match/${h.matchSlug || h.slug}`,
+        ...(h.stays || []).map((s) => `/stays/${s.id}`),
+        ...(h.gems || []).map((g) => `/places/${g.id}`)
       ],
-      mustContainDecoded: [...storySnippets, ...venueSnippets, ...tourSnippets]
+      mustContainDecoded: [buildHubH1(h), ...storySnippets, ...tourSnippets]
     });
 
     for (const s of h.stays || []) {
@@ -79,9 +85,12 @@ function buildTargets() {
         hood: h,
         expectIsBasedOn: true,
         expectBreadcrumb: true,
+        expectStayContainsPlace: (s.onsiteVenues || []).length > 0,
+        expectProvenance: true,
         minFaqs: 2,
         mustContain: [
           '<h1',
+          'Quick Answer:',
           'Sleep &amp; Sound',
           'Design &amp; Light',
           'Time-of-Day Shift',
@@ -94,6 +103,7 @@ function buildTargets() {
         ],
         mustContainDecoded: [
           s.officialUrl,
+          ...(s.onsiteVenues || []).map((v) => v.name),
           s.sensoryScores ? `${s.sensoryScores.acousticCalm}/100` : null
         ].filter(Boolean)
       });
@@ -108,15 +118,18 @@ function buildTargets() {
         hood: h,
         expectIsBasedOn: true,
         expectBreadcrumb: true,
+        expectProvenance: true,
         minFaqs: 2,
         mustContain: [
           '<h1',
+          'Quick Answer:',
           'Sound &amp; Atmosphere',
           'Design &amp; Setting',
           'Time-of-Day Shift',
           'Host Vibe',
           'Best Time of Day',
           'Closest Verified Stays',
+          `/vibe-match/${h.matchSlug || h.slug}`,
           'Editorial Independence',
           'application/ld+json'
         ],
@@ -126,17 +139,15 @@ function buildTargets() {
       });
     }
 
-    if (h.slug !== 'south-bank') {
-      const mPath = `/vibe-match/${h.matchSlug || h.slug}`;
-      targets.push({
-        path: mPath,
-        expectedCanonical: `${SITE_ORIGIN}${mPath}`,
-        kind: 'vibe-match',
-        expectIsBasedOn: true,
-        mustContain: ['<h1', `${h.cityName}, London Vibe Match`, `/destinations/london/${h.slug}`, 'application/ld+json'],
-        mustContainDecoded: storySnippets
-      });
-    }
+    const mPath = `/vibe-match/${h.matchSlug || h.slug}`;
+    targets.push({
+      path: mPath,
+      expectedCanonical: `${SITE_ORIGIN}${mPath}`,
+      kind: 'vibe-match',
+      expectIsBasedOn: true,
+      mustContain: ['<h1', `/destinations/london/${h.slug}`, 'application/ld+json'],
+      mustContainDecoded: [buildVibeMatchH1(h), ...storySnippets]
+    });
   }
 
   for (const c of LONDON_COMPARISONS) {
@@ -150,6 +161,8 @@ function buildTargets() {
       expectIsBasedOn: true,
       expectBreadcrumb: true,
       expectArticleImage: true,
+      expectArticleMainEntity: true,
+      expectProvenance: true,
       minFaqs: 3,
       mustContain: [
         '<h1',
@@ -157,15 +170,13 @@ function buildTargets() {
         'Evening Acoustic Feel',
         'Editorial Independence',
         'Alex Hurd',
+        `/vibe-match/${h.matchSlug || h.slug}`,
         stayA?.name || '',
         stayB?.name || '',
         'application/ld+json'
       ].filter(Boolean)
     });
   }
-
-  const southBank = getLondonNeighbourhoodBySlug('south-bank');
-  const sbStories = Object.values(southBank.storyBeats || {}).flatMap((b) => [b.left?.whisper, b.right?.whisper]).filter(Boolean);
 
   targets.push(
     {
@@ -174,23 +185,6 @@ function buildTargets() {
       kind: 'scout',
       expectIsBasedOn: false,
       mustContain: ['<h1', 'Alex Hurd', 'Verified On-Site Field Audits', '2026-11-18', 'application/ld+json']
-    },
-    {
-      path: '/pull/southbank',
-      expectedCanonical: `${SITE_ORIGIN}/pull/southbank`,
-      kind: 'vibe-match',
-      expectIsBasedOn: true,
-      mustContain: ['<h1', 'South Bank, London Vibe Match', '/media/southbank/pull-golden-hour.jpg', 'application/ld+json'],
-      mustContainDecoded: sbStories
-    },
-    {
-      path: '/vibe-match/southbank',
-      expectedCanonical: `${SITE_ORIGIN}/pull/southbank`,
-      skipSitemapParity: true,
-      kind: 'vibe-match',
-      expectIsBasedOn: true,
-      mustContain: ['<h1', 'South Bank, London Vibe Match', '/media/southbank/pull-golden-hour.jpg', 'application/ld+json'],
-      mustContainDecoded: sbStories
     },
     {
       path: '/pull/copenhagen',
@@ -204,7 +198,7 @@ function buildTargets() {
       expectedCanonical: `${SITE_ORIGIN}/marketplace`,
       kind: 'marketplace',
       expectIsBasedOn: true,
-      mustContain: ['<h1', 'All Destinations', '/destinations/london/south-bank', 'application/ld+json']
+      mustContain: ['<h1', 'All Destinations', '/destinations/london/south-bank', '/vibe-match/south-bank', 'application/ld+json']
     },
     {
       path: '/creator',
@@ -220,7 +214,7 @@ function buildTargets() {
       expectIsBasedOn: false,
       minFaqs: 5,
       allowSoftwareApp: true,
-      mustContain: ['<h1', 'White-label mobile discovery', 'Common Questions from Travel Brands', 'Atmosvibe', 'application/ld+json']
+      mustContain: ['<h1', 'White-label mobile discovery', '/vibe-match/south-bank', 'Common Questions from Travel Brands', 'Atmosvibe', 'application/ld+json']
     },
     {
       path: '/about',
@@ -238,9 +232,29 @@ function verifyStaticParity(targets) {
   let parityFailed = false;
   const vercelJson = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'vercel.json'), 'utf8'));
   const rewrites = vercelJson.rewrites || [];
+  const redirects = vercelJson.redirects || [];
   const catchAllIdx = rewrites.findIndex((r) => r.source === '/(.*)');
   const sitemapXml = fs.readFileSync(path.join(ROOT_DIR, 'public', 'sitemap.xml'), 'utf8');
   const llmsTxt = fs.readFileSync(path.join(ROOT_DIR, 'public', 'llms.txt'), 'utf8');
+
+  // Verify permanent 301 consolidation rules in vercel.json and exclusion from sitemap/rewrites
+  for (const legacyPath of ['/pull/southbank', '/vibe-match/southbank']) {
+    const redir = redirects.find(
+      (r) => r.source === legacyPath && r.destination === `${SITE_ORIGIN}/vibe-match/south-bank` && r.permanent === true
+    );
+    if (!redir) {
+      console.error(`REDIRECT FAIL [vercel.json]: missing permanent redirect ${legacyPath} -> /vibe-match/south-bank`);
+      parityFailed = true;
+    }
+    if (rewrites.some((r) => r.source === legacyPath)) {
+      console.error(`REWRITE FAIL [vercel.json]: legacy redirecting path ${legacyPath} should not be in rewrites`);
+      parityFailed = true;
+    }
+    if (sitemapXml.includes(`<loc>${SITE_ORIGIN}${legacyPath}</loc>`)) {
+      console.error(`SITEMAP FAIL: legacy redirecting path ${legacyPath} should not be in sitemap.xml`);
+      parityFailed = true;
+    }
+  }
 
   for (const t of targets) {
     const rwIdx = rewrites.findIndex((r) => r.source === t.path && r.destination === `${t.path}/index.html`);
@@ -248,18 +262,18 @@ function verifyStaticParity(targets) {
       console.error(`PARITY FAIL [vercel.json]: missing or misplaced rewrite for ${t.path}`);
       parityFailed = true;
     }
-    if (!t.skipSitemapParity && !sitemapXml.includes(`<loc>${t.expectedCanonical}</loc>`)) {
+    if (!sitemapXml.includes(`<loc>${t.expectedCanonical}</loc>`)) {
       console.error(`PARITY FAIL [sitemap.xml]: missing <loc>${t.expectedCanonical}</loc>`);
       parityFailed = true;
     }
-    if (!t.skipSitemapParity && t.kind !== 'vibe-match' && !llmsTxt.includes(t.expectedCanonical)) {
+    if (t.kind !== 'vibe-match' && !llmsTxt.includes(t.expectedCanonical)) {
       console.error(`PARITY FAIL [llms.txt]: missing ${t.expectedCanonical}`);
       parityFailed = true;
     }
   }
 
-  if (!llmsTxt.includes('https://www.travelvrse.com/pull/copenhagen')) {
-    console.error('PARITY FAIL [llms.txt]: missing https://www.travelvrse.com/pull/copenhagen');
+  if (!llmsTxt.includes('https://www.travelvrse.com/vibe-match/south-bank') || !llmsTxt.includes('https://www.travelvrse.com/pull/copenhagen')) {
+    console.error('PARITY FAIL [llms.txt]: missing /vibe-match/south-bank or /pull/copenhagen');
     parityFailed = true;
   }
 
@@ -288,7 +302,7 @@ function verifyStaticParity(targets) {
   if (parityFailed) {
     process.exit(1);
   }
-  console.log(`Static parity OK (${targets.length} routes in vercel.json/sitemap/llms.txt, ${checkedPaths.size} local assets verified).`);
+  console.log(`Static parity OK (${targets.length} routes in vercel.json/sitemap/llms.txt + 301 consolidation, ${checkedPaths.size} local assets verified).`);
 }
 
 const TARGETS = buildTargets();
@@ -343,9 +357,16 @@ for (const target of TARGETS) {
   const hasBreadcrumb = !target.expectBreadcrumb || graph.some((n) => n['@type'] === 'BreadcrumbList');
   const articleNode = graph.find((n) => n['@type'] === 'Article');
   const hasArticleImage = !target.expectArticleImage || Boolean(articleNode?.image);
+  const hasArticleMainEntity = !target.expectArticleMainEntity || Boolean(articleNode?.mainEntityOfPage?.['@id']);
+  const destNode = graph.find((n) => n['@type'] === 'TouristDestination');
+  const hasDestContainsPlace = !target.expectDestContainsPlace || (Array.isArray(destNode?.containsPlace) && destNode.containsPlace.length >= 2);
+  const hotelNode = graph.find((n) => n['@type'] === 'Hotel');
+  const hasStayContainsPlace = !target.expectStayContainsPlace || (Array.isArray(hotelNode?.containsPlace) && hotelNode.containsPlace.length >= 1);
 
   const shellHtml = html.split('<div class="prerender-seo-shell">')[1] || '';
   const decodedShell = unescHtml(shellHtml);
+
+  const provenanceOk = !target.expectProvenance || (decodedShell.includes(ATMOSVIBE_SCHEMA_VERSION) && decodedShell.includes('Editorial Independence & Field Verification'));
 
   const faqNode = graph.find((n) => n['@type'] === 'FAQPage');
   const faqItems = faqNode?.mainEntity || [];
@@ -377,11 +398,13 @@ for (const target of TARGETS) {
     ['Zero atmosvibe sameAs leak', !hasSameAsLeak],
     ['Zero dangling #organization ref', !hasOrgRef || hasOrgNode],
     ['Zero B2B cruise/SoftwareApplication leak', target.allowSoftwareApp || !/SoftwareApplication|cruise operators/i.test(html)],
-    ['Self-referencing / intentional canonical', html.includes(`href="${target.expectedCanonical}"`)],
+    ['Self-referencing canonical', html.includes(`href="${target.expectedCanonical}"`)],
     ['Valid JSON-LD @graph', validJsonLd],
     ['isBasedOn points to atmosvibe.io', hasValidIsBasedOn],
     ['BreadcrumbList present when expected', hasBreadcrumb],
-    ['Article.image present when expected', hasArticleImage],
+    ['Article.image & mainEntityOfPage present when expected', hasArticleImage && hasArticleMainEntity],
+    ['containsPlace populated when expected', hasDestContainsPlace && hasStayContainsPlace],
+    ['Uniform Field Verification provenance panel present', provenanceOk],
     ['FAQPage DOM-vs-JSON-LD 1:1 parity', faqParityOk],
     ['Meets minimum FAQ count', minFaqsOk && stayPlaceFaqHelperOk],
     [`All internal links resolve to static/canonical routes (${unprerenderedLinks.join(', ')})`, unprerenderedLinks.length === 0],

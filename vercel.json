@@ -4,6 +4,16 @@
       "source": "/creator-portal",
       "destination": "https://www.travelvrse.com/",
       "permanent": true
+    },
+    {
+      "source": "/pull/southbank",
+      "destination": "https://www.travelvrse.com/vibe-match/south-bank",
+      "permanent": true
+    },
+    {
+      "source": "/vibe-match/southbank",
+      "destination": "https://www.travelvrse.com/vibe-match/south-bank",
+      "permanent": true
     }
   ],
   "headers": [
@@ -335,6 +345,10 @@
       "destination": "/compare/redchurch-townhouse-vs-boundary-shoreditch/index.html"
     },
     {
+      "source": "/vibe-match/south-bank",
+      "destination": "/vibe-match/south-bank/index.html"
+    },
+    {
       "source": "/vibe-match/richmond",
       "destination": "/vibe-match/richmond/index.html"
     },
@@ -355,16 +369,8 @@
       "destination": "/vibe-match/shoreditch/index.html"
     },
     {
-      "source": "/vibe-match/southbank",
-      "destination": "/vibe-match/southbank/index.html"
-    },
-    {
       "source": "/scouts/alex-hurd",
       "destination": "/scouts/alex-hurd/index.html"
-    },
-    {
-      "source": "/pull/southbank",
-      "destination": "/pull/southbank/index.html"
     },
     {
       "source": "/pull/copenhagen",

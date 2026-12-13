@@ -111,7 +111,7 @@
 ## Interactive Journeys
 
 - [All Destinations & 3D Vibe Walks](https://www.travelvrse.com/marketplace): Explore all London, Copenhagen, Las Vegas, Barcelona, Seoul and Dubai journeys.
-- [South Bank 20-Second Vibe Match](https://www.travelvrse.com/pull/southbank): Interactive 4-beat visual neighbourhood matcher.
+- [South Bank 20-Second Vibe Match](https://www.travelvrse.com/vibe-match/south-bank): Interactive 4-beat visual neighbourhood matcher for South Bank, London (SE1).
 - [Richmond 20-Second Vibe Match](https://www.travelvrse.com/vibe-match/richmond): Interactive 4-beat visual neighbourhood matcher for Richmond, London.
 - [Fulham Pier & Putney 20-Second Vibe Match](https://www.travelvrse.com/vibe-match/fulham-putney): Interactive 4-beat visual neighbourhood matcher for Fulham Pier & Putney, London.
 - [Borough & Bermondsey 20-Second Vibe Match](https://www.travelvrse.com/vibe-match/borough-bermondsey): Interactive 4-beat visual neighbourhood matcher for Borough & Bermondsey, London.

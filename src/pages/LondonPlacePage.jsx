@@ -6,7 +6,6 @@ import {
   ArrowRight,
   Clock,
   MapPin,
-  ShieldCheck,
   Sparkles,
   Sun,
   Users,
@@ -14,8 +13,9 @@ import {
 } from 'lucide-react';
 import Layout from '../components/Layout';
 import Footer from '../components/Footer';
-import { buildPlaceFaqsList, buildPlaceJsonLd, buildPlaceMeta, getPlaceBySlug } from '../data/buildDestinationJsonLd';
-import { EDITORIAL_DISCLOSURE, SCOUT_ALEX_HURD, SITE_ORIGIN } from '../data/southBankCanonicalData';
+import FieldVerificationPanel from '../components/FieldVerificationPanel';
+import { buildPlaceFaqsList, buildPlaceJsonLd, buildPlaceMeta, buildPlaceQuickAnswer, getPlaceBySlug } from '../data/buildDestinationJsonLd';
+import { SITE_ORIGIN } from '../data/southBankCanonicalData';
 
 export default function LondonPlacePage() {
   const { slug, gemId } = useParams();
@@ -95,7 +95,7 @@ export default function LondonPlacePage() {
   const ogImage = `${SITE_ORIGIN}${gem.image}`;
   const siblingGems = (hood.gems || []).filter((g) => g.id !== gem.id);
   const closestStays = hood.stays || [];
-  const matchPath = hood.slug === 'south-bank' ? '/pull/southbank' : `/vibe-match/${hood.matchSlug || hood.slug}`;
+  const matchPath = `/vibe-match/${hood.matchSlug || hood.slug}`;
 
   return (
     <Layout>
@@ -208,7 +208,7 @@ export default function LondonPlacePage() {
                   {gem.name}: {hood.cityName} Local Gem Signature
                 </h1>
                 <p style={{ fontSize: '15px', color: 'rgba(248, 247, 244, 0.84)', lineHeight: 1.65, margin: '0 0 18px 0' }}>
-                  <strong style={{ color: '#6ee7b7' }}>Quick Answer:</strong> {gem.desc}
+                  <strong style={{ color: '#6ee7b7' }}>Quick Answer:</strong> {buildPlaceQuickAnswer(hood, gem)}
                 </p>
                 <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                   <Link
@@ -498,17 +498,12 @@ export default function LondonPlacePage() {
             </section>
           )}
 
-          {/* Editorial Independence */}
-          <section style={{ background: '#111419', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '16px', padding: '18px 20px', fontSize: '12.5px', color: 'rgba(248,247,244,0.68)', lineHeight: 1.6 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '7px', color: '#f8f7f4', fontWeight: 600, marginBottom: '6px' }}>
-              <ShieldCheck size={15} color="#6ee7b7" />
-              <span>{EDITORIAL_DISCLOSURE.title}</span>
-            </div>
-            <p style={{ margin: '0 0 6px 0' }}>{EDITORIAL_DISCLOSURE.summary}</p>
-            <p style={{ margin: 0 }}>
-              Field-audited by <Link to="/scouts/alex-hurd" style={{ color: '#e6c587' }}>{SCOUT_ALEX_HURD.name} ({SCOUT_ALEX_HURD.handle})</Link> · {EDITORIAL_DISCLOSURE.affiliateNote}
-            </p>
-          </section>
+          {/* Editorial Independence & Field Verification */}
+          <FieldVerificationPanel
+            hood={hood}
+            address={gem.address || hood.cityName}
+            postcode={gem.postcode || hood.postcode}
+          />
         </div>
       </div>
       <Footer />

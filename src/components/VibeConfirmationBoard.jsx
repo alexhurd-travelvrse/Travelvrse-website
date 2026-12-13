@@ -188,7 +188,9 @@ export default function VibeConfirmationBoard({
   cityKey = 'southbank',
   cityName = 'South Bank',
   postcode = 'SE1',
-  matchSlug = 'southbank',
+  matchSlug = 'south-bank',
+  hubH1 = '',
+  quickAnswer = '',
   picks = [],
   gems = [],
   stays = [],
@@ -899,11 +901,16 @@ export default function VibeConfirmationBoard({
           </div>
           <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(26px, 3.6vw, 38px)', fontWeight: 500, margin: 0, lineHeight: 1.1, letterSpacing: '-0.02em', color: '#f8f7f4' }}>
             {isDestinationDeck ? (
-              <>Find your kind of <em style={{ fontStyle: 'italic', color: '#e6c587' }}>{cityName}</em></>
+              hubH1 || <>Find your kind of <em style={{ fontStyle: 'italic', color: '#e6c587' }}>{cityName}</em></>
             ) : (
               <>Your curated {cityName} <em style={{ fontStyle: 'italic', color: '#e6c587' }}>trip board</em></>
             )}
           </h1>
+          {isDestinationDeck && quickAnswer && (
+            <p style={{ margin: '8px 0 0 0', fontSize: '13.5px', color: 'rgba(248, 247, 244, 0.78)', lineHeight: 1.55, maxWidth: '780px' }}>
+              <strong style={{ color: '#e6c587' }}>Quick Answer:</strong> {quickAnswer}
+            </p>
+          )}
         </div>
 
         <button

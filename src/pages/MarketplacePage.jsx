@@ -256,7 +256,7 @@ const MarketplacePage = () => {
                         </div>
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '18px' }}>
                             {[
-                                { name: 'South Bank', postcode: 'SE1', photo: '/media/southbank/southbank-hero-sunlit.jpg', matchUrl: '/vibe-match/southbank?autostart=1', guideUrl: '/destinations/london/south-bank' },
+                                { name: 'South Bank', postcode: 'SE1', photo: '/media/southbank/southbank-hero-sunlit.jpg', matchUrl: '/vibe-match/south-bank?autostart=1', guideUrl: '/destinations/london/south-bank' },
                                 { name: 'Richmond', postcode: 'TW9', photo: '/media/london/richmond.jpg', matchUrl: '/vibe-match/richmond?autostart=1', guideUrl: '/destinations/london/richmond' },
                                 { name: 'Fulham Pier & Putney', postcode: 'SW6 / SW15', photo: '/media/london/fulham-putney.jpg', matchUrl: '/vibe-match/fulham-putney?autostart=1', guideUrl: '/destinations/london/fulham-putney' },
                                 { name: 'Borough & Bermondsey', postcode: 'SE1', photo: '/media/london/borough-bermondsey.jpg', matchUrl: '/vibe-match/borough-bermondsey?autostart=1', guideUrl: '/destinations/london/borough-bermondsey' },

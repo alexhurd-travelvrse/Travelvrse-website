@@ -60,7 +60,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
   southbank: {
     id: 'southbank',
     slug: 'south-bank',
-    matchSlug: 'southbank',
+    matchSlug: 'south-bank',
     citySlug: 'london',
     neighbourhoodSlug: 'south-bank',
     postcode: 'SE1',

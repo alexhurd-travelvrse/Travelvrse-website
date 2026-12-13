@@ -34,6 +34,41 @@ import RevenueSection from './components/RevenueSection';
 import { HelmetProvider } from 'react-helmet-async';
 import { Analytics } from '@vercel/analytics/react';
 
+// Deduplicate static prerendered [data-rh="true"] tags once React 19 Helmet hoists live route tags
+function dedupeHeadMetadata() {
+  if (typeof document === 'undefined' || !document.head) return;
+  const dedupeGroup = (nodes) => {
+    if (nodes.length <= 1) return;
+    const hasManagedReplacement = nodes.some((el) => !el.hasAttribute('data-rh'));
+    if (hasManagedReplacement) {
+      nodes.forEach((el) => {
+        if (el.hasAttribute('data-rh')) el.remove();
+      });
+    } else {
+      nodes.slice(0, -1).forEach((el) => el.remove());
+    }
+  };
+
+  dedupeGroup([...document.head.querySelectorAll('title')]);
+  dedupeGroup([...document.head.querySelectorAll('link[rel="canonical"]')]);
+  dedupeGroup([...document.head.querySelectorAll('meta[name="description"]')]);
+  dedupeGroup([...document.head.querySelectorAll('meta[name="robots"]')]);
+  dedupeGroup([...document.querySelectorAll('script[type="application/ld+json"]')]);
+
+  const byAttr = (selector, attr) => {
+    const groups = new Map();
+    document.head.querySelectorAll(selector).forEach((el) => {
+      const k = el.getAttribute(attr);
+      if (!k) return;
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(el);
+    });
+    groups.forEach((nodes) => dedupeGroup(nodes));
+  };
+  byAttr('meta[property^="og:"]', 'property');
+  byAttr('meta[name^="twitter:"]', 'name');
+}
+
 // ScrollToTop component ensures we start at the top when navigating between pages (or scroll smoothly to a hash section)
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
@@ -50,6 +85,12 @@ const ScrollToTop = () => {
       window.scrollTo(0, 0);
     }
     trackAiSearchReferrer(pathname);
+    const raf = window.requestAnimationFrame(() => dedupeHeadMetadata());
+    const t = window.setTimeout(dedupeHeadMetadata, 100);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(t);
+    };
   }, [pathname, hash]);
   return null;
 };

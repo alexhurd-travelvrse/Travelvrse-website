@@ -8,10 +8,51 @@
  *  - isBasedOn placed strictly on WebPage / Article (CreativeWork), never on TouristDestination or Hotel
  */
 
-import { ATMOSVIBE_NEIGHBOURHOODS } from './atmosvibeNeighbourhoods.js';
+import { ATMOSVIBE_NEIGHBOURHOODS, ATMOSVIBE_SCHEMA_VERSION } from './atmosvibeNeighbourhoods.js';
 import { ATMOSVIBE_CHECKLIST_POOLS } from './atmosvibeChecklists.js';
 import { getDestinationTrendSignal } from './atmosvibeTrendSignals.js';
 import { SCOUT_ALEX_HURD, SITE_ORIGIN, ATMOSVIBE_ORIGIN } from './southBankCanonicalData.js';
+
+export { ATMOSVIBE_SCHEMA_VERSION };
+
+export function buildHubH1(hood) {
+  if (!hood) return 'London Neighbourhood Guide';
+  return `${hood.fullTitle} — Local Gems, Boutique Stays & Insider Guide`;
+}
+
+export function buildVibeMatchH1(hood) {
+  if (!hood) return 'Are you a London local at heart?';
+  return `Are you a ${hood.cityName} local at heart?`;
+}
+
+export function formatHoodDisplayTitle(hood) {
+  if (!hood) return '';
+  if (!hood.postcode || hood.fullTitle.includes(hood.postcode)) return hood.fullTitle;
+  return `${hood.fullTitle} (${hood.postcode})`;
+}
+
+export function buildHubQuickAnswer(hood) {
+  if (!hood) return '';
+  const topGemSummary = (hood.gems || [])
+    .slice(0, 3)
+    .map((g) => `${g.name} (${g.walkTime})`)
+    .join(', ');
+  const topStaySummary = (hood.stays || [])
+    .slice(0, 2)
+    .map((s) => `${s.name} (indicative from £${s.indicativeRate}/night)`)
+    .join(' and ');
+  return `${hood.tagline} Standout independent stops in ${hood.cityName} (${hood.postcode}) include ${topGemSummary || hood.cityName}, paired with field-checked stays including ${topStaySummary}.`;
+}
+
+export function buildStayQuickAnswer(hood, stay) {
+  if (!hood || !stay) return '';
+  return `${stay.bestFor} in ${hood.fullTitle}. ${stay.loveThisIf} (${stay.walkability}; indicative rate from £${stay.indicativeRate}/night).`;
+}
+
+export function buildPlaceQuickAnswer(hood, gem) {
+  if (!hood || !gem) return '';
+  return `${gem.desc} (${gem.walkTime}; best time of day: ${gem.bestWindow}).`;
+}
 
 export const LONDON_HUB_SLUGS = [
   'south-bank',
@@ -106,9 +147,10 @@ export function buildComparisonMeta(comparison) {
 export function buildVibeMatchMeta(hood) {
   if (!hood) return { title: 'Travelvrse', description: '' };
   const areaCode = hood.shortCode || hood.postcode;
+  const hoodLabel = formatHoodDisplayTitle(hood);
   const title = truncateMeta(`${hood.cityName} (${areaCode}) Vibe Match (20s) | Travelvrse`, 68);
   const description = truncateMeta(
-    `4 quick visual trade-offs to match ${hood.fullTitle} (${hood.postcode}) to your mood & discover verified stays and independent local gems.`,
+    `4 quick visual trade-offs to match ${hoodLabel} to your mood & discover verified stays and independent local gems.`,
     158
   );
   return { title, description };
@@ -368,7 +410,11 @@ export function buildNeighbourhoodJsonLd(hood, { trendSignal = null, checklistIt
           '@type': 'City',
           name: 'London',
           sameAs: 'https://www.wikidata.org/wiki/Q84'
-        }
+        },
+        containsPlace: [
+          ...(hood.stays || []).map((s) => ({ '@id': `${canonicalUrl}/stays/${s.id}#hotel` })),
+          ...(hood.gems || []).map((g) => ({ '@id': `${canonicalUrl}/places/${g.id}#place` }))
+        ]
       },
       ...stayNodes,
       ...gemNodes,
@@ -494,6 +540,15 @@ export function buildStayJsonLd(hood, stay) {
           name: v.name,
           value: true
         })),
+        ...(stay.onsiteVenues?.length
+          ? {
+              containsPlace: stay.onsiteVenues.map((v) => ({
+                '@type': 'Place',
+                name: v.name,
+                description: v.note
+              }))
+            }
+          : {}),
         additionalProperty: additionalProps
       },
       ...(faqsList.length > 0
@@ -656,6 +711,7 @@ export function buildComparisonJsonLd(comparison, hood, stayA, stayB) {
         description,
         image: comparison.ogImage || `${SITE_ORIGIN}${stayA.image}`,
         url: compareUrl,
+        mainEntityOfPage: { '@id': `${compareUrl}#webpage` },
         datePublished: '2026-11-18',
         dateModified: '2026-12-13',
         author: { '@id': SCOUT_ALEX_HURD.id },

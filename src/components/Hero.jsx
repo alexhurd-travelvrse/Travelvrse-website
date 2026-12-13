@@ -35,7 +35,7 @@ const Hero = () => {
         triggerVibeHaptic('tap');
         setPickedSide(side);
         setTimeout(() => {
-            navigate(`/vibe-match/southbank?ref=home_beat1&entry=${side}`);
+            navigate(`/vibe-match/south-bank?ref=home_beat1&entry=${side}`);
         }, 320);
     };
 
@@ -126,7 +126,7 @@ const Hero = () => {
                     </ul>
 
                     <div className="hero-cta-row">
-                        <Link to="/vibe-match/southbank?autostart=1&ref=home_cta" className="hero-cta-solid">
+                        <Link to="/vibe-match/south-bank?autostart=1&ref=home_cta" className="hero-cta-solid">
                             <span>Start 20s Match</span>
                             <ArrowRight size={16} />
                         </Link>

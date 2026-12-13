@@ -893,7 +893,7 @@ const PartnerPage = () => {
 
                   <div style={{ paddingTop: '14px', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
                     <Link
-                      to="/vibe-match/southbank?autostart=1&ref=partner_card"
+                      to="/vibe-match/south-bank?autostart=1&ref=partner_card"
                       style={{
                         fontSize: '0.9rem',
                         fontWeight: 600,

@@ -25,7 +25,7 @@ const LONDON_DROPS = [
     tagline: 'Misty Tate mornings, Gabriel’s Wharf makers & golden-hour Thames views.',
     scout: 'Atmosvibe Verified',
     stats: '4 Curated Stays · Vibe Walk',
-    matchUrl: '/vibe-match/southbank?autostart=1&ref=home_card',
+    matchUrl: '/vibe-match/south-bank?autostart=1&ref=home_card',
     guideUrl: '/destinations/london/south-bank',
     previewBeats: [
       'BIG ART vs HIDDEN WALLS',
@@ -789,7 +789,7 @@ export default function ConsumerHomeSections() {
                   {savedIds.includes(previewDrop.id) ? '♥ Saved to My Drops' : '♡ Save This Drop'}
                 </button>
                 <Link
-                  to="/vibe-match/southbank"
+                  to="/vibe-match/south-bank"
                   onClick={() => setPreviewDrop(null)}
                   style={{
                     flex: 1,

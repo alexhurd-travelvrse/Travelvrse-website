@@ -3,8 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Layout from '../components/Layout';
 import Footer from '../components/Footer';
+import FieldVerificationPanel from '../components/FieldVerificationPanel';
 import {
-  EDITORIAL_DISCLOSURE,
   SCOUT_ALEX_HURD,
   SITE_ORIGIN,
   SOUTHBANK_HOTELS_CANONICAL
@@ -21,7 +21,6 @@ import {
   CalendarCheck,
   ChevronRight,
   Clock,
-  ShieldCheck,
   Sparkles,
   Sun,
   Users,
@@ -483,7 +482,7 @@ export default function CompareHotelsPage() {
                 <ArrowRight size={15} />
               </Link>
               <Link
-                to={hood.slug === 'south-bank' ? '/pull/southbank' : `/vibe-match/${hood.matchSlug || hood.slug}`}
+                to={`/vibe-match/${hood.matchSlug || hood.slug}`}
                 style={{
                   background: 'rgba(255,255,255,0.08)',
                   border: '1px solid rgba(255,255,255,0.2)',
@@ -575,32 +574,13 @@ export default function CompareHotelsPage() {
             </section>
           )}
 
-          {/* Editorial Independence & Commercial Disclosure */}
-          <section
-            aria-labelledby="editorial-disclosure-heading"
-            style={{
-              background: 'rgba(15, 23, 42, 0.6)',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
-              borderRadius: '16px',
-              padding: '18px 20px'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-              <ShieldCheck size={16} color="#34d399" />
-              <h2 id="editorial-disclosure-heading" style={{ fontSize: '14.5px', fontWeight: 800, margin: 0, color: '#ffffff' }}>
-                {EDITORIAL_DISCLOSURE.title}
-              </h2>
-            </div>
-            <p style={{ fontSize: '12.5px', color: '#cbd5e1', lineHeight: 1.6, margin: '0 0 8px 0' }}>
-              {EDITORIAL_DISCLOSURE.summary}
-            </p>
-            <p style={{ fontSize: '12px', color: '#94a3b8', lineHeight: 1.55, margin: 0 }}>
-              {EDITORIAL_DISCLOSURE.affiliateNote} ·{' '}
-              <a href="https://atmosvibe.io/" target="_blank" rel="noopener noreferrer" style={{ color: '#7dd3fc', textDecoration: 'none', fontWeight: 600 }}>
-                Atmosvibe Methodology ↗
-              </a>
-            </p>
-          </section>
+          {/* Editorial Independence & Field Verification */}
+          <FieldVerificationPanel
+            hood={hood}
+            address={`${hood.cityName}, London`}
+            postcode={hood.postcode}
+            auditDate={comparison.auditedLabel}
+          />
         </div>
       </div>
       <Footer />

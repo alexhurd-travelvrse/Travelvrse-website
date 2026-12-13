@@ -81,7 +81,7 @@ const Footer = () => {
                     <div>
                         <div style={colTitleStyle}>Interactive</div>
                         <div style={linkListStyle}>
-                            <Link to="/pull/southbank" style={itemLinkStyle}>South Bank Vibe Match</Link>
+                            <Link to="/vibe-match/south-bank" style={itemLinkStyle}>South Bank Vibe Match</Link>
                             <a href="/play/sea-containers" style={itemLinkStyle}>South Bank Vibe Walk</a>
                             <Link to="/vibe-match/richmond" style={itemLinkStyle}>Richmond Vibe Match</Link>
                             <Link to="/vibe-match/soho" style={itemLinkStyle}>Soho Vibe Match</Link>

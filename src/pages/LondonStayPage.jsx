@@ -10,7 +10,6 @@ import {
   Clock,
   ExternalLink,
   MapPin,
-  ShieldCheck,
   Sparkles,
   Sun,
   Users,
@@ -18,9 +17,10 @@ import {
 } from 'lucide-react';
 import Layout from '../components/Layout';
 import Footer from '../components/Footer';
-import { buildStayFaqsList, buildStayJsonLd, buildStayMeta, getStayBySlug } from '../data/buildDestinationJsonLd';
+import FieldVerificationPanel from '../components/FieldVerificationPanel';
+import { buildStayFaqsList, buildStayJsonLd, buildStayMeta, buildStayQuickAnswer, getStayBySlug } from '../data/buildDestinationJsonLd';
 import { getComparisonForNeighbourhood } from '../data/londonComparisons';
-import { EDITORIAL_DISCLOSURE, SCOUT_ALEX_HURD, SITE_ORIGIN } from '../data/southBankCanonicalData';
+import { SITE_ORIGIN } from '../data/southBankCanonicalData';
 import { computeTripDates, getDefaultTripContext, savePortableTripContext } from '../services/vibeProfileStore';
 import { fetchLiveLondonNuiteeFeeds, rankPhotosByVibe } from '../services/nuiteeLiveFeedService';
 
@@ -277,8 +277,7 @@ export default function LondonStayPage() {
             </h1>
 
             <p style={{ fontSize: '15px', color: 'rgba(248, 247, 244, 0.84)', lineHeight: 1.65, margin: '0 0 18px 0', maxWidth: '880px' }}>
-              <strong style={{ color: '#e6c587' }}>Quick Answer:</strong> {stay.bestFor}. {stay.loveThisIf}{' '}
-              <span>({stay.walkability}.)</span>
+              <strong style={{ color: '#e6c587' }}>Quick Answer:</strong> {buildStayQuickAnswer(hood, stay)}
             </p>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '18px', alignItems: 'stretch' }}>
@@ -894,17 +893,12 @@ export default function LondonStayPage() {
             </section>
           )}
 
-          {/* Editorial Independence */}
-          <section style={{ background: '#111419', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '16px', padding: '18px 20px', fontSize: '12.5px', color: 'rgba(248,247,244,0.68)', lineHeight: 1.6 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '7px', color: '#f8f7f4', fontWeight: 600, marginBottom: '6px' }}>
-              <ShieldCheck size={15} color="#6ee7b7" />
-              <span>{EDITORIAL_DISCLOSURE.title}</span>
-            </div>
-            <p style={{ margin: '0 0 6px 0' }}>{EDITORIAL_DISCLOSURE.summary}</p>
-            <p style={{ margin: 0 }}>
-              Field-audited by <Link to="/scouts/alex-hurd" style={{ color: '#e6c587' }}>{SCOUT_ALEX_HURD.name} ({SCOUT_ALEX_HURD.handle})</Link> · {EDITORIAL_DISCLOSURE.affiliateNote}
-            </p>
-          </section>
+          {/* Editorial Independence & Field Verification */}
+          <FieldVerificationPanel
+            hood={hood}
+            address={stay.address || hood.cityName}
+            postcode={stay.postcode || hood.postcode}
+          />
         </div>
       </div>
       <Footer />

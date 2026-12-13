@@ -1088,19 +1088,16 @@ export default function MobileVibePullChallenge({
 
   const pullCanonical = activeCityKey === 'copenhagen'
     ? 'https://www.travelvrse.com/pull/copenhagen'
-    : activeCityKey === 'southbank'
-      ? 'https://www.travelvrse.com/pull/southbank'
-      : `https://www.travelvrse.com/vibe-match/${atmosHood.matchSlug || atmosHood.slug}`;
+    : `https://www.travelvrse.com/vibe-match/${atmosHood.matchSlug || atmosHood.slug}`;
   const pullTitle = activeCityKey === 'copenhagen'
     ? 'Copenhagen Indre By Vibe Match (20-Second Match) | Travelvrse'
-    : activeCityKey === 'southbank'
-      ? 'South Bank, London Vibe Match — Find Your Stay & Mood in 20s | Travelvrse'
-      : `${atmosHood.fullTitle} Vibe Match — Find Your Stay & Mood in 20s | Travelvrse`;
+    : `${atmosHood.cityName} (${atmosHood.shortCode || atmosHood.postcode}) Vibe Match (20s) | Travelvrse`;
+  const hoodLabel = atmosHood.postcode && !atmosHood.fullTitle?.includes(atmosHood.postcode)
+    ? `${atmosHood.fullTitle} (${atmosHood.postcode})`
+    : atmosHood.fullTitle;
   const pullDesc = activeCityKey === 'copenhagen'
     ? '4 quick visual trade-offs to match Copenhagen Indre By to your mood, compare with local scouts, and unlock stay credits.'
-    : activeCityKey === 'southbank'
-      ? '4 quick visual trade-offs to match London’s South Bank to your mood, compare with @AlexCulture, and discover curated stays near Tate Modern.'
-      : `4 quick visual trade-offs to match ${atmosHood.fullTitle} (${atmosHood.postcode}) to your mood and discover verified stays and independent local gems.`;
+    : `4 quick visual trade-offs to match ${hoodLabel} to your mood and discover verified stays and independent local gems.`;
   const pullOgImage = activeCityKey === 'copenhagen'
     ? 'https://www.travelvrse.com/media/copenhagen/nyhavn-dusk.jpg'
     : activeCityKey === 'southbank'

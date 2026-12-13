@@ -1088,16 +1088,24 @@ export default function MobileVibePullChallenge({
 
   const pullCanonical = activeCityKey === 'copenhagen'
     ? 'https://www.travelvrse.com/pull/copenhagen'
-    : 'https://www.travelvrse.com/pull/southbank';
+    : activeCityKey === 'southbank'
+      ? 'https://www.travelvrse.com/pull/southbank'
+      : `https://www.travelvrse.com/vibe-match/${atmosHood.matchSlug || atmosHood.slug}`;
   const pullTitle = activeCityKey === 'copenhagen'
     ? 'Copenhagen Indre By Vibe Match (20-Second Match) | Travelvrse'
-    : 'South Bank, London Vibe Match — Find Your Stay & Mood in 20s | Travelvrse';
+    : activeCityKey === 'southbank'
+      ? 'South Bank, London Vibe Match — Find Your Stay & Mood in 20s | Travelvrse'
+      : `${atmosHood.fullTitle} Vibe Match — Find Your Stay & Mood in 20s | Travelvrse`;
   const pullDesc = activeCityKey === 'copenhagen'
     ? '4 quick visual trade-offs to match Copenhagen Indre By to your mood, compare with local scouts, and unlock stay credits.'
-    : '4 quick visual trade-offs to match London’s South Bank to your mood, compare with @AlexCulture, and discover curated stays near Tate Modern.';
+    : activeCityKey === 'southbank'
+      ? '4 quick visual trade-offs to match London’s South Bank to your mood, compare with @AlexCulture, and discover curated stays near Tate Modern.'
+      : `4 quick visual trade-offs to match ${atmosHood.fullTitle} (${atmosHood.postcode}) to your mood and discover verified stays and independent local gems.`;
   const pullOgImage = activeCityKey === 'copenhagen'
     ? 'https://www.travelvrse.com/media/copenhagen/nyhavn-dusk.jpg'
-    : 'https://www.travelvrse.com/media/southbank/tate-modern.jpg';
+    : activeCityKey === 'southbank'
+      ? 'https://www.travelvrse.com/media/southbank/tate-modern.jpg'
+      : `https://www.travelvrse.com${atmosHood.heroPhoto}`;
 
   const hasActiveSpotifyBar = Boolean(
     spotifyPlayer && (spotifyPlayer.isDockVisible || spotifyPlayer.isPlaying || spotifyPlayer.hasStartedPlayback)

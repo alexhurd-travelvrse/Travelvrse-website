@@ -14,6 +14,8 @@ import PrivateDemoPage from './pages/PrivateDemoPage';
 import PrivateBookPage from './pages/PrivateBookPage';
 import VibeDirectoryPage from './pages/VibeDirectoryPage';
 import LondonNeighbourhoodPage from './pages/LondonNeighbourhoodPage';
+import LondonStayPage from './pages/LondonStayPage';
+import LondonPlacePage from './pages/LondonPlacePage';
 import PhotoCreditsPage from './pages/PhotoCreditsPage';
 import CompareHotelsPage from './pages/CompareHotelsPage';
 import ScoutProfilePage from './pages/ScoutProfilePage';
@@ -286,7 +288,10 @@ const App = () => {
             {/* Public Canonical SEO & GEO Destination Hubs, Comparisons & Verified Scouts */}
             {/* Canonical Public Destination Guides — Unified Richmond Template across ALL 6 London Neighbourhoods */}
             <Route path="/destinations/london/:slug" element={<LondonNeighbourhoodPage />} />
+            <Route path="/destinations/london/:slug/stays/:stayId" element={<LondonStayPage />} />
+            <Route path="/destinations/london/:slug/places/:gemId" element={<LondonPlacePage />} />
             <Route path="/compare/sea-containers-vs-bankside-hotel" element={<CompareHotelsPage />} />
+            <Route path="/compare/:comparisonSlug" element={<CompareHotelsPage />} />
             <Route path="/scouts/alex-hurd" element={<ScoutProfilePage />} />
             <Route path="/booking/confirm" element={<BookingConfirmPage />} />
             {/* Private Password-Gated Nuitée Booking Desk */}

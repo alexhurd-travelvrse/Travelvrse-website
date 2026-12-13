@@ -202,7 +202,11 @@ export default function VibeConfirmationBoard({
   activeTrendTag = null,
   onSelectTrendTag = null,
   beforeGridSlot = null,
-  layoutMode = 'classic'
+  layoutMode = 'classic',
+  surfacedMoods = [],
+  activeMood: controlledMood = null,
+  moodSource = null,
+  onSelectMood = null
 }) {
   const isDestinationDeck = layoutMode === 'destination';
   const spotifyPlayer = useSpotifyPlayer();
@@ -275,7 +279,15 @@ export default function VibeConfirmationBoard({
 
   // Interactive Drawers / Sheets
   const [hotelDrawer, setHotelDrawer] = useState(null); // { tier: 'upgraded' | 'normal', photoIdx: 0 }
+  const [gemDrawer, setGemDrawer] = useState(null); // active local gem object for Vibe Signature Sheet
+  const [tourDrawer, setTourDrawer] = useState(null); // active tour object for Vibe Signature Sheet
   const [showDatesSheet, setShowDatesSheet] = useState(false);
+  const [internalMood, setInternalMood] = useState(null);
+  const activeMood = onSelectMood ? controlledMood : internalMood;
+  const activeMoodObj = useMemo(
+    () => surfacedMoods.find((m) => m.id === activeMood) || null,
+    [surfacedMoods, activeMood]
+  );
 
   // Touch swipe tracker per card (horizontal swap inside card without blocking vertical scroll)
   const touchStartRef = useRef({ x: 0, y: 0 });
@@ -300,13 +312,21 @@ export default function VibeConfirmationBoard({
   }, [stays]);
 
   const onsiteItems = useMemo(() => {
+    const stayVenues = (stays || []).flatMap((stay) =>
+      (stay.onsiteVenues || []).map((v) => ({
+        ...v,
+        hotel: stay.name,
+        vibeWalkUrl: stay.vibeWalk?.enabled ? stay.vibeWalk.url : v.vibeWalkUrl
+      }))
+    );
+    if (stayVenues.length > 0) return stayVenues;
     const key = HOTEL_ONSITE_BY_NEIGHBOURHOOD[cityKey]
       ? cityKey
       : HOTEL_ONSITE_BY_NEIGHBOURHOOD[slug]
         ? slug
         : 'southbank';
     return HOTEL_ONSITE_BY_NEIGHBOURHOOD[key];
-  }, [cityKey, slug]);
+  }, [stays, cityKey, slug]);
 
   const tourItems = useMemo(() => {
     if (Array.isArray(tours) && tours.length > 0) return tours;
@@ -423,6 +443,52 @@ export default function VibeConfirmationBoard({
   }, [activeTrendObj, gemItems, stayItems, onsiteItems, tourItems, musicItems]);
 
   const effectiveActiveTag = activeTrendTag || trendSignal?.topTrendingTags?.[0]?.tagId || null;
+
+  // Re-rank all 4 destination containers whenever activeMood changes (manual pick OR Vibe Match handshake)
+  useEffect(() => {
+    if (!activeMood) return;
+    const findMoodIdx = (arr) => {
+      if (!Array.isArray(arr) || arr.length === 0) return 0;
+      const idx = arr.findIndex((item) => Array.isArray(item?.moodTags) && item.moodTags.includes(activeMood));
+      return idx >= 0 ? idx : 0;
+    };
+    const musicIdx = activeMoodObj?.musicMood
+      ? Math.max(0, musicItems.findIndex((m) => m.moodKey === activeMoodObj.musicMood))
+      : 0;
+
+    setSlotIdx((prev) => ({
+      ...prev,
+      vibe_gem: findMoodIdx(gemItems),
+      upgraded_stay: findMoodIdx(stayItems),
+      tour: findMoodIdx(tourItems),
+      music: musicIdx
+    }));
+  }, [activeMood, activeMoodObj, gemItems, stayItems, tourItems, musicItems]);
+
+  const handleSelectMood = (moodId) => {
+    triggerVibeHaptic('tap');
+    const nextMood = activeMood === moodId ? null : moodId;
+    if (onSelectMood) {
+      onSelectMood(nextMood, 'user');
+    } else {
+      setInternalMood(nextMood);
+    }
+    if (!nextMood) return;
+
+    const moodDef = surfacedMoods.find((m) => m.id === nextMood);
+    try {
+      writeAtmosvibeIntent({
+        eventType: 'vibe_tile_select',
+        cityKey,
+        neighbourhoodSlug: slug,
+        activeTrendTag: effectiveActiveTag,
+        activeMood: nextMood,
+        slot: 'mood_lens',
+        entityId: nextMood,
+        entityName: moodDef?.label || nextMood
+      });
+    } catch {}
+  };
 
   const handleSelectTrendPill = (tagId) => {
     triggerVibeHaptic('tap');
@@ -702,9 +768,19 @@ export default function VibeConfirmationBoard({
               <MapPin size={12} />
               <span>{stay.walkability || `${cityName} · ${postcode}`}</span>
             </div>
-            <p style={{ fontSize: '13px', color: 'rgba(248, 247, 244, 0.76)', lineHeight: 1.5, margin: '0 0 14px 0' }}>
+            <p style={{ fontSize: '13px', color: 'rgba(248, 247, 244, 0.78)', lineHeight: 1.5, margin: '0 0 8px 0' }}>
               {stay.loveThisIf || stay.vibeAlignment || `Curated ${cityName} stay matched to your vibe profile.`}
             </p>
+            {stay.avoidThisIf && (
+              <p style={{ fontSize: '11.5px', color: 'rgba(248, 247, 244, 0.54)', lineHeight: 1.45, margin: '0 0 10px 0' }}>
+                <strong style={{ color: 'rgba(251, 191, 36, 0.85)' }}>Skip if:</strong> {stay.avoidThisIf}
+              </p>
+            )}
+            {stay.bestWindow && (
+              <div style={{ fontSize: '11px', color: '#e6c587', marginBottom: '12px', fontWeight: 600 }}>
+                Best window: {stay.bestWindow}
+              </div>
+            )}
 
             {/* Hotel Action Row: Photos & Room Details + Add Dates */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
@@ -955,6 +1031,91 @@ export default function VibeConfirmationBoard({
       {/* IN CLASSIC MODE: Inline Beat 01 sits right above the 6-card grid */}
       {!isDestinationDeck && beforeGridSlot}
 
+      {/* COMPACT OPTIONAL MOOD LENS IN DESTINATION DECK HEADER (4–5 Dynamic Neighbourhood Moods) */}
+      {surfacedMoods.length > 0 && (
+        <div
+          style={{
+            marginBottom: '16px',
+            padding: '13px 16px',
+            borderRadius: '14px',
+            background: 'rgba(17, 20, 25, 0.88)',
+            border: '1px solid rgba(255, 255, 255, 0.09)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '10px'
+          }}
+        >
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+            <div>
+              <span style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#e6c587', marginRight: '8px' }}>
+                Set Your Mood
+              </span>
+              <span style={{ fontSize: '13px', fontWeight: 600, color: '#f8f7f4' }}>
+                How do you want {cityName} to feel?
+              </span>
+            </div>
+
+            {activeMoodObj && (
+              <button
+                type="button"
+                onClick={() => handleSelectMood(activeMoodObj.id)}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '4px 10px',
+                  borderRadius: '999px',
+                  background: 'rgba(110, 231, 183, 0.14)',
+                  border: '1px solid rgba(110, 231, 183, 0.45)',
+                  color: '#6ee7b7',
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  cursor: 'pointer'
+                }}
+              >
+                <span>
+                  {activeMoodObj.label}
+                  {moodSource === 'vibe_match' ? ' · from Vibe Match' : ''}
+                </span>
+                <X size={12} />
+              </button>
+            )}
+          </div>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
+            {surfacedMoods.map((mood) => {
+              const selected = activeMood === mood.id;
+              return (
+                <button
+                  key={mood.id}
+                  type="button"
+                  onClick={() => handleSelectMood(mood.id)}
+                  style={{
+                    padding: '6px 13px',
+                    borderRadius: '999px',
+                    fontSize: '12px',
+                    fontWeight: selected ? 700 : 500,
+                    background: selected ? '#f8f7f4' : 'rgba(255, 255, 255, 0.05)',
+                    border: selected ? '1px solid #f8f7f4' : '1px solid rgba(255, 255, 255, 0.14)',
+                    color: selected ? '#0b0d10' : 'rgba(248, 247, 244, 0.84)',
+                    cursor: 'pointer',
+                    transition: 'all 0.15s ease'
+                  }}
+                >
+                  {mood.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {activeMoodObj && (
+            <div style={{ fontSize: '12px', color: 'rgba(248, 247, 244, 0.68)' }}>
+              {activeMoodObj.description} — all four containers below are ranked around <strong style={{ color: '#f8f7f4' }}>{activeMoodObj.label}</strong>.
+            </div>
+          )}
+        </div>
+      )}
+
       {/* RESPONSIVE DECK GRID (4 Primary Containers 2x2 in Destination Deck mode | 6 Cards 3x2 in Classic mode) */}
       <div id="vcb-board-grid" className={`vcb-grid ${isDestinationDeck ? 'vcb-grid-destination' : ''}`}>
         {/* 01 / a) SELECTED VIBE DISCOVERY (LOCAL GEM) */}
@@ -989,9 +1150,42 @@ export default function VibeConfirmationBoard({
               </div>
             </div>
             <div style={{ padding: '14px 16px' }}>
-              <p style={{ fontSize: '13px', color: 'rgba(248, 247, 244, 0.78)', lineHeight: 1.55, margin: 0 }}>
+              <p style={{ fontSize: '13px', color: 'rgba(248, 247, 244, 0.78)', lineHeight: 1.55, margin: '0 0 10px 0' }}>
                 {activeGem.why || activeGem.desc || activeGem.tagline || activeGem.description || `Independent local gem in ${cityName}, field-checked by Travelvrse.`}
               </p>
+              {activeGem.bestWindow && (
+                <div style={{ fontSize: '11px', color: '#6ee7b7', fontWeight: 600, marginBottom: '10px' }}>
+                  Best window: {activeGem.bestWindow}
+                </div>
+              )}
+              {(activeGem.whoYoullMeet || activeGem.insiderTip || activeGem.sensoryScores) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    triggerVibeHaptic('tap');
+                    setGemDrawer(activeGem);
+                  }}
+                  style={{
+                    width: '100%',
+                    minHeight: '38px',
+                    padding: '7px 12px',
+                    borderRadius: '999px',
+                    background: 'rgba(110, 231, 183, 0.12)',
+                    border: '1px solid rgba(110, 231, 183, 0.38)',
+                    color: '#6ee7b7',
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '6px'
+                  }}
+                >
+                  <Sparkles size={13} />
+                  <span>Step Inside · Vibe Signature &amp; Insider Tip →</span>
+                </button>
+              )}
             </div>
           </div>
           {renderSwapBar('vibe_gem', slotIdx.vibe_gem, gemItems.length, isDestinationDeck ? 'Explore another spot' : 'Swap Local Gem')}
@@ -1101,9 +1295,42 @@ export default function VibeConfirmationBoard({
               </div>
             </div>
             <div style={{ padding: '14px 16px' }}>
-              <p style={{ fontSize: '13px', color: 'rgba(248, 247, 244, 0.78)', lineHeight: 1.55, margin: 0 }}>
+              <p style={{ fontSize: '13px', color: 'rgba(248, 247, 244, 0.78)', lineHeight: 1.55, margin: '0 0 10px 0' }}>
                 {activeTour.summary || activeTour.whyShort || activeTour.description || activeTour.tagline || `Curated small-group experience exploring ${cityName}.`}
               </p>
+              {activeTour.bestWindow && (
+                <div style={{ fontSize: '11px', color: '#7dd3fc', fontWeight: 600, marginBottom: '10px' }}>
+                  Best window: {activeTour.bestWindow}
+                </div>
+              )}
+              {(activeTour.hostVibe || activeTour.sensoryScores || activeTour.insiderTip) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    triggerVibeHaptic('tap');
+                    setTourDrawer(activeTour);
+                  }}
+                  style={{
+                    width: '100%',
+                    minHeight: '38px',
+                    padding: '7px 12px',
+                    borderRadius: '999px',
+                    background: 'rgba(125, 211, 252, 0.12)',
+                    border: '1px solid rgba(125, 211, 252, 0.36)',
+                    color: '#7dd3fc',
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '6px'
+                  }}
+                >
+                  <Sparkles size={13} />
+                  <span>Step Inside · Tour Vibe Signature →</span>
+                </button>
+              )}
             </div>
           </div>
           {renderSwapBar('tour', slotIdx.tour, tourItems.length, 'Swap Tour')}
@@ -1193,7 +1420,7 @@ export default function VibeConfirmationBoard({
       </div>
 
       {/* STICKY BOTTOM "YOUR TRIP" BAR (Hero-first: appears after scrolling past hero in Destination Deck mode) */}
-      {stickyStay && (!isDestinationDeck || (hasScrolledPastHero && !hotelDrawer && !showDatesSheet)) && (
+      {stickyStay && (!isDestinationDeck || (hasScrolledPastHero && !hotelDrawer && !gemDrawer && !tourDrawer && !showDatesSheet)) && (
         <div className="vcb-sticky-bar">
           <div className="vcb-sticky-inner">
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
@@ -1444,6 +1671,87 @@ export default function VibeConfirmationBoard({
               </div>
             </div>
 
+            {/* Full Atmosvibe Hotel Vibe Signature (All 5 Pillars) */}
+            {(drawerStay.whoYoullMeet || drawerStay.sensoryScores || drawerStay.sixtyMetrePairing || drawerStay.sleepAndSound) && (
+              <div style={{ background: 'rgba(230, 197, 135, 0.05)', border: '1px solid rgba(230, 197, 135, 0.22)', borderRadius: '14px', padding: '16px', marginBottom: '18px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '10px', flexWrap: 'wrap' }}>
+                  <div style={{ fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#e6c587' }}>
+                    Atmosvibe Property Signature
+                  </div>
+                  <Link
+                    to={`/destinations/london/${slug}/stays/${drawerStay.id}`}
+                    style={{ fontSize: '11.5px', fontWeight: 600, color: '#7dd3fc', textDecoration: 'underline', textUnderlineOffset: '2px' }}
+                  >
+                    Full Hotel Signature Page →
+                  </Link>
+                </div>
+
+                {drawerStay.sensoryScores && (
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', marginBottom: '12px' }}>
+                    {[
+                      { label: 'Sleep & Sound', val: drawerStay.sensoryScores.acousticCalm, color: '#6ee7b7' },
+                      { label: 'Local Character', val: drawerStay.sensoryScores.localCharacter, color: '#38bdf8' },
+                      { label: 'Design Edge', val: drawerStay.sensoryScores.designEdge, color: '#e6c587' }
+                    ].map((bar) => (
+                      <div key={bar.label}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10.5px', marginBottom: '4px' }}>
+                          <span style={{ color: 'rgba(248,247,244,0.68)' }}>{bar.label}</span>
+                          <span style={{ color: bar.color, fontWeight: 700 }}>{bar.val}</span>
+                        </div>
+                        <div style={{ height: '5px', borderRadius: '999px', background: 'rgba(255,255,255,0.1)', overflow: 'hidden' }}>
+                          <div style={{ width: `${Math.min(100, bar.val)}%`, height: '100%', background: bar.color, borderRadius: '999px' }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {drawerStay.sleepAndSound && (
+                  <div style={{ fontSize: '12.5px', color: 'rgba(248,247,244,0.86)', lineHeight: 1.5, marginBottom: '8px' }}>
+                    <strong style={{ color: '#6ee7b7' }}>Sleep &amp; Sound:</strong> {drawerStay.sleepAndSound.headline} — {drawerStay.sleepAndSound.bedroomQuiet}
+                  </div>
+                )}
+                {drawerStay.designAndLight && (
+                  <div style={{ fontSize: '12.5px', color: 'rgba(248,247,244,0.86)', lineHeight: 1.5, marginBottom: '8px' }}>
+                    <strong style={{ color: '#e6c587' }}>Design &amp; Light:</strong> {drawerStay.designAndLight.headline} ({drawerStay.designAndLight.materials})
+                  </div>
+                )}
+                {drawerStay.hostVibe && (
+                  <div style={{ fontSize: '12.5px', color: 'rgba(248,247,244,0.86)', lineHeight: 1.5, marginBottom: '8px' }}>
+                    <strong style={{ color: '#7dd3fc' }}>Host Vibe:</strong> {drawerStay.hostVibe.warmthVerdict} — {drawerStay.hostVibe.archetype}
+                  </div>
+                )}
+                {drawerStay.bestWindow && (
+                  <div style={{ fontSize: '12.5px', color: 'rgba(248,247,244,0.86)', lineHeight: 1.5, marginBottom: '8px' }}>
+                    <strong style={{ color: '#f8f7f4' }}>Best Time of Day:</strong> {drawerStay.bestWindow}
+                  </div>
+                )}
+                {drawerStay.timeOfDayShift && (
+                  <div style={{ fontSize: '12px', color: 'rgba(248,247,244,0.74)', lineHeight: 1.5, marginBottom: '8px', padding: '8px 10px', borderRadius: '10px', background: 'rgba(255,255,255,0.03)' }}>
+                    <strong style={{ color: '#f8f7f4', display: 'block', marginBottom: '3px' }}>Time-of-Day Shift:</strong>
+                    <div>• Morning: {drawerStay.timeOfDayShift.morning}</div>
+                    <div>• Golden Hour: {drawerStay.timeOfDayShift.goldenHour}</div>
+                    <div>• After Dark: {drawerStay.timeOfDayShift.afterDark}</div>
+                  </div>
+                )}
+                {drawerStay.whoYoullMeet && (
+                  <div style={{ fontSize: '12.5px', color: 'rgba(248,247,244,0.84)', lineHeight: 1.5, marginBottom: '8px' }}>
+                    <strong style={{ color: '#f8f7f4' }}>Who you’ll meet:</strong> {drawerStay.whoYoullMeet}
+                  </div>
+                )}
+                {drawerStay.avoidThisIf && (
+                  <div style={{ fontSize: '12.5px', color: 'rgba(248,247,244,0.72)', lineHeight: 1.5, marginBottom: '8px' }}>
+                    <strong style={{ color: '#fbbf24' }}>Honest trade-off (skip if):</strong> {drawerStay.avoidThisIf}
+                  </div>
+                )}
+                {drawerStay.sixtyMetrePairing && (
+                  <div style={{ fontSize: '12.5px', color: '#6ee7b7', lineHeight: 1.5 }}>
+                    <strong>60-Metre Local Pairing:</strong> {drawerStay.sixtyMetrePairing}
+                  </div>
+                )}
+              </div>
+            )}
+
             <div style={{ display: 'flex', gap: '10px' }}>
               <button
                 type="button"
@@ -1502,6 +1810,292 @@ export default function VibeConfirmationBoard({
                 Continue to Book →
               </Link>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* LOCAL GEM VIBE SIGNATURE & INSIDER SHEET */}
+      {gemDrawer && (
+        <div
+          className="vcb-overlay vcb-overlay-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${gemDrawer.name} Vibe Signature`}
+          onClick={() => setGemDrawer(null)}
+        >
+          <div className="vcb-sheet" onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
+              <div>
+                <div style={{ fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#6ee7b7' }}>
+                  Atmosvibe Local Gem Signature · {gemDrawer.badge || cityName}
+                </div>
+                <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '23px', fontWeight: 500, margin: '2px 0 0 0', color: '#f8f7f4' }}>
+                  {gemDrawer.name}
+                </h3>
+              </div>
+              <button
+                type="button"
+                aria-label="Close local gem sheet"
+                onClick={() => setGemDrawer(null)}
+                style={{
+                  width: '36px',
+                  height: '36px',
+                  minWidth: '36px',
+                  minHeight: '36px',
+                  padding: 0,
+                  borderRadius: '50%',
+                  background: 'rgba(255, 255, 255, 0.08)',
+                  border: '1px solid rgba(255, 255, 255, 0.16)',
+                  color: '#f8f7f4',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer'
+                }}
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div style={{ borderRadius: '14px', overflow: 'hidden', height: '210px', marginBottom: '16px' }}>
+              <img
+                src={gemDrawer.photo || gemDrawer.image || heroPhoto}
+                alt={gemDrawer.name}
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+            </div>
+
+            <p style={{ fontSize: '13.5px', color: 'rgba(248, 247, 244, 0.84)', lineHeight: 1.6, margin: '0 0 16px 0' }}>
+              {gemDrawer.desc || gemDrawer.why}
+            </p>
+
+            {gemDrawer.sensoryScores && (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', marginBottom: '16px', padding: '14px', borderRadius: '12px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.09)' }}>
+                {[
+                  { label: 'Acoustic Calm', val: gemDrawer.sensoryScores.acousticCalm, color: '#6ee7b7' },
+                  { label: 'Local Character', val: gemDrawer.sensoryScores.localCharacter, color: '#38bdf8' },
+                  { label: 'Design Edge', val: gemDrawer.sensoryScores.designEdge, color: '#e6c587' }
+                ].map((bar) => (
+                  <div key={bar.label}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', marginBottom: '5px' }}>
+                      <span style={{ color: 'rgba(248,247,244,0.7)' }}>{bar.label}</span>
+                      <span style={{ color: bar.color, fontWeight: 700 }}>{bar.val}</span>
+                    </div>
+                    <div style={{ height: '6px', borderRadius: '999px', background: 'rgba(255,255,255,0.1)', overflow: 'hidden' }}>
+                      <div style={{ width: `${Math.min(100, bar.val)}%`, height: '100%', background: bar.color, borderRadius: '999px' }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '18px' }}>
+              {gemDrawer.bestWindow && (
+                <div style={{ padding: '11px 13px', borderRadius: '10px', background: 'rgba(110, 231, 183, 0.08)', border: '1px solid rgba(110, 231, 183, 0.22)', fontSize: '13px', color: '#ecfdf5' }}>
+                  <strong>Best Window:</strong> {gemDrawer.bestWindow}
+                </div>
+              )}
+              {gemDrawer.soundAndAtmosphere && (
+                <div style={{ padding: '11px 13px', borderRadius: '10px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', fontSize: '12.5px', color: 'rgba(248,247,244,0.88)', lineHeight: 1.5 }}>
+                  <strong>Sound &amp; Atmosphere:</strong> {gemDrawer.soundAndAtmosphere.headline} — {gemDrawer.soundAndAtmosphere.conversationEase}
+                </div>
+              )}
+              {gemDrawer.designAndSetting && (
+                <div style={{ padding: '11px 13px', borderRadius: '10px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', fontSize: '12.5px', color: 'rgba(248,247,244,0.88)', lineHeight: 1.5 }}>
+                  <strong>Design &amp; Setting:</strong> {gemDrawer.designAndSetting.headline} — {gemDrawer.designAndSetting.lightingMood}
+                </div>
+              )}
+              {gemDrawer.hostVibe && (
+                <div style={{ padding: '11px 13px', borderRadius: '10px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', fontSize: '12.5px', color: 'rgba(248,247,244,0.88)', lineHeight: 1.5 }}>
+                  <strong>Host / Welcome Vibe:</strong> {gemDrawer.hostVibe.warmthVerdict} ({gemDrawer.hostVibe.welcomeStyle})
+                </div>
+              )}
+              {gemDrawer.timeOfDayShift && (
+                <div style={{ padding: '11px 13px', borderRadius: '10px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', fontSize: '12px', color: 'rgba(248,247,244,0.84)', lineHeight: 1.5 }}>
+                  <strong style={{ display: 'block', marginBottom: '3px', color: '#f8f7f4' }}>Time-of-Day Shift:</strong>
+                  <div>• Morning: {gemDrawer.timeOfDayShift.morning}</div>
+                  <div>• Midday: {gemDrawer.timeOfDayShift.midday}</div>
+                  <div>• Evening: {gemDrawer.timeOfDayShift.evening}</div>
+                </div>
+              )}
+              {gemDrawer.whoYoullMeet && (
+                <div style={{ padding: '11px 13px', borderRadius: '10px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', fontSize: '13px', color: 'rgba(248,247,244,0.88)', lineHeight: 1.5 }}>
+                  <strong>Who You’ll Meet:</strong> {gemDrawer.whoYoullMeet}
+                </div>
+              )}
+              {gemDrawer.insiderTip && (
+                <div style={{ padding: '11px 13px', borderRadius: '10px', background: 'rgba(230, 197, 135, 0.08)', border: '1px solid rgba(230, 197, 135, 0.25)', fontSize: '13px', color: '#fef3c7', lineHeight: 1.5 }}>
+                  <strong>Local Insider Tip:</strong> {gemDrawer.insiderTip}
+                </div>
+              )}
+              {gemDrawer.skipThisIf && (
+                <div style={{ padding: '11px 13px', borderRadius: '10px', background: 'rgba(251, 113, 133, 0.08)', border: '1px solid rgba(251, 113, 133, 0.22)', fontSize: '12.5px', color: '#fecdd3', lineHeight: 1.5 }}>
+                  <strong>Honest Trade-Off (Skip If):</strong> {gemDrawer.skipThisIf}
+                </div>
+              )}
+            </div>
+
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <button
+                type="button"
+                onClick={() => setGemDrawer(null)}
+                style={{
+                  flex: 1,
+                  minHeight: '44px',
+                  borderRadius: '999px',
+                  background: 'rgba(255, 255, 255, 0.08)',
+                  border: '1px solid rgba(255, 255, 255, 0.18)',
+                  color: '#f8f7f4',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  cursor: 'pointer'
+                }}
+              >
+                Back to Deck
+              </button>
+              <Link
+                to={`/destinations/london/${slug}/places/${gemDrawer.id}`}
+                style={{
+                  flex: 1.3,
+                  minHeight: '44px',
+                  borderRadius: '999px',
+                  background: '#ffffff',
+                  color: '#0b0d10',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
+                }}
+              >
+                Full Place Signature →
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TOUR VIBE SIGNATURE & INSIDER SHEET */}
+      {tourDrawer && (
+        <div
+          className="vcb-overlay vcb-overlay-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${tourDrawer.name} Tour Vibe Signature`}
+          onClick={() => setTourDrawer(null)}
+        >
+          <div className="vcb-sheet" onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
+              <div>
+                <div style={{ fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#7dd3fc' }}>
+                  Atmosvibe Tour Signature · {tourDrawer.category}
+                </div>
+                <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '22px', fontWeight: 500, margin: '2px 0 0 0', color: '#f8f7f4' }}>
+                  {tourDrawer.name}
+                </h3>
+              </div>
+              <button
+                type="button"
+                aria-label="Close tour sheet"
+                onClick={() => setTourDrawer(null)}
+                style={{
+                  width: '36px',
+                  height: '36px',
+                  minWidth: '36px',
+                  minHeight: '36px',
+                  padding: 0,
+                  borderRadius: '50%',
+                  background: 'rgba(255, 255, 255, 0.08)',
+                  border: '1px solid rgba(255, 255, 255, 0.16)',
+                  color: '#f8f7f4',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer'
+                }}
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div style={{ borderRadius: '14px', overflow: 'hidden', height: '200px', marginBottom: '16px' }}>
+              <img
+                src={tourDrawer.photo || tourDrawer.image || heroPhoto}
+                alt={tourDrawer.name}
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+            </div>
+
+            <p style={{ fontSize: '13.5px', color: 'rgba(248, 247, 244, 0.86)', lineHeight: 1.6, margin: '0 0 14px 0' }}>
+              {tourDrawer.whyShort || tourDrawer.summary}
+            </p>
+
+            {tourDrawer.sensoryScores && (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', marginBottom: '16px', padding: '14px', borderRadius: '12px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.09)' }}>
+                {[
+                  { label: 'Acoustic Calm', val: tourDrawer.sensoryScores.acousticCalm, color: '#6ee7b7' },
+                  { label: 'Local Character', val: tourDrawer.sensoryScores.localCharacter, color: '#38bdf8' },
+                  { label: 'Design Edge', val: tourDrawer.sensoryScores.designEdge, color: '#e6c587' }
+                ].map((bar) => (
+                  <div key={bar.label}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', marginBottom: '5px' }}>
+                      <span style={{ color: 'rgba(248,247,244,0.7)' }}>{bar.label}</span>
+                      <span style={{ color: bar.color, fontWeight: 700 }}>{bar.val}</span>
+                    </div>
+                    <div style={{ height: '6px', borderRadius: '999px', background: 'rgba(255,255,255,0.1)', overflow: 'hidden' }}>
+                      <div style={{ width: `${Math.min(100, bar.val)}%`, height: '100%', background: bar.color, borderRadius: '999px' }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '18px' }}>
+              {tourDrawer.bestWindow && (
+                <div style={{ padding: '11px 13px', borderRadius: '10px', background: 'rgba(125, 211, 252, 0.08)', border: '1px solid rgba(125, 211, 252, 0.25)', fontSize: '13px', color: '#e0f2fe' }}>
+                  <strong>Best Window:</strong> {tourDrawer.bestWindow}
+                </div>
+              )}
+              {tourDrawer.hostVibe && (
+                <div style={{ padding: '11px 13px', borderRadius: '10px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', fontSize: '12.5px', color: 'rgba(248,247,244,0.88)', lineHeight: 1.5 }}>
+                  <strong>Storyteller / Guide Tone:</strong> {tourDrawer.hostVibe.archetype} ({tourDrawer.hostVibe.warmthVerdict})
+                </div>
+              )}
+              {tourDrawer.whoYoullMeet && (
+                <div style={{ padding: '11px 13px', borderRadius: '10px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', fontSize: '12.5px', color: 'rgba(248,247,244,0.88)', lineHeight: 1.5 }}>
+                  <strong>Who Joins:</strong> {tourDrawer.whoYoullMeet}
+                </div>
+              )}
+              {tourDrawer.insiderTip && (
+                <div style={{ padding: '11px 13px', borderRadius: '10px', background: 'rgba(230, 197, 135, 0.08)', border: '1px solid rgba(230, 197, 135, 0.25)', fontSize: '12.5px', color: '#fef3c7', lineHeight: 1.5 }}>
+                  <strong>Insider Tip:</strong> {tourDrawer.insiderTip}
+                </div>
+              )}
+              {tourDrawer.skipThisIf && (
+                <div style={{ padding: '11px 13px', borderRadius: '10px', background: 'rgba(251, 113, 133, 0.08)', border: '1px solid rgba(251, 113, 133, 0.22)', fontSize: '12.5px', color: '#fecdd3', lineHeight: 1.5 }}>
+                  <strong>Skip If:</strong> {tourDrawer.skipThisIf}
+                </div>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setTourDrawer(null)}
+              style={{
+                width: '100%',
+                minHeight: '44px',
+                borderRadius: '999px',
+                background: '#ffffff',
+                border: 'none',
+                color: '#0b0d10',
+                fontSize: '13.5px',
+                fontWeight: 600,
+                cursor: 'pointer'
+              }}
+            >
+              Back to {cityName} Deck
+            </button>
           </div>
         </div>
       )}

@@ -30,14 +30,9 @@ export default function VibeChecklistCard({
   const [copied, setCopied] = useState(false);
 
   const visibleItems = useMemo(() => {
-    if (rankedPool.length <= 5) return rankedPool;
-    const base = rankedPool.slice(0, 5);
-    if (swappedOffset === 0) return base;
-    const extras = rankedPool.slice(5);
-    const rotated = [...base];
-    const replaceIdx = swappedOffset % rotated.length;
-    rotated[replaceIdx] = extras[(swappedOffset - 1) % extras.length];
-    return rotated;
+    if (swappedOffset === 0 || rankedPool.length <= 1) return rankedPool;
+    const shift = swappedOffset % rankedPool.length;
+    return [...rankedPool.slice(shift), ...rankedPool.slice(0, shift)];
   }, [rankedPool, swappedOffset]);
 
   const toggleItem = (id) => {

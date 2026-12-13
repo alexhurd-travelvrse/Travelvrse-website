@@ -110,15 +110,18 @@
 
 ## Interactive Journeys
 
+- [All Destinations & 3D Vibe Walks](https://www.travelvrse.com/marketplace): Explore all London, Copenhagen, Las Vegas, Barcelona, Seoul and Dubai journeys.
 - [South Bank 20-Second Vibe Match](https://www.travelvrse.com/pull/southbank): Interactive 4-beat visual neighbourhood matcher.
 - [Richmond 20-Second Vibe Match](https://www.travelvrse.com/vibe-match/richmond): Interactive 4-beat visual neighbourhood matcher for Richmond, London.
 - [Fulham Pier & Putney 20-Second Vibe Match](https://www.travelvrse.com/vibe-match/fulham-putney): Interactive 4-beat visual neighbourhood matcher for Fulham Pier & Putney, London.
 - [Borough & Bermondsey 20-Second Vibe Match](https://www.travelvrse.com/vibe-match/borough-bermondsey): Interactive 4-beat visual neighbourhood matcher for Borough & Bermondsey, London.
 - [Soho 20-Second Vibe Match](https://www.travelvrse.com/vibe-match/soho): Interactive 4-beat visual neighbourhood matcher for Soho, London.
 - [Shoreditch 20-Second Vibe Match](https://www.travelvrse.com/vibe-match/shoreditch): Interactive 4-beat visual neighbourhood matcher for Shoreditch, London.
+- [Copenhagen Indre By 20-Second Vibe Match](https://www.travelvrse.com/pull/copenhagen): Interactive 4-beat Nordic visual neighbourhood matcher.
 - [South Bank & Sea Containers Vibe Walk](https://www.travelvrse.com/play/sea-containers): 5-stop interactive hotel and street walk along the Thames.
 
-## For Travel Brands, DMOs & About Travelvrse
+## For Creators, Travel Brands, DMOs & About Travelvrse
 
+- [For Local Scouts & Creators](https://www.travelvrse.com/creator): Curate local taste and earn Verified Scout attribution across Travelvrse guides.
 - [White-Label Mobile Discovery for Hotels, Cruise, Tour Brands & DMOs](https://www.travelvrse.com/partner): B2B white-label platform licensing interactive 20-second Vibe Match and Vibe Walk mobile journeys.
 - [About Travelvrse & Journal](https://www.travelvrse.com/about): Leadership team and Vibe Insights research journal.

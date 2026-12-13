@@ -355,6 +355,10 @@
       "destination": "/vibe-match/shoreditch/index.html"
     },
     {
+      "source": "/vibe-match/southbank",
+      "destination": "/vibe-match/southbank/index.html"
+    },
+    {
       "source": "/scouts/alex-hurd",
       "destination": "/scouts/alex-hurd/index.html"
     },
@@ -365,6 +369,14 @@
     {
       "source": "/pull/copenhagen",
       "destination": "/pull/copenhagen/index.html"
+    },
+    {
+      "source": "/marketplace",
+      "destination": "/marketplace/index.html"
+    },
+    {
+      "source": "/creator",
+      "destination": "/creator/index.html"
     },
     {
       "source": "/partner",

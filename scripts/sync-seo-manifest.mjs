@@ -40,7 +40,16 @@ function getAllPrerenderPaths(hoods, comparisons) {
       paths.push(`vibe-match/${h.matchSlug || h.slug}`);
     }
   }
-  paths.push('scouts/alex-hurd', 'pull/southbank', 'pull/copenhagen', 'partner', 'about');
+  paths.push(
+    'vibe-match/southbank',
+    'scouts/alex-hurd',
+    'pull/southbank',
+    'pull/copenhagen',
+    'marketplace',
+    'creator',
+    'partner',
+    'about'
+  );
   return paths;
 }
 
@@ -191,6 +200,7 @@ function syncLlmsTxt(hoods, comparisons) {
     ]),
     '## Interactive Journeys',
     '',
+    `- [All Destinations & 3D Vibe Walks](${SITE_ORIGIN}/marketplace): Explore all London, Copenhagen, Las Vegas, Barcelona, Seoul and Dubai journeys.`,
     `- [South Bank 20-Second Vibe Match](${SITE_ORIGIN}/pull/southbank): Interactive 4-beat visual neighbourhood matcher.`,
     ...hoods
       .filter((h) => h.slug !== 'south-bank')
@@ -198,10 +208,12 @@ function syncLlmsTxt(hoods, comparisons) {
         (h) =>
           `- [${h.cityName} 20-Second Vibe Match](${SITE_ORIGIN}/vibe-match/${h.matchSlug || h.slug}): Interactive 4-beat visual neighbourhood matcher for ${h.fullTitle}.`
       ),
+    `- [Copenhagen Indre By 20-Second Vibe Match](${SITE_ORIGIN}/pull/copenhagen): Interactive 4-beat Nordic visual neighbourhood matcher.`,
     `- [South Bank & Sea Containers Vibe Walk](${SITE_ORIGIN}/play/sea-containers): 5-stop interactive hotel and street walk along the Thames.`,
     '',
-    '## For Travel Brands, DMOs & About Travelvrse',
+    '## For Creators, Travel Brands, DMOs & About Travelvrse',
     '',
+    `- [For Local Scouts & Creators](${SITE_ORIGIN}/creator): Curate local taste and earn Verified Scout attribution across Travelvrse guides.`,
     `- [White-Label Mobile Discovery for Hotels, Cruise, Tour Brands & DMOs](${SITE_ORIGIN}/partner): B2B white-label platform licensing interactive 20-second Vibe Match and Vibe Walk mobile journeys.`,
     `- [About Travelvrse & Journal](${SITE_ORIGIN}/about): Leadership team and Vibe Insights research journal.`,
     ''

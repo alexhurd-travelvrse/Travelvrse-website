@@ -2,7 +2,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  CANONICAL_URLS,
   EDITORIAL_DISCLOSURE,
   SCOUT_ALEX_HURD,
   SITE_ORIGIN,
@@ -14,14 +13,24 @@ import { ATMOSVIBE_CHECKLIST_POOLS } from '../src/data/atmosvibeChecklists.js';
 import { getDestinationTrendSignal } from '../src/data/atmosvibeTrendSignals.js';
 import { LONDON_COMPARISONS, getComparisonForNeighbourhood } from '../src/data/londonComparisons.js';
 import {
+  TRAVELVRSE_ORG_NODE,
+  buildComparisonFaqsList,
   buildComparisonJsonLd,
+  buildComparisonMeta,
+  buildHubMeta,
   buildNeighbourhoodFaqsList,
   buildNeighbourhoodJsonLd,
+  buildPlaceFaqsList,
   buildPlaceJsonLd,
+  buildPlaceMeta,
+  buildStayFaqsList,
   buildStayJsonLd,
+  buildStayMeta,
   buildVibeMatchJsonLd,
+  buildVibeMatchMeta,
   getAllLondonNeighbourhoods,
-  getLondonNeighbourhoodBySlug
+  getLondonNeighbourhoodBySlug,
+  truncateMeta
 } from '../src/data/buildDestinationJsonLd.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -34,6 +43,12 @@ function esc(str = '') {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function withOrgNode(doc) {
+  if (!doc || !Array.isArray(doc['@graph'])) return doc;
+  const hasOrg = doc['@graph'].some((n) => n['@id'] === TRAVELVRSE_ORG_NODE['@id']);
+  return hasOrg ? doc : { ...doc, '@graph': [TRAVELVRSE_ORG_NODE, ...doc['@graph']] };
 }
 
 function injectIntoTemplate(
@@ -86,6 +101,20 @@ function injectIntoTemplate(
     `<div id="root"><div class="prerender-seo-shell">${bodyHtml}</div></div>`
   );
   return html;
+}
+
+function renderStoryBeatsHtml(hood) {
+  const beats = Object.values(hood.storyBeats || {});
+  if (!beats.length) return '';
+  return `<section aria-label="${esc(hood.cityName)} 4-Beat Sensory Trade-Offs">
+    <h2>4-Beat ${esc(hood.cityName)} Vibe Match Trade-Offs</h2>
+    <ul>${beats
+      .map(
+        (b) =>
+          `<li><strong>${esc(b.beatLabel)} &mdash; ${esc(b.storyWhisper)}</strong> Left: ${esc(b.left?.label)} (${esc(b.left?.subLabel)}) &mdash; ${esc(b.left?.whisper)} | Right: ${esc(b.right?.label)} (${esc(b.right?.subLabel)}) &mdash; ${esc(b.right?.whisper)}</li>`
+      )
+      .join('')}</ul>
+  </section>`;
 }
 
 function renderLondonHubBody(hood) {
@@ -144,7 +173,14 @@ function renderLondonHubBody(hood) {
         <td><strong><a href="${hubPath}/stays/${esc(s.id)}">${esc(s.name)}</a></strong><br />${esc(s.address || hood.cityName)}, ${esc(s.postcode || hood.postcode)}</td>
         <td>${esc(s.bestFor)}</td>
         <td>${esc(s.walkability)}</td>
-        <td><strong>Sleep &amp; Sound:</strong> ${esc(s.sleepAndSound?.headline || '')} <strong>Design &amp; Light:</strong> ${esc(s.designAndLight?.headline || '')} <strong>Best Window:</strong> ${esc(s.bestWindow || '')} <strong>Love:</strong> ${esc(s.loveThisIf)} <strong>Skip if:</strong> ${esc(s.avoidThisIf)}</td>
+        <td>
+          <strong>Sleep &amp; Sound:</strong> ${esc(s.sleepAndSound?.headline || '')}
+          <strong>Design &amp; Light:</strong> ${esc(s.designAndLight?.headline || '')}
+          <strong>Best Window:</strong> ${esc(s.bestWindow || '')}
+          <strong>Love:</strong> ${esc(s.loveThisIf)}
+          <strong>Skip if:</strong> ${esc(s.avoidThisIf)}
+          ${s.onsiteVenues?.length ? `<br /><strong>On-Site Spaces:</strong> ${s.onsiteVenues.map((v) => `${esc(v.name)} (${esc(v.tag)} &middot; ${esc(v.bestWindow)}): ${esc(v.note)}`).join(' | ')}` : ''}
+        </td>
         <td>From &pound;${s.indicativeRate}/night</td>
       </tr>`
     )
@@ -173,7 +209,20 @@ function renderLondonHubBody(hood) {
   const toursHtml = (hood.tours || [])
     .map(
       (t) =>
-        `<li><strong>${esc(t.name)}</strong> (${esc(t.duration)}${t.price ? ` &middot; &pound;${esc(t.price)}` : ''}): ${esc(t.whyShort)} ${t.soundAndAtmosphere?.headline ? `Sound: ${esc(t.soundAndAtmosphere.headline)}. ` : ''}${t.bestWindow ? `Best window: ${esc(t.bestWindow)}.` : ''}</li>`
+        `<article>
+          <h3>${esc(t.name)} (${esc(t.category)} &middot; ${esc(t.duration)}${t.price ? ` &middot; &pound;${esc(t.price)}` : ''})</h3>
+          <p>${esc(t.whyShort)}</p>
+          <ul>
+            ${t.soundAndAtmosphere ? `<li><strong>Sound &amp; Atmosphere:</strong> ${esc(t.soundAndAtmosphere.headline)} &mdash; ${esc(t.soundAndAtmosphere.conversationEase)}</li>` : ''}
+            ${t.designAndSetting ? `<li><strong>Design &amp; Setting:</strong> ${esc(t.designAndSetting.headline)} &mdash; ${esc(t.designAndSetting.character)}</li>` : ''}
+            ${t.timeOfDayShift ? `<li><strong>Time-of-Day Shift:</strong> Morning: ${esc(t.timeOfDayShift.morning)} | Midday: ${esc(t.timeOfDayShift.midday)} | Evening: ${esc(t.timeOfDayShift.evening)}</li>` : ''}
+            ${t.hostVibe ? `<li><strong>Host Vibe:</strong> ${esc(t.hostVibe.warmthVerdict)} (${esc(t.hostVibe.welcomeStyle)})</li>` : ''}
+            ${t.bestWindow ? `<li><strong>Best Window:</strong> ${esc(t.bestWindow)}</li>` : ''}
+            ${t.whoYoullMeet ? `<li><strong>Who You&rsquo;ll Meet:</strong> ${esc(t.whoYoullMeet)}</li>` : ''}
+            ${t.insiderTip ? `<li><strong>Insider Tip:</strong> ${esc(t.insiderTip)}</li>` : ''}
+            ${t.skipThisIf ? `<li><strong>Skip If:</strong> ${esc(t.skipThisIf)}</li>` : ''}
+          </ul>
+        </article>`
     )
     .join('');
 
@@ -212,13 +261,14 @@ function renderLondonHubBody(hood) {
       ${trendingHtml}
       ${seasonalSouthBankHtml}
       ${destinationSigHtml}
+      ${renderStoryBeatsHtml(hood)}
       ${checklistHtml ? `<section><h2>${esc(hood.cityName)} Local Rituals &amp; Vibe Checklist</h2><ul>${checklistHtml}</ul></section>` : ''}
       <section>
         <h2>Compare All ${hood.stays.length} ${esc(hood.cityName)} Stays Side-by-Side (${esc(hood.postcode)})</h2>
         ${comparison ? `<p><a href="/compare/${esc(comparison.slug)}">Read full side-by-side comparison: ${esc(comparison.headline)} &rarr;</a></p>` : ''}
         <table>
           <thead>
-            <tr><th>Hotel &amp; Address</th><th>Best For</th><th>Walkability</th><th>5-Pillar Signature &amp; Honest Fit</th><th>Indicative Rate</th></tr>
+            <tr><th>Hotel &amp; Address</th><th>Best For</th><th>Walkability</th><th>5-Pillar Signature, On-Site Spaces &amp; Honest Fit</th><th>Indicative Rate</th></tr>
           </thead>
           <tbody>${stayRows}</tbody>
         </table>
@@ -227,7 +277,7 @@ function renderLondonHubBody(hood) {
         <h2>All ${hood.gems.length} Independent ${esc(hood.cityName)} Local Gems (${esc(hood.postcode)})</h2>
         ${gemCardsHtml}
       </section>
-      ${toursHtml ? `<section><h2>Curated Walks &amp; Tours in ${esc(hood.cityName)}</h2><ul>${toursHtml}</ul></section>` : ''}
+      ${toursHtml ? `<section><h2>Curated Walks &amp; Tours in ${esc(hood.cityName)}</h2>${toursHtml}</section>` : ''}
       ${tribesHtml ? `<section><h2>Who You&rsquo;ll Meet in ${esc(hood.cityName)}</h2><ul>${tribesHtml}</ul></section>` : ''}
       ${quizHtml ? `<section><h2>${esc(hood.cityName)} Local Insider Answers &amp; Field Notes</h2>${quizHtml}</section>` : ''}
       <section>
@@ -246,6 +296,7 @@ function renderLondonStayBody(hood, stay) {
   const hubPath = `/destinations/london/${hood.slug}`;
   const comparison = getComparisonForNeighbourhood(hood.slug);
   const otherStays = (hood.stays || []).filter((s) => s.id !== stay.id);
+  const stayFaqs = buildStayFaqsList(hood, stay);
 
   return `
     <main>
@@ -253,10 +304,11 @@ function renderLondonStayBody(hood, stay) {
       <p>${esc(stay.stayFormat || 'Boutique Stay')} &middot; ${esc(stay.postcode || hood.postcode)} &middot; ${stay.vibeMatchBase}% Vibe Match &middot; Verified by <a href="/scouts/alex-hurd">${esc(SCOUT_ALEX_HURD.name)}</a> &middot; <a href="https://atmosvibe.io/signatures/london/${esc(hood.slug)}">Atmosvibe Dataset</a></p>
       <h1>${esc(stay.name)}: 5-Pillar Vibe Signature &amp; Stay Guide</h1>
       <p><strong>Quick Answer:</strong> ${esc(stay.bestFor)}. ${esc(stay.loveThisIf)} (${esc(stay.walkability)}). Indicative rate from &pound;${stay.indicativeRate}/night.</p>
-      <p>${esc(stay.address || hood.cityName)}, ${esc(stay.postcode || hood.postcode)} &middot; <a href="${hubPath}">Back to ${esc(hood.cityName)} Hub &rarr;</a></p>
+      <p>${esc(stay.address || hood.cityName)}, ${esc(stay.postcode || hood.postcode)}${stay.officialUrl ? ` &middot; <a href="${esc(stay.officialUrl)}" target="_blank" rel="noopener noreferrer">Official Property Website</a>` : ''} &middot; <a href="${hubPath}">Back to ${esc(hood.cityName)} Hub &rarr;</a></p>
 
       <section>
         <h2>5-Pillar Atmosvibe Property Vibe Signature</h2>
+        ${stay.sensoryScores ? `<p><strong>Atmosvibe Sensory Scores:</strong> Sleep &amp; Acoustic Calm ${stay.sensoryScores.acousticCalm}/100 &middot; Local Character ${stay.sensoryScores.localCharacter}/100 &middot; Design Edge ${stay.sensoryScores.designEdge}/100</p>` : ''}
         <ul>
           ${stay.sleepAndSound ? `<li><strong>Sleep &amp; Sound:</strong> ${esc(stay.sleepAndSound.headline)}. ${esc(stay.sleepAndSound.bedroomQuiet)} ${esc(stay.sleepAndSound.socialNoise || '')} ${stay.sleepAndSound.roomTip ? `Room tip: ${esc(stay.sleepAndSound.roomTip)}` : ''}</li>` : ''}
           ${stay.designAndLight ? `<li><strong>Design &amp; Light:</strong> ${esc(stay.designAndLight.headline)}. Materials: ${esc(stay.designAndLight.materials)}. Light mood: ${esc(stay.designAndLight.lightingMood)}</li>` : ''}
@@ -284,7 +336,7 @@ function renderLondonStayBody(hood, stay) {
       ${comparison ? `<p><a href="/compare/${esc(comparison.slug)}">${esc(comparison.headline)} &rarr;</a></p>` : ''}
       ${otherStays.length ? `<section><h2>Other Verified Stays in ${esc(hood.cityName)}</h2><ul>${otherStays.map((o) => `<li><a href="${hubPath}/stays/${esc(o.id)}">${esc(o.name)}</a> (from &pound;${o.indicativeRate}/nt) &mdash; ${esc(o.bestFor)}</li>`).join('')}</ul></section>` : ''}
 
-      ${stay.faqs?.length ? `<section><h2>Frequently Asked Questions About ${esc(stay.name)}</h2>${stay.faqs.map((f) => `<article><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></article>`).join('')}</section>` : ''}
+      ${stayFaqs.length ? `<section><h2>Frequently Asked Questions About ${esc(stay.name)}</h2>${stayFaqs.map((f) => `<article><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></article>`).join('')}</section>` : ''}
 
       <section>
         <h2>${esc(EDITORIAL_DISCLOSURE.title)}</h2>
@@ -297,6 +349,8 @@ function renderLondonStayBody(hood, stay) {
 function renderLondonPlaceBody(hood, gem) {
   const hubPath = `/destinations/london/${hood.slug}`;
   const siblingGems = (hood.gems || []).filter((g) => g.id !== gem.id);
+  const placeFaqs = buildPlaceFaqsList(hood, gem);
+  const matchPath = hood.slug === 'south-bank' ? '/pull/southbank' : `/vibe-match/${hood.matchSlug || hood.slug}`;
 
   return `
     <main>
@@ -307,6 +361,7 @@ function renderLondonPlaceBody(hood, gem) {
 
       <section>
         <h2>5-Pillar Atmosvibe Local Gem Signature</h2>
+        ${gem.sensoryScores ? `<p><strong>Atmosvibe Sensory Scores:</strong> Acoustic Calm ${gem.sensoryScores.acousticCalm}/100 &middot; Local Character ${gem.sensoryScores.localCharacter}/100 &middot; Design &amp; Setting ${gem.sensoryScores.designEdge}/100</p>` : ''}
         <ul>
           ${gem.soundAndAtmosphere ? `<li><strong>Sound &amp; Atmosphere:</strong> ${esc(gem.soundAndAtmosphere.headline)}. Conversation ease: ${esc(gem.soundAndAtmosphere.conversationEase)}. ${esc(gem.soundAndAtmosphere.acousticNote || '')}</li>` : ''}
           ${gem.designAndSetting ? `<li><strong>Design &amp; Setting:</strong> ${esc(gem.designAndSetting.headline)}. ${esc(gem.designAndSetting.character)}. Lighting: ${esc(gem.designAndSetting.lightingMood)}</li>` : ''}
@@ -326,9 +381,9 @@ function renderLondonPlaceBody(hood, gem) {
 
       ${siblingGems.length ? `<section><h2>More Independent ${esc(hood.cityName)} Local Gems</h2><ul>${siblingGems.map((o) => `<li><a href="${hubPath}/places/${esc(o.id)}">${esc(o.name)}</a> (${esc(o.walkTime)})</li>`).join('')}</ul></section>` : ''}
 
-      <p><a href="${hubPath}">Explore Full ${esc(hood.cityName)} Neighbourhood Hub &rarr;</a> &middot; <a href="/vibe-match/${esc(hood.matchSlug || hood.slug)}">Take ${esc(hood.cityName)} Vibe Match &rarr;</a></p>
+      <p><a href="${hubPath}">Explore Full ${esc(hood.cityName)} Neighbourhood Hub &rarr;</a> &middot; <a href="${matchPath}">Take ${esc(hood.cityName)} Vibe Match &rarr;</a></p>
 
-      ${gem.faqs?.length ? `<section><h2>Frequently Asked Questions About ${esc(gem.name)}</h2>${gem.faqs.map((f) => `<article><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></article>`).join('')}</section>` : ''}
+      ${placeFaqs.length ? `<section><h2>Frequently Asked Questions About ${esc(gem.name)}</h2>${placeFaqs.map((f) => `<article><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></article>`).join('')}</section>` : ''}
 
       <section>
         <h2>${esc(EDITORIAL_DISCLOSURE.title)}</h2>
@@ -342,6 +397,7 @@ function renderComparisonBody(comparison, hood, stayA, stayB) {
   const isSouthBank = comparison.slug === 'sea-containers-vs-bankside-hotel';
   const [canonicalSea, canonicalBankside] = SOUTHBANK_HOTELS_CANONICAL;
   const hubPath = `/destinations/london/${hood.slug}`;
+  const comparisonFaqs = buildComparisonFaqsList(comparison);
 
   const addressA = isSouthBank ? canonicalSea.address : `${stayA.address || hood.cityName}, ${stayA.postcode || hood.postcode}`;
   const addressB = isSouthBank ? canonicalBankside.address : `${stayB.address || hood.cityName}, ${stayB.postcode || hood.postcode}`;
@@ -386,6 +442,8 @@ function renderComparisonBody(comparison, hood, stayA, stayB) {
         </table>
       </section>
 
+      ${comparisonFaqs.length ? `<section><h2>Frequently Asked Questions: ${esc(stayA.name)} vs. ${esc(stayB.name)}</h2>${comparisonFaqs.map((f) => `<article><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></article>`).join('')}</section>` : ''}
+
       <section>
         <h2>More London Hotel Comparisons</h2>
         <ul>${LONDON_COMPARISONS.filter((c) => c.slug !== comparison.slug).map((c) => `<li><a href="/compare/${esc(c.slug)}">${esc(c.headline)}</a></li>`).join('')}</ul>
@@ -395,6 +453,17 @@ function renderComparisonBody(comparison, hood, stayA, stayB) {
         <h2>${esc(EDITORIAL_DISCLOSURE.title)}</h2>
         <p>${esc(EDITORIAL_DISCLOSURE.summary)} ${esc(EDITORIAL_DISCLOSURE.affiliateNote)}</p>
       </section>
+    </main>
+  `;
+}
+
+function renderVibeMatchBody(hood, { extraLinksHtml = '' } = {}) {
+  return `
+    <main>
+      <h1>${esc(hood.cityName)}, London Vibe Match</h1>
+      <p>4 quick visual trade-offs (20 seconds) to match ${esc(hood.fullTitle)} (${esc(hood.postcode)}) to your mood and surface your best-fitting verified boutique stays and independent local gems.</p>
+      ${renderStoryBeatsHtml(hood)}
+      <p><a href="/destinations/london/${esc(hood.slug)}">Explore the Full ${esc(hood.cityName)} Guide &amp; Hotels &rarr;</a>${extraLinksHtml}</p>
     </main>
   `;
 }
@@ -439,51 +508,61 @@ function renderScoutProfileBody() {
 
 const londonHoods = getAllLondonNeighbourhoods();
 
-const londonHubRoutes = londonHoods.map((hood) => ({
-  routePath: `destinations/london/${hood.slug}`,
-  title: `What's Vibing in ${hood.fullTitle} — Local Gems, Stays & Insider Guide (2026) | Travelvrse`,
-  description: `Discover what is vibey in ${hood.cityName}, London (${hood.postcode}): ${hood.tagline} Field-checked local gems, boutique stays, walks and Atmosvibe verified neighbourhood guide.`,
-  canonicalUrl: `${SITE_ORIGIN}/destinations/london/${hood.slug}`,
-  ogImage: `${SITE_ORIGIN}${hood.heroPhoto}`,
-  jsonLd: buildNeighbourhoodJsonLd(hood, {
-    trendSignal: getDestinationTrendSignal(hood.slug),
-    checklistItems: ATMOSVIBE_CHECKLIST_POOLS[hood.id] || []
-  }),
-  bodyHtml: renderLondonHubBody(hood)
-}));
+const londonHubRoutes = londonHoods.map((hood) => {
+  const { title, description } = buildHubMeta(hood);
+  return {
+    routePath: `destinations/london/${hood.slug}`,
+    title,
+    description,
+    canonicalUrl: `${SITE_ORIGIN}/destinations/london/${hood.slug}`,
+    ogImage: `${SITE_ORIGIN}${hood.heroPhoto}`,
+    jsonLd: buildNeighbourhoodJsonLd(hood, {
+      trendSignal: getDestinationTrendSignal(hood.slug),
+      checklistItems: ATMOSVIBE_CHECKLIST_POOLS[hood.id] || []
+    }),
+    bodyHtml: renderLondonHubBody(hood)
+  };
+});
 
 const londonStayRoutes = londonHoods.flatMap((hood) =>
-  (hood.stays || []).map((stay) => ({
-    routePath: `destinations/london/${hood.slug}/stays/${stay.id}`,
-    title: `${stay.name} Vibe Signature — ${hood.cityName}, London (${stay.postcode || hood.postcode}) | Travelvrse`,
-    description: `${stay.bestFor} in ${hood.fullTitle}. ${stay.sleepAndSound?.headline || stay.loveThisIf} Indicative rate from £${stay.indicativeRate}/night.`,
-    canonicalUrl: `${SITE_ORIGIN}/destinations/london/${hood.slug}/stays/${stay.id}`,
-    ogImage: `${SITE_ORIGIN}${stay.image}`,
-    jsonLd: buildStayJsonLd(hood, stay),
-    bodyHtml: renderLondonStayBody(hood, stay)
-  }))
+  (hood.stays || []).map((stay) => {
+    const { title, description } = buildStayMeta(hood, stay);
+    return {
+      routePath: `destinations/london/${hood.slug}/stays/${stay.id}`,
+      title,
+      description,
+      canonicalUrl: `${SITE_ORIGIN}/destinations/london/${hood.slug}/stays/${stay.id}`,
+      ogImage: `${SITE_ORIGIN}${stay.image}`,
+      jsonLd: buildStayJsonLd(hood, stay),
+      bodyHtml: renderLondonStayBody(hood, stay)
+    };
+  })
 );
 
 const londonPlaceRoutes = londonHoods.flatMap((hood) =>
-  (hood.gems || []).map((gem) => ({
-    routePath: `destinations/london/${hood.slug}/places/${gem.id}`,
-    title: `${gem.name} Vibe Signature — ${hood.cityName}, London (${gem.postcode || hood.postcode}) | Travelvrse`,
-    description: `${gem.desc} Best time: ${gem.bestWindow}. Insider tip: ${gem.insiderTip}`,
-    canonicalUrl: `${SITE_ORIGIN}/destinations/london/${hood.slug}/places/${gem.id}`,
-    ogImage: `${SITE_ORIGIN}${gem.image}`,
-    jsonLd: buildPlaceJsonLd(hood, gem),
-    bodyHtml: renderLondonPlaceBody(hood, gem)
-  }))
+  (hood.gems || []).map((gem) => {
+    const { title, description } = buildPlaceMeta(hood, gem);
+    return {
+      routePath: `destinations/london/${hood.slug}/places/${gem.id}`,
+      title,
+      description,
+      canonicalUrl: `${SITE_ORIGIN}/destinations/london/${hood.slug}/places/${gem.id}`,
+      ogImage: `${SITE_ORIGIN}${gem.image}`,
+      jsonLd: buildPlaceJsonLd(hood, gem),
+      bodyHtml: renderLondonPlaceBody(hood, gem)
+    };
+  })
 );
 
 const comparisonRoutes = LONDON_COMPARISONS.map((comparison) => {
   const hood = getLondonNeighbourhoodBySlug(comparison.neighbourhoodSlug);
   const stayA = hood?.stays?.find((s) => s.id === comparison.stayAId);
   const stayB = hood?.stays?.find((s) => s.id === comparison.stayBId);
+  const { title, description } = buildComparisonMeta(comparison);
   return {
     routePath: `compare/${comparison.slug}`,
-    title: comparison.metaTitle,
-    description: comparison.metaDescription,
+    title,
+    description,
     canonicalUrl: `${SITE_ORIGIN}/compare/${comparison.slug}`,
     ogType: 'article',
     ogImage: comparison.ogImage,
@@ -497,24 +576,43 @@ const expansionVibeMatchRoutes = londonHoods
   .map((hood) => {
     const matchPath = `vibe-match/${hood.matchSlug || hood.slug}`;
     const canonicalUrl = `${SITE_ORIGIN}/${matchPath}`;
+    const { title, description } = buildVibeMatchMeta(hood);
     return {
       routePath: matchPath,
-      title: `${hood.fullTitle} Vibe Match — Find Your Stay & Mood in 20s | Travelvrse`,
-      description: `4 quick visual trade-offs to match ${hood.fullTitle} (${hood.postcode}) to your mood and discover verified stays and independent local gems.`,
+      title,
+      description,
       canonicalUrl,
       ogImage: `${SITE_ORIGIN}${hood.heroPhoto}`,
       jsonLd: buildVibeMatchJsonLd(hood, canonicalUrl),
-      bodyHtml: `
-        <main>
-          <h1>${esc(hood.cityName)}, London Vibe Match</h1>
-          <p>4 quick visual trade-offs (20 seconds) to match ${esc(hood.fullTitle)} (${esc(hood.postcode)}) to your mood and surface your best-fitting boutique stays and zero-chain local gems.</p>
-          <p><a href="/destinations/london/${esc(hood.slug)}">Explore the Full ${esc(hood.cityName)} Guide &amp; Hotels &rarr;</a></p>
-        </main>
-      `
+      bodyHtml: renderVibeMatchBody(hood)
     };
   });
 
 const southBankHood = getLondonNeighbourhoodBySlug('south-bank');
+const sbMatchMeta = buildVibeMatchMeta(southBankHood);
+
+const partnerFaqs = [
+  {
+    q: 'How does Travelvrse improve mobile direct booking conversion for hotels, cruise lines and tour operators?',
+    a: "Over 60% of travel starts on mobile, where static room grids lose attention fast. Travelvrse replaces passive scrolling with a 20-second interactive Vibe Match and Vibe Walk that capture each traveller's mood, show their best-matching visuals and room or excursion upgrades, and convert them straight inside a white-label mobile journey."
+  },
+  {
+    q: 'How do white-label Vibe Match and Vibe Walk deploy across our existing channels?',
+    a: 'Each journey is configured under your own brand and runs in any mobile or desktop browser with no app download required. Travel brands and DMOs link to it from paid social, Instagram, TikTok, email campaigns, QR codes and their own website.'
+  },
+  {
+    q: 'How does Travelvrse help DMOs and tourism boards with visitor dispersion and destination data?',
+    a: 'Travelvrse pairs flagship icons with adjacent neighbourhoods, quieter times of day and independent local businesses while capturing live first-party demand data on visitor moods, pace and neighbourhood preferences.'
+  },
+  {
+    q: 'How does Travelvrse support AI search visibility (GEO) in ChatGPT, Gemini and Perplexity?',
+    a: 'Travelvrse anchors your hotel, cruise or tour to structured, neighbourhood-specific local content and Atmosvibe sensory context so search engines and AI assistants connect your brand to high-intent local trips.'
+  },
+  {
+    q: 'How is Travelvrse priced for travel brands and DMOs?',
+    a: 'Travelvrse is licensed on a simple white-label licence fee rather than OTA-style booking commissions, allowing travel brands to convert matched guests and sell room or experience upgrades without percentage OTA commission drag.'
+  }
+];
 
 const ROUTES = [
   ...londonHubRoutes,
@@ -524,38 +622,44 @@ const ROUTES = [
   ...expansionVibeMatchRoutes,
   {
     routePath: 'scouts/alex-hurd',
-    title: `${SCOUT_ALEX_HURD.name} (${SCOUT_ALEX_HURD.handle}) — Verified London South Bank Scout | Travelvrse`,
-    description: SCOUT_ALEX_HURD.bio,
-    canonicalUrl: CANONICAL_URLS.scoutAlexHurd,
-    jsonLd: buildScoutProfileJsonLd(),
+    title: truncateMeta(`${SCOUT_ALEX_HURD.name} (${SCOUT_ALEX_HURD.handle}) — Verified London Scout | Travelvrse`, 68),
+    description: truncateMeta(SCOUT_ALEX_HURD.bio, 158),
+    canonicalUrl: `${SITE_ORIGIN}/scouts/alex-hurd`,
+    jsonLd: withOrgNode(buildScoutProfileJsonLd()),
     bodyHtml: renderScoutProfileBody()
   },
   {
     routePath: 'pull/southbank',
-    title: 'South Bank, London Vibe Match — Feel the Place Before You Book | Travelvrse',
-    description:
-      'Take the 30-second South Bank Vibe Match: 4 visual trade-offs to discover how you want London’s South Bank to feel and explore curated SE1 hotels near Tate Modern.',
+    title: sbMatchMeta.title,
+    description: sbMatchMeta.description,
     canonicalUrl: `${SITE_ORIGIN}/pull/southbank`,
     ogImage: `${SITE_ORIGIN}/media/southbank/pull-golden-hour.jpg`,
     jsonLd: buildVibeMatchJsonLd(southBankHood, `${SITE_ORIGIN}/pull/southbank`),
-    bodyHtml: `
-      <main>
-        <h1>South Bank, London Vibe Match</h1>
-        <p>4 quick visual trade-offs (20 seconds) to match London&rsquo;s South Bank (SE1) to your mood, compare your taste with local scout Alex Hurd (@AlexCulture), and discover curated stays near Tate Modern.</p>
-        <p><a href="/destinations/london/south-bank">Explore the Full South Bank Guide &amp; Hotels &rarr;</a> &middot; <a href="/play/sea-containers">Start Sea Containers 3D Vibe Walk &rarr;</a></p>
-      </main>
-    `
+    bodyHtml: renderVibeMatchBody(southBankHood, {
+      extraLinksHtml: ' &middot; <a href="/play/sea-containers">Start Sea Containers 3D Vibe Walk &rarr;</a>'
+    })
+  },
+  {
+    routePath: 'vibe-match/southbank',
+    title: sbMatchMeta.title,
+    description: sbMatchMeta.description,
+    canonicalUrl: `${SITE_ORIGIN}/pull/southbank`,
+    ogImage: `${SITE_ORIGIN}/media/southbank/pull-golden-hour.jpg`,
+    jsonLd: buildVibeMatchJsonLd(southBankHood, `${SITE_ORIGIN}/pull/southbank`),
+    bodyHtml: renderVibeMatchBody(southBankHood, {
+      extraLinksHtml: ' &middot; <a href="/play/sea-containers">Start Sea Containers 3D Vibe Walk &rarr;</a>'
+    })
   },
   {
     routePath: 'pull/copenhagen',
-    title: 'Copenhagen Indre By Vibe Match — Feel the Place Before You Book | Travelvrse',
-    description:
-      'Take the 20-second Copenhagen Indre By Vibe Match: 4 visual trade-offs to match Nordic design, canals, and hidden courtyards to your trip mood.',
+    title: 'Copenhagen Indre By Vibe Match (20s Guide) | Travelvrse',
+    description: 'Take the 20-second Copenhagen Indre By Vibe Match: 4 visual trade-offs to match Nordic design, canals, and hidden courtyards to your trip.',
     canonicalUrl: `${SITE_ORIGIN}/pull/copenhagen`,
     ogImage: `${SITE_ORIGIN}/media/copenhagen/nyhavn-dusk.jpg`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
+        TRAVELVRSE_ORG_NODE,
         {
           '@type': 'WebApplication',
           '@id': `${SITE_ORIGIN}/pull/copenhagen#app`,
@@ -581,15 +685,95 @@ const ROUTES = [
     `
   },
   {
+    routePath: 'marketplace',
+    title: 'All London Guides & 3D Vibe Walks | Travelvrse',
+    description: 'Explore Vibe Matches, interactive 3D Vibe Walks and Atmosvibe-verified local guides across London neighbourhoods, Copenhagen and beyond.',
+    canonicalUrl: `${SITE_ORIGIN}/marketplace`,
+    ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg`,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        TRAVELVRSE_ORG_NODE,
+        {
+          '@type': 'CollectionPage',
+          '@id': `${SITE_ORIGIN}/marketplace#collection`,
+          name: 'Travelvrse — All Destinations & Vibe Walks',
+          url: `${SITE_ORIGIN}/marketplace`,
+          publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+          isBasedOn: { '@id': 'https://atmosvibe.io/signatures/london/south-bank' }
+        },
+        {
+          '@type': 'ItemList',
+          name: 'Curated London Neighbourhood Guides',
+          itemListElement: londonHoods.map((h, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: h.fullTitle,
+            url: `${SITE_ORIGIN}/destinations/london/${h.slug}`
+          }))
+        }
+      ]
+    },
+    bodyHtml: `
+      <main>
+        <h1>All Destinations, Vibe Matches &amp; Interactive Vibe Walks</h1>
+        <p>Explore Atmosvibe-verified London neighbourhood guides, 20-second Vibe Matches and interactive 3D Vibe Walks.</p>
+        <h2>Canonical London Neighbourhood Guides</h2>
+        <ul>${londonHoods.map((h) => `<li><a href="/destinations/london/${esc(h.slug)}">${esc(h.fullTitle)} (${esc(h.postcode)})</a> &mdash; ${esc(h.tagline)}</li>`).join('')}</ul>
+        <h2>Head-to-Head Hotel Comparisons</h2>
+        <ul>${LONDON_COMPARISONS.map((c) => `<li><a href="/compare/${esc(c.slug)}">${esc(c.headline)}</a></li>`).join('')}</ul>
+        <h2>Interactive Experiences</h2>
+        <ul>
+          <li><a href="/pull/southbank">South Bank 20-Second Vibe Match</a></li>
+          <li><a href="/play/sea-containers">South Bank &amp; Sea Containers 3D Vibe Walk</a></li>
+          <li><a href="/play/25-hours">Copenhagen 25hours Hotel Indre By Vibe Walk</a></li>
+          <li><a href="/play/ted-lasso">Richmond Ted Lasso Neighbourhood Vibe Walk</a></li>
+        </ul>
+      </main>
+    `
+  },
+  {
+    routePath: 'creator',
+    title: 'For Local Scouts & Creators | Travelvrse',
+    description: 'Turn your neighbourhood taste into live Vibe Matches on Travelvrse, curate local stays and independent gems, and earn as a Verified Scout.',
+    canonicalUrl: `${SITE_ORIGIN}/creator`,
+    ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg`,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        TRAVELVRSE_ORG_NODE,
+        {
+          '@type': 'WebPage',
+          '@id': `${SITE_ORIGIN}/creator#webpage`,
+          url: `${SITE_ORIGIN}/creator`,
+          name: 'For Local Scouts & Creators | Travelvrse',
+          publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+          isBasedOn: { '@id': 'https://atmosvibe.io/signatures/london/south-bank' }
+        }
+      ]
+    },
+    bodyHtml: `
+      <main>
+        <h1>For Local Scouts &amp; Neighbourhood Creators</h1>
+        <p>Turn the local cafés, independent makers, quiet windows and stays you actually recommend into live 20-second Vibe Matches and earn Verified Scout attribution across Travelvrse and Atmosvibe.</p>
+        <ul>
+          <li><strong>Curate real neighbourhood taste:</strong> Package zero-chain spots and boutique stays into an interactive 4-beat pull.</li>
+          <li><strong>Earn when travellers match and book:</strong> Connect your creator profile to qualified discovery and booking journeys.</li>
+          <li><strong>Verified Scout authority:</strong> See an active deployment on <a href="/scouts/alex-hurd">Alex Hurd (@AlexCulture)</a> &amp; <a href="/destinations/london/south-bank">South Bank (SE1)</a>.</li>
+        </ul>
+      </main>
+    `
+  },
+  {
     routePath: 'partner',
-    title: 'White-Label Mobile Discovery for Hotels, Cruise, Tour Brands & DMOs | Travelvrse',
-    description:
-      'Increase mobile direct booking conversion, personalisation and AI search visibility (GEO) for hotels, cruise and tour brands, and drive visitor dispersion and destination intent data for DMOs with Travelvrse.',
+    title: 'White-Label Discovery for Travel Brands & DMOs | Travelvrse',
+    description: 'Lift mobile booking conversion, personalisation and AI search visibility (GEO) for hotels, cruise, tour brands & DMOs on a simple licence fee.',
     canonicalUrl: `${SITE_ORIGIN}/partner`,
     ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
+        TRAVELVRSE_ORG_NODE,
         {
           '@type': 'SoftwareApplication',
           '@id': `${SITE_ORIGIN}/partner#platform`,
@@ -607,13 +791,7 @@ const ROUTES = [
             'DMO visitor dispersion and destination demand data',
             'Local SEO and AI search visibility (GEO) gateway'
           ],
-          provider: {
-            '@type': 'Organization',
-            '@id': `${SITE_ORIGIN}/#organization`,
-            name: 'Travelvrse',
-            url: SITE_ORIGIN,
-            sameAs: ['https://www.linkedin.com/company/travelvrse', 'https://travelvrse.substack.com']
-          },
+          provider: { '@id': `${SITE_ORIGIN}/#organization` },
           citation: 'https://atmosvibe.io',
           audience: {
             '@type': 'BusinessAudience',
@@ -623,48 +801,11 @@ const ROUTES = [
         {
           '@type': 'FAQPage',
           '@id': `${SITE_ORIGIN}/partner#faq`,
-          mainEntity: [
-            {
-              '@type': 'Question',
-              name: 'How does Travelvrse improve mobile direct booking conversion for hotels, cruise lines and tour operators?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: "Over 60% of travel starts on mobile, where static room grids lose attention fast. Travelvrse replaces passive scrolling with a 20-second interactive Vibe Match and Vibe Walk that capture each traveller's mood, show their best-matching visuals and room or excursion upgrades, and convert them straight inside a white-label mobile journey."
-              }
-            },
-            {
-              '@type': 'Question',
-              name: 'How do white-label Vibe Match and Vibe Walk deploy across our existing channels?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Each journey is configured under your own brand and runs in any mobile or desktop browser with no app download required. Travel brands and DMOs link to it from paid social, Instagram, TikTok, email campaigns, QR codes and their own website.'
-              }
-            },
-            {
-              '@type': 'Question',
-              name: 'How does Travelvrse help DMOs and tourism boards with visitor dispersion and destination data?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Travelvrse pairs flagship icons with adjacent neighbourhoods, quieter times of day and independent local businesses while capturing live first-party demand data on visitor moods, pace and neighbourhood preferences.'
-              }
-            },
-            {
-              '@type': 'Question',
-              name: 'How does Travelvrse support AI search visibility (GEO) in ChatGPT, Gemini and Perplexity?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Travelvrse anchors your hotel, cruise or tour to structured, neighbourhood-specific local content and Atmosvibe sensory context so search engines and AI assistants connect your brand to high-intent local trips.'
-              }
-            },
-            {
-              '@type': 'Question',
-              name: 'How is Travelvrse priced for travel brands and DMOs?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Travelvrse is licensed on a simple white-label licence fee rather than OTA-style booking commissions, allowing travel brands to convert matched guests and sell room or experience upgrades without percentage OTA commission drag.'
-              }
-            }
-          ]
+          mainEntity: partnerFaqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a }
+          }))
         }
       ]
     },
@@ -697,29 +838,33 @@ const ROUTES = [
         <p>Track live travel intent, what is vibing locally and how your property stacks up against the wider neighbourhood. For DMOs and tourism boards, guide visitors beyond bottleneck landmarks into emerging neighbourhoods and quieter times of day while capturing live first-party destination data.</p>
         <h2>Live Reference Deployments</h2>
         <p>See Travelvrse live across London: <a href="/destinations/london/south-bank">South Bank (SE1)</a> &middot; <a href="/destinations/london/richmond">Richmond (TW9)</a> &middot; <a href="/destinations/london/fulham-putney">Fulham &amp; Putney</a> &middot; <a href="/destinations/london/borough-bermondsey">Borough &amp; Bermondsey</a> &middot; <a href="/destinations/london/soho">Soho</a> &middot; <a href="/destinations/london/shoreditch">Shoreditch</a>.</p>
+        <section>
+          <h2>Common Questions from Travel Brands &amp; DMOs</h2>
+          <dl>
+            ${partnerFaqs.map((f) => `<dt><strong>${esc(f.q)}</strong></dt><dd>${esc(f.a)}</dd>`).join('')}
+          </dl>
+        </section>
       </main>
     `
   },
   {
     routePath: 'about',
-    title: 'About Us & Journal | Travelvrse — The Vibe-First Travel Guide',
-    description:
-      'Meet the team behind Travelvrse and Atmosvibe, and read our Vibe Insights journal on neighbourhood discovery, mobile travel conversion and AI search.',
+    title: 'About Us & Journal | Travelvrse',
+    description: 'Meet the team behind Travelvrse and Atmosvibe, and read our Vibe Insights journal on neighbourhood discovery and mobile travel conversion.',
     canonicalUrl: `${SITE_ORIGIN}/about`,
     ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg`,
     jsonLd: {
       '@context': 'https://schema.org',
-      '@type': 'AboutPage',
-      name: 'About Travelvrse & Journal',
-      url: `${SITE_ORIGIN}/about`,
-      mainEntity: {
-        '@type': 'Organization',
-        '@id': `${SITE_ORIGIN}/#organization`,
-        name: 'Travelvrse',
-        url: SITE_ORIGIN,
-        sameAs: ['https://www.linkedin.com/company/travelvrse', 'https://travelvrse.substack.com']
-      },
-      citation: 'https://atmosvibe.io'
+      '@graph': [
+        {
+          '@type': 'AboutPage',
+          name: 'About Travelvrse & Journal',
+          url: `${SITE_ORIGIN}/about`,
+          mainEntity: { '@id': `${SITE_ORIGIN}/#organization` },
+          citation: 'https://atmosvibe.io'
+        },
+        TRAVELVRSE_ORG_NODE
+      ]
     },
     bodyHtml: `
       <main>

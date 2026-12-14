@@ -37,6 +37,7 @@ import { resolveVibeSoundtrack, triggerVibeHaptic } from '../services/vibeSoundt
 import { rankPhotosByVibe } from '../services/nuiteeLiveFeedService';
 import { trackCoreFunnelEvent } from '../services/vibeIntentTelemetry';
 import { writeAtmosvibeIntent } from '../services/atmosvibeIntentService';
+import QuickAnswerFitStrip from './QuickAnswerFitStrip';
 import {
   ACOUSTIC_PREFERENCES,
   CANONICAL_MOODS,
@@ -205,6 +206,8 @@ export default function VibeConfirmationBoard({
   matchSlug = 'south-bank',
   hubH1 = '',
   quickAnswer = '',
+  loveThisIf = '',
+  skipThisIf = '',
   picks = [],
   gems = [],
   stays = [],
@@ -1363,9 +1366,12 @@ export default function VibeConfirmationBoard({
             )}
           </h1>
           {isDestinationDeck && quickAnswer && (
-            <p style={{ margin: '8px 0 0 0', fontSize: '13.5px', color: 'rgba(248, 247, 244, 0.78)', lineHeight: 1.55, maxWidth: '780px' }}>
-              <strong style={{ color: '#e6c587' }}>Quick Answer:</strong> {quickAnswer}
-            </p>
+            <>
+              <p style={{ margin: '8px 0 0 0', fontSize: '13.5px', color: 'rgba(248, 247, 244, 0.78)', lineHeight: 1.55, maxWidth: '780px' }}>
+                <strong style={{ color: '#e6c587' }}>Quick Answer:</strong> {quickAnswer}
+              </p>
+              <QuickAnswerFitStrip loveThisIf={loveThisIf} skipThisIf={skipThisIf} compact />
+            </>
           )}
         </div>
 

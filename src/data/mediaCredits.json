@@ -17,12 +17,6 @@
     "sourceUrl": "https://unsplash.com",
     "area": "South Bank"
   },
-  "/media/southbank/pull-golden-hour.jpg": {
-    "author": "Unsplash Editorial",
-    "license": "Unsplash License",
-    "sourceUrl": "https://unsplash.com",
-    "area": "South Bank"
-  },
   "/media/southbank/pull-hidden-lanes.jpg": {
     "author": "Wikimedia Commons Contributor",
     "license": "CC BY-SA 2.0",
@@ -313,12 +307,6 @@
     "sourceUrl": "https://commons.wikimedia.org/",
     "area": "shoreditch"
   },
-  "/media/london/shoreditch/b3-left.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "shoreditch"
-  },
   "/media/london/shoreditch/b3-right.jpg": {
     "author": "Wikimedia Commons Contributor",
     "license": "CC BY-SA 2.0",
@@ -336,5 +324,47 @@
     "license": "CC BY 4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_Deer_Cervus_Elaphus_in_Richmond_Park_2025_01.jpg",
     "area": "richmond"
+  },
+  "/assets/vibe-match/richmond-dusk-terraces.jpg": {
+    "author": "Amandajm",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Richmond_124_Richmond_Bridge_at_dusk_May.JPG",
+    "area": "richmond"
+  },
+  "/assets/vibe-match/richmond-market-tables.jpg": {
+    "author": "AndyScott",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Richmond,_Heron_Square,_looking_towards_Palm_Court.jpg",
+    "area": "richmond"
+  },
+  "/assets/vibe-match/fulham-pier-sunset.jpg": {
+    "author": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Putney_Bridge_at_Dusk,_London,_UK_-_Diliff.jpg",
+    "area": "fulham-putney"
+  },
+  "/assets/vibe-match/fulham-pier-dining.jpg": {
+    "author": "Ewan Munro from London, UK",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eight_Bells,_Fulham,_SW6_(3361587534).jpg",
+    "area": "fulham-putney"
+  },
+  "/assets/vibe-match/shoreditch-arnold-circus-calm.jpg": {
+    "author": "Jwslubbock",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bandstand_At_Boundary_Street_Garden.jpg",
+    "area": "shoreditch"
+  },
+  "/assets/vibe-match/shoreditch-huguenot-lanes.jpg": {
+    "author": "Stevekeiretsu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elder_Street,_Spitalfields.jpg",
+    "area": "shoreditch"
   }
 }

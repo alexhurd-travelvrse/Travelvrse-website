@@ -25,7 +25,7 @@ const CHALLENGE_DESTINATIONS = {
     shortCode: 'SE1',
     shareUrl: 'travelvrse.com/sb',
     completionUrl: 'https://ted-lasso-vibe-challenge.vercel.app/play/sea-containers/completion',
-    hookBg: '/media/southbank/pull-golden-hour.jpg',
+    hookBg: '/media/southbank/pull-rooftop-buzz.jpg',
     hookHeadline: 'Are you a South Bank local at heart?',
     creatorHeadline: 'Do you vibe like Alex?',
     creator: {
@@ -96,7 +96,7 @@ const CHALLENGE_DESTINATIONS = {
           trendingTag: 'ACTIVE ENERGY · HIGH AROUSAL',
           sensoryLine: 'Winter Light installations, rooftop terraces and South Bank buzz',
           whisper: 'Dusk on the river. London lights itself up.',
-          photo: '/media/southbank/pull-golden-hour.jpg',
+          photo: '/media/southbank/pull-rooftop-buzz.jpg',
           creatorPhoto: null,
           soundProfile: 'golden',
           arousalPref: 'high',
@@ -147,7 +147,7 @@ const CHALLENGE_DESTINATIONS = {
           trendingTag: 'CALM DESIGN · ACOUSTIC SANCTUARY',
           sensoryLine: 'Light natural oak, architectural clarity & peaceful side-street bedrooms',
           whisper: 'Architectural calm, uncluttered lines, peaceful city sleep.',
-          photo: '/media/southbank/pull-deep-quiet.jpg',
+          photo: 'https://static.cupid.travel/hotels/538272651.jpg',
           creatorPhoto: null,
           soundProfile: 'rain',
           stayAesthetic: 'minimal_refined',
@@ -160,7 +160,7 @@ const CHALLENGE_DESTINATIONS = {
           trendingTag: 'DISTINCTIVE DESIGN · TOM DIXON',
           sensoryLine: 'Sculptural copper hulls, deep bar lounges & playful boutique interiors',
           whisper: 'Rich textures, lively cocktail lounges, unmistakably South Bank.',
-          photo: '/media/southbank/pull-rooftop-buzz.jpg',
+          photo: 'https://static.cupid.travel/hotels/577437431.jpg',
           creatorPhoto: null,
           soundProfile: 'lounge',
           stayAesthetic: 'characterful_layered',
@@ -350,6 +350,7 @@ Object.values(ATMOSVIBE_NEIGHBOURHOODS).forEach((hood) => {
     const b = hood.storyBeats[k];
     return {
       id: k,
+      beatLabel: b.beatLabel,
       storyWhisper: b.storyWhisper,
       type: b.type || 'pull',
       holdBackCreator: Boolean(b.holdBackCreator),
@@ -361,7 +362,11 @@ Object.values(ATMOSVIBE_NEIGHBOURHOODS).forEach((hood) => {
         photo: b.left.photo,
         creatorPhoto: null,
         soundProfile: b.left.soundProfile || 'courtyard',
-        crowdPct: b.left.crowdPct || 50
+        crowdPct: b.left.crowdPct || 50,
+        ...(b.left.sceneLean ? { sceneLean: b.left.sceneLean } : {}),
+        ...(b.left.arousalPref ? { arousalPref: b.left.arousalPref } : {}),
+        ...(b.left.experienceStyle ? { experienceStyle: b.left.experienceStyle } : {}),
+        ...(b.left.stayAesthetic ? { stayAesthetic: b.left.stayAesthetic } : {})
       },
       right: {
         id: b.right.id,
@@ -371,7 +376,11 @@ Object.values(ATMOSVIBE_NEIGHBOURHOODS).forEach((hood) => {
         photo: b.right.photo,
         creatorPhoto: null,
         soundProfile: b.right.soundProfile || 'crowd',
-        crowdPct: b.right.crowdPct || 50
+        crowdPct: b.right.crowdPct || 50,
+        ...(b.right.sceneLean ? { sceneLean: b.right.sceneLean } : {}),
+        ...(b.right.arousalPref ? { arousalPref: b.right.arousalPref } : {}),
+        ...(b.right.experienceStyle ? { experienceStyle: b.right.experienceStyle } : {}),
+        ...(b.right.stayAesthetic ? { stayAesthetic: b.right.stayAesthetic } : {})
       },
       creatorSide: b.creatorSide || 'left',
       creatorIntensity: b.creatorIntensity || 0.85

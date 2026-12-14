@@ -76,7 +76,7 @@ function StoriesPhotoStage({
   const lastTapRef = useRef(0);
   const [showBurst, setShowBurst] = useState(false);
 
-  const safePhotos = photos.length > 0 ? photos : [{ url: '/media/southbank/pull-golden-hour.jpg' }];
+  const safePhotos = photos.length > 0 ? photos : [{ url: '/media/southbank/pull-rooftop-buzz.jpg' }];
   const activeIdx = photoIdx % safePhotos.length;
   const activeUrl = safePhotos[activeIdx]?.url || safePhotos[0]?.url;
 
@@ -279,7 +279,7 @@ export default function MobileVibeConfirmDeck({
   stays = [],
   tours = [],
   faqs = [],
-  heroPhoto = '/media/southbank/pull-golden-hour.jpg',
+  heroPhoto = '/media/southbank/pull-rooftop-buzz.jpg',
   liveHotelsById = {},
   tripContext,
   loadingRates = false,

@@ -18,7 +18,8 @@ import {
 import Layout from '../components/Layout';
 import Footer from '../components/Footer';
 import FieldVerificationPanel from '../components/FieldVerificationPanel';
-import { buildStayFaqsList, buildStayJsonLd, buildStayMeta, buildStayQuickAnswer, getStayBySlug } from '../data/buildDestinationJsonLd';
+import QuickAnswerFitStrip from '../components/QuickAnswerFitStrip';
+import { buildStayFaqsList, buildStayJsonLd, buildStayMeta, buildStayQuickAnswer, getStayBySlug, toAbsoluteImageUrl } from '../data/buildDestinationJsonLd';
 import { getComparisonForNeighbourhood } from '../data/londonComparisons';
 import { SITE_ORIGIN } from '../data/southBankCanonicalData';
 import { computeTripDates, getDefaultTripContext, savePortableTripContext } from '../services/vibeProfileStore';
@@ -155,7 +156,7 @@ export default function LondonStayPage() {
   const hubUrl = `/destinations/london/${hood.slug}`;
   const canonicalUrl = `${SITE_ORIGIN}${hubUrl}/stays/${stay.id}`;
   const { title: pageTitle, description: pageDesc } = buildStayMeta(hood, stay);
-  const ogImage = `${SITE_ORIGIN}${stay.image}`;
+  const ogImage = toAbsoluteImageUrl(stay.image);
 
   const rawPhotos = liveHotel?.photos?.length
     ? rankPhotosByVibe(liveHotel.photos, [])
@@ -276,9 +277,10 @@ export default function LondonStayPage() {
               {stay.name}: 5-Pillar Vibe Signature &amp; Stay Guide
             </h1>
 
-            <p style={{ fontSize: '15px', color: 'rgba(248, 247, 244, 0.84)', lineHeight: 1.65, margin: '0 0 18px 0', maxWidth: '880px' }}>
+            <p style={{ fontSize: '15px', color: 'rgba(248, 247, 244, 0.84)', lineHeight: 1.65, margin: '0 0 8px 0', maxWidth: '880px' }}>
               <strong style={{ color: '#e6c587' }}>Quick Answer:</strong> {buildStayQuickAnswer(hood, stay)}
             </p>
+            <QuickAnswerFitStrip loveThisIf={stay.loveThisIf} skipThisIf={stay.avoidThisIf} />
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '18px', alignItems: 'stretch' }}>
               {/* Photo Carousel */}

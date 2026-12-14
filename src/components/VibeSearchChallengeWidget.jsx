@@ -2016,25 +2016,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                   <InlineVibeMatchTeaser
                     hood={{
                       ...ATMOSVIBE_NEIGHBOURHOODS.southbank,
-                      slug: 'south-bank',
-                      storyBeats: {
-                        ...ATMOSVIBE_NEIGHBOURHOODS.southbank.storyBeats,
-                        culture: {
-                          ...ATMOSVIBE_NEIGHBOURHOODS.southbank.storyBeats.culture,
-                          left: { ...ATMOSVIBE_NEIGHBOURHOODS.southbank.storyBeats.culture.left, id: 'brutalist_culture', photo: '/media/southbank/tate-modern.jpg', whisper: 'Turbine Hall scale, riverfront brutalism and iconic riverside art.' },
-                          right: { ...ATMOSVIBE_NEIGHBOURHOODS.southbank.storyBeats.culture.right, id: 'hidden_energy', photo: '/media/southbank/leake-street.jpg', whisper: '300m underground street-art vaults and independent arches 6 minutes inland.' }
-                        },
-                        time: {
-                          ...ATMOSVIBE_NEIGHBOURHOODS.southbank.storyBeats.time,
-                          left: { ...ATMOSVIBE_NEIGHBOURHOODS.southbank.storyBeats.time.left, id: 'first_light', photo: '/media/southbank/southbank-hero-sunlit.jpg', whisper: 'Uncrowded 8:30am Thames walkways and single-origin flat whites.' },
-                          right: { ...ATMOSVIBE_NEIGHBOURHOODS.southbank.storyBeats.time.right, id: 'golden_hour', photo: '/media/southbank/pull-rooftop-buzz.jpg', whisper: 'Amber reflections over St Paul’s and golden-hour riverfront terraces.' }
-                        },
-                        wander: {
-                          ...ATMOSVIBE_NEIGHBOURHOODS.southbank.storyBeats.wander,
-                          left: { ...ATMOSVIBE_NEIGHBOURHOODS.southbank.storyBeats.wander.left, id: 'indie_makers', photo: '/media/southbank/gabriels-wharf.jpg', whisper: 'Independent maker studios and courtyard cafés 2 minutes off Queen’s Walk.' },
-                          right: { ...ATMOSVIBE_NEIGHBOURHOODS.southbank.storyBeats.wander.right, id: 'river_promenade', photo: '/media/southbank/southbank-hero-sunlit.jpg', whisper: 'Open-air antique bookstalls beneath Waterloo Bridge and riverfront buzz.' }
-                        }
-                      }
+                      slug: 'south-bank'
                     }}
                     trendSignal={southBankTrendSignal}
                     savedProfile={sbSavedProfile}
@@ -2092,7 +2074,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
           retailRate: topStay.fallbackRetail
         };
         const topStayPhotos = getFilteredHotelPhotos(topStay, 'all');
-        const topStayImg = topStayPhotos[0]?.url || '/media/southbank/pull-golden-hour.jpg';
+        const topStayImg = topStayPhotos[0]?.url || 'https://static.cupid.travel/hotels/577437431.jpg';
         const topStayMatchPct = Math.min(99, (topStay.vibeMatchBase || 95) + (matchCalculation.matchCount >= 3 ? 2 : 0));
         const topStayWhy = topStay.id === 'sea-containers'
           ? `Chosen for your ${pickedLabels[0]} and ${pickedLabels[1]} instincts — Tom Dixon riverfront design 4 min from Tate Modern, with 12th Knot views and quiet upper rooms.`

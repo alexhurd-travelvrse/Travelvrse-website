@@ -15,6 +15,11 @@ import { SCOUT_ALEX_HURD, SITE_ORIGIN, ATMOSVIBE_ORIGIN } from './southBankCanon
 
 export { ATMOSVIBE_SCHEMA_VERSION };
 
+export function toAbsoluteImageUrl(img) {
+  if (!img) return '';
+  return /^https?:\/\//i.test(img) ? img : `${SITE_ORIGIN}${img}`;
+}
+
 export function buildHubH1(hood) {
   if (!hood) return 'London Neighbourhood Guide';
   return `${hood.fullTitle} — Local Gems, Boutique Stays & Insider Guide`;
@@ -35,23 +40,32 @@ export function buildHubQuickAnswer(hood) {
   if (!hood) return '';
   const topGemSummary = (hood.gems || [])
     .slice(0, 3)
-    .map((g) => `${g.name} (${g.walkTime})`)
+    .map((g) => g.name)
     .join(', ');
   const topStaySummary = (hood.stays || [])
     .slice(0, 2)
-    .map((s) => `${s.name} (indicative from £${s.indicativeRate}/night)`)
+    .map((s) => `${s.name} (from £${s.indicativeRate}/night)`)
     .join(' and ');
-  return `${hood.tagline} Standout independent stops in ${hood.cityName} (${hood.postcode}) include ${topGemSummary || hood.cityName}, paired with field-checked stays including ${topStaySummary}.`;
+  return `${hood.tagline} Anchored by ${topGemSummary || hood.cityName}, with field-checked stays including ${topStaySummary}.`;
 }
 
 export function buildStayQuickAnswer(hood, stay) {
   if (!hood || !stay) return '';
-  return `${stay.bestFor} in ${hood.fullTitle}. ${stay.loveThisIf} (${stay.walkability}; indicative rate from £${stay.indicativeRate}/night).`;
+  return `${stay.bestFor} in ${hood.fullTitle} (${stay.walkability}; indicative rate from £${stay.indicativeRate}/night).`;
 }
 
 export function buildPlaceQuickAnswer(hood, gem) {
   if (!hood || !gem) return '';
   return `${gem.desc} (${gem.walkTime}; best time of day: ${gem.bestWindow}).`;
+}
+
+export function buildPlaceLoveThisIf(gem) {
+  if (!gem) return '';
+  if (gem.loveThisIf) return gem.loveThisIf;
+  const lead = [gem.badge, gem.bestWindow ? `best experienced ${gem.bestWindow}` : '']
+    .filter(Boolean)
+    .join(' — ');
+  return lead ? `${lead}. ${gem.insiderTip || ''}`.trim() : (gem.insiderTip || '');
 }
 
 export const LONDON_HUB_SLUGS = [
@@ -289,7 +303,7 @@ export function buildNeighbourhoodJsonLd(hood, { trendSignal = null, checklistIt
       url: stayUrl,
       ...(s.officialUrl ? { sameAs: [s.officialUrl] } : {}),
       priceRange: `From £${s.indicativeRate}/night`,
-      image: `${SITE_ORIGIN}${s.image}`,
+      image: toAbsoluteImageUrl(s.image),
       containedInPlace: { '@id': `${canonicalUrl}#destination` },
       ...(s.address
         ? {
@@ -321,7 +335,7 @@ export function buildNeighbourhoodJsonLd(hood, { trendSignal = null, checklistIt
       name: g.name,
       description: g.desc,
       url: placeUrl,
-      image: `${SITE_ORIGIN}${g.image}`,
+      image: toAbsoluteImageUrl(g.image),
       containedInPlace: { '@id': `${canonicalUrl}#destination` },
       ...(g.address
         ? {
@@ -396,7 +410,7 @@ export function buildNeighbourhoodJsonLd(hood, { trendSignal = null, checklistIt
         name: hood.fullTitle,
         description,
         url: canonicalUrl,
-        image: `${SITE_ORIGIN}${hood.heroPhoto}`,
+        image: toAbsoluteImageUrl(hood.heroPhoto),
         ...(hood.geo
           ? {
               geo: {
@@ -521,7 +535,7 @@ export function buildStayJsonLd(hood, stay) {
         description: `${stay.bestFor}. ${stay.loveThisIf} Honest trade-off: ${stay.avoidThisIf}`,
         url: stayUrl,
         ...(stay.officialUrl ? { sameAs: [stay.officialUrl] } : {}),
-        image: `${SITE_ORIGIN}${stay.image}`,
+        image: toAbsoluteImageUrl(stay.image),
         priceRange: `From £${stay.indicativeRate}/night`,
         address: {
           '@type': 'PostalAddress',
@@ -641,7 +655,7 @@ export function buildPlaceJsonLd(hood, gem) {
         name: gem.name,
         description: `${gem.desc} Best window: ${gem.bestWindow}. Insider tip: ${gem.insiderTip}`,
         url: placeUrl,
-        image: `${SITE_ORIGIN}${gem.image}`,
+        image: toAbsoluteImageUrl(gem.image),
         address: {
           '@type': 'PostalAddress',
           streetAddress: gem.address || hood.cityName,
@@ -709,7 +723,7 @@ export function buildComparisonJsonLd(comparison, hood, stayA, stayB) {
         '@id': `${compareUrl}#article`,
         headline: comparison.headline,
         description,
-        image: comparison.ogImage || `${SITE_ORIGIN}${stayA.image}`,
+        image: comparison.ogImage || toAbsoluteImageUrl(stayA.image),
         url: compareUrl,
         mainEntityOfPage: { '@id': `${compareUrl}#webpage` },
         datePublished: '2026-11-18',

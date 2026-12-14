@@ -398,6 +398,8 @@ export default function LondonNeighbourhoodPage() {
           matchSlug={hood.matchSlug || hood.slug}
           hubH1={buildHubH1(hood)}
           quickAnswer={buildHubQuickAnswer(hood)}
+          loveThisIf={hood.loveThisIf || ''}
+          skipThisIf={hood.skipThisIf || ''}
           layoutMode="destination"
           picks={picks}
           gems={hood.gems || []}

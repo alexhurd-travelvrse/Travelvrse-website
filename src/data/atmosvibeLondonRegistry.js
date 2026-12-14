@@ -28,6 +28,8 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
     geo: { latitude: 51.4613, longitude: -0.3037 },
     heroPhoto: '/media/london/richmond.jpg',
     tagline: 'Deer-park dawn walks, towpath pubs, Georgian lanes and slow Sunday terraces.',
+    loveThisIf: 'You want red-deer dawn walks in Richmond Park, historic towpath pubs, independent Georgian lanes and quiet country-feeling sleep just 20 minutes from Waterloo.',
+    skipThisIf: 'You want late-night bars, clubs or Zone 1 museums outside your hotel door — Richmond winds down peacefully after 23:00.',
     creator: {
       name: 'Alex Hurd',
       firstName: 'Alex',
@@ -129,7 +131,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'LIVELY & STIMULATING',
           subLabel: 'Bridge terraces & pub warmth',
           whisper: 'Vibrant riverside tables, buzzing village pubs and animated evening light.',
-          photo: '/media/london/richmond/b2-right.jpg',
+          photo: '/assets/vibe-match/richmond-dusk-terraces.jpg',
           soundProfile: 'golden',
           crowdPct: 54,
           subCategory: 'twilight_waterfront',
@@ -165,7 +167,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'JOIN IN THE BUZZ',
           subLabel: 'Riverside Tables & Markets',
           whisper: 'Open kitchen fire at Tower House, Heron Square stalls and lively pub rooms.',
-          photo: '/media/london/richmond/b3-right.jpg',
+          photo: '/assets/vibe-match/richmond-market-tables.jpg',
           soundProfile: 'crowd',
           crowdPct: 48,
           subCategory: 'twilight_waterfront',
@@ -186,7 +188,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'MINIMAL & REFINED',
           subLabel: 'Georgian spa calm & light rooms',
           whisper: 'Soft daylight over parkland hills, thermal hydrotherapy and serene interiors.',
-          photo: '/media/london/richmond/b4-left.jpg',
+          photo: 'https://static.cupid.travel/hotels/ex_f8629f02_z.jpg',
           soundProfile: 'rain',
           crowdPct: 51,
           subCategory: 'acoustic_quiet_retreat',
@@ -201,7 +203,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'CHARACTERFUL & LAYERED',
           subLabel: 'Victorian stone & pub heritage',
           whisper: '1865 Portland stone staircases, velvet lounge corners and historic townhouse charm.',
-          photo: '/media/london/richmond/b4-right.jpg',
+          photo: 'https://static.cupid.travel/hotels/609961051.jpg',
           soundProfile: 'lounge',
           crowdPct: 49,
           subCategory: 'craft_cocktail_bar',
@@ -228,7 +230,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         bestFor: 'Hilltop River Views & Classic Calm',
         indicativeRate: 235,
         vibeMatchBase: 96,
-        image: '/media/london/richmond/b2-right.jpg',
+        image: 'https://static.cupid.travel/hotels/609961051.jpg',
         loveThisIf: 'You want sweeping Thames bend views from a Victorian hilltop landmark right beside the flat towpath walk to Petersham Nurseries.',
         avoidThisIf: 'You want late-night central London bars outside your front door — Richmond is peacefully quiet after 11pm.',
         moodTags: ['unwind', 'awe', 'nostalgia', 'connect'],
@@ -553,7 +555,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'Yes — especially for Friday–Sunday lunches and evening tables near the river glass, book 5–7 days ahead.'
           }
         ],
-        image: '/media/london/richmond/b3-right.jpg'
+        image: '/assets/vibe-match/richmond-market-tables.jpg'
       },
       {
         id: 'coach-and-horses-tw9',
@@ -693,7 +695,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'Every Saturday and Sunday (and weekly December festive weekends) from 10:30 to 16:00 right behind Richmond Riverside.'
           }
         ],
-        image: '/seasonal/richmond/richmond-festive-market.jpg'
+        image: '/assets/vibe-match/richmond-market-tables.jpg'
       },
       {
         id: 'petersham-meadows-tw9',
@@ -787,7 +789,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'Yes — both the upper Terrace Promenade and the sloping Terrace Gardens leading down to the Thames Path are free and open daily from dawn to dusk.'
           }
         ],
-        image: '/media/london/richmond/b2-right.jpg'
+        image: '/assets/vibe-match/richmond-dusk-terraces.jpg'
       }
     ],
     whoYoullMeetTribes: [
@@ -911,6 +913,8 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
     geo: { latitude: 51.4694, longitude: -0.2143 },
     heroPhoto: '/media/london/fulham-putney.jpg',
     tagline: 'Rowing-club mornings, riverside dining piers, bridge sunsets and local wine bars.',
+    loveThisIf: 'You want leafy Thames towpaths, rowing-club mornings on Putney Embankment, riverside dining at Fulham Pier and calmer West London sleep away from central crowds.',
+    skipThisIf: 'You want late-night Soho energy, West End theatre walks or dense Zone 1 Tube interchanges right outside your door (allow 20–30 min on the District Line).',
     creator: {
       name: 'Alex Hurd',
       firstName: 'Alex',
@@ -1011,7 +1015,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'LIVELY & STIMULATING',
           subLabel: 'Fulham Pier & river terraces',
           whisper: 'Chef-led food hall energy, clinking glasses and glowing sunset arches.',
-          photo: '/media/london/fulham-putney/b2-right.jpg',
+          photo: '/assets/vibe-match/fulham-pier-sunset.jpg',
           soundProfile: 'golden',
           crowdPct: 56,
           subCategory: 'twilight_waterfront',
@@ -1047,7 +1051,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'JOIN IN THE BUZZ',
           subLabel: 'Pier Kitchens & Boathouse Pubs',
           whisper: 'Open riverside food hall counters, lively pub gardens and water-level paddles.',
-          photo: '/media/london/fulham-putney/b3-right.jpg',
+          photo: '/assets/vibe-match/fulham-pier-dining.jpg',
           soundProfile: 'crowd',
           crowdPct: 53,
           subCategory: 'seasonal_street_market',
@@ -1068,7 +1072,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'MINIMAL & REFINED',
           subLabel: 'Waterfront suites & clean oak flats',
           whisper: 'Daylight marina glass, integrated apartment kitchens and serene pale wood.',
-          photo: '/media/london/fulham-putney/b4-left.jpg',
+          photo: 'https://static.cupid.travel/hotels/74828931.jpg',
           soundProfile: 'rain',
           crowdPct: 48,
           subCategory: 'acoustic_quiet_retreat',
@@ -1082,7 +1086,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'CHARACTERFUL & LAYERED',
           subLabel: 'Georgian townhouses & walled gardens',
           whisper: '1790s cornicing, patterned velvet bedrooms and crackling garden fires.',
-          photo: '/media/london/fulham-putney/b4-right.jpg',
+          photo: 'https://static.cupid.travel/hotels/243482291.jpg',
           soundProfile: 'lounge',
           crowdPct: 52,
           subCategory: 'craft_cocktail_bar',
@@ -1418,7 +1422,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         },
         insiderTip: 'Wear quick-dry layers and bring a dry top for post-paddle drinks at Putney’s riverside pubs.',
         skipThisIf: 'You prefer staying completely dry on the riverbank.',
-        image: '/media/london/fulham-putney/b2-right.jpg',
+        image: '/assets/vibe-match/fulham-pier-sunset.jpg',
         whyShort: 'See Putney and Hammersmith bridges from water level as the river goes glassy at dusk.'
       }
     ],
@@ -1561,7 +1565,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'Yes — the riverfront boardwalk, restaurants and food hall at Fulham Pier are open daily to the public along the Thames Path.'
           }
         ],
-        image: '/media/london/fulham-putney/b3-right.jpg'
+        image: '/assets/vibe-match/fulham-pier-dining.jpg'
       },
       {
         id: 'bishops-park-promenade',
@@ -1654,7 +1658,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'Walk along the upstream (western) pavement of Putney Bridge looking out over Putney Embankment toward Barnes Reach.'
           }
         ],
-        image: '/media/london/fulham-putney/b2-right.jpg'
+        image: '/assets/vibe-match/fulham-pier-sunset.jpg'
       }
     ],
     whoYoullMeetTribes: [
@@ -1773,6 +1777,8 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
     geo: { latitude: 51.5015, longitude: -0.0850 },
     heroPhoto: '/media/london/borough-bermondsey.jpg',
     tagline: 'Railway-arch roasters, Borough Market buzz, Bermondsey Street galleries and craft beer mile.',
+    loveThisIf: 'You plan your London trip around independent food, railway-arch roasters, Maltby Street, White Cube galleries and Bermondsey Street’s village-like wine bars.',
+    skipThisIf: 'You dislike dense weekend food-market queues — Borough Market peaks sharply on Friday and Saturday lunchtimes (arrive before 09:30 or slip east to Bermondsey Street).',
     creator: {
       name: 'Alex Hurd',
       firstName: 'Alex',
@@ -1930,7 +1936,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'MINIMAL & REFINED',
           subLabel: 'Airy Square suites & clean glass',
           whisper: 'Crisp matte finishes, light-filled Glass Square suites and clean modern lines.',
-          photo: '/media/london/borough-bermondsey/b1-right.jpg',
+          photo: 'https://static.cupid.travel/hotels/ex_c0265b75_z.jpg',
           soundProfile: 'rain',
           crowdPct: 47,
           subCategory: 'acoustic_quiet_retreat',
@@ -1944,7 +1950,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'CHARACTERFUL & LAYERED',
           subLabel: '1906 courtroom oak & brick lofts',
           whisper: 'Heritage magistrates’ masonry, theatrical brass lanterns and rich SE1 history.',
-          photo: '/media/london/borough-bermondsey/b2-right.jpg',
+          photo: 'https://static.cupid.travel/hotels/442265313.jpg',
           soundProfile: 'lounge',
           crowdPct: 53,
           subCategory: 'craft_cocktail_bar',
@@ -2580,6 +2586,8 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
     geo: { latitude: 51.5136, longitude: -0.1365 },
     heroPhoto: '/media/london/soho.jpg',
     tagline: 'Vinyl basements, late-night jazz bars, tucked-away courtyards and West End theatre energy.',
+    loveThisIf: 'You want walkable West End theatres, vinyl basements, late-night jazz at Ronnie Scott’s, Kingly Court independents and characterful boutique hotels right in London’s cultural centre.',
+    skipThisIf: 'You are a very light sleeper wanting open park greenery or spacious quiet streets — Friday and Saturday nights stay lively until 01:00+ outside double-glazed rooms.',
     creator: {
       name: 'Alex Hurd',
       firstName: 'Alex',
@@ -2736,7 +2744,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'CHARACTERFUL & LAYERED',
           subLabel: 'Maximalist velvet, Murano & film mews',
           whisper: 'Bold pattern, Italian disco glamour and flamboyant West End boutique character.',
-          photo: '/media/london/soho/b2-right.jpg',
+          photo: 'https://static.cupid.travel/hotels/533752906.jpg',
           soundProfile: 'lounge',
           crowdPct: 56,
           subCategory: 'repertory_cinema',
@@ -2750,7 +2758,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'MINIMAL & REFINED',
           subLabel: 'Crisp Carlisle St oak & serene calm',
           whisper: 'Tailored pale oak bedrooms, in-room mini-kitchens and whisper-quiet W1 rest.',
-          photo: '/media/london/soho/b1-right.jpg',
+          photo: 'https://static.cupid.travel/hotels/264629076.jpg',
           soundProfile: 'crowd',
           crowdPct: 44,
           subCategory: 'craft_cocktail_bar',
@@ -3468,6 +3476,8 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
     geo: { latitude: 51.5246, longitude: -0.0754 },
     heroPhoto: '/media/london/shoreditch.jpg',
     tagline: 'Street-art alleys, indie concept stores, rooftop pools and Brick Lane spice nights.',
+    loveThisIf: 'You want East London design studios on Redchurch Street, street-art alleys, Spitalfields makers, Brick Lane vintage markets and rooftop hospitality with zero West End formality.',
+    skipThisIf: 'You prefer traditional royal-park calm, classic Georgian formality or immediate walking access to Westminster and South Kensington landmarks.',
     creator: {
       name: 'Alex Hurd',
       firstName: 'Alex',
@@ -3553,7 +3563,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'STILL & SPACIOUS',
           subLabel: 'Arnold Circus & Morning Calm',
           whisper: 'Cardamom buns on peaceful brick steps and uncrowded gallery light.',
-          photo: '/media/london/shoreditch/b2-left.jpg',
+          photo: '/assets/vibe-match/shoreditch-arnold-circus-calm.jpg',
           soundProfile: 'mist',
           crowdPct: 56,
           subCategory: 'morning_river_calm',
@@ -3588,7 +3598,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'EXPLORE AT YOUR PACE',
           subLabel: 'Spitalfields & Huguenot Lanes',
           whisper: '1720s silk-weaver doorways, independent bookshops and gallery alleys.',
-          photo: '/media/london/shoreditch/b3-left.jpg',
+          photo: '/assets/vibe-match/shoreditch-huguenot-lanes.jpg',
           soundProfile: 'courtyard',
           crowdPct: 53,
           subCategory: 'zero_chain_courtyard',
@@ -3623,7 +3633,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'MINIMAL & REFINED',
           subLabel: 'Crisp Vitra cabins & clean light',
           whisper: 'Acoustic triple-glazing, wall-to-wall XL beds and uncluttered gallery poise.',
-          photo: '/media/london/shoreditch/b3-left.jpg',
+          photo: 'https://static.cupid.travel/hotels/597738350.jpg',
           soundProfile: 'rain',
           crowdPct: 49,
           subCategory: 'acoustic_quiet_retreat',
@@ -3638,7 +3648,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'CHARACTERFUL & LAYERED',
           subLabel: 'Warehouse brick & velvet texture',
           whisper: 'Mid-century East End velvet, Bauhaus loft rooms and open rooftop fires.',
-          photo: '/media/london/shoreditch/b1-right.jpg',
+          photo: 'https://static.cupid.travel/hotels/609584883.jpg',
           soundProfile: 'lounge',
           crowdPct: 51,
           subCategory: 'craft_cocktail_bar',
@@ -3859,7 +3869,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         bestFor: 'Smart Soundproofed Design Cabins at Value Rates',
         indicativeRate: 175,
         vibeMatchBase: 92,
-        image: '/media/london/shoreditch/b3-left.jpg',
+        image: 'https://static.cupid.travel/hotels/597738350.jpg',
         loveThisIf: 'You want silent triple-glazed sleep, quirky Vitra art-book lounges and unbeatable Shoreditch value 2 minutes from the Overground.',
         avoidThisIf: 'You need expansive bedroom floor space or a large wardrobe.',
         moodTags: ['unwind', 'curiosity', 'play'],
@@ -3901,7 +3911,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: '24/7 Creative Lounge',
             bestWindow: '08:30–11:30 · Coffee & Co-Working',
             note: 'Quiet elevated Vitra lounge tucked above Shoreditch High Street with curated art books.',
-            photo: '/media/london/shoreditch/b3-left.jpg'
+            photo: '/media/london/shoreditch/b2-right.jpg'
           }
         ],
         faqs: [
@@ -4221,7 +4231,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'Thursdays are dedicated to antiques and vintage stalls; Fridays feature vinyl and art, while independent craft makers trade daily.'
           }
         ],
-        image: '/media/london/shoreditch/b3-left.jpg'
+        image: '/assets/vibe-match/shoreditch-huguenot-lanes.jpg'
       }
     ],
     whoYoullMeetTribes: [

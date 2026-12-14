@@ -62,6 +62,8 @@ function buildTargets() {
       mustContain: [
         '<h1',
         'Quick Answer:',
+        'Love this if:',
+        'Skip if:',
         'Sleep &amp; Sound',
         'Design &amp; Light',
         'Host Vibe',
@@ -96,6 +98,7 @@ function buildTargets() {
           'Time-of-Day Shift',
           'Host Vibe',
           'Best Time of Day',
+          'Love this if:',
           'Love this stay if:',
           'Skip if:',
           'Editorial Independence',
@@ -123,6 +126,8 @@ function buildTargets() {
         mustContain: [
           '<h1',
           'Quick Answer:',
+          'Love this if:',
+          'Skip if:',
           'Sound &amp; Atmosphere',
           'Design &amp; Setting',
           'Time-of-Day Shift',
@@ -283,10 +288,11 @@ function verifyStaticParity(targets) {
   for (const h of hoods) {
     const mediaPaths = [
       h.heroPhoto,
+      ...Object.values(h.storyBeats || {}).flatMap((b) => [b?.left?.photo, b?.right?.photo]),
       ...(h.stays || []).flatMap((s) => [s.image, ...(s.onsiteVenues || []).map((v) => v.photo)]),
       ...(h.gems || []).map((g) => g.image),
       ...(h.tours || []).map((tr) => tr.image)
-    ].filter((p) => typeof p === 'string' && (p.startsWith('/media/') || p.startsWith('/seasonal/')));
+    ].filter((p) => typeof p === 'string' && (p.startsWith('/media/') || p.startsWith('/seasonal/') || p.startsWith('/assets/vibe-match/')));
 
     for (const rel of mediaPaths) {
       if (checkedPaths.has(rel)) continue;

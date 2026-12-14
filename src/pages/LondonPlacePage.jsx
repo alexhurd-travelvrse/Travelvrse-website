@@ -14,7 +14,8 @@ import {
 import Layout from '../components/Layout';
 import Footer from '../components/Footer';
 import FieldVerificationPanel from '../components/FieldVerificationPanel';
-import { buildPlaceFaqsList, buildPlaceJsonLd, buildPlaceMeta, buildPlaceQuickAnswer, getPlaceBySlug } from '../data/buildDestinationJsonLd';
+import QuickAnswerFitStrip from '../components/QuickAnswerFitStrip';
+import { buildPlaceFaqsList, buildPlaceJsonLd, buildPlaceLoveThisIf, buildPlaceMeta, buildPlaceQuickAnswer, getPlaceBySlug, toAbsoluteImageUrl } from '../data/buildDestinationJsonLd';
 import { SITE_ORIGIN } from '../data/southBankCanonicalData';
 
 export default function LondonPlacePage() {
@@ -92,7 +93,7 @@ export default function LondonPlacePage() {
   const hubUrl = `/destinations/london/${hood.slug}`;
   const canonicalUrl = `${SITE_ORIGIN}${hubUrl}/places/${gem.id}`;
   const { title: pageTitle, description: pageDesc } = buildPlaceMeta(hood, gem);
-  const ogImage = `${SITE_ORIGIN}${gem.image}`;
+  const ogImage = toAbsoluteImageUrl(gem.image);
   const siblingGems = (hood.gems || []).filter((g) => g.id !== gem.id);
   const closestStays = hood.stays || [];
   const matchPath = `/vibe-match/${hood.matchSlug || hood.slug}`;
@@ -207,9 +208,10 @@ export default function LondonPlacePage() {
                 >
                   {gem.name}: {hood.cityName} Local Gem Signature
                 </h1>
-                <p style={{ fontSize: '15px', color: 'rgba(248, 247, 244, 0.84)', lineHeight: 1.65, margin: '0 0 18px 0' }}>
+                <p style={{ fontSize: '15px', color: 'rgba(248, 247, 244, 0.84)', lineHeight: 1.65, margin: '0 0 8px 0' }}>
                   <strong style={{ color: '#6ee7b7' }}>Quick Answer:</strong> {buildPlaceQuickAnswer(hood, gem)}
                 </p>
+                <QuickAnswerFitStrip loveThisIf={buildPlaceLoveThisIf(gem)} skipThisIf={gem.skipThisIf} />
                 <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                   <Link
                     to={hubUrl}

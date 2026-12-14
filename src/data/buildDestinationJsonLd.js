@@ -11,6 +11,7 @@
 import { ATMOSVIBE_NEIGHBOURHOODS, ATMOSVIBE_SCHEMA_VERSION } from './atmosvibeNeighbourhoods.js';
 import { ATMOSVIBE_CHECKLIST_POOLS } from './atmosvibeChecklists.js';
 import { getDestinationTrendSignal } from './atmosvibeTrendSignals.js';
+import { getNonTouristyZonesBySlug } from './londonNonTouristyZones.js';
 import { SCOUT_ALEX_HURD, SITE_ORIGIN, ATMOSVIBE_ORIGIN } from './southBankCanonicalData.js';
 
 export { ATMOSVIBE_SCHEMA_VERSION };
@@ -168,6 +169,29 @@ export function buildVibeMatchMeta(hood) {
     158
   );
   return { title, description };
+}
+
+export function buildNonTouristyZonesMeta(hood, zoneProfile) {
+  if (!hood || !zoneProfile) return { title: 'Travelvrse', description: '' };
+  let title = `Non-Touristy ${hood.cityName} — Quiet Zones & Vibe | Travelvrse`;
+  if (title.length > 68) {
+    title = `Non-Touristy ${hood.cityName} Zones & Vibe | Travelvrse`;
+  }
+  if (title.length > 68) {
+    title = truncateMeta(`Non-Touristy ${hood.cityName} | Travelvrse`, 68);
+  }
+  const zoneNames = (zoneProfile.zones || []).map((z) => z.name).join(', ');
+  const description = truncateMeta(
+    `Skip tourist crowds in ${hood.cityName} (${hood.postcode}): explore ${zoneNames} (${zoneProfile.crowdEscapeStat}) with a 5-pillar Vibe Signature.`,
+    158
+  );
+  return { title, description };
+}
+
+export function buildNonTouristyZonesFaqsList(hood, zoneProfile) {
+  if (!hood) return [];
+  const resolved = zoneProfile || getNonTouristyZonesBySlug(hood.slug);
+  return resolved?.faqs || [];
 }
 
 export function getAllLondonNeighbourhoods() {
@@ -793,6 +817,82 @@ export function buildVibeMatchJsonLd(hood, matchUrl) {
         name: hood.fullTitle,
         url: hubUrl
       }
+    ]
+  };
+}
+
+export function buildNonTouristyZonesJsonLd(hood, zoneProfile) {
+  if (!hood) return null;
+  const profile = zoneProfile || getNonTouristyZonesBySlug(hood.slug);
+  if (!profile) return null;
+
+  const hubUrl = `${SITE_ORIGIN}/destinations/london/${hood.slug}`;
+  const pageUrl = `${hubUrl}/non-touristy-zones`;
+  const sigUrl = `${ATMOSVIBE_ORIGIN}/signatures/london/${hood.slug}`;
+  const { title, description } = buildNonTouristyZonesMeta(hood, profile);
+  const faqsList = buildNonTouristyZonesFaqsList(hood, profile);
+  const dateModified = hood.lastFieldAudit || '2026-12-13';
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      TRAVELVRSE_ORG_NODE,
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: hood.fullTitle, item: hubUrl },
+          { '@type': 'ListItem', position: 3, name: 'Non-Touristy Zones', item: pageUrl }
+        ]
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: title,
+        description,
+        dateModified,
+        about: { '@id': `${pageUrl}#zones` },
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+        isBasedOn: { '@id': sigUrl }
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${pageUrl}#zones`,
+        name: `Non-Touristy Zones in ${hood.fullTitle}`,
+        numberOfItems: (profile.zones || []).length,
+        itemListElement: (profile.zones || []).map((z, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: `${z.name} (${z.walkFromPeak})`,
+          url: `${hubUrl}/places/${z.placeSlug}`
+        }))
+      },
+      {
+        '@type': 'TouristDestination',
+        '@id': `${hubUrl}#destination`,
+        name: hood.fullTitle,
+        url: hubUrl,
+        containsPlace: (profile.zones || []).map((z) => ({
+          '@type': 'Place',
+          name: z.name,
+          url: `${hubUrl}/places/${z.placeSlug}`
+        }))
+      },
+      ...(faqsList.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              '@id': `${pageUrl}#faq`,
+              mainEntity: faqsList.map((f) => ({
+                '@type': 'Question',
+                name: f.q,
+                acceptedAnswer: { '@type': 'Answer', text: f.a }
+              }))
+            }
+          ]
+        : [])
     ]
   };
 }

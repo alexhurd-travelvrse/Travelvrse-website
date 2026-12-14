@@ -1,7 +1,7 @@
 // src/components/VibeSoundtrackCard.jsx
 import React from 'react';
 import { Music, ExternalLink, Play, Pause, Volume2 } from 'lucide-react';
-import { resolveVibeSoundtrack, triggerVibeHaptic } from '../services/vibeSoundtrackService';
+import { normalizeSoundtrackCityKey, resolveVibeSoundtrack, triggerVibeHaptic } from '../services/vibeSoundtrackService';
 import { useSpotifyPlayer } from '../context/SpotifyPlayerContext';
 
 /**
@@ -15,7 +15,7 @@ export default function VibeSoundtrackCard({
 }) {
   const player = useSpotifyPlayer();
   const matchedSoundtrack = resolveVibeSoundtrack(cityKey, picks);
-  const normalizedKey = String(cityKey || 'southbank').toLowerCase().replace(/^london-/, '');
+  const normalizedKey = normalizeSoundtrackCityKey(cityKey);
 
   const isThisHoodLoaded = player?.activeCityKey === normalizedKey;
   const isActivelyPlayingHere = Boolean(isThisHoodLoaded && player?.isPlaying);

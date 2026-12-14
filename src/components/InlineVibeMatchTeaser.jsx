@@ -3,7 +3,7 @@ import { ArrowRight, Check, Music, Pause, Play, RefreshCw, Sparkles, X } from 'l
 import { savePortableVibeProfile } from '../services/vibeProfileStore';
 import { trackCoreFunnelEvent } from '../services/vibeIntentTelemetry';
 import { writeAtmosvibeIntent } from '../services/atmosvibeIntentService';
-import { triggerVibeHaptic } from '../services/vibeSoundtrackService';
+import { normalizeSoundtrackCityKey, triggerVibeHaptic } from '../services/vibeSoundtrackService';
 import {
   deriveVibeMatchProfile,
   getSurfacedMoodsForNeighbourhood,
@@ -52,14 +52,15 @@ export default function InlineVibeMatchTeaser({
     }
   }, [modalOpen, hood?.id, spotifyPlayer?.activateNeighbourhood]);
 
-  const isSpotifyPlaying = Boolean(spotifyPlayer?.isPlaying && spotifyPlayer?.activeCityKey === hood?.id);
+  const normalizedHoodKey = normalizeSoundtrackCityKey(hood?.id);
+  const isSpotifyPlaying = Boolean(spotifyPlayer?.isPlaying && spotifyPlayer?.activeCityKey === normalizedHoodKey);
   const handleToggleSpotify = () => {
     triggerVibeHaptic('tap');
     if (!spotifyPlayer) return;
-    if (spotifyPlayer.activeCityKey === hood?.id && spotifyPlayer.hasStartedPlayback) {
+    if (spotifyPlayer.activeCityKey === normalizedHoodKey && spotifyPlayer.hasStartedPlayback) {
       spotifyPlayer.togglePlay();
     } else {
-      spotifyPlayer.activateNeighbourhood(hood.id, { mood: 'buzz', autoOpenDesktop: true });
+      spotifyPlayer.switchSoundtrack(normalizedHoodKey, 'buzz');
       spotifyPlayer.openDock({ manual: true });
     }
   };

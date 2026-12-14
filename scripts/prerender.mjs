@@ -12,6 +12,7 @@ import { ATMOSVIBE_AXES } from '../src/data/atmosvibeNeighbourhoods.js';
 import { ATMOSVIBE_CHECKLIST_POOLS } from '../src/data/atmosvibeChecklists.js';
 import { getDestinationTrendSignal } from '../src/data/atmosvibeTrendSignals.js';
 import { LONDON_COMPARISONS, getComparisonForNeighbourhood } from '../src/data/londonComparisons.js';
+import { getNonTouristyZonesBySlug } from '../src/data/londonNonTouristyZones.js';
 import {
   ATMOSVIBE_SCHEMA_VERSION,
   TRAVELVRSE_ORG_NODE,
@@ -22,6 +23,9 @@ import {
   buildHubMeta,
   buildNeighbourhoodFaqsList,
   buildNeighbourhoodJsonLd,
+  buildNonTouristyZonesFaqsList,
+  buildNonTouristyZonesJsonLd,
+  buildNonTouristyZonesMeta,
   buildPlaceFaqsList,
   buildPlaceJsonLd,
   buildPlaceLoveThisIf,
@@ -148,6 +152,7 @@ function renderLondonHubBody(hood) {
   const checklistItems = ATMOSVIBE_CHECKLIST_POOLS[hood.id] || [];
   const faqsList = buildNeighbourhoodFaqsList(hood);
   const sig = hood.destinationVibeSignature;
+  const zoneProfile = getNonTouristyZonesBySlug(hood.slug);
 
   const trendingHtml = trendSignal?.topTrendingTags?.length
     ? `<section aria-label="Trending Vibes in ${esc(hood.cityName)}">
@@ -167,7 +172,7 @@ function renderLondonHubBody(hood) {
         <h2>What&rsquo;s Vibing Now on South Bank (Winter 2026)</h2>
         <ul>
           <li><strong>Culture &amp; Art:</strong> Tate Modern (<em>Frida: The Making of an Icon</em> through 3 Jan 2027 &amp; <em>Julio Le Parc</em> kinetic light art) and BFI Southbank&rsquo;s Billy Wilder retrospective &amp; festive screenings.</li>
-          <li><strong>Seasonal Waterfront &amp; Dispersion:</strong> Southbank Centre Winter Market &amp; <em>Winter Light</em> outdoor art trail (2 Nov 2026 &ndash; 10 Jan 2027). To bypass peak Queen&rsquo;s Walk crowds, walk 2&ndash;5 min inland to zero-chain Gabriel&rsquo;s Wharf or Lower Marsh.</li>
+          <li><strong>Seasonal Waterfront &amp; Quiet Detours:</strong> Southbank Centre Winter Market &amp; <em>Winter Light</em> outdoor art trail (2 Nov 2026 &ndash; 10 Jan 2027). To bypass peak Queen&rsquo;s Walk crowds, walk 2&ndash;5 min inland to zero-chain Gabriel&rsquo;s Wharf or Lower Marsh.</li>
           <li><strong>New Arch Dining:</strong> Caravan South Bank flagship opening Dec 2026 inside two reconstructed railway arches next to Royal Festival Hall.</li>
         </ul>
       </section>`
@@ -184,7 +189,7 @@ function renderLondonHubBody(hood) {
           <li><strong>Time-of-Day Shift:</strong> Morning: ${esc(sig.timeOfDayShift?.morning)} | Golden Hour: ${esc(sig.timeOfDayShift?.goldenHour)} | After Dark: ${esc(sig.timeOfDayShift?.afterDark)}</li>
         </ul>
         ${hood.supplySignature ? `<p><strong>Atmosvibe Sensory Scores:</strong> ${ATMOSVIBE_AXES.map((a) => `${esc(a.label)} ${hood.supplySignature[a.key] ?? 50}/100`).join(' &middot; ')}</p>` : ''}
-        ${hood.dispersionCorridors?.length ? `<p><strong>Quiet Dispersion Corridors:</strong> ${hood.dispersionCorridors.map((c) => `${esc(c.name)} (${esc(c.walkFromPeak)})`).join(' &middot; ')}</p>` : ''}
+        ${zoneProfile?.zones?.length ? `<p><strong>Non-Touristy Zones:</strong> ${zoneProfile.zones.map((z) => `<a href="${hubPath}/places/${esc(z.placeSlug)}">${esc(z.name)}</a> (${esc(z.walkFromPeak)})`).join(' &middot; ')} &middot; <a href="${hubPath}/non-touristy-zones">Full ${esc(hood.cityName)} Non-Touristy Zones Vibe Signature &rarr;</a></p>` : ''}
       </section>`
     : '';
 
@@ -388,6 +393,68 @@ function renderLondonPlaceBody(hood, gem) {
   `;
 }
 
+function renderLondonNonTouristyZonesBody(hood, zoneProfile) {
+  const hubPath = `/destinations/london/${hood.slug}`;
+  const matchPath = `/vibe-match/${hood.matchSlug || hood.slug}`;
+  const sig = zoneProfile.zoneVibeSignature || {};
+  const faqsList = buildNonTouristyZonesFaqsList(hood, zoneProfile);
+  const quietStays = [...(hood.stays || [])]
+    .sort((a, b) => (b.sensoryScores?.acousticCalm || 0) - (a.sensoryScores?.acousticCalm || 0))
+    .slice(0, 3);
+  const otherHoods = getAllLondonNeighbourhoods().filter((h) => h.slug !== hood.slug);
+
+  const zonesCardsHtml = (zoneProfile.zones || [])
+    .map(
+      (z) => `
+      <article>
+        <h3><a href="${hubPath}/places/${esc(z.placeSlug)}">${esc(z.name)}</a> (${esc(z.walkFromPeak)} &middot; Acoustic Calm ${z.acousticCalmScore}/100)</h3>
+        <p><strong>Replaces:</strong> ${esc(z.replacesWhat)} &middot; <strong>Best window:</strong> ${esc(z.bestWindow)}</p>
+        <p>${esc(z.whyItFeelsLocal)}</p>
+        <p><a href="${hubPath}/places/${esc(z.placeSlug)}">Read full ${esc(z.name)} Vibe Signature &rarr;</a></p>
+      </article>`
+    )
+    .join('');
+
+  return `
+    <main>
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="${hubPath}">${esc(hood.fullTitle)}</a> &rsaquo; <span>Non-Touristy Zones</span></nav>
+      <p>Non-Touristy Zones &middot; ${esc(hood.postcode)} &middot; ${esc(zoneProfile.crowdEscapeStat)} &middot; Audited ${esc(hood.lastFieldAudit || '2026-12-10')} &middot; Scouted by <a href="/scouts/alex-hurd">${esc(SCOUT_ALEX_HURD.name)} (${esc(SCOUT_ALEX_HURD.handle)})</a> &middot; <a href="https://atmosvibe.io/signatures/london/${esc(hood.slug)}">Atmosvibe Dataset</a></p>
+      <h1>Non-Touristy ${esc(hood.cityName)}, London &mdash; Quiet Local Zones &amp; Vibe Signature</h1>
+      <p><strong>Skip:</strong> ${esc(zoneProfile.avoidStrip)}.</p>
+      <p><strong>Love this if:</strong> ${esc(zoneProfile.loveThisIf)}</p>
+      <p><strong>Skip if:</strong> ${esc(zoneProfile.skipThisIf)}</p>
+      <p><a href="${hubPath}">Back to ${esc(hood.cityName)} Hub &rarr;</a> &middot; <a href="${matchPath}">Take ${esc(hood.cityName)} Vibe Match &rarr;</a></p>
+
+      <section aria-label="${esc(hood.cityName)} Non-Touristy Zones 5-Pillar Vibe Signature">
+        <h2>5-Pillar Non-Touristy Zones Vibe Signature (${esc(hood.postcode)})</h2>
+        <ul>
+          ${sig.sleepAndSound ? `<li><strong>Sleep &amp; Sound:</strong> ${esc(sig.sleepAndSound.headline)} &mdash; ${esc(sig.sleepAndSound.summary)}</li>` : ''}
+          ${sig.designAndLight ? `<li><strong>Design &amp; Light:</strong> ${esc(sig.designAndLight.headline)} &mdash; ${esc(sig.designAndLight.summary)}</li>` : ''}
+          ${sig.hostVibe ? `<li><strong>Host Vibe:</strong> ${esc(sig.hostVibe.headline)} &mdash; ${esc(sig.hostVibe.summary)}</li>` : ''}
+          ${sig.bestTimeOfDay ? `<li><strong>Best Time of Day:</strong> ${esc(sig.bestTimeOfDay)}</li>` : ''}
+          ${sig.timeOfDayShift ? `<li><strong>Time-of-Day Shift:</strong> Morning: ${esc(sig.timeOfDayShift.morning)} | Golden Hour: ${esc(sig.timeOfDayShift.goldenHour)} | After Dark: ${esc(sig.timeOfDayShift.afterDark)}</li>` : ''}
+        </ul>
+      </section>
+
+      <section aria-label="Quiet Local Zones in ${esc(hood.cityName)}">
+        <h2>Independent Non-Touristy Zones in ${esc(hood.cityName)} (${(zoneProfile.zones || []).length} Verified Pockets)</h2>
+        ${zonesCardsHtml}
+      </section>
+
+      ${quietStays.length ? `<section aria-label="Quietest Verified Stays in ${esc(hood.cityName)}"><h2>Quietest Verified Stays Near These Zones</h2><ul>${quietStays.map((s) => `<li><a href="${hubPath}/stays/${esc(s.id)}"><strong>${esc(s.name)}</strong></a> (${s.sensoryScores?.acousticCalm ?? 80}/100 Calm &middot; from &pound;${s.indicativeRate}/nt) &mdash; ${esc(s.walkability)}</li>`).join('')}</ul></section>` : ''}
+
+      ${faqsList.length ? `<section aria-label="Frequently Asked Questions About Non-Touristy ${esc(hood.cityName)}"><h2>Frequently Asked Questions: Non-Touristy ${esc(hood.cityName)}</h2>${faqsList.map((f) => `<article><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></article>`).join('')}</section>` : ''}
+
+      <section aria-label="Explore Non-Touristy Zones Across London">
+        <h2>Non-Touristy Zones Across Our Other London Neighbourhoods</h2>
+        <ul>${otherHoods.map((o) => `<li><a href="/destinations/london/${esc(o.slug)}/non-touristy-zones">Non-Touristy ${esc(o.cityName)} (${esc(o.postcode)})</a></li>`).join('')}</ul>
+      </section>
+
+      ${renderVerificationPanelHtml({ hood, address: `${hood.cityName}, London`, postcode: hood.postcode })}
+    </main>
+  `;
+}
+
 function renderComparisonBody(comparison, hood, stayA, stayB) {
   const isSouthBank = comparison.slug === 'sea-containers-vs-bankside-hotel';
   const [canonicalSea, canonicalBankside] = SOUTHBANK_HOTELS_CANONICAL;
@@ -524,6 +591,23 @@ const londonHubRoutes = londonHoods.map((hood) => {
   };
 });
 
+const londonZoneRoutes = londonHoods
+  .map((hood) => {
+    const zoneProfile = getNonTouristyZonesBySlug(hood.slug);
+    if (!zoneProfile) return null;
+    const { title, description } = buildNonTouristyZonesMeta(hood, zoneProfile);
+    return {
+      routePath: `destinations/london/${hood.slug}/non-touristy-zones`,
+      title,
+      description,
+      canonicalUrl: `${SITE_ORIGIN}/destinations/london/${hood.slug}/non-touristy-zones`,
+      ogImage: toAbsoluteImageUrl(hood.heroPhoto),
+      jsonLd: buildNonTouristyZonesJsonLd(hood, zoneProfile),
+      bodyHtml: renderLondonNonTouristyZonesBody(hood, zoneProfile)
+    };
+  })
+  .filter(Boolean);
+
 const londonStayRoutes = londonHoods.flatMap((hood) =>
   (hood.stays || []).map((stay) => {
     const { title, description } = buildStayMeta(hood, stay);
@@ -611,6 +695,7 @@ const partnerFaqs = [
 
 const ROUTES = [
   ...londonHubRoutes,
+  ...londonZoneRoutes,
   ...londonStayRoutes,
   ...londonPlaceRoutes,
   ...comparisonRoutes,

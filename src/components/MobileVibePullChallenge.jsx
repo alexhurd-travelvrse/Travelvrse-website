@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Volume2, VolumeX, Share2, Copy, Check, Sparkles, ShieldCheck, RotateCcw, Sun, ChevronRight, ChevronLeft, Music } from 'lucide-react';
 import { fetchLiveSouthBankNuiteeFeeds } from '../services/nuiteeLiveFeedService';
@@ -603,6 +603,7 @@ export default function MobileVibePullChallenge({
 
   const activateSpotifyHood = spotifyPlayer?.activateNeighbourhood;
   const setSpotifyCardAnchor = spotifyPlayer?.setCardAnchorRect;
+  const isSpotifyActive = Boolean(spotifyPlayer?.isPlaying || spotifyPlayer?.hasStartedPlayback);
 
   useEffect(() => {
     if (screen === 'pull' && activateSpotifyHood) {
@@ -753,17 +754,18 @@ export default function MobileVibePullChallenge({
       .catch(() => {});
   }, [activeCityKey]);
 
-  // Manage ambience sound on each Pull step
+  // Manage ambience sound on each Pull step (mute Web Audio drones & SFX whenever Spotify soundtrack is active)
   useEffect(() => {
-    if (screen === 'pull' && !microReveal) {
+    if (screen === 'pull' && !microReveal && !isSpotifyActive) {
       const step = config.steps[stepIdx];
       audioRef.current.muted = muted;
       audioRef.current.startAmbience(step.left.soundProfile, step.right.soundProfile);
     } else {
+      audioRef.current.muted = muted || isSpotifyActive;
       audioRef.current.stopAmbience();
     }
     return () => audioRef.current.stopAmbience();
-  }, [screen, stepIdx, microReveal, muted, config.steps]);
+  }, [screen, stepIdx, microReveal, muted, isSpotifyActive, config.steps]);
 
   // Compute real continuous match % across completed picks
   const computeMatchPct = useCallback((currentPicks) => {
@@ -844,7 +846,7 @@ export default function MobileVibePullChallenge({
     }
 
     audioRef.current.stopAmbience();
-    audioRef.current.playThunk();
+    if (!isSpotifyActive) audioRef.current.playThunk();
 
     // Snap photo full-bleed
     setSplitPct(side === 'left' ? 100 : 0);
@@ -879,7 +881,7 @@ export default function MobileVibePullChallenge({
     });
 
     setTimeout(() => {
-      audioRef.current.playTick(matchedCreator ? 780 : 420, 0.07);
+      if (!isSpotifyActive) audioRef.current.playTick(matchedCreator ? 780 : 420, 0.07);
     }, 320);
 
     trackPullFunnelEvent(`pull_step_${stepIdx + 1}`, {
@@ -984,7 +986,7 @@ export default function MobileVibePullChallenge({
     };
     advanceNowRef.current = finishAdvance;
     advanceTimerRef.current = setTimeout(finishAdvance, 1100);
-  }, [microReveal, config, stepIdx, picks, embeddedDesktopMode, onDesktopComplete, proceedToCompletion, isSoloMode, atmosHood, tripContext, activeCityKey, refParam, creatorParam, partnerParam]);
+  }, [microReveal, config, stepIdx, picks, embeddedDesktopMode, onDesktopComplete, proceedToCompletion, isSoloMode, atmosHood, tripContext, activeCityKey, refParam, creatorParam, partnerParam, isSpotifyActive]);
 
   // Pointer drag + tap + hold-to-hear handlers
   const handleGoBack = (e) => {
@@ -2666,8 +2668,8 @@ export default function MobileVibePullChallenge({
             marginBottom: '12px'
           }}
         >
-          <a
-            href="/"
+          <Link
+            to="/"
             style={{
               fontSize: '12px',
               fontWeight: 700,
@@ -2678,7 +2680,7 @@ export default function MobileVibePullChallenge({
             }}
           >
             Travelvrse · {config.cityName}
-          </a>
+          </Link>
         </div>
 
         <div

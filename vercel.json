@@ -93,6 +93,30 @@
       "destination": "/destinations/london/shoreditch/index.html"
     },
     {
+      "source": "/destinations/london/south-bank/non-touristy-zones",
+      "destination": "/destinations/london/south-bank/non-touristy-zones/index.html"
+    },
+    {
+      "source": "/destinations/london/richmond/non-touristy-zones",
+      "destination": "/destinations/london/richmond/non-touristy-zones/index.html"
+    },
+    {
+      "source": "/destinations/london/fulham-putney/non-touristy-zones",
+      "destination": "/destinations/london/fulham-putney/non-touristy-zones/index.html"
+    },
+    {
+      "source": "/destinations/london/borough-bermondsey/non-touristy-zones",
+      "destination": "/destinations/london/borough-bermondsey/non-touristy-zones/index.html"
+    },
+    {
+      "source": "/destinations/london/soho/non-touristy-zones",
+      "destination": "/destinations/london/soho/non-touristy-zones/index.html"
+    },
+    {
+      "source": "/destinations/london/shoreditch/non-touristy-zones",
+      "destination": "/destinations/london/shoreditch/non-touristy-zones/index.html"
+    },
+    {
       "source": "/destinations/london/south-bank/stays/sea-containers",
       "destination": "/destinations/london/south-bank/stays/sea-containers/index.html"
     },

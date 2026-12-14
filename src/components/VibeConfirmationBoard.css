@@ -132,16 +132,104 @@
   }
 }
 
-/* 4-Container Destination Deck Grid: 1-col mobile, crisp 2x2 editorial grid >= 768px */
+/* 6-Container Destination Deck Grid: 1-col mobile, 2-col tablet, 3x2 crisp board on desktop */
 .vcb-grid.vcb-grid-destination {
   grid-template-columns: 1fr;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 768px) and (max-width: 1023px) {
   .vcb-grid.vcb-grid-destination {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .vcb-grid.vcb-grid-destination {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
   }
+}
+
+/* Uniform card body & CTA alignment across all 6 containers */
+.vcb-card-top {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.vcb-card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 1;
+}
+
+.vcb-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.vcb-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.vcb-quiz-stage {
+  position: relative;
+  min-height: 170px;
+  padding: 14px 16px 16px 16px;
+  background: linear-gradient(145deg, #111318 0%, #1E1B4B 60%, #312E81 100%);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.vcb-quiz-option-btn {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(17, 19, 24, 0.12);
+  background: #FAF9F6;
+  color: #1F2937;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.vcb-quiz-option-btn:hover {
+  background: #EEF2FF;
+  border-color: #C7D2FE;
+}
+
+.vcb-quiz-option-btn.is-correct {
+  background: #ECFDF5;
+  border-color: #34D399;
+  color: #065F46;
+  font-weight: 700;
+}
+
+.vcb-quiz-option-btn.is-wrong {
+  background: #FFF1F2;
+  border-color: #FDA4AF;
+  color: #9F1239;
+  font-weight: 700;
 }
 
 /* ==========================================================================

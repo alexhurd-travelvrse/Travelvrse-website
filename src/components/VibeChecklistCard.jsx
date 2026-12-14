@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Check, Clock, Copy, MapPin, RefreshCw, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Check, Clock, Copy, MapPin, RefreshCw, Sparkles } from 'lucide-react';
 import { rankChecklistForUser } from '../data/atmosvibeChecklists';
 
 const STORAGE_PREFIX = 'travelvrse_vibe_checklist_v1_';
@@ -18,10 +19,12 @@ function loadChecked(neighbourhoodId) {
 export default function VibeChecklistCard({
   neighbourhoodId = 'southbank',
   neighbourhoodName = 'South Bank',
+  hubSlug = null,
   pickIds = [],
   tone = 'light'
 }) {
   const isLight = tone === 'light';
+  const resolvedSlug = hubSlug || (neighbourhoodId === 'southbank' ? 'south-bank' : neighbourhoodId);
   const rankedPool = useMemo(
     () => rankChecklistForUser(neighbourhoodId, pickIds),
     [neighbourhoodId, pickIds]
@@ -103,7 +106,7 @@ export default function VibeChecklistCard({
             <Sparkles size={12} /> No Ticket Needed · Local Rituals
           </span>
           <h2 style={{ margin: 0, fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 600, color: isLight ? '#111318' : '#ffffff' }}>
-            Your {neighbourhoodName} Vibe Checklist ({tickedCount}/{visibleItems.length} saved)
+            Today’s Free {neighbourhoodName} Walk ({tickedCount}/{visibleItems.length} ticked)
           </h2>
         </div>
 
@@ -155,9 +158,10 @@ export default function VibeChecklistCard({
         </div>
       </div>
 
-      <div style={{ display: 'grid', gap: '10px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '10px' }}>
         {visibleItems.map((item) => {
           const isChecked = checkedIds.includes(item.id);
+          const spotHref = item.placeSlug ? `/destinations/london/${resolvedSlug}/places/${item.placeSlug}` : null;
           return (
             <div
               key={item.id}
@@ -174,7 +178,7 @@ export default function VibeChecklistCard({
               style={{
                 display: 'flex',
                 alignItems: 'flex-start',
-                gap: '12px',
+                gap: '11px',
                 background: isChecked
                   ? (isLight ? '#ECFDF5' : 'rgba(16, 185, 129, 0.1)')
                   : (isLight ? '#FAF9F6' : 'rgba(255, 255, 255, 0.03)'),
@@ -203,8 +207,8 @@ export default function VibeChecklistCard({
                 {isChecked && <Check size={14} strokeWidth={3} />}
               </div>
 
-              <div style={{ flex: 1 }}>
-                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '7px', marginBottom: '4px' }}>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', marginBottom: '5px' }}>
                   <span style={{
                     fontSize: '10px',
                     fontWeight: 800,
@@ -220,18 +224,35 @@ export default function VibeChecklistCard({
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: isLight ? '#4F46E5' : '#7dd3fc', fontWeight: 700 }}>
                     <Clock size={11} /> {item.timeWindow}
                   </span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: isLight ? '#6B7280' : '#94a3b8', fontWeight: 600 }}>
-                    <MapPin size={11} /> {item.walkFromAnchor}
-                  </span>
                 </div>
 
-                <div style={{ fontSize: '14.5px', fontWeight: 800, color: isLight ? '#111318' : '#ffffff', marginBottom: '3px', lineHeight: 1.3 }}>
+                <div style={{ fontSize: '14px', fontWeight: 700, color: isLight ? '#111318' : '#ffffff', marginBottom: '5px', lineHeight: 1.32 }}>
                   {item.title}
                 </div>
-                <p style={{ margin: 0, fontSize: '12.5px', color: isLight ? '#374151' : '#cbd5e1', lineHeight: 1.45 }}>
-                  {item.why}{' '}
-                  <span style={{ color: isLight ? '#6B7280' : '#64748b', fontSize: '11px', fontWeight: 700 }}>· Scout {item.nominatedBy}</span>
-                </p>
+
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11.5px', color: isLight ? '#6B7280' : '#94a3b8', fontWeight: 600 }}>
+                    <MapPin size={11} /> {item.walkFromAnchor}
+                  </span>
+                  {spotHref && (
+                    <Link
+                      to={spotHref}
+                      onClick={(e) => e.stopPropagation()}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        fontSize: '11.5px',
+                        fontWeight: 700,
+                        color: isLight ? '#4F46E5' : '#7dd3fc',
+                        textDecoration: 'none'
+                      }}
+                    >
+                      <span>Spot Guide</span>
+                      <ArrowRight size={12} />
+                    </Link>
+                  )}
+                </div>
               </div>
             </div>
           );

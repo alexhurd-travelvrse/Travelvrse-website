@@ -18,10 +18,14 @@ export default function PersistentSpotifyDock() {
   const player = useSpotifyPlayer();
   const { pathname } = useLocation();
   const embedMountRef = useRef(null);
+  const logicalTargetUriRef = useRef(null);
   const loadedUriRef = useRef(null);
   const switchedToPlaylistRef = useRef(false);
+  const pendingAutoPlayRef = useRef(false);
+  const isSwitchingUriRef = useRef(false);
   const maxPositionMsRef = useRef(0);
   const autoCollapseTimerRef = useRef(null);
+  const autoPlayFallbackTimerRef = useRef(null);
   const [isDesktop, setIsDesktop] = useState(() => (typeof window !== 'undefined' ? window.innerWidth > 768 : false));
   const [viewportHeight, setViewportHeight] = useState(() => (typeof window !== 'undefined' ? window.innerHeight : 900));
 
@@ -57,31 +61,87 @@ export default function PersistentSpotifyDock() {
 
   const soundtrack = player?.soundtrack || null;
   const targetUri = soundtrack?.spotifyUri || null;
+  const shouldMount = Boolean(player && soundtrack && (player.isDockVisible || player.isPlaying || player.hasStartedPlayback));
 
-  const latestRef = useRef({ player, soundtrack });
-  latestRef.current = { player, soundtrack };
+  const latestRef = useRef({ player, soundtrack, shouldMount });
+  latestRef.current = { player, soundtrack, shouldMount };
 
   // Mount & drive Spotify Embed iFrame Controller API once the dock becomes active
   useEffect(() => {
-    if (!targetUri || !embedMountRef.current || typeof window === 'undefined') return;
+    if (!shouldMount || !targetUri) {
+      if (autoCollapseTimerRef.current) {
+        clearTimeout(autoCollapseTimerRef.current);
+        autoCollapseTimerRef.current = null;
+      }
+      if (autoPlayFallbackTimerRef.current) {
+        clearTimeout(autoPlayFallbackTimerRef.current);
+        autoPlayFallbackTimerRef.current = null;
+      }
+      const existingCtrl = latestRef.current.player?.controllerRef?.current;
+      if (existingCtrl) {
+        try {
+          if (typeof existingCtrl.destroy === 'function') existingCtrl.destroy();
+        } catch (_) {}
+        latestRef.current.player.controllerRef.current = null;
+      }
+      logicalTargetUriRef.current = null;
+      loadedUriRef.current = null;
+      switchedToPlaylistRef.current = false;
+      pendingAutoPlayRef.current = false;
+      isSwitchingUriRef.current = false;
+      maxPositionMsRef.current = 0;
+      return;
+    }
+
+    if (!embedMountRef.current || typeof window === 'undefined') return;
+
+    const triggerLoadUri = (controller, uri, autoPlay) => {
+      if (!controller || !uri) return;
+      if (autoPlayFallbackTimerRef.current) {
+        clearTimeout(autoPlayFallbackTimerRef.current);
+        autoPlayFallbackTimerRef.current = null;
+      }
+      loadedUriRef.current = uri;
+      pendingAutoPlayRef.current = Boolean(autoPlay);
+      isSwitchingUriRef.current = Boolean(autoPlay);
+      try {
+        controller.loadUri(uri);
+        if (autoPlay) {
+          autoPlayFallbackTimerRef.current = setTimeout(() => {
+            autoPlayFallbackTimerRef.current = null;
+            if (pendingAutoPlayRef.current && !latestRef.current.player?.userPausedRef?.current) {
+              pendingAutoPlayRef.current = false;
+              try {
+                controller.play();
+              } catch (_) {}
+              // Safety clear in case browser autoplay policy blocks play() silently
+              setTimeout(() => {
+                if (isSwitchingUriRef.current) {
+                  isSwitchingUriRef.current = false;
+                }
+              }, 1200);
+            }
+          }, 900);
+        }
+      } catch (_) {
+        pendingAutoPlayRef.current = false;
+        isSwitchingUriRef.current = false;
+      }
+    };
 
     const attachController = (IFrameAPI) => {
-      if (!embedMountRef.current) return;
+      if (!embedMountRef.current || !latestRef.current.shouldMount) return;
       const ctrlRef = latestRef.current.player?.controllerRef;
 
       if (ctrlRef?.current) {
-        if (loadedUriRef.current !== targetUri) {
-          loadedUriRef.current = targetUri;
+        if (logicalTargetUriRef.current !== targetUri) {
+          logicalTargetUriRef.current = targetUri;
           switchedToPlaylistRef.current = false;
           maxPositionMsRef.current = 0;
-          try {
-            ctrlRef.current.loadUri(targetUri);
-            if (latestRef.current.player?.hasStartedPlayback && !latestRef.current.player?.userPausedRef?.current) {
-              setTimeout(() => {
-                try { ctrlRef.current?.play(); } catch (_) {}
-              }, 250);
-            }
-          } catch (_) {}
+          const shouldAutoPlay = Boolean(
+            latestRef.current.player?.hasStartedPlayback && !latestRef.current.player?.userPausedRef?.current
+          );
+          triggerLoadUri(ctrlRef.current, targetUri, shouldAutoPlay);
         }
         return;
       }
@@ -94,12 +154,48 @@ export default function PersistentSpotifyDock() {
         hostDiv,
         { uri: targetUri, width: '100%', height: 80, theme: 'dark' },
         (controller) => {
+          if (!latestRef.current.shouldMount) {
+            try {
+              if (typeof controller.destroy === 'function') controller.destroy();
+            } catch (_) {}
+            return;
+          }
           if (latestRef.current.player?.controllerRef) {
             latestRef.current.player.controllerRef.current = controller;
           }
+          logicalTargetUriRef.current = targetUri;
           loadedUriRef.current = targetUri;
           switchedToPlaylistRef.current = false;
+          pendingAutoPlayRef.current = false;
+          isSwitchingUriRef.current = false;
           maxPositionMsRef.current = 0;
+
+          controller.addListener('ready', () => {
+            if (pendingAutoPlayRef.current && !latestRef.current.player?.userPausedRef?.current) {
+              if (autoPlayFallbackTimerRef.current) {
+                clearTimeout(autoPlayFallbackTimerRef.current);
+                autoPlayFallbackTimerRef.current = null;
+              }
+              pendingAutoPlayRef.current = false;
+              try {
+                controller.play();
+              } catch (_) {}
+            }
+          });
+
+          controller.addListener('playback_started', () => {
+            if (autoPlayFallbackTimerRef.current) {
+              clearTimeout(autoPlayFallbackTimerRef.current);
+              autoPlayFallbackTimerRef.current = null;
+            }
+            pendingAutoPlayRef.current = false;
+            isSwitchingUriRef.current = false;
+            const curPlayer = latestRef.current.player;
+            if (!curPlayer) return;
+            curPlayer.userPausedRef.current = false;
+            curPlayer.setIsPlaying(true);
+            curPlayer.setHasStartedPlayback(true);
+          });
 
           controller.addListener('playback_update', (event) => {
             const data = event?.data || {};
@@ -113,7 +209,29 @@ export default function PersistentSpotifyDock() {
               maxPositionMsRef.current = pos;
             }
 
+            // Spotify single-track embeds emit isPaused: false with position === duration (~29.7s preview)
+            // at track end and never emit isPaused: true. Detect end BEFORE branching on isPaused!
+            const reachedSingleTrackEnd =
+              !switchedToPlaylistRef.current &&
+              !isSwitchingUriRef.current &&
+              dur >= 5000 &&
+              (pos >= dur - 700 || (data.isPaused === true && maxPositionMsRef.current >= dur - 2400 && pos <= 600));
+
+            if (
+              reachedSingleTrackEnd &&
+              !curPlayer.userPausedRef.current &&
+              curSoundtrack?.playlistUri
+            ) {
+              switchedToPlaylistRef.current = true;
+              maxPositionMsRef.current = 0;
+              triggerLoadUri(controller, curSoundtrack.playlistUri, true);
+              return;
+            }
+
             if (data.isPaused === false) {
+              if (pos > 200) {
+                isSwitchingUriRef.current = false;
+              }
               curPlayer.userPausedRef.current = false;
               curPlayer.setIsPlaying(true);
               curPlayer.setHasStartedPlayback(true);
@@ -138,33 +256,9 @@ export default function PersistentSpotifyDock() {
                 autoCollapseTimerRef.current = null;
               }
 
-              // Detect natural end of 30s preview or single track -> seamlessly continue into full playlist!
-              const reachedTrackEnd =
-                dur > 0 &&
-                (pos >= dur - 1500 || (maxPositionMsRef.current >= dur - 2400 && pos <= 600));
-
-              if (
-                reachedTrackEnd &&
-                !curPlayer.userPausedRef.current &&
-                curSoundtrack
-              ) {
-                maxPositionMsRef.current = 0;
-                if (!switchedToPlaylistRef.current && curSoundtrack.playlistUri) {
-                  switchedToPlaylistRef.current = true;
-                  loadedUriRef.current = curSoundtrack.playlistUri;
-                  try {
-                    controller.loadUri(curSoundtrack.playlistUri);
-                    setTimeout(() => {
-                      try { controller.play(); } catch (_) {}
-                    }, 300);
-                    return;
-                  } catch (_) {}
-                }
-                try {
-                  if (typeof controller.seek === 'function') controller.seek(0);
-                  controller.play();
-                  return;
-                } catch (_) {}
+              // Avoid flashing Paused state mid-URI swap while waiting for ready -> play()
+              if (isSwitchingUriRef.current || pendingAutoPlayRef.current) {
+                return;
               }
 
               curPlayer.setIsPlaying(false);
@@ -191,9 +285,8 @@ export default function PersistentSpotifyDock() {
         attachController(IFrameAPI);
       };
     }
-  }, [targetUri]);
+  }, [targetUri, shouldMount]);
 
-  const shouldMount = Boolean(player && soundtrack && (player.isDockVisible || player.isPlaying || player.hasStartedPlayback));
   if (!shouldMount) return null;
 
   const {
@@ -213,6 +306,7 @@ export default function PersistentSpotifyDock() {
 
   // Inset strictly by 1px inside the 440px VibeMatch card border so buttons & background never overlap the card outline
   const isAnchoredToCard = Boolean(isDesktop && cardAnchorRect && cardAnchorRect.width > 0);
+  const isDestinationRoute = pathname.startsWith('/destinations/');
 
   let outerStyle;
   if (isAnchoredToCard) {
@@ -236,6 +330,25 @@ export default function PersistentSpotifyDock() {
       overflow: 'hidden',
       fontFamily: 'Inter, system-ui, sans-serif',
       transition: 'top 0.22s ease, border-radius 0.22s ease'
+    };
+  } else if (isDesktop && isDestinationRoute) {
+    // Position cleanly above the fixed .vcb-sticky-bar on destination pages (bottom: 84px, right-aligned)
+    outerStyle = {
+      position: 'fixed',
+      right: '20px',
+      width: '360px',
+      maxWidth: 'calc(100vw - 40px)',
+      bottom: '84px',
+      borderRadius: isDockOpen ? '18px' : '999px',
+      boxSizing: 'border-box',
+      zIndex: 100020,
+      background: 'rgba(7, 14, 26, 0.96)',
+      backdropFilter: 'blur(14px)',
+      WebkitBackdropFilter: 'blur(14px)',
+      border: '1px solid rgba(30, 215, 96, 0.42)',
+      boxShadow: '0 14px 36px rgba(0, 0, 0, 0.45)',
+      overflow: 'hidden',
+      fontFamily: 'Inter, system-ui, sans-serif'
     };
   } else if (isDesktop) {
     outerStyle = {
@@ -396,7 +509,11 @@ export default function PersistentSpotifyDock() {
                   textOverflow: 'ellipsis',
                   whiteSpace: 'nowrap'
                 }}>
-                  {isPlaying ? 'Playing — auto-minimising…' : 'Tap Play on Spotify card below'}
+                  {isPlaying
+                    ? (player.manualExpandWhilePlayingRef?.current
+                        ? 'Playing · tap chevron to minimise'
+                        : 'Playing — minimising to bar…')
+                    : 'Tap Play on Spotify card below'}
                 </div>
               )}
             </div>
@@ -492,11 +609,11 @@ export default function PersistentSpotifyDock() {
           </div>
         </div>
 
-        {/* Keep Spotify controller mount permanently in DOM (collapse via height/opacity, NEVER display:none) */}
+        {/* Keep Spotify controller mount permanently in DOM with non-zero paint box for WebKit/Safari audio continuity */}
         <div style={{
-          marginTop: isDockOpen ? '6px' : 0,
-          height: isDockOpen ? '80px' : '0px',
-          opacity: isDockOpen ? 1 : 0,
+          marginTop: isDockOpen ? '6px' : '-1px',
+          height: isDockOpen ? '80px' : '1px',
+          opacity: isDockOpen ? 1 : 0.001,
           pointerEvents: isDockOpen ? 'auto' : 'none',
           overflow: 'hidden',
           borderRadius: '10px',

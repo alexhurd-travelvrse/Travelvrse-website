@@ -1,18 +1,28 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
-export default function QuickAnswerFitStrip({ loveThisIf = '', skipThisIf = '', compact = false, tone = 'light' }) {
-  if (!loveThisIf && !skipThisIf) return null;
+export default function QuickAnswerFitStrip({
+  loveThisIf = '',
+  skipThisIf = '',
+  nonTouristyZones = null,
+  compact = false,
+  tone = 'light'
+}) {
+  const hasZones = Boolean(nonTouristyZones?.items?.length);
+  if (!loveThisIf && !skipThisIf && !hasZones) return null;
   const isLight = tone === 'light';
 
   return (
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+        gridTemplateColumns: hasZones
+          ? 'repeat(auto-fit, minmax(260px, 1fr))'
+          : 'repeat(auto-fit, minmax(240px, 1fr))',
         gap: '10px',
         marginTop: compact ? '10px' : '12px',
         marginBottom: compact ? '0px' : '16px',
-        maxWidth: compact ? '780px' : '880px'
+        maxWidth: hasZones ? '100%' : (compact ? '780px' : '880px')
       }}
     >
       {loveThisIf && (
@@ -43,6 +53,66 @@ export default function QuickAnswerFitStrip({ loveThisIf = '', skipThisIf = '', 
           }}
         >
           <strong style={{ color: isLight ? '#92400E' : '#fbbf24' }}>Skip if:</strong> {skipThisIf}
+        </div>
+      )}
+      {hasZones && (
+        <div
+          style={{
+            background: isLight ? '#EEF2FF' : 'rgba(79, 70, 229, 0.14)',
+            border: isLight ? '1px solid #C7D2FE' : '1px solid rgba(129, 140, 248, 0.3)',
+            borderRadius: '12px',
+            padding: '10px 13px',
+            fontSize: '12.5px',
+            color: isLight ? '#1F2937' : 'rgba(248, 247, 244, 0.88)',
+            lineHeight: 1.45,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '6px'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
+            <strong style={{ color: isLight ? '#3730A3' : '#a5b4fc' }}>Non-Touristy Zones</strong>
+            {nonTouristyZones.guideUrl && (
+              <Link
+                to={nonTouristyZones.guideUrl}
+                style={{
+                  fontSize: '11.5px',
+                  fontWeight: 700,
+                  color: isLight ? '#4F46E5' : '#7dd3fc',
+                  textDecoration: 'underline',
+                  textUnderlineOffset: '2px',
+                  whiteSpace: 'nowrap'
+                }}
+              >
+                Full Vibe Guide →
+              </Link>
+            )}
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            {nonTouristyZones.items.map((z) => (
+              <Link
+                key={z.id}
+                to={z.href}
+                style={{
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  color: isLight ? '#1E1B4B' : '#e0e7ff',
+                  textDecoration: 'none',
+                  display: 'flex',
+                  alignItems: 'baseline',
+                  justifyContent: 'space-between',
+                  gap: '8px'
+                }}
+              >
+                <span style={{ textDecoration: 'underline', textDecorationColor: isLight ? 'rgba(79, 70, 229, 0.35)' : 'rgba(165, 180, 252, 0.4)', textUnderlineOffset: '2px' }}>
+                  {z.name}
+                </span>
+                <span style={{ fontSize: '11px', color: isLight ? '#4F46E5' : '#a5b4fc', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                  {z.walkFromPeak} →
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       )}
     </div>

@@ -15,6 +15,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  ArrowRight,
   Heart,
   ChevronLeft,
   ChevronRight,
@@ -27,13 +28,17 @@ import {
   Box,
   Sparkles,
   Check,
+  CheckCircle2,
+  Clock,
+  HelpCircle,
   MapPin,
   Music,
   RefreshCw,
-  SlidersHorizontal
+  SlidersHorizontal,
+  Users
 } from 'lucide-react';
 import { useSpotifyPlayer } from '../context/SpotifyPlayerContext';
-import { resolveVibeSoundtrack, triggerVibeHaptic } from '../services/vibeSoundtrackService';
+import { normalizeSoundtrackCityKey, resolveVibeSoundtrack, triggerVibeHaptic } from '../services/vibeSoundtrackService';
 import { rankPhotosByVibe } from '../services/nuiteeLiveFeedService';
 import { trackCoreFunnelEvent } from '../services/vibeIntentTelemetry';
 import { writeAtmosvibeIntent } from '../services/atmosvibeIntentService';
@@ -210,6 +215,9 @@ export default function VibeConfirmationBoard({
   quickAnswer = '',
   loveThisIf = '',
   skipThisIf = '',
+  nonTouristyZones = null,
+  tribes = [],
+  quiz = [],
   picks = [],
   gems = [],
   stays = [],
@@ -260,14 +268,16 @@ export default function VibeConfirmationBoard({
     return () => window.removeEventListener('scroll', onScroll);
   }, [isDestinationDeck]);
 
-  // Swappable index per slot (a -> f) + swap counters for BI telemetry
+  // Swappable index per slot (a -> f + tribes/quiz) + swap counters for BI telemetry
   const [slotIdx, setSlotIdx] = useState({
     vibe_gem: 0,
     upgraded_stay: 0,
     normal_stay: stays.length > 1 ? 1 : 0,
     hotel_onsite: 0,
     tour: 0,
-    music: 0
+    music: 0,
+    tribe: 0,
+    quiz: 0
   });
   const [swapCounts, setSwapCounts] = useState({
     vibe_gem: 0,
@@ -275,8 +285,11 @@ export default function VibeConfirmationBoard({
     normal_stay: 0,
     hotel_onsite: 0,
     tour: 0,
-    music: 0
+    music: 0,
+    tribe: 0,
+    quiz: 0
   });
+  const [quizAnswers, setQuizAnswers] = useState({});
 
   // Persistent Like state across all 6 cards
   const [likedMap, setLikedMap] = useState(() => {
@@ -290,6 +303,7 @@ export default function VibeConfirmationBoard({
   });
 
   useEffect(() => {
+    setQuizAnswers({});
     if (typeof window === 'undefined') return;
     try {
       const raw = window.localStorage.getItem(getLikesKey(slug));
@@ -577,7 +591,8 @@ export default function VibeConfirmationBoard({
 
     if (hasDiscoveryLens || hasStayLens) {
       const prefs = activeTrendObj?.slotPreferences || {};
-      setSlotIdx({
+      setSlotIdx((prev) => ({
+        ...prev,
         vibe_gem: hasDiscoveryLens ? 0 : findIdx(displayGemItems, prefs.vibe_gem),
         upgraded_stay: hasStayLens ? 0 : findIdx(displayStayItems, prefs.upgraded_stay),
         normal_stay: hasStayLens
@@ -586,31 +601,33 @@ export default function VibeConfirmationBoard({
         hotel_onsite: findIdx(onsiteItems, prefs.hotel_onsite),
         tour: hasDiscoveryLens ? 0 : findIdx(displayTourItems, prefs.tour),
         music: activeMoodObj ? 0 : findIdx(displayMusicItems, prefs.music, 'moodKey')
-      });
+      }));
       return;
     }
 
     if (activeTrendObj?.slotPreferences) {
       const prefs = activeTrendObj.slotPreferences;
-      setSlotIdx({
+      setSlotIdx((prev) => ({
+        ...prev,
         vibe_gem: findIdx(displayGemItems, prefs.vibe_gem),
         upgraded_stay: findIdx(displayStayItems, prefs.upgraded_stay),
         normal_stay: findIdx(displayStayItems, prefs.normal_stay),
         hotel_onsite: findIdx(onsiteItems, prefs.hotel_onsite),
         tour: findIdx(displayTourItems, prefs.tour),
         music: findIdx(displayMusicItems, prefs.music, 'moodKey')
-      });
+      }));
       return;
     }
 
-    setSlotIdx({
+    setSlotIdx((prev) => ({
+      ...prev,
       vibe_gem: 0,
       upgraded_stay: 0,
       normal_stay: displayStayItems.length > 1 ? 1 : 0,
       hotel_onsite: 0,
       tour: 0,
       music: 0
-    });
+    }));
   }, [
     slug,
     activeMood,
@@ -850,13 +867,18 @@ export default function VibeConfirmationBoard({
     if (onSelectAcousticPreference) onSelectAcousticPreference(null);
   };
 
-  // Active item for each of the 6 slots (a -> f)
+  // Active item for each of the slots (a -> f + tribes + quiz)
   const activeGem = displayGemItems[slotIdx.vibe_gem % displayGemItems.length];
   const activeUpgradedStay = resolveStayCard(displayStayItems[slotIdx.upgraded_stay % Math.max(1, displayStayItems.length)], 'upgraded');
   const activeNormalStay = resolveStayCard(displayStayItems[slotIdx.normal_stay % Math.max(1, displayStayItems.length)], 'normal');
   const activeOnsite = onsiteItems[slotIdx.hotel_onsite % onsiteItems.length];
   const activeTour = displayTourItems[slotIdx.tour % displayTourItems.length];
   const activeMusic = displayMusicItems[slotIdx.music % displayMusicItems.length];
+  const activeTribe = tribes.length > 0 ? tribes[slotIdx.tribe % tribes.length] : null;
+  const activeQuizIdx = quiz.length > 0 ? (slotIdx.quiz % quiz.length) : 0;
+  const activeQuiz = quiz.length > 0 ? quiz[activeQuizIdx] : null;
+  const quizAnsweredCount = Object.keys(quizAnswers).length;
+  const quizCorrectCount = quiz.filter((q) => quizAnswers[q.id] === q.correctIndex).length;
 
   const getCardMatchBadge = (item, slotKey) => {
     if (!item) return null;
@@ -905,7 +927,9 @@ export default function VibeConfirmationBoard({
       normal_stay: displayStayItems,
       hotel_onsite: onsiteItems,
       tour: displayTourItems,
-      music: displayMusicItems
+      music: displayMusicItems,
+      tribe: tribes,
+      quiz
     };
     const list = slotListMap[slot] || [];
     const fromItem = list[prevIndex % Math.max(1, list.length)];
@@ -1008,14 +1032,24 @@ export default function VibeConfirmationBoard({
     };
   };
 
+  const normalizedMusicCityKey = normalizeSoundtrackCityKey(cityKey);
+
   const handlePlayMusic = () => {
     triggerVibeHaptic('tap');
     if (!spotifyPlayer) return;
-    if (spotifyPlayer.activeCityKey === cityKey && spotifyPlayer.hasStartedPlayback) {
+    const sameCityAndMood =
+      spotifyPlayer.activeCityKey === normalizedMusicCityKey &&
+      spotifyPlayer.activeMood === activeMusic.moodKey;
+
+    if (sameCityAndMood && spotifyPlayer.hasStartedPlayback) {
       spotifyPlayer.togglePlay();
-    } else {
-      spotifyPlayer.activateNeighbourhood(cityKey, { mood: activeMusic.moodKey, autoOpenDesktop: true });
+    } else if (sameCityAndMood) {
       spotifyPlayer.openDock({ manual: true });
+    } else {
+      spotifyPlayer.switchSoundtrack(normalizedMusicCityKey, activeMusic.moodKey);
+      if (!spotifyPlayer.hasStartedPlayback) {
+        spotifyPlayer.openDock({ manual: true });
+      }
     }
   };
 
@@ -1025,7 +1059,11 @@ export default function VibeConfirmationBoard({
     ? (hotelDrawer.tier === 'upgraded' ? activeUpgradedStay : activeNormalStay)
     : null;
 
-  const isMusicPlaying = Boolean(spotifyPlayer?.isPlaying && spotifyPlayer?.activeCityKey === cityKey);
+  const isMusicPlaying = Boolean(
+    spotifyPlayer?.isPlaying &&
+    spotifyPlayer?.activeCityKey === normalizedMusicCityKey &&
+    spotifyPlayer?.activeMood === activeMusic.moodKey
+  );
   const gemBadge = getCardMatchBadge(activeGem, 'vibe_gem');
   const tourBadge = getCardMatchBadge(activeTour, 'tour');
   const musicBadge = getCardMatchBadge(activeMusic, 'music');
@@ -1077,14 +1115,14 @@ export default function VibeConfirmationBoard({
           .filter((t) => effectiveExcluded.includes(t))
           .map((t) => STAY_EXCLUSION_TRAITS[t]?.label || t)
       : [];
-    const showRefineControls = isUpgraded;
+    const stayDetailHref = isDestinationDeck && stay.id ? `/destinations/london/${slug}/stays/${stay.id}` : null;
 
     return (
       <article
         className={`vcb-card ${isUpgraded ? 'vcb-card-upgraded' : ''}`}
         {...makeSwipeHandlers(slotKey, displayStayItems.length)}
       >
-        <div>
+        <div className="vcb-card-top">
           <div className="vcb-photo-stage">
             <img
               src={stay.heroImg}
@@ -1163,153 +1201,139 @@ export default function VibeConfirmationBoard({
             </div>
           </div>
 
-          <div style={{ padding: '16px' }}>
-            {isStayFlagged && matchedExclusionLabels.length > 0 && (
-              <div className="vcb-flagged-notice" role="status">
-                <span>Dealbreaker match: {matchedExclusionLabels.join(' · ')}</span>
+          <div className="vcb-card-body">
+            <div className="vcb-card-copy">
+              {isStayFlagged && matchedExclusionLabels.length > 0 && (
+                <div className="vcb-flagged-notice" role="status">
+                  <span>Dealbreaker match: {matchedExclusionLabels.join(' · ')}</span>
+                </div>
+              )}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: '#6B7280', fontWeight: 600 }}>
+                <MapPin size={12} />
+                <span>{stay.walkability || `${cityName} · ${postcode}`}</span>
               </div>
-            )}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: '#6B7280', fontWeight: 600, marginBottom: '8px' }}>
-              <MapPin size={12} />
-              <span>{stay.walkability || `${cityName} · ${postcode}`}</span>
-            </div>
-            <p style={{ fontSize: '13px', color: '#1F2937', lineHeight: 1.5, margin: '0 0 8px 0' }}>
-              {stay.loveThisIf || stay.vibeAlignment || `Curated ${cityName} stay matched to your vibe profile.`}
-            </p>
-            {stay.avoidThisIf && (
-              <p style={{ fontSize: '11.5px', color: '#4B5563', lineHeight: 1.45, margin: '0 0 10px 0' }}>
-                <strong style={{ color: '#B45309' }}>Skip if:</strong> {stay.avoidThisIf}
+              <p style={{ fontSize: '13px', color: '#1F2937', lineHeight: 1.5, margin: 0 }}>
+                {stay.loveThisIf || stay.vibeAlignment || `Curated ${cityName} stay matched to your vibe profile.`}
               </p>
-            )}
-            {stay.bestWindow && (
-              <div style={{ fontSize: '11.5px', color: activeAccent.text, marginBottom: '12px', fontWeight: 700 }}>
-                Best window: {stay.bestWindow}
-              </div>
-            )}
+              {stay.avoidThisIf && (
+                <p style={{ fontSize: '11.5px', color: '#4B5563', lineHeight: 1.45, margin: 0 }}>
+                  <strong style={{ color: '#B45309' }}>Skip if:</strong> {stay.avoidThisIf}
+                </p>
+              )}
+              {stay.bestWindow && (
+                <div style={{ fontSize: '11.5px', color: activeAccent.text, fontWeight: 700 }}>
+                  Best window: {stay.bestWindow}
+                </div>
+              )}
+            </div>
 
-            {showRefineControls && (
-              <div>
+            <div>
+              {/* Hotel Action Row: Direct Full Stay Guide CTA (Destination Deck) + Photos & Room */}
+              <div className="vcb-card-actions">
+                {stayDetailHref ? (
+                  <Link
+                    to={stayDetailHref}
+                    style={{
+                      minHeight: '42px',
+                      padding: '8px 10px',
+                      borderRadius: '999px',
+                      background: activeAccent.gradient,
+                      color: '#FFFFFF',
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      textDecoration: 'none',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '5px'
+                    }}
+                  >
+                    <span>Full Stay Guide</span>
+                    <ArrowRight size={13} />
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      triggerVibeHaptic('tap');
+                      setSelectedTier(tier);
+                      setShowDatesSheet(true);
+                    }}
+                    style={{
+                      minHeight: '42px',
+                      padding: '8px 10px',
+                      borderRadius: '999px',
+                      background: '#111318',
+                      border: 'none',
+                      color: '#FFFFFF',
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '6px'
+                    }}
+                  >
+                    <Calendar size={13} />
+                    <span>Add Dates</span>
+                  </button>
+                )}
+
                 <button
                   type="button"
-                  className={`vcb-tune-stay-btn ${drawerFilterCount > 0 ? 'has-filters' : ''}`}
                   onClick={() => {
                     triggerVibeHaptic('tap');
-                    setShowFiltersDrawer(true);
+                    setSelectedTier(tier);
+                    setHotelDrawer({ tier, photoIdx: 0 });
+                    try {
+                      writeAtmosvibeIntent({
+                        eventType: 'view_availability',
+                        moodEventType: activeMood
+                          ? (tier === 'upgraded' && !isDestinationDeck
+                              ? MOOD_INTENT_EVENTS.upgradeIntent
+                              : MOOD_INTENT_EVENTS.hotelIntent)
+                          : null,
+                        cityKey,
+                        neighbourhoodSlug: slug,
+                        activeTrendTag: effectiveActiveTag,
+                        activeMood: activeMood || null,
+                        moodSource: moodSource || null,
+                        slot: 'stay',
+                        entityId: stay.id,
+                        entityName: stay.name
+                      });
+                    } catch {
+        /* ignore telemetry storage errors */
+      }
+                  }}
+                  style={{
+                    minHeight: '42px',
+                    padding: '8px 10px',
+                    borderRadius: '999px',
+                    background: stayDetailHref ? '#FFFFFF' : (isUpgraded ? activeAccent.gradient : '#111318'),
+                    border: stayDetailHref ? '1px solid #D1D5DB' : 'none',
+                    color: stayDetailHref ? '#111318' : '#FFFFFF',
+                    fontSize: '12px',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '6px'
                   }}
                 >
-                  <SlidersHorizontal size={12} />
-                  <span>
-                    {drawerFilterCount > 0
-                      ? `Stay & discovery filters (${drawerFilterCount})`
-                      : 'Tune stay fit & dealbreakers'}
-                  </span>
+                  <Images size={13} />
+                  <span>Photos &amp; Room</span>
                 </button>
               </div>
-            )}
 
-            {/* Hotel Action Row: Photos & Room Details + Add Dates */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
-              <button
-                type="button"
-                onClick={() => {
-                  triggerVibeHaptic('tap');
-                  setSelectedTier(tier);
-                  setHotelDrawer({ tier, photoIdx: 0 });
-                  try {
-                    writeAtmosvibeIntent({
-                      eventType: 'view_availability',
-                      moodEventType: activeMood
-                        ? (tier === 'upgraded' && !isDestinationDeck
-                            ? MOOD_INTENT_EVENTS.upgradeIntent
-                            : MOOD_INTENT_EVENTS.hotelIntent)
-                        : null,
-                      cityKey,
-                      neighbourhoodSlug: slug,
-                      activeTrendTag: effectiveActiveTag,
-                      activeMood: activeMood || null,
-                      moodSource: moodSource || null,
-                      slot: 'stay',
-                      entityId: stay.id,
-                      entityName: stay.name
-                    });
-                  } catch {
-      /* ignore telemetry storage errors */
-    }
-                }}
-                style={{
-                  minHeight: '42px',
-                  padding: '8px 10px',
-                  borderRadius: '999px',
-                  background: isUpgraded ? activeAccent.gradient : '#111318',
-                  border: 'none',
-                  color: '#FFFFFF',
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px'
-                }}
-              >
-                <Images size={13} />
-                <span>Photos &amp; Room</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  triggerVibeHaptic('tap');
-                  setSelectedTier(tier);
-                  setShowDatesSheet(true);
-                  try {
-                    writeAtmosvibeIntent({
-                      eventType: 'add_dates',
-                      moodEventType: activeMood ? MOOD_INTENT_EVENTS.qualified : null,
-                      cityKey,
-                      neighbourhoodSlug: slug,
-                      activeTrendTag: effectiveActiveTag,
-                      activeMood: activeMood || null,
-                      moodSource: moodSource || null,
-                      slot: 'stay',
-                      entityId: stay.id,
-                      entityName: stay.name,
-                      tripIntent: {
-                        checkin: tripContext.checkin || null,
-                        nights: tripContext.nights || 2,
-                        guests: tripContext.guests || 2
-                      }
-                    });
-                  } catch {
-      /* ignore telemetry storage errors */
-    }
-                }}
-                style={{
-                  minHeight: '42px',
-                  padding: '8px 10px',
-                  borderRadius: '999px',
-                  background: '#FFFFFF',
-                  border: '1px solid #D1D5DB',
-                  color: '#111318',
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px'
-                }}
-              >
-                <Calendar size={13} />
-                <span>Add Dates</span>
-              </button>
+              {isSelected && (
+                <div style={{ marginTop: '9px', fontSize: '11.5px', color: '#059669', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                  <Check size={12} /> Selected in your trip bar
+                </div>
+              )}
             </div>
-
-            {isSelected && (
-              <div style={{ marginTop: '9px', fontSize: '11.5px', color: '#059669', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                <Check size={12} /> Selected in your trip bar
-              </div>
-            )}
           </div>
         </div>
 
@@ -1382,8 +1406,14 @@ export default function VibeConfirmationBoard({
           )}
         </h1>
 
-        {isDestinationDeck && (loveThisIf || skipThisIf) && (
-          <QuickAnswerFitStrip loveThisIf={loveThisIf} skipThisIf={skipThisIf} compact tone="light" />
+        {isDestinationDeck && (loveThisIf || skipThisIf || nonTouristyZones?.items?.length > 0) && (
+          <QuickAnswerFitStrip
+            loveThisIf={loveThisIf}
+            skipThisIf={skipThisIf}
+            nonTouristyZones={nonTouristyZones}
+            compact
+            tone="light"
+          />
         )}
       </div>
 
@@ -1745,11 +1775,11 @@ export default function VibeConfirmationBoard({
         )}
       </p>
 
-      {/* RESPONSIVE DECK GRID (4 Primary Containers 2x2 in Destination Deck mode | 6 Cards 3x2 in Classic mode) */}
+      {/* RESPONSIVE DECK GRID (6 Symmetrical Cards 3x2 in Destination Deck mode | 6 Cards 3x2 in Classic mode) */}
       <div id="vcb-board-grid" className={`vcb-grid ${isDestinationDeck ? 'vcb-grid-destination' : ''}`}>
         {/* 01 / a) SELECTED VIBE DISCOVERY (LOCAL GEM) */}
         <article className="vcb-card" {...makeSwipeHandlers('vibe_gem', displayGemItems.length)}>
-          <div>
+          <div className="vcb-card-top">
             <div className="vcb-photo-stage">
               <img src={activeGem.photo || activeGem.image || heroPhoto} alt={activeGem.name} />
               <div className="vcb-photo-scrim" />
@@ -1783,16 +1813,78 @@ export default function VibeConfirmationBoard({
                 </h3>
               </div>
             </div>
-            <div style={{ padding: '16px' }}>
-              <p style={{ fontSize: '13px', color: '#1F2937', lineHeight: 1.55, margin: '0 0 10px 0' }}>
-                {activeGem.why || activeGem.desc || activeGem.tagline || activeGem.description || `Independent local gem in ${cityName}, field-checked by Travelvrse.`}
-              </p>
-              {activeGem.bestWindow && (
-                <div style={{ fontSize: '11.5px', color: '#059669', fontWeight: 700, marginBottom: '12px' }}>
-                  Best window: {activeGem.bestWindow}
+            <div className="vcb-card-body">
+              <div className="vcb-card-copy">
+                {(activeGem.walkTime || postcode) && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: '#6B7280', fontWeight: 600 }}>
+                    <MapPin size={12} />
+                    <span>{activeGem.walkTime || `${cityName} · ${postcode}`}</span>
+                  </div>
+                )}
+                <p style={{ fontSize: '13px', color: '#1F2937', lineHeight: 1.5, margin: 0 }}>
+                  {activeGem.why || activeGem.desc || activeGem.tagline || activeGem.description || `Independent local gem in ${cityName}, field-checked by Travelvrse.`}
+                </p>
+                {activeGem.skipThisIf && (
+                  <p style={{ fontSize: '11.5px', color: '#4B5563', lineHeight: 1.45, margin: 0 }}>
+                    <strong style={{ color: '#B45309' }}>Skip if:</strong> {activeGem.skipThisIf}
+                  </p>
+                )}
+                {activeGem.bestWindow && (
+                  <div style={{ fontSize: '11.5px', color: '#059669', fontWeight: 700 }}>
+                    Best window: {activeGem.bestWindow}
+                  </div>
+                )}
+              </div>
+
+              {isDestinationDeck && activeGem.id ? (
+                <div className="vcb-card-actions">
+                  <Link
+                    to={`/destinations/london/${slug}/places/${activeGem.id}`}
+                    style={{
+                      minHeight: '42px',
+                      padding: '8px 10px',
+                      borderRadius: '999px',
+                      background: '#059669',
+                      color: '#FFFFFF',
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      textDecoration: 'none',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '5px'
+                    }}
+                  >
+                    <span>Full Guide</span>
+                    <ArrowRight size={13} />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      triggerVibeHaptic('tap');
+                      setGemDrawer(activeGem);
+                    }}
+                    style={{
+                      minHeight: '42px',
+                      padding: '8px 10px',
+                      borderRadius: '999px',
+                      background: '#FFFFFF',
+                      border: '1px solid #D1D5DB',
+                      color: '#111318',
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '6px'
+                    }}
+                  >
+                    <Sparkles size={13} />
+                    <span>Quick Preview</span>
+                  </button>
                 </div>
-              )}
-              {(activeGem.whoYoullMeet || activeGem.insiderTip || activeGem.sensoryScores) && (
+              ) : (activeGem.whoYoullMeet || activeGem.insiderTip || activeGem.sensoryScores) && (
                 <button
                   type="button"
                   onClick={() => {
@@ -1801,7 +1893,7 @@ export default function VibeConfirmationBoard({
                   }}
                   style={{
                     width: '100%',
-                    minHeight: '40px',
+                    minHeight: '42px',
                     padding: '8px 14px',
                     borderRadius: '999px',
                     background: '#ECFDF5',
@@ -1894,7 +1986,7 @@ export default function VibeConfirmationBoard({
 
         {/* 03 / e) TOUR */}
         <article className="vcb-card" {...makeSwipeHandlers('tour', displayTourItems.length)}>
-          <div>
+          <div className="vcb-card-top">
             <div className="vcb-photo-stage">
               <img src={activeTour.photo || activeTour.image || heroPhoto} alt={activeTour.name || activeTour.title} />
               <div className="vcb-photo-scrim" />
@@ -1933,15 +2025,22 @@ export default function VibeConfirmationBoard({
                 )}
               </div>
             </div>
-            <div style={{ padding: '16px' }}>
-              <p style={{ fontSize: '13px', color: '#1F2937', lineHeight: 1.55, margin: '0 0 10px 0' }}>
-                {activeTour.summary || activeTour.whyShort || activeTour.description || activeTour.tagline || `Curated small-group experience exploring ${cityName}.`}
-              </p>
-              {activeTour.bestWindow && (
-                <div style={{ fontSize: '11.5px', color: '#4F46E5', fontWeight: 700, marginBottom: '12px' }}>
-                  Best window: {activeTour.bestWindow}
-                </div>
-              )}
+            <div className="vcb-card-body">
+              <div className="vcb-card-copy">
+                <p style={{ fontSize: '13px', color: '#1F2937', lineHeight: 1.5, margin: 0 }}>
+                  {activeTour.summary || activeTour.whyShort || activeTour.description || activeTour.tagline || `Curated small-group experience exploring ${cityName}.`}
+                </p>
+                {activeTour.skipThisIf && (
+                  <p style={{ fontSize: '11.5px', color: '#4B5563', lineHeight: 1.45, margin: 0 }}>
+                    <strong style={{ color: '#B45309' }}>Skip if:</strong> {activeTour.skipThisIf}
+                  </p>
+                )}
+                {activeTour.bestWindow && (
+                  <div style={{ fontSize: '11.5px', color: '#4F46E5', fontWeight: 700 }}>
+                    Best window: {activeTour.bestWindow}
+                  </div>
+                )}
+              </div>
               {(activeTour.hostVibe || activeTour.sensoryScores || activeTour.insiderTip) && (
                 <button
                   type="button"
@@ -1951,7 +2050,7 @@ export default function VibeConfirmationBoard({
                   }}
                   style={{
                     width: '100%',
-                    minHeight: '40px',
+                    minHeight: '42px',
                     padding: '8px 14px',
                     borderRadius: '999px',
                     background: '#EEF2FF',
@@ -1975,9 +2074,9 @@ export default function VibeConfirmationBoard({
           {renderSwapBar('tour', slotIdx.tour, displayTourItems.length, 'Swap Tour', rankedTours.matchedCount)}
         </article>
 
-        {/* f) MUSIC (SPOTIFY SOUNDTRACK) */}
+        {/* 04 / f) MUSIC (SPOTIFY SOUNDTRACK) */}
         <article className="vcb-card" {...makeSwipeHandlers('music', displayMusicItems.length)}>
-          <div>
+          <div className="vcb-card-top">
             <div className="vcb-photo-stage">
               <img src={activeMusic.photo || heroPhoto} alt={activeMusic.title} />
               <div className="vcb-photo-scrim" />
@@ -2009,10 +2108,15 @@ export default function VibeConfirmationBoard({
                 </h3>
               </div>
             </div>
-            <div style={{ padding: '16px' }}>
-              <p style={{ fontSize: '13px', color: '#1F2937', lineHeight: 1.5, margin: '0 0 14px 0' }}>
-                {activeMusic.subtitle}
-              </p>
+            <div className="vcb-card-body">
+              <div className="vcb-card-copy">
+                <p style={{ fontSize: '13px', color: '#1F2937', lineHeight: 1.5, margin: 0 }}>
+                  {activeMusic.subtitle}
+                </p>
+                <div style={{ fontSize: '11.5px', color: '#059669', fontWeight: 700 }}>
+                  {isMusicPlaying ? 'Playing continuously in dock below' : 'Streams across routes with zero interruption'}
+                </div>
+              </div>
               <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                 <button
                   type="button"
@@ -2064,6 +2168,131 @@ export default function VibeConfirmationBoard({
           </div>
           {renderSwapBar('music', slotIdx.music, displayMusicItems.length, 'Swap Mood', activeMoodObj ? 1 : 0)}
         </article>
+
+        {/* 05) WHO YOU'LL MEET (SWAPPABLE TIME-OF-DAY CROWD PORTRAIT) */}
+        {isDestinationDeck && activeTribe && (
+          <article className="vcb-card" {...makeSwipeHandlers('tribe', tribes.length)}>
+            <div className="vcb-card-top">
+              <div className="vcb-photo-stage">
+                <img
+                  src={displayGemItems[slotIdx.tribe % Math.max(1, displayGemItems.length)]?.image || displayGemItems[0]?.photo || heroPhoto}
+                  alt={activeTribe.title}
+                />
+                <div className="vcb-photo-scrim" />
+                <span style={{ position: 'absolute', top: '12px', left: '12px', fontSize: '10px', fontWeight: 800, letterSpacing: '0.09em', textTransform: 'uppercase', background: 'rgba(255, 255, 255, 0.94)', border: '1px solid #F9A8D4', color: '#9D174D', padding: '4px 10px', borderRadius: '999px', display: 'inline-flex', alignItems: 'center', gap: '5px', boxShadow: '0 3px 10px rgba(0, 0, 0, 0.14)' }}>
+                  <Users size={10} /> 05 · Who You’ll Meet
+                </span>
+                {activeTribe.acousticFeel && (
+                  <span style={{ position: 'absolute', top: '12px', right: '12px', fontSize: '10px', fontWeight: 800, background: 'rgba(253, 242, 248, 0.96)', border: '1px solid #F9A8D4', color: '#9D174D', padding: '4px 10px', borderRadius: '999px', boxShadow: '0 3px 10px rgba(0, 0, 0, 0.14)' }}>
+                    {activeTribe.acousticFeel}
+                  </span>
+                )}
+                <div style={{ position: 'absolute', bottom: '12px', left: '14px', right: '14px' }}>
+                  <div style={{ fontSize: '11px', fontWeight: 700, color: '#F9A8D4', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                    <Clock size={11} />
+                    <span>{activeTribe.window}</span>
+                  </div>
+                  <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '20px', fontWeight: 600, color: '#FFFFFF', margin: '2px 0 0 0', lineHeight: 1.15 }}>
+                    {activeTribe.title}
+                  </h3>
+                </div>
+              </div>
+              <div className="vcb-card-body">
+                <div className="vcb-card-copy">
+                  <p style={{ fontSize: '13px', color: '#1F2937', lineHeight: 1.5, margin: 0 }}>
+                    {activeTribe.crowd}
+                  </p>
+                </div>
+                <div style={{ background: '#EEF2FF', border: '1px solid #C7D2FE', borderRadius: '12px', padding: '10px 12px', fontSize: '12px', color: '#1E1B4B', lineHeight: 1.45 }}>
+                  <strong style={{ color: '#4F46E5' }}>Local move:</strong> {activeTribe.localMove}
+                </div>
+              </div>
+            </div>
+            {renderSwapBar('tribe', slotIdx.tribe, tribes.length, 'Time of day')}
+          </article>
+        )}
+
+        {/* 06) LOCAL INSIDER QUIZ (SWAPPABLE 1-QUESTION-AT-A-TIME INTERACTIVE CARD) */}
+        {isDestinationDeck && activeQuiz && (() => {
+          const pickedOptIdx = quizAnswers[activeQuiz.id];
+          const isQuizAnswered = typeof pickedOptIdx === 'number';
+          const isQuizRight = pickedOptIdx === activeQuiz.correctIndex;
+          return (
+            <article className="vcb-card" {...makeSwipeHandlers('quiz', quiz.length)}>
+              <div className="vcb-card-top">
+                <div className="vcb-quiz-stage">
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
+                    <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.09em', textTransform: 'uppercase', background: 'rgba(255, 255, 255, 0.94)', color: '#3730A3', padding: '4px 10px', borderRadius: '999px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                      <HelpCircle size={10} /> 06 · Insider Quiz
+                    </span>
+                    <span style={{ fontSize: '10.5px', fontWeight: 700, padding: '4px 10px', borderRadius: '999px', background: quizAnsweredCount === quiz.length ? '#ECFDF5' : 'rgba(255, 255, 255, 0.14)', color: quizAnsweredCount === quiz.length ? '#065F46' : '#E0E7FF', border: quizAnsweredCount === quiz.length ? '1px solid #6EE7B7' : '1px solid rgba(255, 255, 255, 0.22)' }}>
+                      {quizAnsweredCount === 0
+                        ? `Question 0${activeQuizIdx + 1} / 0${quiz.length}`
+                        : `Score ${quizCorrectCount}/${quiz.length}`}
+                    </span>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#A5B4FC', marginBottom: '4px' }}>
+                      {cityName} Insider Check · Q0{activeQuizIdx + 1}
+                    </div>
+                    <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '18px', fontWeight: 600, color: '#FFFFFF', margin: 0, lineHeight: 1.25 }}>
+                      {activeQuiz.question}
+                    </h3>
+                  </div>
+                </div>
+
+                <div className="vcb-card-body">
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '7px' }}>
+                    {(activeQuiz.options || []).map((opt, optIdx) => {
+                      const isThisPicked = pickedOptIdx === optIdx;
+                      const isThisCorrect = optIdx === activeQuiz.correctIndex;
+                      const stateClass = isQuizAnswered
+                        ? (isThisCorrect ? 'is-correct' : (isThisPicked ? 'is-wrong' : ''))
+                        : '';
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          className={`vcb-quiz-option-btn ${stateClass}`}
+                          onClick={() => {
+                            triggerVibeHaptic('tap');
+                            setQuizAnswers((prev) => ({ ...prev, [activeQuiz.id]: optIdx }));
+                          }}
+                        >
+                          <span>{opt}</span>
+                          {isQuizAnswered && isThisCorrect && <CheckCircle2 size={14} style={{ color: '#059669', flexShrink: 0 }} />}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {isQuizAnswered ? (
+                    <div style={{
+                      padding: '10px 12px',
+                      borderRadius: '12px',
+                      background: isQuizRight ? '#ECFDF5' : '#FFFBEB',
+                      border: isQuizRight ? '1px solid #6EE7B7' : '1px solid #FCD34D',
+                      fontSize: '12px',
+                      color: '#1F2937',
+                      lineHeight: 1.45,
+                      display: 'flex',
+                      gap: '7px',
+                      alignItems: 'flex-start'
+                    }}>
+                      <Sparkles size={13} style={{ color: isQuizRight ? '#059669' : '#D97706', flexShrink: 0, marginTop: '2px' }} />
+                      <span>{activeQuiz.insiderReveal}</span>
+                    </div>
+                  ) : (
+                    <div style={{ fontSize: '11.5px', color: '#6B7280', fontWeight: 600 }}>
+                      Tap an option to unlock the scout’s insider note.
+                    </div>
+                  )}
+                </div>
+              </div>
+              {renderSwapBar('quiz', slotIdx.quiz, quiz.length, 'Next question')}
+            </article>
+          );
+        })()}
       </div>
 
       {/* STICKY BOTTOM "YOUR TRIP" BAR (Hero-first: appears after scrolling past hero in Destination Deck mode) */}

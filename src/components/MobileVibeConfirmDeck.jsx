@@ -25,7 +25,7 @@ import {
   Bookmark
 } from 'lucide-react';
 import { useSpotifyPlayer } from '../context/SpotifyPlayerContext';
-import { resolveVibeSoundtrack, triggerVibeHaptic } from '../services/vibeSoundtrackService';
+import { normalizeSoundtrackCityKey, resolveVibeSoundtrack, triggerVibeHaptic } from '../services/vibeSoundtrackService';
 import { rankPhotosByVibe } from '../services/nuiteeLiveFeedService';
 import { trackCoreFunnelEvent } from '../services/vibeIntentTelemetry';
 import { writeAtmosvibeIntent } from '../services/atmosvibeIntentService';
@@ -957,9 +957,12 @@ export default function MobileVibeConfirmDeck({
                 onClick={() => {
                   triggerVibeHaptic('tap');
                   if (!spotifyPlayer) return;
-                  if (spotifyPlayer.activeCityKey !== (cityKey || slug) || spotifyPlayer.activeMood !== activeMood) {
-                    spotifyPlayer.switchSoundtrack(cityKey || slug, activeMood);
-                    spotifyPlayer.openDock({ manual: true });
+                  const normalizedDeckCityKey = normalizeSoundtrackCityKey(cityKey || slug);
+                  if (spotifyPlayer.activeCityKey !== normalizedDeckCityKey || spotifyPlayer.activeMood !== activeMood) {
+                    spotifyPlayer.switchSoundtrack(normalizedDeckCityKey, activeMood);
+                    if (!spotifyPlayer.hasStartedPlayback) {
+                      spotifyPlayer.openDock({ manual: true });
+                    }
                   } else if (spotifyPlayer.hasStartedPlayback) {
                     spotifyPlayer.togglePlay();
                   } else {

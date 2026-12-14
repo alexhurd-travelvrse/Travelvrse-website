@@ -159,15 +159,20 @@ const SOUNDTRACK_CATALOG = {
   }
 };
 
+export function normalizeSoundtrackCityKey(cityKey = 'southbank') {
+  return String(cityKey || 'southbank')
+    .toLowerCase()
+    .trim()
+    .replace(/^london-/, '')
+    .replace(/^south-bank$/, 'southbank');
+}
+
 /**
  * Resolves a mood-matched Spotify soundtrack for a given neighbourhood & optional 4 Vibe Match picks.
  * Right-side picks across the 4 beats correlate with higher evening/buzz energy; left-side with calm/insider sanctuary.
  */
 export function resolveVibeSoundtrack(cityKey = 'southbank', picks = []) {
-  const normalizedKey = String(cityKey || 'southbank')
-    .toLowerCase()
-    .replace(/^london-/, '')
-    .replace(/^south-bank$/, 'southbank');
+  const normalizedKey = normalizeSoundtrackCityKey(cityKey);
   const entry = SOUNDTRACK_CATALOG[normalizedKey] || SOUNDTRACK_CATALOG.southbank;
 
   let mood = 'buzz';

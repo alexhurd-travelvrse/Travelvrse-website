@@ -10,6 +10,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
   southbank: [
     {
       id: 'sb-misty-tate-walk',
+      placeSlug: 'tate-modern-winter-light',
       slot: 'Quiet Window',
       timeWindow: '08:30–09:45',
       walkFromAnchor: '2 min along Queen’s Walk',
@@ -21,6 +22,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'sb-gabriels-wharf',
+      placeSlug: 'gabriels-wharf',
       slot: '2-Min Detour',
       timeWindow: '10:30–17:00',
       walkFromAnchor: '2 min inland (120m)',
@@ -32,6 +34,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'sb-winter-light-dusk',
+      placeSlug: 'tate-modern-winter-light',
       slot: 'What’s Vibing Now',
       timeWindow: '17:30–20:30 · Winter',
       walkFromAnchor: 'Along Southbank Centre',
@@ -43,6 +46,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'sb-bfi-mediatheque',
+      placeSlug: 'bfi-mediatheque',
       slot: 'Rainy-Day Secret',
       timeWindow: '11:00–20:00',
       walkFromAnchor: '4 min from Tate (280m)',
@@ -54,6 +58,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'sb-leake-street-tunnel',
+      placeSlug: 'leake-street',
       slot: 'Hidden Energy',
       timeWindow: 'Anytime · Best after 17:00',
       walkFromAnchor: '6 min inland (400m)',
@@ -65,6 +70,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'sb-waterloo-books',
+      placeSlug: 'waterloo-bookmarket',
       slot: 'Local Ritual',
       timeWindow: '10:00–18:00',
       walkFromAnchor: 'Under Waterloo Bridge',
@@ -76,6 +82,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'sb-lower-marsh-coffee',
+      placeSlug: 'lower-marsh-se1',
       slot: 'Zero-Chain Street',
       timeWindow: '08:30–14:30',
       walkFromAnchor: '5 min inland from Waterloo',
@@ -90,6 +97,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
   richmond: [
     {
       id: 'rm-coach-and-horses',
+      placeSlug: 'coach-and-horses-tw9',
       slot: '60-Metre Detour',
       timeWindow: '12:00–22:30',
       walkFromAnchor: '60m across Richmond Green',
@@ -101,6 +109,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'rm-paved-court-morning',
+      placeSlug: 'paved-court-tw9',
       slot: 'Quiet Window',
       timeWindow: '09:15–10:30',
       walkFromAnchor: '2 min off George Street',
@@ -112,6 +121,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'rm-petersham-towpath',
+      placeSlug: 'petersham-meadows-tw9',
       slot: 'Local Ritual',
       timeWindow: '08:30–11:00',
       walkFromAnchor: '15 min flat Thames Path',
@@ -123,6 +133,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'rm-hill-protected-view',
+      placeSlug: 'terrace-gardens-richmond-hill',
       slot: 'What’s Vibing Now',
       timeWindow: '15:45–16:45 · Dusk',
       walkFromAnchor: '10 min up Richmond Hill',
@@ -145,6 +156,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'rm-heron-square-market',
+      placeSlug: 'heron-square-market-tw9',
       slot: 'Dec Weekends',
       timeWindow: 'Sat & Sun · 10:30–16:00',
       walkFromAnchor: '2 min from Richmond Bridge',
@@ -170,6 +182,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
   'fulham-putney': [
     {
       id: 'fp-putney-boathouses',
+      placeSlug: 'putney-boathouse-row',
       slot: 'Quiet Window',
       timeWindow: '07:45–09:15',
       walkFromAnchor: '2 min west of Putney Bridge',
@@ -181,6 +194,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'fp-fulham-palace-garden',
+      placeSlug: 'fulham-palace-gardens',
       slot: '2-Min Detour',
       timeWindow: '10:00–16:30',
       walkFromAnchor: '4 min north in Bishop’s Park',
@@ -192,6 +206,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'fp-putney-bridge-dusk',
+      placeSlug: 'putney-bridge-sunset-towpath',
       slot: 'What’s Vibing Now',
       timeWindow: '16:15–17:30 · Dusk',
       walkFromAnchor: 'Putney Bridge east walkway',
@@ -203,6 +218,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'fp-bishops-park-riverside',
+      placeSlug: 'bishops-park-promenade',
       slot: 'Local Ritual',
       timeWindow: '09:00–12:00',
       walkFromAnchor: 'Direct on Thames Path',
@@ -214,6 +230,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'fp-fulham-pier-deck',
+      placeSlug: 'fulham-pier-deck',
       slot: 'Waterfront Buzz',
       timeWindow: '12:00–21:00',
       walkFromAnchor: 'Fulham Riverside',
@@ -225,6 +242,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'fp-winter-towpath-dusk',
+      placeSlug: 'putney-bridge-sunset-towpath',
       slot: 'Dec Dusk',
       timeWindow: '15:30–16:30 · Winter',
       walkFromAnchor: '1 min from Fulham Pier',
@@ -239,6 +257,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
   'borough-bermondsey': [
     {
       id: 'bb-bermondsey-street-morning',
+      placeSlug: 'bermondsey-street-indie',
       slot: 'Quiet Window',
       timeWindow: '08:30–10:00',
       walkFromAnchor: '6 min east of Borough Market',
@@ -250,6 +269,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'bb-white-cube-free',
+      placeSlug: 'white-cube-bermondsey',
       slot: 'Insider Secret',
       timeWindow: '10:00–18:00 · Tue–Sun',
       walkFromAnchor: 'On Bermondsey Street',
@@ -261,6 +281,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'bb-maltby-ropewalk',
+      placeSlug: 'maltby-street-ropewalk',
       slot: '10-Min Detour',
       timeWindow: 'Sat 10:00–17:00 · Sun 11:00–16:00',
       walkFromAnchor: '10 min east of Borough Market',
@@ -272,6 +293,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'bb-southwark-cathedral',
+      placeSlug: 'southwark-cathedral-garden',
       slot: 'Acoustic Calm',
       timeWindow: '09:00–17:30',
       walkFromAnchor: '1 min beside Borough Market',
@@ -294,6 +316,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'bb-borough-festive-morning',
+      placeSlug: 'borough-market-morning',
       slot: 'Dec Mornings',
       timeWindow: '09:30–10:30 · Wed–Fri',
       walkFromAnchor: '2 min from London Bridge',
@@ -308,6 +331,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
   soho: [
     {
       id: 'sh-berwick-vinyl',
+      placeSlug: 'berwick-street-records',
       slot: '2-Min Detour',
       timeWindow: '10:30–18:30',
       walkFromAnchor: '2 min south of Oxford Street',
@@ -319,6 +343,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'sh-soho-square-9am',
+      placeSlug: 'soho-square-bar-italia',
       slot: 'Quiet Window',
       timeWindow: '08:30–09:45',
       walkFromAnchor: '1 min off Oxford Street',
@@ -330,6 +355,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'sh-kingly-court',
+      placeSlug: 'kingly-court-w1',
       slot: 'Hidden Courtyard',
       timeWindow: '11:30–22:00',
       walkFromAnchor: '1 min off Carnaby Street',
@@ -341,6 +367,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'sh-chinatown-lanterns',
+      placeSlug: 'gerrard-street-chinatown',
       slot: 'What’s Vibing Now',
       timeWindow: '17:30–22:30',
       walkFromAnchor: 'Gerrard Street & Wardour St',
@@ -363,6 +390,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'sh-carnaby-winter-lights',
+      placeSlug: 'photographers-gallery-carnaby',
       slot: 'Dec Dusk',
       timeWindow: '16:30–17:45 · Weekdays',
       walkFromAnchor: '2 min off Berwick Street',
@@ -377,6 +405,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
   shoreditch: [
     {
       id: 'sd-arnold-circus',
+      placeSlug: 'arnold-circus-e2',
       slot: 'Quiet Window',
       timeWindow: '08:30–11:00',
       walkFromAnchor: '3 min north of Redchurch St',
@@ -388,6 +417,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'sd-redchurch-street',
+      placeSlug: 'redchurch-street-studios',
       slot: '2-Min Detour',
       timeWindow: '10:30–18:00',
       walkFromAnchor: '3 min from Shoreditch High St',
@@ -399,6 +429,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'sd-hanbury-murals',
+      placeSlug: 'hanbury-street-murals',
       slot: 'Hidden Energy',
       timeWindow: 'Anytime · Daylight best',
       walkFromAnchor: 'Off Brick Lane',
@@ -410,6 +441,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'sd-columbia-road',
+      placeSlug: 'columbia-road-e2',
       slot: 'What’s Vibing Now',
       timeWindow: 'Sundays 08:30–10:30 (or weekdays for shops)',
       walkFromAnchor: '7 min north of Shoreditch High St',
@@ -421,6 +453,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'sd-brick-lane-beigel',
+      placeSlug: 'brick-lane-beigels-vintage',
       slot: 'Local Ritual',
       timeWindow: 'Open 24 hours',
       walkFromAnchor: '159 Brick Lane E1',
@@ -432,6 +465,7 @@ export const ATMOSVIBE_CHECKLIST_POOLS = {
     },
     {
       id: 'sd-columbia-christmas-wed',
+      placeSlug: 'columbia-road-e2',
       slot: 'Dec Wednesdays',
       timeWindow: '17:00–21:00 · Dec Weds',
       walkFromAnchor: '8 min from Redchurch Street',

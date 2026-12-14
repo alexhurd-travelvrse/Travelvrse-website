@@ -16,6 +16,7 @@ import {
   getLondonNeighbourhoodBySlug
 } from '../src/data/buildDestinationJsonLd.js';
 import { LONDON_COMPARISONS } from '../src/data/londonComparisons.js';
+import { getNonTouristyZonesBySlug } from '../src/data/londonNonTouristyZones.js';
 import { SITE_ORIGIN } from '../src/data/southBankCanonicalData.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -69,13 +70,49 @@ function buildTargets() {
         'Best Time of Day',
         'Time-of-Day Shift',
         'Editorial Independence',
+        'Non-Touristy Zones',
         'application/ld+json',
+        `/destinations/london/${h.slug}/non-touristy-zones`,
         `/vibe-match/${h.matchSlug || h.slug}`,
         ...(h.stays || []).map((s) => `/stays/${s.id}`),
         ...(h.gems || []).map((g) => `/places/${g.id}`)
       ],
       mustContainDecoded: [buildHubH1(h), ...storySnippets, ...tourSnippets]
     });
+
+    const zoneProfile = getNonTouristyZonesBySlug(h.slug);
+    if (zoneProfile) {
+      targets.push({
+        path: `/destinations/london/${h.slug}/non-touristy-zones`,
+        expectedCanonical: `${SITE_ORIGIN}/destinations/london/${h.slug}/non-touristy-zones`,
+        kind: 'zones',
+        expectIsBasedOn: true,
+        expectBreadcrumb: true,
+        expectDestContainsPlace: true,
+        expectProvenance: true,
+        minFaqs: 3,
+        mustContain: [
+          '<h1',
+          'Love this if:',
+          'Skip if:',
+          'Sleep &amp; Sound',
+          'Design &amp; Light',
+          'Host Vibe',
+          'Best Time of Day',
+          'Time-of-Day Shift',
+          'Editorial Independence',
+          'application/ld+json',
+          `/destinations/london/${h.slug}`,
+          `/vibe-match/${h.matchSlug || h.slug}`,
+          ...(zoneProfile.zones || []).map((z) => `/places/${z.placeSlug}`)
+        ],
+        mustContainDecoded: [
+          `Non-Touristy ${h.cityName}, London`,
+          zoneProfile.avoidStrip,
+          zoneProfile.loveThisIf
+        ].filter(Boolean)
+      });
+    }
 
     for (const s of h.stays || []) {
       targets.push({

@@ -1,6 +1,6 @@
 // src/context/SpotifyPlayerContext.jsx
 import React, { createContext, useContext, useState, useCallback, useMemo, useRef } from 'react';
-import { resolveVibeSoundtrack } from '../services/vibeSoundtrackService';
+import { resolveVibeSoundtrack, normalizeSoundtrackCityKey } from '../services/vibeSoundtrackService';
 
 const SpotifyPlayerContext = createContext(null);
 
@@ -35,38 +35,56 @@ export function SpotifyPlayerProvider({ children }) {
   const manualExpandWhilePlayingRef = useRef(false);
   // Tracks whether the user explicitly clicked Pause (so track-end auto-continuation respects manual pause)
   const userPausedRef = useRef(false);
+  // Synchronous refs so callbacks stay referentially stable across playback toggles
+  const activeCityKeyRef = useRef(activeCityKey);
+  activeCityKeyRef.current = activeCityKey;
+  const isPlayingRef = useRef(isPlaying);
+  isPlayingRef.current = isPlaying;
+  const hasStartedPlaybackRef = useRef(hasStartedPlayback);
+  hasStartedPlaybackRef.current = hasStartedPlayback;
 
   // Called when entering a Vibe Match or Neighbourhood Guide.
   // Never changes the track if the same neighbourhood is already active, so playback NEVER interrupts!
-  const activateNeighbourhood = useCallback((cityKey, { autoOpenDesktop = false } = {}) => {
-    const normalized = String(cityKey || 'southbank').toLowerCase().replace(/^london-/, '');
+  const activateNeighbourhood = useCallback((cityKey, { autoOpenDesktop = false, mood = null } = {}) => {
+    const normalized = normalizeSoundtrackCityKey(cityKey);
     setIsDockVisible(true);
-    setActiveCityKey((prev) => {
-      if (prev === normalized) return prev;
-      setActiveMood('buzz');
-      return normalized;
-    });
-    // Only auto-open the 80px Spotify drawer if music isn't already playing!
-    if (autoOpenDesktop && typeof window !== 'undefined' && window.innerWidth > 768) {
-      setIsDockOpen((prevOpen) => {
-        if (isPlaying) return prevOpen;
-        manualExpandWhilePlayingRef.current = false;
-        return true;
-      });
+
+    if (activeCityKeyRef.current === normalized) {
+      // Same neighbourhood already active: preserve current track & mood
+    } else if (activeCityKeyRef.current && isPlayingRef.current) {
+      // Another neighbourhood is actively playing: don't hijack on passive navigation
+      return;
+    } else {
+      activeCityKeyRef.current = normalized;
+      setActiveCityKey(normalized);
+      setActiveMood(mood === 'calm' ? 'calm' : 'buzz');
     }
-  }, [isPlaying]);
+
+    // Only auto-open the 80px Spotify drawer if playback has not started yet
+    if (
+      autoOpenDesktop &&
+      typeof window !== 'undefined' &&
+      window.innerWidth > 768 &&
+      !isPlayingRef.current &&
+      !hasStartedPlaybackRef.current
+    ) {
+      manualExpandWhilePlayingRef.current = false;
+      setIsDockOpen(true);
+    }
+  }, []);
 
   const switchSoundtrack = useCallback((cityKey, mood = 'buzz') => {
-    const normalized = String(cityKey || 'southbank').toLowerCase().replace(/^london-/, '');
+    const normalized = normalizeSoundtrackCityKey(cityKey);
     userPausedRef.current = false;
     manualExpandWhilePlayingRef.current = false;
+    activeCityKeyRef.current = normalized;
     setActiveCityKey(normalized);
     setActiveMood(mood === 'calm' ? 'calm' : 'buzz');
     setIsDockVisible(true);
-    if (!hasStartedPlayback) {
+    if (!hasStartedPlaybackRef.current) {
       setIsDockOpen(true);
     }
-  }, [hasStartedPlayback]);
+  }, []);
 
   const openDock = useCallback(({ manual = false } = {}) => {
     if (manual) {
@@ -82,13 +100,17 @@ export function SpotifyPlayerProvider({ children }) {
   }, []);
 
   const hideDock = useCallback(({ forceStop = false } = {}) => {
-    if (forceStop && controllerRef.current) {
+    if (forceStop) {
       userPausedRef.current = true;
-      try {
-        if (typeof controllerRef.current.pause === 'function') {
-          controllerRef.current.pause();
-        }
-      } catch (_) {}
+      if (controllerRef.current) {
+        try {
+          if (typeof controllerRef.current.pause === 'function') {
+            controllerRef.current.pause();
+          }
+        } catch (_) {}
+      }
+      isPlayingRef.current = false;
+      hasStartedPlaybackRef.current = false;
       setIsPlaying(false);
       setHasStartedPlayback(false);
     }
@@ -104,7 +126,7 @@ export function SpotifyPlayerProvider({ children }) {
       return;
     }
     try {
-      if (isPlaying) {
+      if (isPlayingRef.current) {
         userPausedRef.current = true;
         if (typeof ctrl.pause === 'function') ctrl.pause();
         else if (typeof ctrl.togglePlay === 'function') ctrl.togglePlay();
@@ -117,7 +139,7 @@ export function SpotifyPlayerProvider({ children }) {
     } catch (_) {
       setIsDockOpen(true);
     }
-  }, [isPlaying]);
+  }, []);
 
   const soundtrack = useMemo(() => {
     if (!activeCityKey) return null;

@@ -7,11 +7,11 @@ import Footer from '../components/Footer';
 import VibeChecklistCard from '../components/VibeChecklistCard';
 import VibeConfirmationBoard from '../components/VibeConfirmationBoard';
 import InlineVibeMatchTeaser from '../components/InlineVibeMatchTeaser';
-import NeighbourhoodVibeWalkModule from '../components/NeighbourhoodVibeWalkModule';
 import FieldVerificationPanel from '../components/FieldVerificationPanel';
 import { ATMOSVIBE_AXES } from '../data/atmosvibeNeighbourhoods';
 import { ATMOSVIBE_CHECKLIST_POOLS } from '../data/atmosvibeChecklists';
 import { getComparisonForNeighbourhood } from '../data/londonComparisons';
+import { getNonTouristyZonesBySlug } from '../data/londonNonTouristyZones';
 import {
   buildHubH1,
   buildHubMeta,
@@ -45,6 +45,22 @@ export default function LondonNeighbourhoodPage() {
     [hood, trendSignal]
   );
   const comparison = useMemo(() => (hood ? getComparisonForNeighbourhood(hood.slug) : null), [hood]);
+  const nonTouristyZoneProfile = useMemo(() => (hood ? getNonTouristyZonesBySlug(hood.slug) : null), [hood]);
+  const nonTouristyZonesProp = useMemo(
+    () =>
+      hood && nonTouristyZoneProfile
+        ? {
+            guideUrl: `/destinations/london/${hood.slug}/non-touristy-zones`,
+            items: (nonTouristyZoneProfile.zones || []).map((z) => ({
+              id: z.id,
+              name: z.name,
+              walkFromPeak: z.walkFromPeak,
+              href: `/destinations/london/${hood.slug}/places/${z.placeSlug}`
+            }))
+          }
+        : null,
+    [hood, nonTouristyZoneProfile]
+  );
   const faqsList = useMemo(() => buildNeighbourhoodFaqsList(hood), [hood]);
   const jsonLd = useMemo(
     () =>
@@ -432,6 +448,9 @@ export default function LondonNeighbourhoodPage() {
           hubH1={buildHubH1(hood)}
           loveThisIf={hood.loveThisIf || ''}
           skipThisIf={hood.skipThisIf || ''}
+          nonTouristyZones={nonTouristyZonesProp}
+          tribes={hood.whoYoullMeetTribes || []}
+          quiz={hood.localVibeQuiz || []}
           layoutMode="destination"
           theme="vibrant"
           picks={picks}
@@ -593,34 +612,42 @@ export default function LondonNeighbourhoodPage() {
                 </div>
               )}
 
-              {hood.dispersionCorridors?.length > 0 && (
+              {nonTouristyZoneProfile?.zones?.length > 0 && (
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', paddingTop: '6px' }}>
-                  <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#059669', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                    <MapPin size={12} /> Quiet Dispersion Corridors:
+                  <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#4F46E5', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                    <MapPin size={12} /> Non-Touristy Zones:
                   </span>
-                  {hood.dispersionCorridors.map((corridor) => (
-                    <span
-                      key={corridor.id}
+                  {nonTouristyZoneProfile.zones.map((zone) => (
+                    <Link
+                      key={zone.id}
+                      to={`/destinations/london/${hood.slug}/places/${zone.placeSlug}`}
                       style={{
                         fontSize: '12px',
                         fontWeight: 600,
-                        color: '#065F46',
-                        background: '#ECFDF5',
-                        border: '1px solid #A7F3D0',
+                        color: '#3730A3',
+                        background: '#EEF2FF',
+                        border: '1px solid #C7D2FE',
                         borderRadius: '999px',
-                        padding: '4px 11px'
+                        padding: '4px 11px',
+                        textDecoration: 'none'
                       }}
                     >
-                      {corridor.name} · {corridor.walkFromPeak}
-                    </span>
+                      {zone.name} · {zone.walkFromPeak} →
+                    </Link>
                   ))}
+                  <Link
+                    to={`/destinations/london/${hood.slug}/non-touristy-zones`}
+                    style={{ fontSize: '12px', fontWeight: 700, color: '#4F46E5', textDecoration: 'underline', textUnderlineOffset: '2px', marginLeft: '4px' }}
+                  >
+                    Full Non-Touristy Zones Vibe Signature →
+                  </Link>
                 </div>
               )}
             </section>
           )}
 
           {/* 1. NON-BOOKABLE NEIGHBOURHOOD VIBE CHECKLIST (SEO/GEO ITEMLIST) */}
-          <VibeChecklistCard neighbourhoodId={hood.id} neighbourhoodName={hood.cityName} tone="light" />
+          <VibeChecklistCard neighbourhoodId={hood.id} neighbourhoodName={hood.cityName} hubSlug={hood.slug} tone="light" />
 
           {/* 2. LAYERED NATIVE <details> LOCAL GEMS DIRECTORY (100% IN DOM FOR SEO/GEO) */}
           {hood.gems?.length > 0 && (
@@ -741,14 +768,6 @@ export default function LondonNeighbourhoodPage() {
               </div>
             </details>
           )}
-
-          {/* 2B. WHO YOU'LL MEET + PLAYABLE LOCAL VIBE QUIZ (VIBE WALK FIELD DEPTH) */}
-          <NeighbourhoodVibeWalkModule
-            cityName={hood.cityName}
-            tribes={hood.whoYoullMeetTribes}
-            quiz={hood.localVibeQuiz}
-            tone="light"
-          />
 
           {/* 3. LAYERED NATIVE <details> HOTEL COMPARISON & 5-PILLAR STAY SIGNATURES */}
           {hood.stays?.length > 0 && (

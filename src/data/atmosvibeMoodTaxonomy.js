@@ -1,169 +1,253 @@
 /**
- * Atmosvibe Canonical Mood Taxonomy (v1.0.0)
+ * Atmosvibe Canonical Vibe Modes & Preference Dictionary (v2.0.0)
  *
- * Architectural distinction:
- *   - 20 Canonical Vibe Trend Tags (atmosvibeTrendTaxonomy.js) = WHAT travellers discover (cultural attention / CAS)
- *   - 8 Canonical Moods (this file) = HOW travellers want their experience to FEEL (personalisation lens)
- *
- * Every tag relevance key is reconciled strictly against the locked 20-tag v1.0.0 dictionary.
- * Each destination dynamically surfaces only its strongest 4–5 Moods based on sensory signature,
- * active trending tags and verified inventory — never all 8 on every neighbourhood.
+ * Evidence-backed V7 architecture for Gen Z & Millennial city breaks (18–42):
+ *  - Separates internal push Experience Modes (7 Canonical Vibe Modes)
+ *    from Scene Preference (Iconic <-> Balanced <-> Insider),
+ *    Discovery Interests (Food & Drink, Art & Culture, Indie & Vintage, Parks & River),
+ *    Stay Aesthetics (Characterful & Layered vs Minimal & Refined),
+ *    Acoustics, and neutral "Not for me" stay exclusions.
+ *  - Never equates traveller Scene Preference with DMO dispersionPotential.
+ *  - Decouples nostalgiaDiscoveryFit from nostalgiaStayFit so heritage discovery
+ *    does not force dated hotel rooms.
  */
 
-export const ATMOSVIBE_MOOD_VERSION = '1.0.0';
+export const ATMOSVIBE_MOOD_VERSION = '2.0.0';
 
 export const CANONICAL_MOODS = {
-  quiet_time: {
-    id: 'quiet_time',
-    label: 'Quiet Time',
+  unwind: {
+    id: 'unwind',
+    label: 'Unwind',
     motivation: 'restore',
-    description: 'A slower, calmer experience with room to breathe.',
+    description: 'Restore energy, slow down and escape everyday pressure.',
     musicMood: 'calm',
-    commercialHypothesis: 'quiet_rooms_and_off_peak_dispersion',
+    commercialHypothesis: 'quiet_rooms_spa_and_restorative_dispersion',
     sensoryTargets: { acousticCalm: 85, diurnalPeak: 35, dispersion: 75 },
+    photoKeywords: ['quiet', 'courtyard', 'garden', 'spa', 'suite', 'bath', 'sanctuary', 'room'],
     tagRelevance: {
       parks_green_spaces: 0.95,
       quiet_escapes: 0.95,
       slow_mornings: 0.92,
       waterfront_riverside: 0.88,
       seasonal_walks_views: 0.85,
-      wellness_reset: 0.85,
-      hidden_courtyards: 0.80,
-      great_coffee: 0.65,
-      design_led_hotels: 0.55
+      wellness_reset: 0.90,
+      hidden_courtyards: 0.82,
+      great_coffee: 0.65
     }
   },
-  good_company: {
-    id: 'good_company',
-    label: 'Good Company',
-    motivation: 'connect',
-    description: 'Sociable, welcoming places where spending time together is the point.',
+  awe: {
+    id: 'awe',
+    label: 'Awe',
+    motivation: 'wonder',
+    description: 'Scale, skyline views, landmark moments and genuine emotional impact.',
     musicMood: 'buzz',
-    commercialHypothesis: 'group_dining_and_neighbourhood_dispersion',
-    sensoryTargets: { acousticCalm: 45, diurnalPeak: 70, dispersion: 65 },
+    commercialHypothesis: 'view_suites_architectural_icons_and_skylines',
+    sensoryTargets: { culturalDepth: 88, designEdge: 86, diurnalPeak: 72 },
+    photoKeywords: ['view', 'skyline', 'rooftop', 'sunset', 'terrace', 'river', 'balcony', 'panoramic'],
+    tagRelevance: {
+      rooftop_sunset_views: 0.95,
+      seasonal_walks_views: 0.92,
+      art_culture: 0.90,
+      whats_on_art_exhibitions: 0.88,
+      waterfront_riverside: 0.85,
+      design_led_hotels: 0.82
+    }
+  },
+  play: {
+    id: 'play',
+    label: 'Play',
+    motivation: 'participate',
+    description: 'Lively markets, street culture, spontaneous fun and participatory energy.',
+    musicMood: 'buzz',
+    commercialHypothesis: 'social_hotels_markets_and_participatory_culture',
+    sensoryTargets: { acousticCalm: 35, diurnalPeak: 82, designEdge: 78 },
+    photoKeywords: ['bar', 'lounge', 'terrace', 'rooftop', 'lobby', 'evening', 'social'],
+    tagRelevance: {
+      festivals_local_markets: 0.95,
+      street_art_urban_culture: 0.92,
+      food_drink_finds: 0.88,
+      popups_supper_clubs: 0.85,
+      late_night_music: 0.85,
+      new_noteworthy: 0.80
+    }
+  },
+  connect: {
+    id: 'connect',
+    label: 'Connect',
+    motivation: 'belong',
+    description: 'Warm neighbourhood life, sociable cafés, shared tables and human welcome.',
+    musicMood: 'buzz',
+    commercialHypothesis: 'communal_dining_sociable_lobbies_and_neighbourhood_life',
+    sensoryTargets: { acousticCalm: 52, diurnalPeak: 68, dispersion: 70 },
+    photoKeywords: ['restaurant', 'dining', 'bar', 'lounge', 'lobby', 'courtyard', 'breakfast'],
     tagRelevance: {
       food_drink_finds: 0.95,
       festivals_local_markets: 0.88,
-      rooftop_sunset_views: 0.85,
       popups_supper_clubs: 0.85,
-      late_night_music: 0.80,
-      indie_shops: 0.65,
-      hidden_gems: 0.65
+      great_coffee: 0.82,
+      indie_shops: 0.72,
+      hidden_gems: 0.68,
+      rooftop_sunset_views: 0.72
     }
   },
-  date_night: {
-    id: 'date_night',
-    label: 'Date Night',
-    motivation: 'romance',
-    description: 'Intimate, atmospheric and memorable experiences for two.',
-    musicMood: 'buzz',
-    commercialHypothesis: 'premium_rooms_upgrades_and_dining_ancillaries',
-    sensoryTargets: { acousticCalm: 65, diurnalPeak: 75, designEdge: 80 },
-    tagRelevance: {
-      food_drink_finds: 0.95,
-      design_led_hotels: 0.92,
-      rooftop_sunset_views: 0.90,
-      late_night_music: 0.85,
-      popups_supper_clubs: 0.82,
-      hidden_courtyards: 0.78,
-      hidden_gems: 0.75,
-      seasonal_walks_views: 0.70
-    }
-  },
-  fresh_perspective: {
-    id: 'fresh_perspective',
-    label: 'Fresh Perspective',
-    motivation: 'inspire',
-    description: 'Experiences that stimulate creativity, imagination and inspiration.',
+  nostalgia: {
+    id: 'nostalgia',
+    label: 'Nostalgia',
+    motivation: 'heritage',
+    description: 'Patina, vintage finds, historic pubs, vinyl and enduring local character.',
     musicMood: 'calm',
-    commercialHypothesis: 'cultural_tours_and_design_led_stays',
-    sensoryTargets: { culturalDepth: 85, designEdge: 82, dispersion: 75 },
+    stayWeightMultiplier: 0.70,
+    surfacingWeightMultiplier: 0.82,
+    commercialHypothesis: 'heritage_discovery_and_verified_character_stays',
+    sensoryTargets: { culturalDepth: 85, dispersion: 82, acousticCalm: 68 },
+    photoKeywords: ['heritage', 'classic', 'library', 'fireplace', 'courtyard', 'interior', 'suite'],
     tagRelevance: {
-      art_culture: 0.95,
-      whats_on_art_exhibitions: 0.95,
-      street_art_urban_culture: 0.90,
-      indie_shops: 0.85,
-      design_led_hotels: 0.82,
-      hidden_gems: 0.80,
-      new_noteworthy: 0.75
+      hidden_courtyards: 0.85,
+      indie_shops: 0.82,
+      late_night_music: 0.68,
+      art_culture: 0.60
     }
   },
-  full_of_energy: {
-    id: 'full_of_energy',
-    label: 'Full of Energy',
-    motivation: 'stimulate',
-    description: 'Busy, vibrant, stimulating experiences with plenty happening.',
-    musicMood: 'buzz',
-    commercialHypothesis: 'evening_hospitality_and_central_stays',
-    sensoryTargets: { acousticCalm: 25, diurnalPeak: 88, designEdge: 78 },
-    tagRelevance: {
-      late_night_music: 0.95,
-      rooftop_sunset_views: 0.90,
-      food_drink_finds: 0.85,
-      street_art_urban_culture: 0.85,
-      festivals_local_markets: 0.80,
-      new_noteworthy: 0.80,
-      popups_supper_clubs: 0.78
-    }
-  },
-  little_escape: {
-    id: 'little_escape',
-    label: 'A Little Escape',
-    motivation: 'escape',
-    description: 'A change of scene and a feeling of getting away without travelling far.',
-    musicMood: 'calm',
-    commercialHypothesis: 'leisure_overnight_stays_and_longer_breaks',
-    sensoryTargets: { acousticCalm: 82, dispersion: 80, spendEthos: 75 },
-    tagRelevance: {
-      parks_green_spaces: 0.95,
-      waterfront_riverside: 0.95,
-      seasonal_walks_views: 0.92,
-      quiet_escapes: 0.90,
-      wellness_reset: 0.85,
-      slow_mornings: 0.80,
-      hidden_gems: 0.75
-    }
-  },
-  something_different: {
-    id: 'something_different',
-    label: 'Something Different',
+  curiosity: {
+    id: 'curiosity',
+    label: 'Curiosity',
     motivation: 'discover',
-    description: 'Unexpected discoveries, distinctive experiences and places outside the obvious.',
+    description: 'Discover something unexpected — indie makers, galleries and lesser-known streets.',
     musicMood: 'calm',
-    commercialHypothesis: 'dmo_dispersion_and_independent_discovery',
-    sensoryTargets: { dispersion: 85, culturalDepth: 78, designEdge: 75 },
+    commercialHypothesis: 'cultural_walks_galleries_and_insider_gems',
+    sensoryTargets: { dispersion: 86, culturalDepth: 84, designEdge: 78 },
+    photoKeywords: ['gallery', 'art', 'studio', 'boutique', 'courtyard', 'interior', 'design'],
     tagRelevance: {
       hidden_gems: 0.95,
-      indie_shops: 0.92,
-      hidden_courtyards: 0.90,
-      popups_supper_clubs: 0.85,
-      street_art_urban_culture: 0.82,
-      art_culture: 0.80,
-      new_noteworthy: 0.78,
-      food_drink_finds: 0.72
+      art_culture: 0.92,
+      whats_on_art_exhibitions: 0.92,
+      indie_shops: 0.90,
+      hidden_courtyards: 0.88,
+      street_art_urban_culture: 0.85,
+      new_noteworthy: 0.78
     }
   },
-  treat_yourself: {
-    id: 'treat_yourself',
-    label: 'Treat Yourself',
-    motivation: 'indulge',
-    description: 'A more indulgent experience where quality, comfort and little luxuries matter.',
-    musicMood: 'calm',
-    commercialHypothesis: 'highest_room_upgrade_and_spa_propensity',
-    sensoryTargets: { spendEthos: 85, designEdge: 82, acousticCalm: 72 },
+  expressive: {
+    id: 'expressive',
+    label: 'Style & Scene',
+    motivation: 'identity_expression',
+    description: 'Distinctive design, strong visual identity and places with unmistakable atmosphere.',
+    musicMood: 'buzz',
+    commercialHypothesis: 'design_led_boutique_conversion_and_premium_suites',
+    sensoryTargets: { designEdge: 92, spendEthos: 82, diurnalPeak: 75 },
+    photoKeywords: ['design', 'suite', 'rooftop', 'interior', 'bar', 'cocktail', 'lobby', 'balcony'],
     tagRelevance: {
-      design_led_hotels: 0.95,
-      wellness_reset: 0.95,
-      food_drink_finds: 0.90,
-      rooftop_sunset_views: 0.85,
-      new_noteworthy: 0.80,
-      quiet_escapes: 0.78,
-      popups_supper_clubs: 0.75
+      design_led_hotels: 0.98,
+      rooftop_sunset_views: 0.90,
+      food_drink_finds: 0.88,
+      new_noteworthy: 0.88,
+      art_culture: 0.82,
+      popups_supper_clubs: 0.80,
+      late_night_music: 0.78
     }
   }
 };
 
 export const ALL_CANONICAL_MOODS = Object.values(CANONICAL_MOODS);
+
+export const SCENE_PREFERENCES = {
+  iconic: {
+    id: 'iconic',
+    label: 'Iconic',
+    description: 'Prioritise recognisable landmarks and signature highlights alongside local picks.',
+    iconicWeight: 0.75,
+    localWeight: 0.25
+  },
+  balanced: {
+    id: 'balanced',
+    label: 'Balanced',
+    description: 'Combine signature landmarks with independent neighbourhood discoveries.',
+    iconicWeight: 0.50,
+    localWeight: 0.50
+  },
+  insider: {
+    id: 'insider',
+    label: 'Insider',
+    description: 'Prioritise independent places, zero-chain lanes and lesser-known streets.',
+    iconicWeight: 0.25,
+    localWeight: 0.75
+  }
+};
+
+export const STAY_AESTHETICS = {
+  characterful_layered: {
+    id: 'characterful_layered',
+    label: 'Characterful & Layered',
+    shortLabel: 'Characterful',
+    description: 'Rich textures, heritage character, bold colour or eclectic warmth.',
+    photoKeywords: ['velvet', 'lounge', 'bar', 'rooftop', 'heritage', 'terrace', 'fireplace', 'suite']
+  },
+  minimal_refined: {
+    id: 'minimal_refined',
+    label: 'Minimal & Refined',
+    shortLabel: 'Minimal',
+    description: 'Clean architectural lines, daylight calm, tactile timber and uncluttered poise.',
+    photoKeywords: ['light', 'clean', 'modern', 'suite', 'courtyard', 'studio', 'king', 'room']
+  }
+};
+
+export const ACOUSTIC_PREFERENCES = {
+  quiet_sleep: {
+    id: 'quiet_sleep',
+    label: 'Quieter Sleep',
+    description: 'Side-street calm and verified acoustic buffering prioritised (property-level score).',
+    targetCalm: 86
+  },
+  buzz_fine: {
+    id: 'buzz_fine',
+    label: 'Some Buzz Fine',
+    description: 'Comfortable with lively lobby bars or walkable energy when triple/double glazed.',
+    targetCalm: 68
+  },
+  lively_location: {
+    id: 'lively_location',
+    label: 'Lively Location',
+    description: 'Right beside evening dining, music and street energy.',
+    targetCalm: 52
+  }
+};
+
+export const STAY_EXCLUSION_TRAITS = {
+  compact_rooms: {
+    id: 'compact_rooms',
+    label: 'Compact rooms',
+    shortLabel: 'No compact rooms'
+  },
+  lively_street: {
+    id: 'lively_street',
+    label: 'Lively street / bar buzz',
+    shortLabel: 'Avoid lively street buzz'
+  },
+  no_onsite_dining: {
+    id: 'no_onsite_dining',
+    label: 'No on-site bar / dining',
+    shortLabel: 'Must have bar / dining'
+  }
+};
+
+export const DISCOVERY_INTERESTS = {
+  food_drink: {
+    id: 'food_drink',
+    label: 'Food & Drink'
+  },
+  art_culture: {
+    id: 'art_culture',
+    label: 'Art & Culture'
+  },
+  indie_shops: {
+    id: 'indie_shops',
+    label: 'Indie & Vintage'
+  },
+  parks_water: {
+    id: 'parks_water',
+    label: 'Parks & River'
+  }
+};
 
 export const MOOD_SURFACING = {
   minMoods: 4,
@@ -178,61 +262,216 @@ export const MOOD_SCORING = {
   currentAttentionWeight: 0.10
 };
 
-export const MOOD_INTENT_EVENTS = {
-  preference: 'mood_selected',
-  qualified: 'mood_with_trip_context',
-  hotelIntent: 'mood_room_engagement',
-  upgradeIntent: 'mood_upgrade_engagement',
-  bookingIntent: 'mood_booking_click',
-  dispersionIntent: 'mood_local_gem_saved'
+export const INTENT_EVENTS = {
+  // Discovery / preference evidence (CVIS)
+  VIBE_MATCH_STARTED: 'vibe_match_started',
+  VIBE_MATCH_BEAT_SELECTED: 'vibe_match_beat_selected',
+  MODE_INFERRED: 'mode_inferred',
+  MODE_CONFIRMED: 'mode_confirmed',
+  SCENE_PREFERENCE_SELECTED: 'scene_preference_selected',
+  INTEREST_TAG_SELECTED: 'interest_tag_selected',
+  STAY_AESTHETIC_SELECTED: 'stay_aesthetic_selected',
+  ACOUSTIC_PREFERENCE_SELECTED: 'acoustic_preference_selected',
+  STAY_EXCLUSION_TOGGLED: 'stay_exclusion_toggled',
+  INVENTORY_ITEM_SAVED: 'inventory_item_saved',
+
+  // Commercial intent (CIS)
+  TRAVEL_CONTEXT_COMPLETED: 'travel_context_completed',
+  STAY_DETAIL_VIEWED: 'stay_detail_viewed',
+  ROOM_PHOTO_VIEWED: 'room_photo_viewed',
+  ROOM_CATEGORY_SELECTED: 'room_category_selected',
+  UPGRADE_ENGAGED: 'upgrade_engaged',
+  BOOKING_CLICKED: 'booking_clicked',
+
+  // Destination dispersion (DISPERSION)
+  LOCAL_GEM_VIEWED: 'local_gem_viewed',
+  LOCAL_GEM_SAVED: 'local_gem_saved',
+  LOCAL_ROUTE_STARTED: 'local_route_started',
+  DIRECTIONS_CLICKED: 'directions_clicked'
 };
 
+export const INTENT_CLASSIFICATION = {
+  CVIS: [
+    INTENT_EVENTS.VIBE_MATCH_BEAT_SELECTED,
+    INTENT_EVENTS.MODE_INFERRED,
+    INTENT_EVENTS.MODE_CONFIRMED,
+    INTENT_EVENTS.SCENE_PREFERENCE_SELECTED,
+    INTENT_EVENTS.INTEREST_TAG_SELECTED,
+    INTENT_EVENTS.STAY_AESTHETIC_SELECTED,
+    INTENT_EVENTS.ACOUSTIC_PREFERENCE_SELECTED,
+    INTENT_EVENTS.STAY_EXCLUSION_TOGGLED,
+    INTENT_EVENTS.INVENTORY_ITEM_SAVED
+  ],
+  CIS: [
+    INTENT_EVENTS.TRAVEL_CONTEXT_COMPLETED,
+    INTENT_EVENTS.STAY_DETAIL_VIEWED,
+    INTENT_EVENTS.ROOM_PHOTO_VIEWED,
+    INTENT_EVENTS.ROOM_CATEGORY_SELECTED,
+    INTENT_EVENTS.UPGRADE_ENGAGED,
+    INTENT_EVENTS.BOOKING_CLICKED
+  ],
+  DISPERSION: [
+    INTENT_EVENTS.LOCAL_GEM_SAVED,
+    INTENT_EVENTS.LOCAL_ROUTE_STARTED,
+    INTENT_EVENTS.DIRECTIONS_CLICKED
+  ]
+};
+
+export const MOOD_INTENT_EVENTS = {
+  preference: INTENT_EVENTS.MODE_CONFIRMED,
+  inferred: INTENT_EVENTS.MODE_INFERRED,
+  qualified: INTENT_EVENTS.TRAVEL_CONTEXT_COMPLETED,
+  hotelIntent: INTENT_EVENTS.ROOM_PHOTO_VIEWED,
+  upgradeIntent: INTENT_EVENTS.UPGRADE_ENGAGED,
+  bookingIntent: INTENT_EVENTS.BOOKING_CLICKED,
+  dispersionIntent: INTENT_EVENTS.LOCAL_GEM_SAVED
+};
+
+const LEGACY_TO_V2_MOOD_MAP = {
+  quiet_time: 'unwind',
+  little_escape: 'unwind',
+  good_company: 'connect',
+  date_night: 'connect',
+  fresh_perspective: 'curiosity',
+  something_different: 'curiosity',
+  full_of_energy: 'play',
+  treat_yourself: 'expressive'
+};
+
+export function normaliseMoodId(raw) {
+  if (!raw || typeof raw !== 'string') return null;
+  const clean = raw.trim().toLowerCase();
+  if (CANONICAL_MOODS[clean]) return clean;
+  return LEGACY_TO_V2_MOOD_MAP[clean] || null;
+}
+
 export function getCanonicalMoodById(id) {
-  return CANONICAL_MOODS[id] || null;
+  const norm = normaliseMoodId(id);
+  return norm ? CANONICAL_MOODS[norm] : null;
 }
 
 /**
- * Derive the best-fitting starting Mood from a completed 4-beat Vibe Match
- * (restricted to the neighbourhood's dynamically surfaced 4–5 moods).
+ * Only show "Not for me" stay exclusion chips that genuinely differentiate this hub's stays
+ * (i.e. 1+ stays have the trait AND 1+ stays do not, so we never flag 100% of a hub's hotels).
  */
-export function deriveMoodFromVibeMatchPicks(picks = [], surfacedMoods = []) {
+export function getAvailableStayExclusions(stays = []) {
+  if (!Array.isArray(stays) || stays.length < 2) return [];
+  return Object.values(STAY_EXCLUSION_TRAITS).filter((trait) => {
+    const count = stays.filter(
+      (s) => Array.isArray(s?.exclusionTraits) && s.exclusionTraits.includes(trait.id)
+    ).length;
+    return count > 0 && count < stays.length;
+  });
+}
+
+/**
+ * Derive an honest, provisional V7 profile from the 4 orthogonal Vibe Match beats:
+ *  - Beat 01 (Scene): Iconic highlight vs Independent discovery (sceneLean)
+ *  - Beat 02 (Energy): Still & Spacious vs Lively & Stimulating (arousalPref)
+ *  - Beat 03 (Experience): Join In vs Explore (experienceStyle)
+ *  - Beat 04 (Stay Aesthetic): Characterful & Layered vs Minimal & Refined (stayAesthetic)
+ *
+ * Returns provisional top mode + top 2 secondary modes without inventing uncalibrated % scores.
+ * Defaults Scene preference to Balanced until the user explicitly chooses Iconic or Insider.
+ */
+export function deriveVibeMatchProfile(picks = [], surfacedMoods = []) {
   const pool = surfacedMoods.length > 0 ? surfacedMoods : ALL_CANONICAL_MOODS;
-  if (!Array.isArray(picks) || picks.length === 0) return pool[0]?.id || null;
+  if (!Array.isArray(picks) || picks.length === 0) {
+    return {
+      provisionalMode: pool[0] || null,
+      secondaryModes: pool.slice(1, 3),
+      sceneLean: 'balanced',
+      scenePreference: 'balanced',
+      arousalPreference: null,
+      experienceStyle: null,
+      stayAesthetic: null
+    };
+  }
 
-  let bestId = pool[0]?.id || null;
-  let bestScore = -1;
+  let sceneLean = 'balanced';
+  let arousalPreference = null;
+  let experienceStyle = null;
+  let stayAesthetic = null;
 
-  pool.forEach((mood) => {
-    let score = 0;
-    picks.forEach((p, idx) => {
-      const tagId = p?.trendTagId;
-      if (tagId && mood.tagRelevance?.[tagId]) {
-        score += mood.tagRelevance[tagId] * (idx === 3 ? 1.35 : 1);
-      }
-    });
-    // Slight tie-breaker toward neighbourhood's natural mood fit
-    score += (mood.moodFitScore || 0.5) * 0.25;
-    if (score > bestScore) {
-      bestScore = score;
-      bestId = mood.id;
+  picks.forEach((p) => {
+    if (p?.sceneLean) sceneLean = p.sceneLean;
+    else if (p?.stepId === 'culture') sceneLean = p.side === 'left' ? 'iconic' : 'insider';
+
+    if (p?.arousalPref) arousalPreference = p.arousalPref;
+    else if (p?.stepId === 'time') arousalPreference = p.side === 'left' ? 'low' : 'high';
+
+    if (p?.experienceStyle) experienceStyle = p.experienceStyle;
+    else if (p?.stepId === 'wander') experienceStyle = p.side === 'left' ? 'participate' : 'explore';
+
+    if (p?.stayAesthetic) stayAesthetic = p.stayAesthetic;
+    else if (p?.stepId === 'sleep') {
+      stayAesthetic = p.side === 'left' ? 'characterful_layered' : 'minimal_refined';
     }
   });
 
-  return bestId;
+  const weights = {
+    low_arousal: { unwind: 2.3, nostalgia: 1.2, curiosity: 0.9, connect: 0.4 },
+    high_arousal: { play: 2.0, awe: 1.9, expressive: 1.7, connect: 1.2 },
+    participate: { play: 2.2, connect: 2.0, expressive: 0.9 },
+    explore: { curiosity: 2.2, nostalgia: 1.6, awe: 1.3, unwind: 0.9 },
+    iconic: { awe: 1.8, expressive: 1.2, connect: 0.7 },
+    insider: { curiosity: 1.8, nostalgia: 1.4, unwind: 0.9, play: 0.7 },
+    characterful_layered: { expressive: 1.3, nostalgia: 1.1, connect: 0.7, play: 0.4 },
+    minimal_refined: { unwind: 1.3, curiosity: 0.9, awe: 0.7 }
+  };
+
+  const ranked = pool
+    .map((mood) => {
+      let score = 0;
+      if (arousalPreference === 'low') score += weights.low_arousal[mood.id] || 0;
+      if (arousalPreference === 'high') score += weights.high_arousal[mood.id] || 0;
+      if (experienceStyle === 'participate') score += weights.participate[mood.id] || 0;
+      if (experienceStyle === 'explore') score += weights.explore[mood.id] || 0;
+      if (sceneLean === 'iconic') score += weights.iconic[mood.id] || 0;
+      if (sceneLean === 'insider') score += weights.insider[mood.id] || 0;
+      if (stayAesthetic === 'characterful_layered') score += weights.characterful_layered[mood.id] || 0;
+      if (stayAesthetic === 'minimal_refined') score += weights.minimal_refined[mood.id] || 0;
+
+      // Secondary supporting signal from mapped trend tags
+      picks.forEach((p) => {
+        if (p?.trendTagId && mood.tagRelevance?.[p.trendTagId]) {
+          score += mood.tagRelevance[p.trendTagId] * 0.45;
+        }
+      });
+
+      // Slight neighbourhood evidence tie-breaker
+      score += (mood.moodFitScore || 0.5) * 0.25;
+      return { mood, score };
+    })
+    .sort((a, b) => b.score - a.score);
+
+  return {
+    provisionalMode: ranked[0]?.mood || pool[0] || null,
+    secondaryModes: ranked.slice(1, 3).map((r) => r.mood),
+    sceneLean,
+    scenePreference: 'balanced',
+    arousalPreference,
+    experienceStyle,
+    stayAesthetic
+  };
+}
+
+export function deriveMoodFromVibeMatchPicks(picks = [], surfacedMoods = []) {
+  return deriveVibeMatchProfile(picks, surfacedMoods)?.provisionalMode?.id || null;
 }
 
 /**
- * Dynamically surfaces the strongest 4–5 Moods for a given neighbourhood
- * using its verified Atmosvibe sensory signature, active trending tags and inventory fit.
+ * Dynamically surfaces the strongest 4–5 Canonical Vibe Modes for a given neighbourhood
+ * using sensory signature, active trending tags and verified destination inventory depth.
  */
 export function getSurfacedMoodsForNeighbourhood(hood, trendSignal) {
   const sig = hood?.supplySignature || {};
   const topTags = trendSignal?.topTrendingTags || [];
-  const allInventory = [
-    ...(hood?.stays || []),
-    ...(hood?.gems || []),
-    ...(hood?.tours || [])
-  ];
+  const stays = hood?.stays || [];
+  const gems = hood?.gems || [];
+  const tours = hood?.tours || [];
+  const allInventory = [...stays, ...gems, ...tours];
+  const hasHubInventory = stays.length > 0 && gems.length > 0;
 
   const scored = ALL_CANONICAL_MOODS.map((mood) => {
     // 1. Tag Relevance against active neighbourhood trending tags (0..1)
@@ -247,7 +486,7 @@ export function getSurfacedMoodsForNeighbourhood(hood, trendSignal) {
     });
     const tagFit = tagCount > 0 ? Math.min(1, tagSum / Math.min(3, topTags.length || 1)) : 0.35;
 
-    // 2. Sensory Signature Fit (0..1) — how closely the neighbourhood's verified axes match this mood
+    // 2. Sensory Signature Fit (0..1)
     const targetEntries = Object.entries(mood.sensoryTargets || {});
     let sensoryFit = 0.5;
     if (targetEntries.length > 0) {
@@ -259,35 +498,252 @@ export function getSurfacedMoodsForNeighbourhood(hood, trendSignal) {
       sensoryFit = closenessSum / targetEntries.length;
     }
 
-    // 3. Inventory Fit (0..1) — how many verified items carry this moodId
+    // 3. Inventory Fit (0..1) + destination-depth gate
     const taggedItems = allInventory.filter((item) => Array.isArray(item?.moodTags) && item.moodTags.length > 0);
     let inventoryFit = 0.55;
+    let matchingStaysCount = stays.length;
+    let matchingGemsCount = gems.length;
     if (taggedItems.length > 0) {
       const matchingItems = taggedItems.filter((item) => item.moodTags.includes(mood.id));
       inventoryFit = Math.min(1, matchingItems.length / Math.min(4, taggedItems.length));
+      matchingStaysCount = stays.filter(
+        (s) =>
+          Array.isArray(s?.moodTags) &&
+          s.moodTags.includes(mood.id) &&
+          (mood.id !== 'nostalgia' || (s?.nostalgiaStayFit ?? 0) >= 75)
+      ).length;
+      matchingGemsCount = gems.filter((g) => Array.isArray(g?.moodTags) && g.moodTags.includes(mood.id)).length;
     }
+
+    // Require genuine multi-slot support in hubs that have full inventory
+    const hasDestinationSupport =
+      !hasHubInventory || (matchingStaysCount >= 1 && matchingGemsCount >= Math.min(2, gems.length));
 
     // 4. Current Attention Fit (CAS weighted)
     let attentionFit = 0.4;
     if (topTags.length > 0) {
-      const weightedCas = topTags.reduce((acc, t) => acc + ((mood.tagRelevance[t.tagId] || 0) * (t.casScore || 50)) / 100, 0);
+      const weightedCas = topTags.reduce(
+        (acc, t) => acc + ((mood.tagRelevance[t.tagId] || 0) * (t.casScore || 50)) / 100,
+        0
+      );
       attentionFit = Math.min(1, weightedCas / 2.2);
     }
 
+    const surfacingWeight = typeof mood.surfacingWeightMultiplier === 'number' ? mood.surfacingWeightMultiplier : 1.0;
     const totalScore = Number(
       (
-        tagFit * MOOD_SCORING.tagRelevanceWeight +
-        sensoryFit * MOOD_SCORING.sensoryFitWeight +
-        inventoryFit * MOOD_SCORING.inventoryFitWeight +
-        attentionFit * MOOD_SCORING.currentAttentionWeight
+        (tagFit * MOOD_SCORING.tagRelevanceWeight +
+          sensoryFit * MOOD_SCORING.sensoryFitWeight +
+          inventoryFit * MOOD_SCORING.inventoryFitWeight +
+          attentionFit * MOOD_SCORING.currentAttentionWeight) *
+        surfacingWeight
       ).toFixed(3)
     );
 
-    return { ...mood, moodFitScore: totalScore };
+    return {
+      ...mood,
+      hasDestinationSupport,
+      moodFitScore: totalScore
+    };
   });
 
-  const sorted = scored.sort((a, b) => b.moodFitScore - a.moodFitScore);
+  const sorted = scored.sort(
+    (a, b) =>
+      Number(b.hasDestinationSupport) - Number(a.hasDestinationSupport) ||
+      b.moodFitScore - a.moodFitScore
+  );
+
+  const supportedEligible = sorted.filter(
+    (m) => m.hasDestinationSupport && m.moodFitScore >= MOOD_SURFACING.minEvidenceScore
+  );
+  if (supportedEligible.length >= MOOD_SURFACING.minMoods) {
+    return supportedEligible.slice(0, MOOD_SURFACING.maxMoods);
+  }
+
   const eligible = sorted.filter((m) => m.moodFitScore >= MOOD_SURFACING.minEvidenceScore);
   const count = Math.max(MOOD_SURFACING.minMoods, Math.min(MOOD_SURFACING.maxMoods, eligible.length));
   return sorted.slice(0, count);
+}
+
+/**
+ * Score a single verified inventory item against the active V7 preference lenses:
+ * Mood + Scene Preference + Interest Tag + Stay Aesthetic + Acoustic Preference + Soft "Not for me" exclusions.
+ */
+export function scoreItemForMood(
+  item,
+  mood,
+  {
+    preferredTrendId = null,
+    scenePreference = 'balanced',
+    interestTag = null,
+    stayAesthetic = null,
+    acousticPreference = null,
+    excludedTraits = [],
+    slotType = 'gem'
+  } = {}
+) {
+  const resolvedMood =
+    typeof mood === 'string'
+      ? CANONICAL_MOODS[normaliseMoodId(mood)] || null
+      : mood?.id
+        ? CANONICAL_MOODS[normaliseMoodId(mood.id)] || mood
+        : null;
+
+  const tags = Array.isArray(item?.moodTags) ? item.moodTags : [];
+  const tagIdx = resolvedMood ? tags.indexOf(resolvedMood.id) : -1;
+  const isNostalgiaWeakStay =
+    resolvedMood?.id === 'nostalgia' && slotType === 'stay' && (item?.nostalgiaStayFit ?? 0) < 75;
+  const isMoodMatch = tagIdx >= 0 && !isNostalgiaWeakStay;
+
+  // 1. Primary vs secondary moodTag fit
+  let modeScore = 0;
+  if (resolvedMood) {
+    if (isMoodMatch) {
+      const posScore = Math.max(0.35, 1 - tagIdx * 0.22);
+      let sensoryScore = 0.5;
+      const s = item?.sensoryScores;
+      const targets = resolvedMood?.sensoryTargets;
+      if (s && targets) {
+        const scores = [];
+        if (typeof s.acousticCalm === 'number' && typeof targets.acousticCalm === 'number') {
+          scores.push(Math.max(0, 1 - Math.abs(s.acousticCalm - targets.acousticCalm) / 85));
+        }
+        if (typeof s.designEdge === 'number' && typeof targets.designEdge === 'number') {
+          scores.push(
+            s.designEdge >= targets.designEdge
+              ? Math.min(1, 0.85 + (s.designEdge - targets.designEdge) / 120)
+              : Math.max(0, 0.85 - (targets.designEdge - s.designEdge) / 85)
+          );
+        }
+        if (typeof s.localCharacter === 'number') {
+          const charTarget = targets.dispersion ?? targets.culturalDepth ?? null;
+          if (typeof charTarget === 'number') {
+            scores.push(
+              s.localCharacter >= charTarget
+                ? Math.min(1, 0.85 + (s.localCharacter - charTarget) / 120)
+                : Math.max(0, 0.85 - (charTarget - s.localCharacter) / 85)
+            );
+          }
+        }
+        if (scores.length > 0) {
+          sensoryScore = scores.reduce((a, b) => a + b, 0) / scores.length;
+        }
+      }
+      modeScore = 100 + posScore * 10 + sensoryScore * 4;
+    } else if (tagIdx >= 0 && isNostalgiaWeakStay) {
+      modeScore = 35;
+    }
+  }
+
+  // 2. Scene Preference (Iconic <-> Balanced <-> Insider), independent of DMO dispersion
+  let sceneScore = 0;
+  if (scenePreference && scenePreference !== 'balanced' && SCENE_PREFERENCES[scenePreference]) {
+    const weights = SCENE_PREFERENCES[scenePreference];
+    const iconicFit = typeof item?.iconicFit === 'number' ? item.iconicFit : 70;
+    const localFit =
+      typeof item?.localCharacterFit === 'number'
+        ? item.localCharacterFit
+        : (item?.sensoryScores?.localCharacter ?? 80);
+    sceneScore = ((iconicFit * weights.iconicWeight + localFit * weights.localWeight) / 100) * 18;
+  }
+
+  // 3. Discovery Interest Tag (Food & Drink, Art & Culture, Indie & Vintage, Parks & River)
+  const interestScore =
+    interestTag && Array.isArray(item?.interestTags) && item.interestTags.includes(interestTag) ? 36 : 0;
+
+  // 4. Stay Aesthetic Preference (Characterful & Layered vs Minimal & Refined)
+  const aestheticScore =
+    slotType === 'stay' && stayAesthetic && item?.stayAesthetic === stayAesthetic ? 38 : 0;
+
+  // 5. Stay Acoustic Preference (Quieter Sleep / Some Buzz Fine / Lively Location)
+  let acousticScore = 0;
+  if (slotType === 'stay' && acousticPreference && ACOUSTIC_PREFERENCES[acousticPreference]) {
+    const targetCalm = ACOUSTIC_PREFERENCES[acousticPreference].targetCalm;
+    const actualCalm = item?.sensoryScores?.acousticCalm ?? 75;
+    acousticScore = Math.max(0, 1 - Math.abs(actualCalm - targetCalm) / 60) * 20;
+  }
+
+  // 6. Soft "Not for me" Exclusions (demote cleanly, NEVER hide)
+  const itemExclusions = Array.isArray(item?.exclusionTraits) ? item.exclusionTraits : [];
+  const matchedExclusions = Array.isArray(excludedTraits)
+    ? excludedTraits.filter((t) => itemExclusions.includes(t))
+    : [];
+  const exclusionPenalty = matchedExclusions.length * 1000;
+
+  // 7. Cultural Attention Trending intersection boost
+  const trendBonus = preferredTrendId && item?.id === preferredTrendId ? 3.0 : 0;
+
+  const total =
+    modeScore + sceneScore + interestScore + aestheticScore + acousticScore + trendBonus - exclusionPenalty;
+
+  return {
+    isMoodMatch,
+    isFlagged: matchedExclusions.length > 0,
+    matchedExclusions,
+    score: Number(total.toFixed(3))
+  };
+}
+
+/**
+ * Deterministically rank an inventory array for the active V7 preference lenses
+ * while preserving exact original order when all lenses are at default.
+ */
+export function rankItemsForLens(
+  items = [],
+  {
+    mood = null,
+    preferredTrendId = null,
+    scenePreference = 'balanced',
+    interestTag = null,
+    stayAesthetic = null,
+    acousticPreference = null,
+    excludedTraits = [],
+    slotType = 'gem'
+  } = {}
+) {
+  if (!Array.isArray(items) || items.length === 0) {
+    return { items: [], matchedCount: 0, flaggedIds: [] };
+  }
+
+  const resolvedMood =
+    typeof mood === 'string'
+      ? CANONICAL_MOODS[normaliseMoodId(mood)] || null
+      : mood?.id
+        ? CANONICAL_MOODS[normaliseMoodId(mood.id)] || mood
+        : null;
+
+  const hasActiveFilter =
+    Boolean(resolvedMood) ||
+    (Boolean(scenePreference) && scenePreference !== 'balanced') ||
+    Boolean(interestTag) ||
+    Boolean(stayAesthetic && slotType === 'stay') ||
+    Boolean(acousticPreference && slotType === 'stay') ||
+    (slotType === 'stay' && Array.isArray(excludedTraits) && excludedTraits.length > 0);
+
+  if (!hasActiveFilter) {
+    return { items, matchedCount: 0, flaggedIds: [] };
+  }
+
+  const scored = items.map((item, origIdx) => ({
+    item,
+    origIdx,
+    ...scoreItemForMood(item, resolvedMood, {
+      preferredTrendId,
+      scenePreference,
+      interestTag,
+      stayAesthetic,
+      acousticPreference,
+      excludedTraits,
+      slotType
+    })
+  }));
+
+  const sorted = [...scored].sort(
+    (a, b) => Number(a.isFlagged) - Number(b.isFlagged) || b.score - a.score || a.origIdx - b.origIdx
+  );
+  return {
+    items: sorted.map((x) => x.item),
+    matchedCount: resolvedMood ? sorted.filter((x) => x.isMoodMatch).length : 0,
+    flaggedIds: sorted.filter((x) => x.isFlagged).map((x) => x.item?.id || x.item?.name)
+  };
 }

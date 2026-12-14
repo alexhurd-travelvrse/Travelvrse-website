@@ -21,9 +21,12 @@ export default function VibeChecklistCard({
   neighbourhoodName = 'South Bank',
   hubSlug = null,
   pickIds = [],
+  bestTimeOfDay = null,
+  timeOfDayShift = null,
   tone = 'light'
 }) {
   const isLight = tone === 'light';
+  const hasDayTiming = Boolean(bestTimeOfDay || timeOfDayShift);
   const resolvedSlug = hubSlug || (neighbourhoodId === 'southbank' ? 'south-bank' : neighbourhoodId);
   const rankedPool = useMemo(
     () => rankChecklistForUser(neighbourhoodId, pickIds),
@@ -53,9 +56,21 @@ export default function VibeChecklistCard({
   const handleCopyChecklist = () => {
     const chosen = visibleItems.filter((item) => checkedIds.includes(item.id));
     const listToShare = chosen.length > 0 ? chosen : visibleItems;
+    const timingLines = hasDayTiming
+      ? [
+          bestTimeOfDay ? `Best windows: ${bestTimeOfDay}` : null,
+          timeOfDayShift?.morning ? `Morning: ${timeOfDayShift.morning}` : null,
+          timeOfDayShift?.goldenHour ? `Golden Hour: ${timeOfDayShift.goldenHour}` : null,
+          timeOfDayShift?.afterDark ? `After Dark: ${timeOfDayShift.afterDark}` : null,
+          ''
+        ].filter((v) => v !== null)
+      : [];
     const lines = [
-      `My ${neighbourhoodName} Vibe Checklist (Travelvrse · Powered by Atmosvibe)`,
+      hasDayTiming
+        ? `My ${neighbourhoodName} Day Plan & Free Walk (Travelvrse · Powered by Atmosvibe)`
+        : `My ${neighbourhoodName} Vibe Checklist (Travelvrse · Powered by Atmosvibe)`,
       '',
+      ...timingLines,
       ...listToShare.map(
         (item, idx) => `${idx + 1}. [${checkedIds.includes(item.id) ? 'x' : ' '}] ${item.title} (${item.timeWindow} · ${item.walkFromAnchor})\n   ${item.why}`
       ),
@@ -70,6 +85,34 @@ export default function VibeChecklistCard({
   };
 
   const tickedCount = visibleItems.filter((i) => checkedIds.includes(i.id)).length;
+  const shiftSlots = timeOfDayShift
+    ? [
+        timeOfDayShift.morning && {
+          key: 'morning',
+          label: 'Morning',
+          text: timeOfDayShift.morning,
+          bg: isLight ? '#ECFDF5' : 'rgba(16, 185, 129, 0.1)',
+          border: isLight ? '#A7F3D0' : 'rgba(52, 211, 153, 0.35)',
+          labelColor: isLight ? '#065F46' : '#6EE7B7'
+        },
+        timeOfDayShift.goldenHour && {
+          key: 'goldenHour',
+          label: 'Golden Hour',
+          text: timeOfDayShift.goldenHour,
+          bg: isLight ? '#FFFBEB' : 'rgba(245, 158, 11, 0.1)',
+          border: isLight ? '#FDE68A' : 'rgba(251, 191, 36, 0.35)',
+          labelColor: isLight ? '#B45309' : '#FCD34D'
+        },
+        timeOfDayShift.afterDark && {
+          key: 'afterDark',
+          label: 'After Dark',
+          text: timeOfDayShift.afterDark,
+          bg: isLight ? '#EEF2FF' : 'rgba(99, 102, 241, 0.14)',
+          border: isLight ? '#C7D2FE' : 'rgba(129, 140, 248, 0.35)',
+          labelColor: isLight ? '#3730A3' : '#A5B4FC'
+        }
+      ].filter(Boolean)
+    : [];
 
   return (
     <section
@@ -79,7 +122,7 @@ export default function VibeChecklistCard({
         border: isLight ? '1px solid rgba(16, 185, 129, 0.25)' : '1px solid rgba(52, 211, 153, 0.28)',
         borderRadius: '20px',
         padding: '22px 24px',
-        marginBottom: '26px',
+        marginBottom: isLight ? '0px' : '26px',
         boxShadow: isLight ? '0 10px 30px rgba(17, 19, 24, 0.05)' : 'none'
       }}
     >
@@ -103,10 +146,19 @@ export default function VibeChecklistCard({
             color: isLight ? '#059669' : '#34d399',
             marginBottom: '4px'
           }}>
-            <Sparkles size={12} /> No Ticket Needed · Local Rituals
+            <Sparkles size={12} /> {hasDayTiming ? 'Morning · Golden Hour · After Dark · Free Local Walk' : 'No Ticket Needed · Local Rituals'}
           </span>
           <h2 style={{ margin: 0, fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 600, color: isLight ? '#111318' : '#ffffff' }}>
-            Today’s Free {neighbourhoodName} Walk ({tickedCount}/{visibleItems.length} ticked)
+            {hasDayTiming ? (
+              <>
+                How to Time Your Day in {neighbourhoodName}{' '}
+                <span style={{ fontSize: '13.5px', fontWeight: 600, color: isLight ? '#059669' : '#34d399', fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif", marginLeft: '6px', whiteSpace: 'nowrap' }}>
+                  ({tickedCount}/{visibleItems.length} free moves ticked)
+                </span>
+              </>
+            ) : (
+              <>Today’s Free {neighbourhoodName} Walk ({tickedCount}/{visibleItems.length} ticked)</>
+            )}
           </h2>
         </div>
 
@@ -153,10 +205,76 @@ export default function VibeChecklistCard({
             }}
           >
             <Copy size={13} />
-            <span>{copied ? 'Copied for Notes / WhatsApp ✓' : 'Copy to Notes / WhatsApp'}</span>
+            <span>
+              {hasDayTiming
+                ? (copied ? 'Day Plan Copied ✓' : 'Copy Day Plan to WhatsApp')
+                : (copied ? 'Copied for Notes / WhatsApp ✓' : 'Copy to Notes / WhatsApp')}
+            </span>
           </button>
         </div>
       </div>
+
+      {bestTimeOfDay && (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: '8px',
+            background: isLight ? '#F8FAFC' : 'rgba(255, 255, 255, 0.04)',
+            border: isLight ? '1px solid rgba(17, 19, 24, 0.08)' : '1px solid rgba(255, 255, 255, 0.1)',
+            borderRadius: '12px',
+            padding: '10px 14px',
+            marginBottom: shiftSlots.length > 0 ? '10px' : '14px',
+            fontSize: '12.5px',
+            color: isLight ? '#1F2937' : '#e2e8f0',
+            lineHeight: 1.5
+          }}
+        >
+          <Clock size={14} style={{ color: isLight ? '#4F46E5' : '#7dd3fc', flexShrink: 0, marginTop: '2px' }} />
+          <span>
+            <strong style={{ color: isLight ? '#111318' : '#ffffff' }}>Best windows:</strong> {bestTimeOfDay}
+          </span>
+        </div>
+      )}
+
+      {shiftSlots.length > 0 && (
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gap: '10px',
+            marginBottom: '14px'
+          }}
+        >
+          {shiftSlots.map((slot) => (
+            <div
+              key={slot.key}
+              style={{
+                background: slot.bg,
+                border: `1px solid ${slot.border}`,
+                borderRadius: '12px',
+                padding: '11px 13px'
+              }}
+            >
+              <div
+                style={{
+                  fontSize: '10.5px',
+                  fontWeight: 800,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.09em',
+                  color: slot.labelColor,
+                  marginBottom: '4px'
+                }}
+              >
+                {slot.label}
+              </div>
+              <p style={{ margin: 0, fontSize: '12px', color: isLight ? '#1F2937' : '#e2e8f0', lineHeight: 1.5 }}>
+                {slot.text}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '10px' }}>
         {visibleItems.map((item) => {

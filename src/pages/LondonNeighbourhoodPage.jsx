@@ -1,14 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ArrowRight, Clock, MapPin, Sparkles, Sun, Users, Volume2 } from 'lucide-react';
+import { ArrowRight, MapPin, Sun, Users, Volume2 } from 'lucide-react';
 import Layout from '../components/Layout';
 import Footer from '../components/Footer';
 import VibeChecklistCard from '../components/VibeChecklistCard';
 import VibeConfirmationBoard from '../components/VibeConfirmationBoard';
 import InlineVibeMatchTeaser from '../components/InlineVibeMatchTeaser';
 import FieldVerificationPanel from '../components/FieldVerificationPanel';
-import { ATMOSVIBE_AXES } from '../data/atmosvibeNeighbourhoods';
 import { ATMOSVIBE_CHECKLIST_POOLS } from '../data/atmosvibeChecklists';
 import { getComparisonForNeighbourhood } from '../data/londonComparisons';
 import { getNonTouristyZonesBySlug } from '../data/londonNonTouristyZones';
@@ -506,148 +505,15 @@ export default function LondonNeighbourhoodPage() {
 
         {/* BELOW-THE-FOLD SEO & GEO AUTHORITY SECTIONS (100% IN DOM FOR SEARCH & AI CRAWLERS) */}
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 20px 104px 20px', display: 'flex', flexDirection: 'column', gap: '18px' }}>
-          {/* 0. DESTINATION 5-PILLAR VIBE SIGNATURE & DISPERSION CORRIDORS */}
-          {hood.destinationVibeSignature && (
-            <section
-              id="destination-vibe-signature"
-              style={{
-                background: '#FFFFFF',
-                border: '1px solid rgba(17, 19, 24, 0.08)',
-                borderRadius: '20px',
-                padding: '24px',
-                boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)'
-              }}
-            >
-              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '12px', marginBottom: '16px' }}>
-                <div>
-                  <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.12em', color: '#4F46E5', fontWeight: 700, marginBottom: '4px' }}>
-                    Atmosvibe Canonical Destination Signature · {hood.postcode}
-                  </div>
-                  <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '23px', fontWeight: 600, margin: 0, color: '#111318' }}>
-                    How {hood.cityName} Actually Feels: 5-Pillar Vibe Signature
-                  </h2>
-                </div>
-                <a
-                  href={`https://atmosvibe.io/signatures/london/${hood.slug}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ fontSize: '12px', color: '#4F46E5', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '2px' }}
-                >
-                  View canonical {hood.cityName} sensory dataset on Atmosvibe ↗
-                </a>
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '12px', marginBottom: '16px' }}>
-                <div style={{ background: '#FAF9F6', border: '1px solid rgba(17, 19, 24, 0.07)', borderRadius: '14px', padding: '14px 16px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#059669', marginBottom: '6px' }}>
-                    <Volume2 size={13} /> Sleep &amp; Sound
-                  </div>
-                  <div style={{ fontSize: '14px', fontWeight: 700, color: '#111318', marginBottom: '5px' }}>
-                    {hood.destinationVibeSignature.sleepAndSound?.headline}
-                  </div>
-                  <p style={{ margin: 0, fontSize: '12.5px', color: '#374151', lineHeight: 1.55 }}>
-                    {hood.destinationVibeSignature.sleepAndSound?.summary}
-                  </p>
-                </div>
-
-                <div style={{ background: '#FAF9F6', border: '1px solid rgba(17, 19, 24, 0.07)', borderRadius: '14px', padding: '14px 16px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#D97706', marginBottom: '6px' }}>
-                    <Sun size={13} /> Design &amp; Light
-                  </div>
-                  <div style={{ fontSize: '14px', fontWeight: 700, color: '#111318', marginBottom: '5px' }}>
-                    {hood.destinationVibeSignature.designAndLight?.headline}
-                  </div>
-                  <p style={{ margin: 0, fontSize: '12.5px', color: '#374151', lineHeight: 1.55 }}>
-                    {hood.destinationVibeSignature.designAndLight?.summary}
-                  </p>
-                </div>
-
-                <div style={{ background: '#FAF9F6', border: '1px solid rgba(17, 19, 24, 0.07)', borderRadius: '14px', padding: '14px 16px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#E11D74', marginBottom: '6px' }}>
-                    <Users size={13} /> Host Vibe
-                  </div>
-                  <div style={{ fontSize: '14px', fontWeight: 700, color: '#111318', marginBottom: '5px' }}>
-                    {hood.destinationVibeSignature.hostVibe?.headline}
-                  </div>
-                  <p style={{ margin: 0, fontSize: '12.5px', color: '#374151', lineHeight: 1.55 }}>
-                    {hood.destinationVibeSignature.hostVibe?.summary}
-                  </p>
-                </div>
-
-                <div style={{ background: '#FAF9F6', border: '1px solid rgba(17, 19, 24, 0.07)', borderRadius: '14px', padding: '14px 16px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#4F46E5', marginBottom: '6px' }}>
-                    <Clock size={13} /> Best Time &amp; Time-of-Day Shift
-                  </div>
-                  <div style={{ fontSize: '13px', fontWeight: 700, color: '#111318', marginBottom: '6px', lineHeight: 1.45 }}>
-                    {hood.destinationVibeSignature.bestTimeOfDay}
-                  </div>
-                  <div style={{ fontSize: '12px', color: '#374151', lineHeight: 1.5, display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                    <span><strong style={{ color: '#111318' }}>Morning:</strong> {hood.destinationVibeSignature.timeOfDayShift?.morning}</span>
-                    <span><strong style={{ color: '#111318' }}>Golden Hour:</strong> {hood.destinationVibeSignature.timeOfDayShift?.goldenHour}</span>
-                    <span><strong style={{ color: '#111318' }}>After Dark:</strong> {hood.destinationVibeSignature.timeOfDayShift?.afterDark}</span>
-                  </div>
-                </div>
-              </div>
-
-              {hood.supplySignature && (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '10px', marginBottom: hood.dispersionCorridors?.length ? '14px' : 0 }}>
-                  {ATMOSVIBE_AXES.map((axis) => {
-                    const score = hood.supplySignature[axis.key] ?? 50;
-                    return (
-                      <div key={axis.key} style={{ background: '#F8FAFC', border: '1px solid rgba(17, 19, 24, 0.07)', borderRadius: '12px', padding: '10px 12px' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11.5px', fontWeight: 700, marginBottom: '5px' }}>
-                          <span style={{ color: '#111318' }}>{axis.label}</span>
-                          <span style={{ color: '#059669' }}>{score}/100</span>
-                        </div>
-                        <div style={{ height: '6px', borderRadius: '999px', background: 'rgba(17, 19, 24, 0.08)', overflow: 'hidden', marginBottom: '5px' }}>
-                          <div style={{ width: `${Math.min(100, score)}%`, height: '100%', background: 'linear-gradient(90deg, #4F46E5, #10B981)', borderRadius: '999px' }} />
-                        </div>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10px', color: '#6B7280' }}>
-                          <span>{axis.lowLabel}</span>
-                          <span style={{ textAlign: 'right' }}>{axis.highLabel}</span>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-
-              {nonTouristyZoneProfile?.zones?.length > 0 && (
-                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', paddingTop: '6px' }}>
-                  <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#4F46E5', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                    <MapPin size={12} /> Non-Touristy Zones:
-                  </span>
-                  {nonTouristyZoneProfile.zones.map((zone) => (
-                    <Link
-                      key={zone.id}
-                      to={`/destinations/london/${hood.slug}/places/${zone.placeSlug}`}
-                      style={{
-                        fontSize: '12px',
-                        fontWeight: 600,
-                        color: '#3730A3',
-                        background: '#EEF2FF',
-                        border: '1px solid #C7D2FE',
-                        borderRadius: '999px',
-                        padding: '4px 11px',
-                        textDecoration: 'none'
-                      }}
-                    >
-                      {zone.name} · {zone.walkFromPeak} →
-                    </Link>
-                  ))}
-                  <Link
-                    to={`/destinations/london/${hood.slug}/non-touristy-zones`}
-                    style={{ fontSize: '12px', fontWeight: 700, color: '#4F46E5', textDecoration: 'underline', textUnderlineOffset: '2px', marginLeft: '4px' }}
-                  >
-                    Full Non-Touristy Zones Vibe Signature →
-                  </Link>
-                </div>
-              )}
-            </section>
-          )}
-
-          {/* 1. NON-BOOKABLE NEIGHBOURHOOD VIBE CHECKLIST (SEO/GEO ITEMLIST) */}
-          <VibeChecklistCard neighbourhoodId={hood.id} neighbourhoodName={hood.cityName} hubSlug={hood.slug} tone="light" />
+          {/* 1. UNIFIED DAY TIMING & FREE WALK PLANNER */}
+          <VibeChecklistCard
+            neighbourhoodId={hood.id}
+            neighbourhoodName={hood.cityName}
+            hubSlug={hood.slug}
+            bestTimeOfDay={hood.destinationVibeSignature?.bestTimeOfDay || null}
+            timeOfDayShift={hood.destinationVibeSignature?.timeOfDayShift || null}
+            tone="light"
+          />
 
           {/* 2. LAYERED NATIVE <details> LOCAL GEMS DIRECTORY (100% IN DOM FOR SEO/GEO) */}
           {hood.gems?.length > 0 && (
@@ -997,84 +863,134 @@ export default function LondonNeighbourhoodPage() {
             </details>
           )}
 
-          {/* 3B. CURATED TOURS & WALKS VIBE SIGNATURES */}
-          {hood.tours?.length > 0 && (
-            <section
-              id="curated-tours-signatures"
+          {/* 4. COLLAPSIBLE SENSORY FIELD NOTES (100% IN DOM FOR GEO, ZERO DASHBOARD BLOAT) */}
+          {hood.destinationVibeSignature && (
+            <details
+              id="destination-vibe-signature"
               style={{
                 background: '#FFFFFF',
                 border: '1px solid rgba(17, 19, 24, 0.08)',
                 borderRadius: '20px',
-                padding: '22px 24px',
+                padding: '20px 24px',
                 boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)'
               }}
             >
-              <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.12em', color: '#7C3AED', fontWeight: 700, marginBottom: '4px' }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                  <Sparkles size={12} /> Guided Walks &amp; Sensory Experiences
+              <summary
+                style={{
+                  cursor: 'pointer',
+                  listStyle: 'none',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '10px'
+                }}
+              >
+                <div>
+                  <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.12em', color: '#4F46E5', fontWeight: 700, marginBottom: '3px' }}>
+                    Sensory Field Notes · {hood.postcode}
+                  </div>
+                  <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 600, margin: 0, color: '#111318' }}>
+                    How {hood.cityName} Actually Feels · Sound, Light &amp; Host Vibe
+                  </h2>
+                </div>
+                <span style={{ fontSize: '12px', color: '#4B5563', fontWeight: 600 }}>
+                  Read Sensory Notes ▾
                 </span>
+              </summary>
+
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+                  gap: '12px',
+                  marginTop: '16px',
+                  marginBottom: '14px'
+                }}
+              >
+                <div style={{ background: '#FAF9F6', border: '1px solid rgba(17, 19, 24, 0.07)', borderRadius: '14px', padding: '14px 16px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#059669', marginBottom: '6px' }}>
+                    <Volume2 size={13} /> Sleep &amp; Sound
+                  </div>
+                  <div style={{ fontSize: '14px', fontWeight: 700, color: '#111318', marginBottom: '5px' }}>
+                    {hood.destinationVibeSignature.sleepAndSound?.headline}
+                  </div>
+                  <p style={{ margin: 0, fontSize: '12.5px', color: '#374151', lineHeight: 1.55 }}>
+                    {hood.destinationVibeSignature.sleepAndSound?.summary}
+                  </p>
+                </div>
+
+                <div style={{ background: '#FAF9F6', border: '1px solid rgba(17, 19, 24, 0.07)', borderRadius: '14px', padding: '14px 16px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#D97706', marginBottom: '6px' }}>
+                    <Sun size={13} /> Design &amp; Light
+                  </div>
+                  <div style={{ fontSize: '14px', fontWeight: 700, color: '#111318', marginBottom: '5px' }}>
+                    {hood.destinationVibeSignature.designAndLight?.headline}
+                  </div>
+                  <p style={{ margin: 0, fontSize: '12.5px', color: '#374151', lineHeight: 1.55 }}>
+                    {hood.destinationVibeSignature.designAndLight?.summary}
+                  </p>
+                </div>
+
+                <div style={{ background: '#FAF9F6', border: '1px solid rgba(17, 19, 24, 0.07)', borderRadius: '14px', padding: '14px 16px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#E11D74', marginBottom: '6px' }}>
+                    <Users size={13} /> Host Vibe
+                  </div>
+                  <div style={{ fontSize: '14px', fontWeight: 700, color: '#111318', marginBottom: '5px' }}>
+                    {hood.destinationVibeSignature.hostVibe?.headline}
+                  </div>
+                  <p style={{ margin: 0, fontSize: '12.5px', color: '#374151', lineHeight: 1.55 }}>
+                    {hood.destinationVibeSignature.hostVibe?.summary}
+                  </p>
+                </div>
               </div>
-              <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 600, margin: '0 0 14px 0', color: '#111318' }}>
-                Curated {hood.cityName} Tours &amp; Experiences
-              </h2>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '12px' }}>
-                {hood.tours.map((tour) => (
-                  <article
-                    key={tour.id}
-                    style={{
-                      background: '#FAF9F6',
-                      border: '1px solid rgba(17, 19, 24, 0.07)',
-                      borderRadius: '14px',
-                      padding: '16px'
-                    }}
-                  >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px', marginBottom: '6px' }}>
-                      <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '17px', fontWeight: 600, margin: 0, color: '#111318' }}>
-                        {tour.name}
-                      </h3>
-                      <span style={{ fontSize: '12px', color: '#059669', fontWeight: 700, whiteSpace: 'nowrap' }}>
-                        {tour.price ? `£${tour.price}` : tour.duration}
-                      </span>
-                    </div>
-                    <div style={{ fontSize: '11.5px', color: '#6B7280', marginBottom: '8px' }}>
-                      {tour.category}{tour.duration ? ` · ${tour.duration}` : ''}
-                    </div>
-                    <p style={{ margin: '0 0 8px 0', fontSize: '12.5px', color: '#374151', lineHeight: 1.55 }}>
-                      {tour.whyShort}
-                    </p>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '12px', color: '#4B5563', lineHeight: 1.45 }}>
-                      {tour.soundAndAtmosphere?.headline && (
-                        <div><strong style={{ color: '#059669' }}>Atmosphere:</strong> {tour.soundAndAtmosphere.headline}</div>
-                      )}
-                      {tour.designAndSetting?.headline && (
-                        <div><strong style={{ color: '#D97706' }}>Design &amp; Setting:</strong> {tour.designAndSetting.headline}</div>
-                      )}
-                      {tour.timeOfDayShift && (
-                        <div><strong style={{ color: '#111318' }}>Time-of-Day Shift:</strong> {tour.timeOfDayShift.morning} · {tour.timeOfDayShift.evening}</div>
-                      )}
-                      {tour.hostVibe?.warmthVerdict && (
-                        <div><strong style={{ color: '#4F46E5' }}>Host Vibe:</strong> {tour.hostVibe.warmthVerdict}</div>
-                      )}
-                      {tour.bestWindow && (
-                        <div><strong style={{ color: '#111318' }}>Best Window:</strong> {tour.bestWindow}</div>
-                      )}
-                      {tour.whoYoullMeet && (
-                        <div><strong style={{ color: '#E11D74' }}>Who You’ll Meet:</strong> {tour.whoYoullMeet}</div>
-                      )}
-                      {tour.insiderTip && (
-                        <div><strong style={{ color: '#D97706' }}>Insider Tip:</strong> {tour.insiderTip}</div>
-                      )}
-                      {tour.skipThisIf && (
-                        <div style={{ color: '#6B7280' }}><strong style={{ color: '#B45309' }}>Skip if:</strong> {tour.skipThisIf}</div>
-                      )}
-                    </div>
-                  </article>
-                ))}
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px', paddingTop: '6px' }}>
+                {nonTouristyZoneProfile?.zones?.length > 0 && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#4F46E5', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      <MapPin size={12} /> Non-Touristy Zones:
+                    </span>
+                    {nonTouristyZoneProfile.zones.map((zone) => (
+                      <Link
+                        key={zone.id}
+                        to={`/destinations/london/${hood.slug}/places/${zone.placeSlug}`}
+                        style={{
+                          fontSize: '12px',
+                          fontWeight: 600,
+                          color: '#3730A3',
+                          background: '#EEF2FF',
+                          border: '1px solid #C7D2FE',
+                          borderRadius: '999px',
+                          padding: '4px 11px',
+                          textDecoration: 'none'
+                        }}
+                      >
+                        {zone.name} · {zone.walkFromPeak} →
+                      </Link>
+                    ))}
+                    <Link
+                      to={`/destinations/london/${hood.slug}/non-touristy-zones`}
+                      style={{ fontSize: '12px', fontWeight: 700, color: '#4F46E5', textDecoration: 'underline', textUnderlineOffset: '2px', marginLeft: '4px' }}
+                    >
+                      Full Non-Touristy Zones Vibe Signature →
+                    </Link>
+                  </div>
+                )}
+
+                <a
+                  href={`https://atmosvibe.io/signatures/london/${hood.slug}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ fontSize: '12px', color: '#4F46E5', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '2px', whiteSpace: 'nowrap' }}
+                >
+                  Verified with Atmosvibe ↗
+                </a>
               </div>
-            </section>
+            </details>
           )}
 
-          {/* 4. NEIGHBOURHOOD FAQ (MATCHES FAQPAGE JSON-LD SCHEMA 1:1) */}
+          {/* 5. NEIGHBOURHOOD FAQ (MATCHES FAQPAGE JSON-LD SCHEMA 1:1) */}
           {faqsList.length > 0 && (
             <section
               style={{

@@ -29,13 +29,27 @@ import {
   Check,
   MapPin,
   Music,
-  RefreshCw
+  RefreshCw,
+  SlidersHorizontal
 } from 'lucide-react';
 import { useSpotifyPlayer } from '../context/SpotifyPlayerContext';
 import { resolveVibeSoundtrack, triggerVibeHaptic } from '../services/vibeSoundtrackService';
 import { rankPhotosByVibe } from '../services/nuiteeLiveFeedService';
 import { trackCoreFunnelEvent } from '../services/vibeIntentTelemetry';
 import { writeAtmosvibeIntent } from '../services/atmosvibeIntentService';
+import {
+  ACOUSTIC_PREFERENCES,
+  CANONICAL_MOODS,
+  DISCOVERY_INTERESTS,
+  INTENT_EVENTS,
+  MOOD_INTENT_EVENTS,
+  SCENE_PREFERENCES,
+  STAY_AESTHETICS,
+  STAY_EXCLUSION_TRAITS,
+  getAvailableStayExclusions,
+  normaliseMoodId,
+  rankItemsForLens
+} from '../data/atmosvibeMoodTaxonomy';
 import './VibeConfirmationBoard.css';
 
 // Authentic Hotel Onsite Attractions catalog per London neighbourhood (Slot d)
@@ -208,7 +222,18 @@ export default function VibeConfirmationBoard({
   surfacedMoods = [],
   activeMood: controlledMood = null,
   moodSource = null,
-  onSelectMood = null
+  onSelectMood = null,
+  scenePreference: controlledScene = undefined,
+  onSelectScenePreference = null,
+  discoveryInterest: controlledInterest = undefined,
+  onSelectDiscoveryInterest = null,
+  stayAesthetic: controlledAesthetic = undefined,
+  onSelectStayAesthetic = null,
+  acousticPreference: controlledAcoustic = undefined,
+  onSelectAcousticPreference = null,
+  excludedTraits: controlledExcluded = undefined,
+  onToggleExcludedTrait = null,
+  onConfirmMood = null
 }) {
   const isDestinationDeck = layoutMode === 'destination';
   const spotifyPlayer = useSpotifyPlayer();
@@ -243,18 +268,6 @@ export default function VibeConfirmationBoard({
     music: 0
   });
 
-  // Reset indices when switching neighbourhood
-  useEffect(() => {
-    setSlotIdx({
-      vibe_gem: 0,
-      upgraded_stay: 0,
-      normal_stay: stays.length > 1 ? 1 : 0,
-      hotel_onsite: 0,
-      tour: 0,
-      music: 0
-    });
-  }, [slug, stays.length]);
-
   // Persistent Like state across all 6 cards
   const [likedMap, setLikedMap] = useState(() => {
     if (typeof window === 'undefined') return {};
@@ -285,10 +298,35 @@ export default function VibeConfirmationBoard({
   const [tourDrawer, setTourDrawer] = useState(null); // active tour object for Vibe Signature Sheet
   const [showDatesSheet, setShowDatesSheet] = useState(false);
   const [internalMood, setInternalMood] = useState(null);
+  const [internalScene, setInternalScene] = useState('balanced');
+  const [internalInterest, setInternalInterest] = useState(null);
+  const [internalAesthetic, setInternalAesthetic] = useState(null);
+  const [internalAcoustic, setInternalAcoustic] = useState(null);
+  const [internalExcluded, setInternalExcluded] = useState([]);
+  const [showSceneInterests, setShowSceneInterests] = useState(false);
+  const [showStayRefine, setShowStayRefine] = useState(false);
+
   const activeMood = onSelectMood ? controlledMood : internalMood;
-  const activeMoodObj = useMemo(
-    () => surfacedMoods.find((m) => m.id === activeMood) || null,
-    [surfacedMoods, activeMood]
+  const normMoodId = normaliseMoodId(activeMood);
+  const activeMoodObj = useMemo(() => {
+    if (!normMoodId) return null;
+    return surfacedMoods.find((m) => m.id === normMoodId) || CANONICAL_MOODS[normMoodId] || null;
+  }, [surfacedMoods, normMoodId]);
+
+  const effectiveScene =
+    controlledScene !== undefined ? (controlledScene || 'balanced') : internalScene;
+  const effectiveInterest =
+    controlledInterest !== undefined ? controlledInterest : internalInterest;
+  const effectiveAesthetic =
+    controlledAesthetic !== undefined ? controlledAesthetic : internalAesthetic;
+  const effectiveAcoustic =
+    controlledAcoustic !== undefined ? controlledAcoustic : internalAcoustic;
+  const effectiveExcluded = useMemo(
+    () =>
+      controlledExcluded !== undefined
+        ? (Array.isArray(controlledExcluded) ? controlledExcluded : [])
+        : internalExcluded,
+    [controlledExcluded, internalExcluded]
   );
 
   // Touch swipe tracker per card (horizontal swap inside card without blocking vertical scroll)
@@ -369,6 +407,78 @@ export default function VibeConfirmationBoard({
     ];
   }, [cityKey, cityName, postcode, heroPhoto, onsiteItems]);
 
+  // Active trend config (when a Trending Vibe pill is selected)
+  const activeTrendObj = useMemo(() => {
+    if (!trendSignal?.topTrendingTags || !activeTrendTag) return null;
+    return trendSignal.topTrendingTags.find((t) => t.tagId === activeTrendTag) || null;
+  }, [trendSignal, activeTrendTag]);
+
+  const effectiveActiveTag = activeTrendTag || trendSignal?.topTrendingTags?.[0]?.tagId || null;
+
+  const availableExclusions = useMemo(
+    () => getAvailableStayExclusions(stayItems),
+    [stayItems]
+  );
+
+  // Deterministic lens-ranked inventory for Destination Deck & Classic Board
+  const rankedGems = useMemo(
+    () =>
+      rankItemsForLens(gemItems, {
+        mood: activeMoodObj,
+        preferredTrendId: activeTrendObj?.slotPreferences?.vibe_gem || null,
+        scenePreference: effectiveScene,
+        interestTag: effectiveInterest,
+        slotType: 'gem'
+      }),
+    [gemItems, activeMoodObj, activeTrendObj, effectiveScene, effectiveInterest]
+  );
+
+  const rankedStays = useMemo(
+    () =>
+      rankItemsForLens(stayItems, {
+        mood: activeMoodObj,
+        preferredTrendId: activeTrendObj?.slotPreferences?.upgraded_stay || null,
+        scenePreference: effectiveScene,
+        stayAesthetic: effectiveAesthetic,
+        acousticPreference: effectiveAcoustic,
+        excludedTraits: effectiveExcluded,
+        slotType: 'stay'
+      }),
+    [
+      stayItems,
+      activeMoodObj,
+      activeTrendObj,
+      effectiveScene,
+      effectiveAesthetic,
+      effectiveAcoustic,
+      effectiveExcluded
+    ]
+  );
+
+  const rankedTours = useMemo(
+    () =>
+      rankItemsForLens(tourItems, {
+        mood: activeMoodObj,
+        preferredTrendId: activeTrendObj?.slotPreferences?.tour || null,
+        scenePreference: effectiveScene,
+        interestTag: effectiveInterest,
+        slotType: 'tour'
+      }),
+    [tourItems, activeMoodObj, activeTrendObj, effectiveScene, effectiveInterest]
+  );
+
+  const rankedMusicItems = useMemo(() => {
+    if (!activeMoodObj?.musicMood) return musicItems;
+    const matchIdx = musicItems.findIndex((m) => m.moodKey === activeMoodObj.musicMood);
+    if (matchIdx <= 0) return musicItems;
+    return [musicItems[matchIdx], ...musicItems.filter((_, idx) => idx !== matchIdx)];
+  }, [musicItems, activeMoodObj]);
+
+  const displayGemItems = rankedGems.items;
+  const displayStayItems = rankedStays.items;
+  const displayTourItems = rankedTours.items;
+  const displayMusicItems = rankedMusicItems;
+
   // Helper to resolve stay visuals, live Nuitée rate, and tier details
   const resolveStayCard = (stay, tier) => {
     if (!stay) return null;
@@ -380,17 +490,34 @@ export default function VibeConfirmationBoard({
         : [{ url: stay.photo || heroPhoto, caption: stay.name }];
     const rankedPhotos = rankPhotosByVibe ? rankPhotosByVibe(rawPhotos, picks) : rawPhotos;
     const isUpgraded = tier === 'upgraded' && !isDestinationDeck;
-    // Dynamic Vibe-Matched Photography (honest match only — never fake a label!)
+    // Dynamic Aesthetic / Mood / Vibe-Matched Photography (honest match only — never fake a label!)
     let selectedPhoto = rankedPhotos[isUpgraded && rankedPhotos.length > 1 ? 1 : 0] || rankedPhotos[0];
     let vibePhotoLabel = null;
-    if (isDestinationDeck && activeTrendObj?.photoKeywords?.length && rankedPhotos.length > 0) {
-      const kws = activeTrendObj.photoKeywords;
-      const matched = rankedPhotos.find((p) => {
-        const cap = String(p?.caption || '').toLowerCase();
-        return kws.some((kw) => cap.includes(kw));
-      });
-      if (matched) {
-        selectedPhoto = matched;
+    if (isDestinationDeck && rankedPhotos.length > 0) {
+      const pickPhotoByKeywords = (kws) => {
+        if (!Array.isArray(kws) || kws.length === 0) return null;
+        return (
+          rankedPhotos.find((p) => {
+            const cap = String(p?.caption || '').toLowerCase();
+            return cap && kws.some((kw) => cap.includes(kw));
+          }) || null
+        );
+      };
+      const aestheticObj = effectiveAesthetic ? STAY_AESTHETICS[effectiveAesthetic] : null;
+      const aestheticPhoto = aestheticObj ? pickPhotoByKeywords(aestheticObj.photoKeywords) : null;
+      const moodPhoto = !aestheticPhoto && activeMoodObj ? pickPhotoByKeywords(activeMoodObj.photoKeywords) : null;
+      const trendPhoto =
+        !aestheticPhoto && !moodPhoto && activeTrendObj
+          ? pickPhotoByKeywords(activeTrendObj.photoKeywords)
+          : null;
+      if (aestheticPhoto) {
+        selectedPhoto = aestheticPhoto;
+        vibePhotoLabel = `Showing for: ${aestheticObj.shortLabel}`;
+      } else if (moodPhoto) {
+        selectedPhoto = moodPhoto;
+        vibePhotoLabel = `Showing for: ${activeMoodObj.label}`;
+      } else if (trendPhoto) {
+        selectedPhoto = trendPhoto;
         vibePhotoLabel = `Showing for: ${activeTrendObj.tag?.label || activeTrendObj.tagId}`;
       } else {
         selectedPhoto = rankedPhotos[0];
@@ -419,57 +546,82 @@ export default function VibeConfirmationBoard({
     };
   };
 
-  // Active trend config (when a Trending Vibe pill is selected)
-  const activeTrendObj = useMemo(() => {
-    if (!trendSignal?.topTrendingTags || !activeTrendTag) return null;
-    return trendSignal.topTrendingTags.find((t) => t.tagId === activeTrendTag) || null;
-  }, [trendSignal, activeTrendTag]);
-
-  // Re-rank each fixed slot's 1/N index smoothly when activeTrendTag changes
+  // Single deterministic lens effect synchronizing Mood, Scene Dial, Interests & Stay Refinement
   useEffect(() => {
-    if (!activeTrendObj?.slotPreferences) return;
-    const prefs = activeTrendObj.slotPreferences;
     const findIdx = (arr, targetId, key = 'id') => {
       if (!targetId || !Array.isArray(arr) || arr.length === 0) return 0;
       const idx = arr.findIndex((item) => item?.[key] === targetId);
       return idx >= 0 ? idx : 0;
     };
+
+    const hasDiscoveryLens =
+      Boolean(activeMoodObj) ||
+      (Boolean(effectiveScene) && effectiveScene !== 'balanced') ||
+      Boolean(effectiveInterest);
+    const hasStayLens =
+      Boolean(activeMoodObj) ||
+      (Boolean(effectiveScene) && effectiveScene !== 'balanced') ||
+      Boolean(effectiveAesthetic) ||
+      Boolean(effectiveAcoustic) ||
+      effectiveExcluded.length > 0;
+
+    if (hasDiscoveryLens || hasStayLens) {
+      const prefs = activeTrendObj?.slotPreferences || {};
+      setSlotIdx({
+        vibe_gem: hasDiscoveryLens ? 0 : findIdx(displayGemItems, prefs.vibe_gem),
+        upgraded_stay: hasStayLens ? 0 : findIdx(displayStayItems, prefs.upgraded_stay),
+        normal_stay: hasStayLens
+          ? (displayStayItems.length > 1 ? 1 : 0)
+          : findIdx(displayStayItems, prefs.normal_stay),
+        hotel_onsite: findIdx(onsiteItems, prefs.hotel_onsite),
+        tour: hasDiscoveryLens ? 0 : findIdx(displayTourItems, prefs.tour),
+        music: activeMoodObj ? 0 : findIdx(displayMusicItems, prefs.music, 'moodKey')
+      });
+      return;
+    }
+
+    if (activeTrendObj?.slotPreferences) {
+      const prefs = activeTrendObj.slotPreferences;
+      setSlotIdx({
+        vibe_gem: findIdx(displayGemItems, prefs.vibe_gem),
+        upgraded_stay: findIdx(displayStayItems, prefs.upgraded_stay),
+        normal_stay: findIdx(displayStayItems, prefs.normal_stay),
+        hotel_onsite: findIdx(onsiteItems, prefs.hotel_onsite),
+        tour: findIdx(displayTourItems, prefs.tour),
+        music: findIdx(displayMusicItems, prefs.music, 'moodKey')
+      });
+      return;
+    }
+
     setSlotIdx({
-      vibe_gem: findIdx(gemItems, prefs.vibe_gem),
-      upgraded_stay: findIdx(stayItems, prefs.upgraded_stay),
-      normal_stay: findIdx(stayItems, prefs.normal_stay),
-      hotel_onsite: findIdx(onsiteItems, prefs.hotel_onsite),
-      tour: findIdx(tourItems, prefs.tour),
-      music: findIdx(musicItems, prefs.music, 'moodKey')
+      vibe_gem: 0,
+      upgraded_stay: 0,
+      normal_stay: displayStayItems.length > 1 ? 1 : 0,
+      hotel_onsite: 0,
+      tour: 0,
+      music: 0
     });
-  }, [activeTrendObj, gemItems, stayItems, onsiteItems, tourItems, musicItems]);
+  }, [
+    slug,
+    activeMood,
+    activeMoodObj,
+    effectiveScene,
+    effectiveInterest,
+    effectiveAesthetic,
+    effectiveAcoustic,
+    effectiveExcluded,
+    activeTrendTag,
+    activeTrendObj,
+    displayGemItems,
+    displayStayItems,
+    onsiteItems,
+    displayTourItems,
+    displayMusicItems
+  ]);
 
-  const effectiveActiveTag = activeTrendTag || trendSignal?.topTrendingTags?.[0]?.tagId || null;
-
-  // Re-rank all 4 destination containers whenever activeMood changes (manual pick OR Vibe Match handshake)
-  useEffect(() => {
-    if (!activeMood) return;
-    const findMoodIdx = (arr) => {
-      if (!Array.isArray(arr) || arr.length === 0) return 0;
-      const idx = arr.findIndex((item) => Array.isArray(item?.moodTags) && item.moodTags.includes(activeMood));
-      return idx >= 0 ? idx : 0;
-    };
-    const musicIdx = activeMoodObj?.musicMood
-      ? Math.max(0, musicItems.findIndex((m) => m.moodKey === activeMoodObj.musicMood))
-      : 0;
-
-    setSlotIdx((prev) => ({
-      ...prev,
-      vibe_gem: findMoodIdx(gemItems),
-      upgraded_stay: findMoodIdx(stayItems),
-      tour: findMoodIdx(tourItems),
-      music: musicIdx
-    }));
-  }, [activeMood, activeMoodObj, gemItems, stayItems, tourItems, musicItems]);
-
-  const handleSelectMood = (moodId) => {
+  const handleSelectMood = (moodId, { forceConfirm = false } = {}) => {
     triggerVibeHaptic('tap');
-    const nextMood = activeMood === moodId ? null : moodId;
+    const nextMood = !forceConfirm && normMoodId === moodId ? null : moodId;
     if (onSelectMood) {
       onSelectMood(nextMood, 'user');
     } else {
@@ -477,38 +629,160 @@ export default function VibeConfirmationBoard({
     }
     if (!nextMood) return;
 
-    const moodDef = surfacedMoods.find((m) => m.id === nextMood);
+    const moodDef = surfacedMoods.find((m) => m.id === nextMood) || CANONICAL_MOODS[normaliseMoodId(nextMood)];
     try {
       writeAtmosvibeIntent({
-        eventType: 'vibe_tile_select',
+        eventType: INTENT_EVENTS.MODE_CONFIRMED,
+        moodEventType: MOOD_INTENT_EVENTS.preference,
         cityKey,
         neighbourhoodSlug: slug,
         activeTrendTag: effectiveActiveTag,
         activeMood: nextMood,
+        moodSource: 'user',
         slot: 'mood_lens',
         entityId: nextMood,
         entityName: moodDef?.label || nextMood
       });
-    } catch {}
+    } catch {
+      /* ignore telemetry storage errors */
+    }
+  };
+
+  const handleSelectScene = (sceneId) => {
+    triggerVibeHaptic('tap');
+    const nextScene = sceneId || 'balanced';
+    if (onSelectScenePreference) {
+      onSelectScenePreference(nextScene);
+    } else {
+      setInternalScene(nextScene);
+    }
+    try {
+      writeAtmosvibeIntent({
+        eventType: INTENT_EVENTS.SCENE_PREFERENCE_SELECTED,
+        cityKey,
+        neighbourhoodSlug: slug,
+        activeTrendTag: effectiveActiveTag,
+        activeMood: normMoodId || null,
+        scenePreference: nextScene,
+        slot: 'scene_dial',
+        entityId: nextScene,
+        entityName: SCENE_PREFERENCES[nextScene]?.label || nextScene
+      });
+    } catch {
+      /* ignore telemetry storage errors */
+    }
+  };
+
+  const handleSelectInterest = (interestId) => {
+    triggerVibeHaptic('tap');
+    const nextInterest = effectiveInterest === interestId ? null : interestId;
+    if (onSelectDiscoveryInterest) {
+      onSelectDiscoveryInterest(nextInterest);
+    } else {
+      setInternalInterest(nextInterest);
+    }
+    try {
+      writeAtmosvibeIntent({
+        eventType: INTENT_EVENTS.INTEREST_TAG_SELECTED,
+        cityKey,
+        neighbourhoodSlug: slug,
+        activeTrendTag: effectiveActiveTag,
+        activeMood: normMoodId || null,
+        interestTag: nextInterest,
+        slot: 'discovery_interest',
+        entityId: nextInterest || 'all',
+        entityName: nextInterest ? DISCOVERY_INTERESTS[nextInterest]?.label || nextInterest : 'All'
+      });
+    } catch {
+      /* ignore telemetry storage errors */
+    }
+  };
+
+  const handleSelectAesthetic = (aesId) => {
+    triggerVibeHaptic('tap');
+    const nextAes = effectiveAesthetic === aesId ? null : aesId;
+    if (onSelectStayAesthetic) {
+      onSelectStayAesthetic(nextAes);
+    } else {
+      setInternalAesthetic(nextAes);
+    }
+    try {
+      writeAtmosvibeIntent({
+        eventType: INTENT_EVENTS.STAY_AESTHETIC_SELECTED,
+        cityKey,
+        neighbourhoodSlug: slug,
+        activeTrendTag: effectiveActiveTag,
+        activeMood: normMoodId || null,
+        stayAesthetic: nextAes,
+        slot: 'stay_aesthetic',
+        entityId: nextAes || 'all',
+        entityName: nextAes ? STAY_AESTHETICS[nextAes]?.label || nextAes : 'All'
+      });
+    } catch {
+      /* ignore telemetry storage errors */
+    }
+  };
+
+  const handleSelectAcoustic = (acId) => {
+    triggerVibeHaptic('tap');
+    const nextAc = effectiveAcoustic === acId ? null : acId;
+    if (onSelectAcousticPreference) {
+      onSelectAcousticPreference(nextAc);
+    } else {
+      setInternalAcoustic(nextAc);
+    }
+    try {
+      writeAtmosvibeIntent({
+        eventType: INTENT_EVENTS.ACOUSTIC_PREFERENCE_SELECTED,
+        cityKey,
+        neighbourhoodSlug: slug,
+        activeTrendTag: effectiveActiveTag,
+        activeMood: normMoodId || null,
+        acousticPreference: nextAc,
+        slot: 'acoustic_preference',
+        entityId: nextAc || 'any',
+        entityName: nextAc ? ACOUSTIC_PREFERENCES[nextAc]?.label || nextAc : 'Any'
+      });
+    } catch {
+      /* ignore telemetry storage errors */
+    }
+  };
+
+  const handleToggleExclusion = (traitId) => {
+    triggerVibeHaptic('tap');
+    const nextList = effectiveExcluded.includes(traitId)
+      ? effectiveExcluded.filter((t) => t !== traitId)
+      : [...effectiveExcluded, traitId];
+    if (onToggleExcludedTrait) {
+      onToggleExcludedTrait(traitId);
+    } else {
+      setInternalExcluded(nextList);
+    }
+    try {
+      writeAtmosvibeIntent({
+        eventType: INTENT_EVENTS.STAY_EXCLUSION_TOGGLED,
+        cityKey,
+        neighbourhoodSlug: slug,
+        activeTrendTag: effectiveActiveTag,
+        activeMood: normMoodId || null,
+        excludedTraits: nextList,
+        slot: 'stay_exclusion',
+        entityId: traitId,
+        entityName: STAY_EXCLUSION_TRAITS[traitId]?.label || traitId
+      });
+    } catch {
+      /* ignore telemetry storage errors */
+    }
   };
 
   const handleSelectTrendPill = (tagId) => {
     triggerVibeHaptic('tap');
     const nextTag = tagId || null;
     if (onSelectTrendTag) onSelectTrendTag(nextTag);
-    if (!nextTag) {
-      setSlotIdx({
-        vibe_gem: 0,
-        upgraded_stay: 0,
-        normal_stay: stayItems.length > 1 ? 1 : 0,
-        hotel_onsite: 0,
-        tour: 0,
-        music: 0
-      });
-    }
     trackCoreFunnelEvent('vcb_trend_pill_select', {
       neighbourhood: slug,
       trend_tag: nextTag || 'all',
+      active_mood: activeMood || 'none',
       device: getDeviceBucket()
     });
     if (nextTag) {
@@ -518,19 +792,59 @@ export default function VibeConfirmationBoard({
           cityKey,
           neighbourhoodSlug: slug,
           activeTrendTag: nextTag,
+          activeMood: activeMood || null,
+          moodSource: moodSource || null,
           slot: 'vibe_selector'
         });
-      } catch {}
+      } catch {
+      /* ignore telemetry storage errors */
+    }
     }
   };
 
   // Active item for each of the 6 slots (a -> f)
-  const activeGem = gemItems[slotIdx.vibe_gem % gemItems.length];
-  const activeUpgradedStay = resolveStayCard(stayItems[slotIdx.upgraded_stay % Math.max(1, stayItems.length)], 'upgraded');
-  const activeNormalStay = resolveStayCard(stayItems[slotIdx.normal_stay % Math.max(1, stayItems.length)], 'normal');
+  const activeGem = displayGemItems[slotIdx.vibe_gem % displayGemItems.length];
+  const activeUpgradedStay = resolveStayCard(displayStayItems[slotIdx.upgraded_stay % Math.max(1, displayStayItems.length)], 'upgraded');
+  const activeNormalStay = resolveStayCard(displayStayItems[slotIdx.normal_stay % Math.max(1, displayStayItems.length)], 'normal');
   const activeOnsite = onsiteItems[slotIdx.hotel_onsite % onsiteItems.length];
-  const activeTour = tourItems[slotIdx.tour % tourItems.length];
-  const activeMusic = musicItems[slotIdx.music % musicItems.length];
+  const activeTour = displayTourItems[slotIdx.tour % displayTourItems.length];
+  const activeMusic = displayMusicItems[slotIdx.music % displayMusicItems.length];
+
+  const getCardMatchBadge = (item, slotKey) => {
+    if (!item) return null;
+    const isMoodMatch = Boolean(
+      activeMoodObj &&
+      (slotKey === 'music'
+        ? item.moodKey === activeMoodObj.musicMood
+        : Array.isArray(item.moodTags) && item.moodTags.includes(activeMoodObj.id))
+    );
+    const isTrendMatch = Boolean(
+      activeTrendObj &&
+      activeTrendObj.slotPreferences?.[slotKey] === (slotKey === 'music' ? item.moodKey : item.id)
+    );
+    if (isMoodMatch && isTrendMatch) {
+      return {
+        label: 'Mood + Vibe',
+        isMood: true,
+        title: `Matched for ${activeMoodObj.label} & ${activeTrendObj.tag?.label || activeTrendObj.tagId}`
+      };
+    }
+    if (isMoodMatch) {
+      return {
+        label: 'Mood Match',
+        isMood: true,
+        title: `Matched for ${activeMoodObj.label}`
+      };
+    }
+    if (isTrendMatch) {
+      return {
+        label: 'Matched',
+        isMood: false,
+        title: `Matched for ${activeTrendObj.tag?.label || activeTrendObj.tagId}`
+      };
+    }
+    return null;
+  };
 
   const handleSwap = (slot, total, dir) => {
     if (total <= 1) return;
@@ -538,12 +852,12 @@ export default function VibeConfirmationBoard({
     const prevIndex = slotIdx[slot] || 0;
     const nextIndex = (prevIndex + dir + total) % total;
     const slotListMap = {
-      vibe_gem: gemItems,
-      upgraded_stay: stayItems,
-      normal_stay: stayItems,
+      vibe_gem: displayGemItems,
+      upgraded_stay: displayStayItems,
+      normal_stay: displayStayItems,
       hotel_onsite: onsiteItems,
-      tour: tourItems,
-      music: musicItems
+      tour: displayTourItems,
+      music: displayMusicItems
     };
     const list = slotListMap[slot] || [];
     const fromItem = list[prevIndex % Math.max(1, list.length)];
@@ -561,6 +875,7 @@ export default function VibeConfirmationBoard({
       neighbourhood: slug,
       slot,
       active_trend_tag: activeTrendTag || 'all',
+      active_mood: activeMood || 'none',
       direction: dir > 0 ? 'next' : 'prev',
       device: getDeviceBucket()
     });
@@ -570,13 +885,17 @@ export default function VibeConfirmationBoard({
         cityKey,
         neighbourhoodSlug: slug,
         activeTrendTag: effectiveActiveTag,
+        activeMood: activeMood || null,
+        moodSource: moodSource || null,
         slot: slot === 'upgraded_stay' || slot === 'normal_stay' ? 'stay' : slot,
         fromEntityId: fromItem?.id || fromItem?.name || fromItem?.title || null,
         fromEntityName: fromItem?.name || fromItem?.title || null,
         entityId: toItem?.id || toItem?.name || toItem?.title || null,
         entityName: toItem?.name || toItem?.title || null
       });
-    } catch {}
+    } catch {
+      /* ignore telemetry storage errors */
+    }
   };
 
   const handleToggleLike = (slot, itemId, itemName) => {
@@ -587,7 +906,9 @@ export default function VibeConfirmationBoard({
     setLikedMap(nextMap);
     try {
       window.localStorage.setItem(getLikesKey(slug), JSON.stringify(nextMap));
-    } catch {}
+    } catch {
+      /* ignore telemetry storage errors */
+    }
 
     const telemetryPayload = {
       neighbourhood: slug,
@@ -595,6 +916,7 @@ export default function VibeConfirmationBoard({
       item_id: itemId,
       item_name: itemName,
       active_trend_tag: activeTrendTag || 'all',
+      active_mood: activeMood || 'none',
       liked: nextLiked,
       swap_count: swapCounts[slot] || 0,
       device: getDeviceBucket()
@@ -603,15 +925,20 @@ export default function VibeConfirmationBoard({
     try {
       writeAtmosvibeIntent({
         eventType: 'card_like',
+        moodEventType: activeMood && nextLiked && slot === 'vibe_gem' ? MOOD_INTENT_EVENTS.dispersionIntent : null,
         cityKey,
         neighbourhoodSlug: slug,
         activeTrendTag: effectiveActiveTag,
+        activeMood: activeMood || null,
+        moodSource: moodSource || null,
         slot: slot === 'upgraded_stay' || slot === 'normal_stay' ? 'stay' : slot,
         entityId: itemId,
         entityName: itemName,
         liked: nextLiked
       });
-    } catch {}
+    } catch {
+      /* ignore telemetry storage errors */
+    }
   };
 
   const makeSwipeHandlers = (slot, total) => {
@@ -651,12 +978,18 @@ export default function VibeConfirmationBoard({
     : null;
 
   const isMusicPlaying = Boolean(spotifyPlayer?.isPlaying && spotifyPlayer?.activeCityKey === cityKey);
+  const gemBadge = getCardMatchBadge(activeGem, 'vibe_gem');
+  const tourBadge = getCardMatchBadge(activeTour, 'tour');
+  const musicBadge = getCardMatchBadge(activeMusic, 'music');
 
   // Reusable Swap Footer (always visible on Mobile, Tablet & Desktop)
-  const renderSwapBar = (slot, idx, total, label) => (
+  const renderSwapBar = (slot, idx, total, label, matchedCount = 0) => (
     <div className="vcb-swap-bar">
       <span style={{ fontSize: '11px', fontWeight: 600, color: 'rgba(248, 247, 244, 0.56)', letterSpacing: '0.04em' }}>
         {label} · {(idx % Math.max(1, total)) + 1}/{Math.max(1, total)}
+        {activeMoodObj && matchedCount > 0
+          ? ` · ${matchedCount} ${matchedCount === 1 ? 'match' : 'matches'}`
+          : ''}
       </span>
       <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
         <button
@@ -689,11 +1022,21 @@ export default function VibeConfirmationBoard({
     const isUpgraded = tier === 'upgraded';
     const isLiked = Boolean(likedMap[`${slotKey}:${stay.id}`]);
     const isSelected = selectedTier === tier;
+    const stayBadge = getCardMatchBadge(stay, slotKey);
+    const isStayFlagged = rankedStays.flaggedIds.includes(stay.id);
+    const matchedExclusionLabels = isStayFlagged
+      ? (stay.exclusionTraits || [])
+          .filter((t) => effectiveExcluded.includes(t))
+          .map((t) => STAY_EXCLUSION_TRAITS[t]?.label || t)
+      : [];
+    const showRefineControls = isUpgraded;
+    const activeRefineCount =
+      (effectiveAesthetic ? 1 : 0) + (effectiveAcoustic ? 1 : 0) + effectiveExcluded.length;
 
     return (
       <article
         className={`vcb-card ${isUpgraded ? 'vcb-card-upgraded' : ''}`}
-        {...makeSwipeHandlers(slotKey, stayItems.length)}
+        {...makeSwipeHandlers(slotKey, displayStayItems.length)}
       >
         <div>
           <div className="vcb-photo-stage">
@@ -726,8 +1069,13 @@ export default function VibeConfirmationBoard({
                 ? '02 · Your Stay'
                 : `${letter} · ${isUpgraded ? 'Upgraded Stay' : 'Normal Stay'}`}
             </span>
-            {activeTrendObj && activeTrendObj.slotPreferences?.[slotKey] === stay.id && (
-              <span className="vcb-matched-badge">Matched</span>
+            {stayBadge && (
+              <span
+                className={`vcb-matched-badge ${stayBadge.isMood ? 'vcb-matched-badge--mood' : ''}`}
+                title={stayBadge.title}
+              >
+                {stayBadge.label}
+              </span>
             )}
 
             <button
@@ -766,6 +1114,11 @@ export default function VibeConfirmationBoard({
           </div>
 
           <div style={{ padding: '14px 16px 14px 16px' }}>
+            {isStayFlagged && matchedExclusionLabels.length > 0 && (
+              <div className="vcb-flagged-notice" role="status">
+                <span>Not for me match: {matchedExclusionLabels.join(' · ')}</span>
+              </div>
+            )}
             <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: 'rgba(248, 247, 244, 0.6)', marginBottom: '8px' }}>
               <MapPin size={12} />
               <span>{stay.walkability || `${cityName} · ${postcode}`}</span>
@@ -784,6 +1137,89 @@ export default function VibeConfirmationBoard({
               </div>
             )}
 
+            {showRefineControls && (
+              <div style={{ marginBottom: '12px' }}>
+                <button
+                  type="button"
+                  onClick={() => setShowStayRefine((v) => !v)}
+                  aria-expanded={showStayRefine || activeRefineCount > 0}
+                  className="vcb-refine-chip"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', marginBottom: (showStayRefine || activeRefineCount > 0) ? '8px' : 0 }}
+                >
+                  <SlidersHorizontal size={11} />
+                  <span>
+                    Refine Stay Fit{activeRefineCount > 0 ? ` (${activeRefineCount} active)` : ''} {(showStayRefine || activeRefineCount > 0) ? '▴' : '▾'}
+                  </span>
+                </button>
+
+                {(showStayRefine || activeRefineCount > 0) && (
+                  <div className="vcb-stay-refine-panel">
+                    <div className="vcb-stay-refine-row">
+                      <span className="vcb-stay-refine-label">Aesthetic</span>
+                      <button
+                        type="button"
+                        className={`vcb-refine-chip ${!effectiveAesthetic ? 'is-active' : ''}`}
+                        onClick={() => effectiveAesthetic && handleSelectAesthetic(effectiveAesthetic)}
+                      >
+                        All
+                      </button>
+                      {Object.values(STAY_AESTHETICS).map((aes) => (
+                        <button
+                          key={aes.id}
+                          type="button"
+                          className={`vcb-refine-chip ${effectiveAesthetic === aes.id ? 'is-active' : ''}`}
+                          onClick={() => handleSelectAesthetic(aes.id)}
+                        >
+                          {aes.shortLabel}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="vcb-stay-refine-row">
+                      <span className="vcb-stay-refine-label">Sound</span>
+                      <button
+                        type="button"
+                        className={`vcb-refine-chip ${!effectiveAcoustic ? 'is-active' : ''}`}
+                        onClick={() => effectiveAcoustic && handleSelectAcoustic(effectiveAcoustic)}
+                      >
+                        Any
+                      </button>
+                      {Object.values(ACOUSTIC_PREFERENCES).map((ac) => (
+                        <button
+                          key={ac.id}
+                          type="button"
+                          className={`vcb-refine-chip ${effectiveAcoustic === ac.id ? 'is-active' : ''}`}
+                          onClick={() => handleSelectAcoustic(ac.id)}
+                        >
+                          {ac.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    {availableExclusions.length > 0 && (
+                      <div className="vcb-stay-refine-row">
+                        <span className="vcb-stay-refine-label">Not for me</span>
+                        {availableExclusions.map((ex) => {
+                          const isExcluded = effectiveExcluded.includes(ex.id);
+                          return (
+                            <button
+                              key={ex.id}
+                              type="button"
+                              aria-pressed={isExcluded}
+                              className={`vcb-refine-chip is-exclusion ${isExcluded ? 'is-active' : ''}`}
+                              onClick={() => handleToggleExclusion(ex.id)}
+                            >
+                              {ex.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* Hotel Action Row: Photos & Room Details + Add Dates */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
               <button
@@ -795,14 +1231,23 @@ export default function VibeConfirmationBoard({
                   try {
                     writeAtmosvibeIntent({
                       eventType: 'view_availability',
+                      moodEventType: activeMood
+                        ? (tier === 'upgraded' && !isDestinationDeck
+                            ? MOOD_INTENT_EVENTS.upgradeIntent
+                            : MOOD_INTENT_EVENTS.hotelIntent)
+                        : null,
                       cityKey,
                       neighbourhoodSlug: slug,
                       activeTrendTag: effectiveActiveTag,
+                      activeMood: activeMood || null,
+                      moodSource: moodSource || null,
                       slot: 'stay',
                       entityId: stay.id,
                       entityName: stay.name
                     });
-                  } catch {}
+                  } catch {
+      /* ignore telemetry storage errors */
+    }
                 }}
                 style={{
                   minHeight: '42px',
@@ -833,9 +1278,12 @@ export default function VibeConfirmationBoard({
                   try {
                     writeAtmosvibeIntent({
                       eventType: 'add_dates',
+                      moodEventType: activeMood ? MOOD_INTENT_EVENTS.qualified : null,
                       cityKey,
                       neighbourhoodSlug: slug,
                       activeTrendTag: effectiveActiveTag,
+                      activeMood: activeMood || null,
+                      moodSource: moodSource || null,
                       slot: 'stay',
                       entityId: stay.id,
                       entityName: stay.name,
@@ -845,7 +1293,9 @@ export default function VibeConfirmationBoard({
                         guests: tripContext.guests || 2
                       }
                     });
-                  } catch {}
+                  } catch {
+      /* ignore telemetry storage errors */
+    }
                 }}
                 style={{
                   minHeight: '42px',
@@ -876,7 +1326,13 @@ export default function VibeConfirmationBoard({
           </div>
         </div>
 
-        {renderSwapBar(slotKey, slotIdx[slotKey], stayItems.length, isDestinationDeck ? 'Explore another stay' : (isUpgraded ? 'Swap Upgrade' : 'Swap Stay'))}
+        {renderSwapBar(
+          slotKey,
+          slotIdx[slotKey],
+          displayStayItems.length,
+          isDestinationDeck ? 'Explore another stay' : (isUpgraded ? 'Swap Upgrade' : 'Swap Stay'),
+          rankedStays.matchedCount
+        )}
       </article>
     );
   };
@@ -1038,7 +1494,7 @@ export default function VibeConfirmationBoard({
       {/* IN CLASSIC MODE: Inline Beat 01 sits right above the 6-card grid */}
       {!isDestinationDeck && beforeGridSlot}
 
-      {/* COMPACT OPTIONAL MOOD LENS IN DESTINATION DECK HEADER (4–5 Dynamic Neighbourhood Moods) */}
+      {/* COMPACT OPTIONAL MOOD LENS IN DESTINATION DECK HEADER (4–5 Dynamic Neighbourhood Moods + Scene Dial & Interests) */}
       {surfacedMoods.length > 0 && (
         <div
           style={{
@@ -1062,40 +1518,93 @@ export default function VibeConfirmationBoard({
               </span>
             </div>
 
-            {activeMoodObj && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px' }}>
+              {activeMoodObj && moodSource === 'vibe_match' && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onConfirmMood
+                      ? onConfirmMood(activeMoodObj.id)
+                      : handleSelectMood(activeMoodObj.id, { forceConfirm: true })
+                  }
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '5px',
+                    padding: '4px 10px',
+                    borderRadius: '999px',
+                    background: 'rgba(230, 197, 135, 0.16)',
+                    border: '1px solid rgba(230, 197, 135, 0.45)',
+                    color: '#e6c587',
+                    fontSize: '11px',
+                    fontWeight: 700,
+                    cursor: 'pointer'
+                  }}
+                >
+                  <span>Suggested · Confirm</span>
+                </button>
+              )}
+
+              {activeMoodObj && (
+                <button
+                  type="button"
+                  onClick={() => handleSelectMood(activeMoodObj.id)}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '4px 10px',
+                    borderRadius: '999px',
+                    background: 'rgba(110, 231, 183, 0.14)',
+                    border: '1px solid rgba(110, 231, 183, 0.45)',
+                    color: '#6ee7b7',
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    cursor: 'pointer'
+                  }}
+                >
+                  <span>
+                    {activeMoodObj.label}
+                    {moodSource === 'vibe_match' ? ' · from Vibe Match' : ''}
+                  </span>
+                  <X size={12} />
+                </button>
+              )}
+
               <button
                 type="button"
-                onClick={() => handleSelectMood(activeMoodObj.id)}
+                aria-expanded={showSceneInterests || effectiveScene !== 'balanced' || Boolean(effectiveInterest)}
+                onClick={() => setShowSceneInterests((v) => !v)}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '6px',
+                  gap: '5px',
                   padding: '4px 10px',
                   borderRadius: '999px',
-                  background: 'rgba(110, 231, 183, 0.14)',
-                  border: '1px solid rgba(110, 231, 183, 0.45)',
-                  color: '#6ee7b7',
+                  background: (effectiveScene !== 'balanced' || effectiveInterest) ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.05)',
+                  border: '1px solid rgba(255, 255, 255, 0.16)',
+                  color: '#f8f7f4',
                   fontSize: '11px',
                   fontWeight: 600,
                   cursor: 'pointer'
                 }}
               >
                 <span>
-                  {activeMoodObj.label}
-                  {moodSource === 'vibe_match' ? ' · from Vibe Match' : ''}
+                  Scene: {SCENE_PREFERENCES[effectiveScene]?.label || 'Balanced'}
+                  {effectiveInterest ? ` · ${DISCOVERY_INTERESTS[effectiveInterest]?.label || effectiveInterest}` : ''} ▾
                 </span>
-                <X size={12} />
               </button>
-            )}
+            </div>
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
             {surfacedMoods.map((mood) => {
-              const selected = activeMood === mood.id;
+              const selected = normMoodId === mood.id;
               return (
                 <button
                   key={mood.id}
                   type="button"
+                  aria-pressed={selected}
                   onClick={() => handleSelectMood(mood.id)}
                   style={{
                     padding: '6px 13px',
@@ -1115,9 +1624,61 @@ export default function VibeConfirmationBoard({
             })}
           </div>
 
+          {(showSceneInterests || effectiveScene !== 'balanced' || effectiveInterest) && (
+            <div className="vcb-stay-refine-panel" style={{ marginBottom: 0 }}>
+              <div className="vcb-stay-refine-row">
+                <span className="vcb-stay-refine-label">Scene</span>
+                {Object.values(SCENE_PREFERENCES).map((sc) => (
+                  <button
+                    key={sc.id}
+                    type="button"
+                    aria-pressed={effectiveScene === sc.id}
+                    className={`vcb-refine-chip ${effectiveScene === sc.id ? 'is-active' : ''}`}
+                    onClick={() => handleSelectScene(sc.id)}
+                  >
+                    {sc.label}
+                  </button>
+                ))}
+              </div>
+              <div className="vcb-stay-refine-row">
+                <span className="vcb-stay-refine-label">Interests</span>
+                <button
+                  type="button"
+                  aria-pressed={!effectiveInterest}
+                  className={`vcb-refine-chip ${!effectiveInterest ? 'is-active' : ''}`}
+                  onClick={() => effectiveInterest && handleSelectInterest(effectiveInterest)}
+                >
+                  All
+                </button>
+                {Object.values(DISCOVERY_INTERESTS).map((intObj) => (
+                  <button
+                    key={intObj.id}
+                    type="button"
+                    aria-pressed={effectiveInterest === intObj.id}
+                    className={`vcb-refine-chip ${effectiveInterest === intObj.id ? 'is-active' : ''}`}
+                    onClick={() => handleSelectInterest(intObj.id)}
+                  >
+                    {intObj.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {activeMoodObj && (
             <div style={{ fontSize: '12px', color: 'rgba(248, 247, 244, 0.68)' }}>
-              {activeMoodObj.description} — all four containers below are ranked around <strong style={{ color: '#f8f7f4' }}>{activeMoodObj.label}</strong>.
+              {activeMoodObj.description} — ranked{' '}
+              {activeTrendObj ? (
+                <>
+                  for <strong style={{ color: '#f8f7f4' }}>{activeMoodObj.label} × {activeTrendObj.tag?.label || activeTrendObj.tagId}</strong>
+                </>
+              ) : (
+                <>
+                  around <strong style={{ color: '#f8f7f4' }}>{activeMoodObj.label}</strong>
+                </>
+              )}
+              {effectiveScene !== 'balanced' ? ` · ${SCENE_PREFERENCES[effectiveScene]?.label} lean` : ''}
+              {effectiveInterest ? ` · ${DISCOVERY_INTERESTS[effectiveInterest]?.label}` : ''}.
             </div>
           )}
         </div>
@@ -1126,18 +1687,23 @@ export default function VibeConfirmationBoard({
       {/* RESPONSIVE DECK GRID (4 Primary Containers 2x2 in Destination Deck mode | 6 Cards 3x2 in Classic mode) */}
       <div id="vcb-board-grid" className={`vcb-grid ${isDestinationDeck ? 'vcb-grid-destination' : ''}`}>
         {/* 01 / a) SELECTED VIBE DISCOVERY (LOCAL GEM) */}
-        <article className="vcb-card" {...makeSwipeHandlers('vibe_gem', gemItems.length)}>
+        <article className="vcb-card" {...makeSwipeHandlers('vibe_gem', displayGemItems.length)}>
           <div>
             <div className="vcb-photo-stage">
               <img src={activeGem.photo || activeGem.image || heroPhoto} alt={activeGem.name} />
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,13,16,0.4) 0%, rgba(11,13,16,0.06) 45%, rgba(17,20,25,0.92) 100%)', pointerEvents: 'none' }} />
-              <span style={{ position: 'absolute', top: '12px', left: '12px', fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', background: 'rgba(11, 13, 16, 0.78)', border: '1px solid rgba(110, 231, 183, 0.45)', color: '#6ee7b7', padding: '4px 10px', borderRadius: '999px' }}>
+              <span style={{ position: 'absolute', top: '12px', left: '12px', maxWidth: 'calc(100% - 165px)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', background: 'rgba(11, 13, 16, 0.78)', border: '1px solid rgba(110, 231, 183, 0.45)', color: '#6ee7b7', padding: '4px 10px', borderRadius: '999px' }}>
                 {isDestinationDeck
                   ? `01 · ${activeTrendObj?.tag?.label || 'Local Discovery'}`
                   : 'a · Vibe · Local Gem'}
               </span>
-              {activeTrendObj && activeTrendObj.slotPreferences?.vibe_gem === activeGem.id && (
-                <span className="vcb-matched-badge">Matched</span>
+              {gemBadge && (
+                <span
+                  className={`vcb-matched-badge ${gemBadge.isMood ? 'vcb-matched-badge--mood' : ''}`}
+                  title={gemBadge.title}
+                >
+                  {gemBadge.label}
+                </span>
               )}
               <button
                 type="button"
@@ -1195,7 +1761,7 @@ export default function VibeConfirmationBoard({
               )}
             </div>
           </div>
-          {renderSwapBar('vibe_gem', slotIdx.vibe_gem, gemItems.length, isDestinationDeck ? 'Explore another spot' : 'Swap Local Gem')}
+          {renderSwapBar('vibe_gem', slotIdx.vibe_gem, displayGemItems.length, isDestinationDeck ? 'Explore another spot' : 'Swap Local Gem', rankedGems.matchedCount)}
         </article>
 
         {/* 02 / b) STAY (Single swappable Stay container in Destination Deck mode; Upgraded Stay in Classic mode) */}
@@ -1266,7 +1832,7 @@ export default function VibeConfirmationBoard({
         )}
 
         {/* 03 / e) TOUR */}
-        <article className="vcb-card" {...makeSwipeHandlers('tour', tourItems.length)}>
+        <article className="vcb-card" {...makeSwipeHandlers('tour', displayTourItems.length)}>
           <div>
             <div className="vcb-photo-stage">
               <img src={activeTour.photo || activeTour.image || heroPhoto} alt={activeTour.name || activeTour.title} />
@@ -1274,8 +1840,13 @@ export default function VibeConfirmationBoard({
               <span style={{ position: 'absolute', top: '12px', left: '12px', fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', background: 'rgba(11, 13, 16, 0.78)', border: '1px solid rgba(125, 211, 252, 0.4)', color: '#7dd3fc', padding: '4px 10px', borderRadius: '999px' }}>
                 {isDestinationDeck ? '03 · Explore' : 'e · Local Tour'}
               </span>
-              {activeTrendObj && activeTrendObj.slotPreferences?.tour === activeTour.id && (
-                <span className="vcb-matched-badge">Matched</span>
+              {tourBadge && (
+                <span
+                  className={`vcb-matched-badge ${tourBadge.isMood ? 'vcb-matched-badge--mood' : ''}`}
+                  title={tourBadge.title}
+                >
+                  {tourBadge.label}
+                </span>
               )}
               <button
                 type="button"
@@ -1340,11 +1911,11 @@ export default function VibeConfirmationBoard({
               )}
             </div>
           </div>
-          {renderSwapBar('tour', slotIdx.tour, tourItems.length, 'Swap Tour')}
+          {renderSwapBar('tour', slotIdx.tour, displayTourItems.length, 'Swap Tour', rankedTours.matchedCount)}
         </article>
 
         {/* f) MUSIC (SPOTIFY SOUNDTRACK) */}
-        <article className="vcb-card" {...makeSwipeHandlers('music', musicItems.length)}>
+        <article className="vcb-card" {...makeSwipeHandlers('music', displayMusicItems.length)}>
           <div>
             <div className="vcb-photo-stage">
               <img src={activeMusic.photo || heroPhoto} alt={activeMusic.title} />
@@ -1352,6 +1923,14 @@ export default function VibeConfirmationBoard({
               <span style={{ position: 'absolute', top: '12px', left: '12px', fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', background: 'rgba(11, 13, 16, 0.78)', border: '1px solid rgba(30, 215, 96, 0.45)', color: '#1ed760', padding: '4px 10px', borderRadius: '999px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                 <Music size={10} /> {isDestinationDeck ? '04 · Listen' : 'f · Music'}
               </span>
+              {musicBadge && (
+                <span
+                  className={`vcb-matched-badge ${musicBadge.isMood ? 'vcb-matched-badge--mood' : ''}`}
+                  title={musicBadge.title}
+                >
+                  {musicBadge.label}
+                </span>
+              )}
               <button
                 type="button"
                 className={`vcb-like-btn ${likedMap[`music:${activeMusic.id}`] ? 'is-liked' : ''}`}
@@ -1422,7 +2001,7 @@ export default function VibeConfirmationBoard({
               </div>
             </div>
           </div>
-          {renderSwapBar('music', slotIdx.music, musicItems.length, 'Swap Mood')}
+          {renderSwapBar('music', slotIdx.music, displayMusicItems.length, 'Swap Mood', activeMoodObj ? 1 : 0)}
         </article>
       </div>
 
@@ -1499,14 +2078,23 @@ export default function VibeConfirmationBoard({
                     try {
                       writeAtmosvibeIntent({
                         eventType: 'view_availability',
+                        moodEventType: activeMood
+                          ? (selectedTier === 'upgraded' && !isDestinationDeck
+                              ? MOOD_INTENT_EVENTS.upgradeIntent
+                              : MOOD_INTENT_EVENTS.hotelIntent)
+                          : null,
                         cityKey,
                         neighbourhoodSlug: slug,
                         activeTrendTag: effectiveActiveTag,
+                        activeMood: activeMood || null,
+                        moodSource: moodSource || null,
                         slot: 'stay',
                         entityId: stickyStay.id,
                         entityName: stickyStay.name
                       });
-                    } catch {}
+                    } catch {
+      /* ignore telemetry storage errors */
+    }
                   }
                 }}
                 style={{
@@ -1781,14 +2369,19 @@ export default function VibeConfirmationBoard({
                 Change Dates
               </button>
               <Link
-                to={`/booking/confirm?hotel=${encodeURIComponent(drawerStay.id || drawerStay.name)}&tier=${hotelDrawer.tier}&checkin=${encodeURIComponent(tripContext.checkin || '')}&nights=${tripContext.nights || 2}&guests=${tripContext.guests || 2}&vibe=${encodeURIComponent(effectiveActiveTag || '')}&hood=${encodeURIComponent(slug)}`}
+                to={`/booking/confirm?hotel=${encodeURIComponent(drawerStay.id || drawerStay.name)}&tier=${hotelDrawer.tier}&checkin=${encodeURIComponent(tripContext.checkin || '')}&nights=${tripContext.nights || 2}&guests=${tripContext.guests || 2}&vibe=${encodeURIComponent(effectiveActiveTag || '')}&mood=${encodeURIComponent(normMoodId || '')}&scene=${encodeURIComponent(effectiveScene || 'balanced')}&aesthetic=${encodeURIComponent(effectiveAesthetic || '')}&hood=${encodeURIComponent(slug)}`}
                 onClick={() => {
                   try {
                     writeAtmosvibeIntent({
                       eventType: 'booking_click',
+                      moodEventType: activeMoodObj ? MOOD_INTENT_EVENTS.bookingIntent : null,
                       cityKey,
                       neighbourhoodSlug: slug,
                       activeTrendTag: effectiveActiveTag,
+                      activeMood: normMoodId || null,
+                      moodSource: moodSource || null,
+                      scenePreference: effectiveScene || 'balanced',
+                      stayAesthetic: effectiveAesthetic || null,
                       slot: 'stay',
                       entityId: drawerStay.id || drawerStay.name,
                       entityName: drawerStay.name,
@@ -1798,7 +2391,9 @@ export default function VibeConfirmationBoard({
                         guests: tripContext.guests || 2
                       }
                     });
-                  } catch {}
+                  } catch {
+      /* ignore telemetry storage errors */
+    }
                 }}
                 style={{
                   flex: 1.3,

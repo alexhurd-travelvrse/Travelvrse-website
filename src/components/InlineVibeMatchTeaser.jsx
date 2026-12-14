@@ -5,23 +5,37 @@ import { trackCoreFunnelEvent } from '../services/vibeIntentTelemetry';
 import { writeAtmosvibeIntent } from '../services/atmosvibeIntentService';
 import { triggerVibeHaptic } from '../services/vibeSoundtrackService';
 import { getCanonicalTagById } from '../data/atmosvibeTrendTaxonomy';
+import {
+  deriveVibeMatchProfile,
+  getSurfacedMoodsForNeighbourhood,
+  INTENT_EVENTS,
+  SCENE_PREFERENCES,
+  STAY_AESTHETICS
+} from '../data/atmosvibeMoodTaxonomy';
 import { useSpotifyPlayer } from '../context/SpotifyPlayerContext';
 
 /**
- * Inline Beat 01 Visual Teaser (Option A) + Seamless 4-Beat Modal + Scroll-Triggered Sticky Pill (Option C)
+ * Compact Vibe Match Launcher + 4-Beat Orthogonal Modal (V7) + Scroll-Triggered Sticky Pill
  *
- * Designed specifically for cold SEO / GEO visitors landing on a prerendered destination page:
- *  - Shows Beat 01 live as a 2-photo visual choice ("Which side of Richmond draws you in?")
- *  - Tapping either photo immediately locks Beat 01 and opens Beats 02 -> 04 (with Live Dec 2026 Beat 04!)
- *  - On completion, derives the canonical Vibe Trend Tag and auto-ranks the 6-Slot Confirmation Board below
- *  - Includes a clean Phase 2 slot indicator for Vibe Walk
- *  - Glides in a lightweight bottom sticky CTA pill if the user scrolls past without matching yet
+ * Designed for cold SEO / GEO visitors landing on a prerendered destination page:
+ *  - Compact single-row launcher ("20-Second Vibe Match · 4 Visual Choices") preserves above-the-fold scannability
+ *  - Opens the 4 orthogonal beats in a focused modal:
+ *      01 · Scene (Iconic vs Insider)
+ *      02 · Energy (Still & Spacious vs Lively & Stimulating)
+ *      03 · Experience (Explore vs Join In)
+ *      04 · Stay Aesthetic (Minimal & Refined vs Characterful & Layered)
+ *  - Outputs an honest Provisional Vibe Match (top mode + clickable close seconds) with zero fake percentages
  */
 export default function InlineVibeMatchTeaser({
   hood,
   trendSignal,
   savedProfile,
   tripContext,
+  surfacedMoods = null,
+  provisionalProfile = null,
+  activeMood = null,
+  moodSource = null,
+  onConfirmMood = null,
   onMatchComplete
 }) {
   const teaserRef = useRef(null);
@@ -31,7 +45,15 @@ export default function InlineVibeMatchTeaser({
   const [draftPicks, setDraftPicks] = useState([]);
   const [showStickyPill, setShowStickyPill] = useState(false);
 
-  // Keep Spotify soundtrack synced for ALL 6 neighbourhoods whenever the 4-beat Vibe Match modal opens
+  const resolvedSurfacedMoods = useMemo(
+    () =>
+      Array.isArray(surfacedMoods) && surfacedMoods.length > 0
+        ? surfacedMoods
+        : getSurfacedMoodsForNeighbourhood(hood, trendSignal),
+    [surfacedMoods, hood, trendSignal]
+  );
+
+  // Keep Spotify soundtrack synced whenever the 4-beat Vibe Match modal opens
   useEffect(() => {
     if (modalOpen && hood?.id && spotifyPlayer?.activateNeighbourhood) {
       spotifyPlayer.activateNeighbourhood(hood.id, { autoOpenDesktop: false });
@@ -53,20 +75,20 @@ export default function InlineVibeMatchTeaser({
   const beats = useMemo(() => {
     if (!hood?.storyBeats) return [];
     const { culture, time, wander, sleep } = hood.storyBeats;
-    const finalBeat = trendSignal?.liveBeat04 || sleep;
+    const finalBeat = sleep;
     return [
       { stepId: 'culture', ...culture },
       { stepId: 'time', ...time },
       { stepId: 'wander', ...wander },
       { stepId: 'sleep', ...finalBeat }
     ].filter((b) => b && b.left && b.right);
-  }, [hood, trendSignal]);
+  }, [hood]);
 
   const hasMatched = Boolean(savedProfile?.picks?.length >= 4);
   const beat01 = beats[0];
   const currentBeat = beats[activeBeatIdx] || beat01;
 
-  // Option C: Observe when the inline Beat 01 teaser scrolls out of view
+  // Observe when compact launcher scrolls out of view
   useEffect(() => {
     if (typeof window === 'undefined' || !teaserRef.current || hasMatched) {
       setShowStickyPill(false);
@@ -82,6 +104,15 @@ export default function InlineVibeMatchTeaser({
     return () => observer.disconnect();
   }, [hasMatched, hood?.slug]);
 
+  const effectiveProfile = useMemo(() => {
+    if (provisionalProfile?.provisionalMode) return provisionalProfile;
+    if (savedProfile?.v7Profile?.provisionalMode) return savedProfile.v7Profile;
+    if (savedProfile?.picks?.length >= 4) {
+      return deriveVibeMatchProfile(savedProfile.picks, resolvedSurfacedMoods);
+    }
+    return null;
+  }, [provisionalProfile, savedProfile, resolvedSurfacedMoods]);
+
   if (!beat01) return null;
 
   const deriveMatchedTrendTag = (finalPicks) => {
@@ -90,14 +121,13 @@ export default function InlineVibeMatchTeaser({
     finalPicks.forEach((p, idx) => {
       const tagId = p.trendTagId || map[p.choiceId];
       if (!tagId) return;
-      // Give Beat 04 (live seasonal showdown) slightly stronger tie-break weight
-      tally[tagId] = (tally[tagId] || 0) + (idx === 3 ? 1.5 : 1);
+      tally[tagId] = (tally[tagId] || 0) + (idx === 3 ? 1.35 : 1);
     });
     const ranked = Object.entries(tally).sort((a, b) => b[1] - a[1]);
     return ranked[0]?.[0] || trendSignal?.topTrendingTags?.[0]?.tagId || null;
   };
 
-  const handleSelectChoice = (beat, side, fromInline = false) => {
+  const handleSelectChoice = (beat, side) => {
     triggerVibeHaptic('tap');
     const chosen = side === 'left' ? beat.left : beat.right;
     const pickEntry = {
@@ -106,7 +136,11 @@ export default function InlineVibeMatchTeaser({
       choiceId: chosen.id,
       label: chosen.label,
       subLabel: chosen.subLabel,
-      trendTagId: chosen.trendTagId || trendSignal?.beatChoiceToTrendTag?.[chosen.id] || null
+      trendTagId: chosen.trendTagId || trendSignal?.beatChoiceToTrendTag?.[chosen.id] || null,
+      sceneLean: chosen.sceneLean || null,
+      arousalPref: chosen.arousalPref || null,
+      experienceStyle: chosen.experienceStyle || null,
+      stayAesthetic: chosen.stayAesthetic || null
     };
 
     trackCoreFunnelEvent('inline_vibe_match_pick', {
@@ -114,14 +148,25 @@ export default function InlineVibeMatchTeaser({
       step_id: beat.stepId,
       choice_id: chosen.id,
       trend_tag: pickEntry.trendTagId,
-      entry_surface: fromInline ? 'inline_beat01_teaser' : 'modal'
+      entry_surface: 'modal'
     });
 
-    if (fromInline) {
-      setDraftPicks([pickEntry]);
-      setActiveBeatIdx(1);
-      setModalOpen(true);
-      return;
+    try {
+      writeAtmosvibeIntent({
+        eventType: INTENT_EVENTS.VIBE_MATCH_BEAT_SELECTED,
+        cityKey: hood.id,
+        neighbourhoodSlug: hood.slug,
+        slot: beat.stepId,
+        entityId: chosen.id,
+        entityName: chosen.label,
+        beatKey: beat.stepId,
+        sceneLean: pickEntry.sceneLean,
+        arousalPref: pickEntry.arousalPref,
+        experienceStyle: pickEntry.experienceStyle,
+        stayAesthetic: pickEntry.stayAesthetic
+      });
+    } catch {
+      /* ignore telemetry storage errors */
     }
 
     const nextPicks = [...draftPicks.slice(0, activeBeatIdx), pickEntry];
@@ -130,34 +175,42 @@ export default function InlineVibeMatchTeaser({
     if (activeBeatIdx < beats.length - 1) {
       setActiveBeatIdx(activeBeatIdx + 1);
     } else {
-      // Complete! Derive canonical Vibe Trend Tag, persist & hand off to 6-Slot Board
       const matchedTrendTag = deriveMatchedTrendTag(nextPicks);
+      const v7Profile = deriveVibeMatchProfile(nextPicks, resolvedSurfacedMoods);
       const saved = savePortableVibeProfile({
         city: hood.id,
         picks: nextPicks,
-        alignmentPct: 94,
-        strongestPick: pickEntry.label,
+        alignmentPct: null,
+        strongestPick: v7Profile?.provisionalMode?.label || pickEntry.label,
+        v7Profile,
         tripContext
       });
       trackCoreFunnelEvent('inline_vibe_match_complete', {
         neighbourhood: hood.slug,
         matched_trend_tag: matchedTrendTag,
+        provisional_mode: v7Profile?.provisionalMode?.id || null,
         picks: nextPicks.map((p) => p.choiceId)
       });
       try {
         writeAtmosvibeIntent({
-          eventType: 'inline_vibe_match_complete',
+          eventType: INTENT_EVENTS.MODE_INFERRED,
           cityKey: hood.id,
           neighbourhoodSlug: hood.slug,
           activeTrendTag: matchedTrendTag,
           matchedTrendTag,
+          activeMood: v7Profile?.provisionalMode?.id || null,
+          moodSource: 'vibe_match',
+          sceneLean: v7Profile?.sceneLean || null,
+          stayAesthetic: v7Profile?.stayAesthetic || null,
           picks: nextPicks
         });
-      } catch {}
+      } catch {
+      /* ignore telemetry storage errors */
+    }
       setModalOpen(false);
       setActiveBeatIdx(0);
       if (onMatchComplete) {
-        onMatchComplete({ savedProfile: saved, picks: nextPicks, matchedTrendTag });
+        onMatchComplete({ savedProfile: saved, picks: nextPicks, matchedTrendTag, v7Profile });
       }
     }
   };
@@ -167,43 +220,111 @@ export default function InlineVibeMatchTeaser({
     setDraftPicks([]);
     setActiveBeatIdx(0);
     setModalOpen(true);
+    try {
+      writeAtmosvibeIntent({
+        eventType: INTENT_EVENTS.VIBE_MATCH_STARTED,
+        cityKey: hood.id,
+        neighbourhoodSlug: hood.slug,
+        slot: 'vibe_match'
+      });
+    } catch {
+      /* ignore telemetry storage errors */
+    }
   };
 
   const matchedTagId = savedProfile?.picks ? deriveMatchedTrendTag(savedProfile.picks) : null;
   const matchedTag = matchedTagId ? getCanonicalTagById(matchedTagId) : null;
+  const provisionalMode = effectiveProfile?.provisionalMode || null;
+  const secondaryModes = effectiveProfile?.secondaryModes || [];
+  const sceneLeanObj =
+    effectiveProfile?.sceneLean && SCENE_PREFERENCES[effectiveProfile.sceneLean]
+      ? SCENE_PREFERENCES[effectiveProfile.sceneLean]
+      : null;
+  const stayAestheticObj =
+    effectiveProfile?.stayAesthetic && STAY_AESTHETICS[effectiveProfile.stayAesthetic]
+      ? STAY_AESTHETICS[effectiveProfile.stayAesthetic]
+      : null;
+  const isConfirmedMatch = Boolean(moodSource === 'user' && activeMood && provisionalMode?.id === activeMood);
 
   return (
     <>
       <section ref={teaserRef} className="vcb-inline-match" aria-label={`Match your ${hood.cityName} vibe`}>
         {hasMatched ? (
-          <div className="vcb-inline-match-done">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-              <span className="vcb-inline-match-check">
+          <div className="vcb-inline-match-done vcb-provisional-card">
+            <div className="vcb-provisional-main">
+              <span className="vcb-inline-match-check" aria-hidden="true">
                 <Check size={13} />
               </span>
-              <div style={{ fontSize: '13px', color: '#f8f7f4', fontWeight: 500 }}>
-                <strong style={{ color: '#e6c587' }}>Matched to your {hood.cityName} vibe</strong>
-                {matchedTag ? ` · ${matchedTag.label}` : ''} — your 6 picks below are ranked to fit.
+              <div>
+                <div className="vcb-provisional-eyebrow">
+                  {isConfirmedMatch ? 'Confirmed mood' : 'Provisional match'}
+                  {matchedTag ? ` · ${matchedTag.label}` : ''}
+                </div>
+                <div className="vcb-provisional-title">
+                  {provisionalMode ? (
+                    <>
+                      <span>{provisionalMode.label}</span>
+                      {sceneLeanObj && sceneLeanObj.id !== 'balanced' && (
+                        <span className="vcb-provisional-badge">Scene lean: {sceneLeanObj.label}</span>
+                      )}
+                      {stayAestheticObj && (
+                        <span className="vcb-provisional-badge">Stay: {stayAestheticObj.shortLabel}</span>
+                      )}
+                    </>
+                  ) : (
+                    <span>{hood.cityName} vibe preferences saved</span>
+                  )}
+                </div>
+                {secondaryModes.length > 0 && (
+                  <div className="vcb-provisional-secondary">
+                    <span>Also close:</span>
+                    {secondaryModes.map((m) => (
+                      <button
+                        key={m.id}
+                        type="button"
+                        className={`vcb-provisional-sec-chip ${activeMood === m.id ? 'is-selected' : ''}`}
+                        onClick={() => onConfirmMood && onConfirmMood(m.id)}
+                      >
+                        {m.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
-            <button type="button" className="vcb-inline-retake-btn" onClick={openFromStickyOrRetake}>
-              <RefreshCw size={12} />
-              <span>Retake 30s Match</span>
-            </button>
+
+            <div className="vcb-provisional-actions">
+              {provisionalMode && !isConfirmedMatch && onConfirmMood && (
+                <button
+                  type="button"
+                  className="vcb-provisional-confirm-btn"
+                  onClick={() => onConfirmMood(provisionalMode.id)}
+                >
+                  Confirm {provisionalMode.label}
+                </button>
+              )}
+              <button type="button" className="vcb-inline-retake-btn" onClick={openFromStickyOrRetake}>
+                <RefreshCw size={12} />
+                <span>Retake 4-Tap Match</span>
+              </button>
+            </div>
           </div>
         ) : (
-          <div className="vcb-inline-match-card">
-            <div className="vcb-inline-match-top">
-              <div>
-                <div className="vcb-inline-eyebrow">
-                  <Sparkles size={12} style={{ color: '#e6c587' }} />
-                  <span>30-Second Vibe Match · 4 Visual Taps</span>
-                </div>
-                <h2 className="vcb-inline-title">
-                  {beat01.storyWhisper || `Which side of ${hood.cityName} draws you in?`}
-                </h2>
+          <div className="vcb-inline-launcher">
+            <div className="vcb-inline-launcher-copy">
+              <div className="vcb-inline-eyebrow">
+                <Sparkles size={12} style={{ color: '#e6c587' }} />
+                <span>20-Second Vibe Match · 4 Visual Choices</span>
               </div>
+              <h2 className="vcb-inline-launcher-title">
+                Not sure which {hood.cityName} vibe fits best?
+              </h2>
+              <p className="vcb-inline-launcher-sub">
+                Four clean choices — Scene, Energy, Experience &amp; Room Aesthetic — rank stays and local spots honestly around what you actually want.
+              </p>
+            </div>
 
+            <div className="vcb-inline-launcher-actions">
               <div className="vcb-mode-tabs" role="tablist" aria-label="Interactive modes">
                 <span className="vcb-mode-tab is-active" role="tab" aria-selected="true">
                   Vibe Match
@@ -218,44 +339,28 @@ export default function InlineVibeMatchTeaser({
                   <span>Vibe Walk · Phase 2</span>
                 </span>
               </div>
-            </div>
 
-            <div className="vcb-inline-choices">
-              {['left', 'right'].map((side) => {
-                const opt = beat01[side];
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    className="vcb-inline-choice-btn"
-                    onClick={() => handleSelectChoice(beat01, side, true)}
-                  >
-                    <img src={opt.photo} alt={`${opt.label} — ${opt.subLabel}`} />
-                    <div className="vcb-inline-choice-scrim" />
-                    <div className="vcb-inline-choice-body">
-                      <div className="vcb-inline-choice-sub">{opt.subLabel}</div>
-                      <div className="vcb-inline-choice-label">{opt.label}</div>
-                      <p className="vcb-inline-choice-whisper">{opt.whisper}</p>
-                      <span className="vcb-inline-choice-cta">
-                        <span>Choose &amp; continue</span>
-                        <ArrowRight size={13} />
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
+              <button
+                type="button"
+                className="vcb-inline-start-btn"
+                onClick={openFromStickyOrRetake}
+              >
+                <Sparkles size={13} />
+                <span>Find My Vibe</span>
+                <ArrowRight size={13} />
+              </button>
             </div>
           </div>
         )}
       </section>
 
-      {/* OPTION C: Scroll-triggered sticky bottom CTA pill */}
+      {/* Scroll-triggered sticky bottom CTA pill */}
       {showStickyPill && !hasMatched && !modalOpen && (
         <div className="vcb-sticky-match-dock" role="region" aria-label="Quick Vibe Match shortcut">
           <span className="vcb-sticky-match-copy">Not sure which {hood.cityName} stay fits?</span>
           <button type="button" className="vcb-sticky-match-btn" onClick={openFromStickyOrRetake}>
             <Sparkles size={13} />
-            <span>Match Your Vibe (30s)</span>
+            <span>Find My Vibe (20s)</span>
             <ArrowRight size={13} />
           </button>
         </div>
@@ -333,7 +438,7 @@ export default function InlineVibeMatchTeaser({
                     key={opt.id}
                     type="button"
                     className="vcb-inline-choice-btn"
-                    onClick={() => handleSelectChoice(currentBeat, side, false)}
+                    onClick={() => handleSelectChoice(currentBeat, side)}
                   >
                     <img src={opt.photo} alt={`${opt.label} — ${opt.subLabel}`} />
                     <div className="vcb-inline-choice-scrim" />
@@ -342,7 +447,7 @@ export default function InlineVibeMatchTeaser({
                       <div className="vcb-inline-choice-label">{opt.label}</div>
                       <p className="vcb-inline-choice-whisper">{opt.whisper}</p>
                       <span className="vcb-inline-choice-cta">
-                        <span>{activeBeatIdx === beats.length - 1 ? 'Rank my 6 picks' : 'Choose this vibe'}</span>
+                        <span>{activeBeatIdx === beats.length - 1 ? 'See my Provisional Match' : 'Choose this vibe'}</span>
                         <ArrowRight size={13} />
                       </span>
                     </div>

@@ -21,7 +21,17 @@ import {
   getLondonNeighbourhoodBySlug
 } from '../data/buildDestinationJsonLd';
 import { getDestinationTrendSignal } from '../data/atmosvibeTrendSignals';
-import { getSurfacedMoodsForNeighbourhood, deriveMoodFromVibeMatchPicks } from '../data/atmosvibeMoodTaxonomy';
+import {
+  CANONICAL_MOODS,
+  DISCOVERY_INTERESTS,
+  SCENE_PREFERENCES,
+  STAY_AESTHETICS,
+  deriveVibeMatchProfile,
+  getAvailableStayExclusions,
+  getSurfacedMoodsForNeighbourhood,
+  normaliseMoodId,
+  rankItemsForLens
+} from '../data/atmosvibeMoodTaxonomy';
 import { computeTripDates, getDefaultTripContext, loadPortableVibeProfile, savePortableTripContext } from '../services/vibeProfileStore';
 import { fetchLiveLondonNuiteeFeeds } from '../services/nuiteeLiveFeedService';
 
@@ -49,6 +59,49 @@ export default function LondonNeighbourhoodPage() {
   const [activeTrendTag, setActiveTrendTag] = useState(null);
   const [activeMood, setActiveMood] = useState(null);
   const [moodSource, setMoodSource] = useState(null); // 'user' | 'vibe_match' | null
+  const [scenePreference, setScenePreference] = useState('balanced');
+  const [discoveryInterest, setDiscoveryInterest] = useState(null);
+  const [stayAesthetic, setStayAesthetic] = useState(null);
+  const [acousticPreference, setAcousticPreference] = useState(null);
+  const [excludedTraits, setExcludedTraits] = useState([]);
+  const [provisionalProfile, setProvisionalProfile] = useState(null);
+
+  const activeMoodObj = useMemo(() => {
+    const norm = normaliseMoodId(activeMood);
+    if (!norm) return null;
+    return surfacedMoods.find((m) => m.id === norm) || CANONICAL_MOODS[norm] || null;
+  }, [surfacedMoods, activeMood]);
+
+  const availableStayExclusions = useMemo(
+    () => getAvailableStayExclusions(hood?.stays || []),
+    [hood]
+  );
+
+  const displayedGems = useMemo(
+    () =>
+      rankItemsForLens(hood?.gems || [], {
+        mood: activeMoodObj,
+        scenePreference,
+        interestTag: discoveryInterest,
+        slotType: 'gem'
+      }).items,
+    [hood, activeMoodObj, scenePreference, discoveryInterest]
+  );
+
+  const rankedDirectoryStays = useMemo(
+    () =>
+      rankItemsForLens(hood?.stays || [], {
+        mood: activeMoodObj,
+        scenePreference,
+        stayAesthetic,
+        acousticPreference,
+        excludedTraits,
+        slotType: 'stay'
+      }),
+    [hood, activeMoodObj, scenePreference, stayAesthetic, acousticPreference, excludedTraits]
+  );
+  const displayedStays = rankedDirectoryStays.items;
+  const flaggedDirectoryStayIds = rankedDirectoryStays.flaggedIds;
   const [savedProfile, setSavedProfile] = useState(null);
   const [, setDiscoveryTab] = useState('hotels');
   const [tripContext, setTripContext] = useState(() => getDefaultTripContext());
@@ -64,8 +117,10 @@ export default function LondonNeighbourhoodPage() {
     const loaded = loadPortableVibeProfile(hood.id);
     if (loaded && loaded.city === hood.id && Array.isArray(loaded.picks) && loaded.picks.length > 0) {
       setSavedProfile(loaded);
+      setProvisionalProfile(loaded.v7Profile || deriveVibeMatchProfile(loaded.picks, surfacedMoods));
     } else {
       setSavedProfile(null);
+      setProvisionalProfile(null);
     }
     const urlVibe = searchParams.get('vibe');
     if (urlVibe && trendSignal?.topTrendingTags?.some((t) => t.tagId === urlVibe)) {
@@ -73,52 +128,145 @@ export default function LondonNeighbourhoodPage() {
     } else {
       setActiveTrendTag(null);
     }
-    const urlMood = searchParams.get('mood');
-    if (urlMood && surfacedMoods.some((m) => m.id === urlMood)) {
-      setActiveMood(urlMood);
+    const rawUrlMood = searchParams.get('mood');
+    const normUrlMood = normaliseMoodId(rawUrlMood);
+    if (normUrlMood && CANONICAL_MOODS[normUrlMood]) {
+      setActiveMood(normUrlMood);
       setMoodSource('user');
     } else {
       setActiveMood(null);
       setMoodSource(null);
     }
+    const urlScene = searchParams.get('scene');
+    setScenePreference(urlScene && SCENE_PREFERENCES[urlScene] ? urlScene : 'balanced');
+    const urlInterest = searchParams.get('interest');
+    setDiscoveryInterest(urlInterest && DISCOVERY_INTERESTS[urlInterest] ? urlInterest : null);
+    const urlAesthetic = searchParams.get('aesthetic');
+    setStayAesthetic(urlAesthetic && STAY_AESTHETICS[urlAesthetic] ? urlAesthetic : null);
+    setAcousticPreference(null);
+    setExcludedTraits([]);
   }, [slug, hood, trendSignal, surfacedMoods]);
 
   const handleSelectTrendTag = (tagId) => {
     setActiveTrendTag(tagId);
-    const next = new URLSearchParams(searchParams);
-    if (tagId) {
-      next.set('vibe', tagId);
-    } else {
-      next.delete('vibe');
-    }
-    setSearchParams(next, { replace: true });
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (tagId) next.set('vibe', tagId);
+        else next.delete('vibe');
+        return next;
+      },
+      { replace: true }
+    );
   };
 
   const handleSelectMood = (moodId, source = 'user') => {
-    setActiveMood(moodId || null);
-    setMoodSource(moodId ? source : null);
-    const next = new URLSearchParams(searchParams);
-    if (moodId) {
-      next.set('mood', moodId);
-    } else {
-      next.delete('mood');
-    }
-    setSearchParams(next, { replace: true });
+    const norm = normaliseMoodId(moodId);
+    setActiveMood(norm || null);
+    setMoodSource(norm ? source : null);
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (norm) next.set('mood', norm);
+        else next.delete('mood');
+        return next;
+      },
+      { replace: true }
+    );
   };
 
-  const handleInlineMatchComplete = ({ savedProfile: nextProfile, picks: nextPicks, matchedTrendTag }) => {
+  const handleSelectScenePreference = (sceneId) => {
+    const nextVal = sceneId && SCENE_PREFERENCES[sceneId] ? sceneId : 'balanced';
+    setScenePreference(nextVal);
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (nextVal !== 'balanced') next.set('scene', nextVal);
+        else next.delete('scene');
+        return next;
+      },
+      { replace: true }
+    );
+  };
+
+  const handleSelectDiscoveryInterest = (interestId) => {
+    const nextVal = interestId && DISCOVERY_INTERESTS[interestId] ? interestId : null;
+    setDiscoveryInterest(nextVal);
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (nextVal) next.set('interest', nextVal);
+        else next.delete('interest');
+        return next;
+      },
+      { replace: true }
+    );
+  };
+
+  const handleSelectStayAesthetic = (aesId) => {
+    const nextVal = aesId && STAY_AESTHETICS[aesId] ? aesId : null;
+    setStayAesthetic(nextVal);
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (nextVal) next.set('aesthetic', nextVal);
+        else next.delete('aesthetic');
+        return next;
+      },
+      { replace: true }
+    );
+  };
+
+  const handleToggleExcludedTrait = (traitId) => {
+    setExcludedTraits((prev) =>
+      prev.includes(traitId) ? prev.filter((t) => t !== traitId) : [...prev, traitId]
+    );
+  };
+
+  const handleConfirmMood = (moodId) => {
+    if (!moodId) return;
+    handleSelectMood(moodId, 'user');
+  };
+
+  const handleInlineMatchComplete = ({ savedProfile: nextProfile, picks: nextPicks, matchedTrendTag, v7Profile: nextV7Profile }) => {
     if (nextProfile) setSavedProfile(nextProfile);
-    if (matchedTrendTag) {
-      handleSelectTrendTag(matchedTrendTag);
+    const computedProfile =
+      nextV7Profile || deriveVibeMatchProfile(nextPicks || nextProfile?.picks || [], surfacedMoods);
+    setProvisionalProfile(computedProfile);
+
+    const nextAesthetic =
+      computedProfile?.stayAesthetic && STAY_AESTHETICS[computedProfile.stayAesthetic]
+        ? computedProfile.stayAesthetic
+        : stayAesthetic;
+    if (computedProfile?.stayAesthetic && STAY_AESTHETICS[computedProfile.stayAesthetic]) {
+      setStayAesthetic(computedProfile.stayAesthetic);
     }
-    // Two-way Mood <-> Vibe Match handshake:
-    // If user didn't pick a mood beforehand, auto-derive their best-fitting mood from their 4 picks.
+
+    if (matchedTrendTag) {
+      setActiveTrendTag(matchedTrendTag);
+    }
+
+    let nextMood = activeMood;
     if (!activeMood || moodSource !== 'user') {
-      const derivedMood = deriveMoodFromVibeMatchPicks(nextPicks || nextProfile?.picks || [], surfacedMoods);
+      const derivedMood = computedProfile?.provisionalMode?.id || null;
       if (derivedMood) {
-        handleSelectMood(derivedMood, 'vibe_match');
+        nextMood = derivedMood;
+        setActiveMood(derivedMood);
+        setMoodSource('vibe_match');
       }
     }
+
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (matchedTrendTag) next.set('vibe', matchedTrendTag);
+        if (nextAesthetic) next.set('aesthetic', nextAesthetic);
+        if (nextMood) next.set('mood', nextMood);
+        return next;
+      },
+      { replace: true }
+    );
+
     setTimeout(() => {
       const el = document.getElementById('vcb-board-grid');
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -267,6 +415,17 @@ export default function LondonNeighbourhoodPage() {
           activeMood={activeMood}
           moodSource={moodSource}
           onSelectMood={handleSelectMood}
+          onConfirmMood={handleConfirmMood}
+          scenePreference={scenePreference}
+          onSelectScenePreference={handleSelectScenePreference}
+          discoveryInterest={discoveryInterest}
+          onSelectDiscoveryInterest={handleSelectDiscoveryInterest}
+          stayAesthetic={stayAesthetic}
+          onSelectStayAesthetic={handleSelectStayAesthetic}
+          acousticPreference={acousticPreference}
+          onSelectAcousticPreference={setAcousticPreference}
+          excludedTraits={excludedTraits}
+          onToggleExcludedTrait={handleToggleExcludedTrait}
           beforeGridSlot={
             trendSignal ? (
               <InlineVibeMatchTeaser
@@ -274,6 +433,11 @@ export default function LondonNeighbourhoodPage() {
                 trendSignal={trendSignal}
                 savedProfile={savedProfile}
                 tripContext={tripContext}
+                surfacedMoods={surfacedMoods}
+                provisionalProfile={provisionalProfile}
+                activeMood={activeMood}
+                moodSource={moodSource}
+                onConfirmMood={handleConfirmMood}
                 onMatchComplete={handleInlineMatchComplete}
               />
             ) : null
@@ -447,19 +611,20 @@ export default function LondonNeighbourhoodPage() {
                   </h2>
                 </div>
                 <span style={{ fontSize: '12px', color: 'rgba(248, 247, 244, 0.64)', fontWeight: 600 }}>
-                  {hood.gems.length} local spots ▾
+                  {hood.gems.length} local spots{activeMoodObj ? ` · Ranked for ${activeMoodObj.label}` : ''} ▾
                 </span>
               </summary>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '12px', marginTop: '16px' }}>
-                {hood.gems.map((gem) => {
+                {displayedGems.map((gem) => {
                   const gemUrl = `/destinations/london/${hood.slug}/places/${gem.id}`;
+                  const isGemMoodMatch = Boolean(activeMoodObj && Array.isArray(gem.moodTags) && gem.moodTags.includes(activeMoodObj.id));
                   return (
                     <article
                       key={gem.id || gem.name}
                       style={{
-                        background: 'rgba(255, 255, 255, 0.025)',
-                        border: '1px solid rgba(255, 255, 255, 0.08)',
+                        background: isGemMoodMatch ? 'rgba(16, 185, 129, 0.06)' : 'rgba(255, 255, 255, 0.025)',
+                        border: isGemMoodMatch ? '1px solid rgba(110, 231, 183, 0.34)' : '1px solid rgba(255, 255, 255, 0.08)',
                         borderRadius: '14px',
                         padding: '16px',
                         display: 'flex',
@@ -469,6 +634,26 @@ export default function LondonNeighbourhoodPage() {
                       }}
                     >
                       <div>
+                        {isGemMoodMatch && (
+                          <div style={{ marginBottom: '6px' }}>
+                            <span
+                              style={{
+                                display: 'inline-block',
+                                fontSize: '10px',
+                                fontWeight: 700,
+                                letterSpacing: '0.08em',
+                                textTransform: 'uppercase',
+                                color: '#6ee7b7',
+                                background: 'rgba(16, 185, 129, 0.16)',
+                                border: '1px solid rgba(110, 231, 183, 0.42)',
+                                borderRadius: '999px',
+                                padding: '2px 8px'
+                              }}
+                            >
+                              Mood Match · {activeMoodObj.label}
+                            </span>
+                          </div>
+                        )}
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px', marginBottom: '6px' }}>
                           <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '18px', fontWeight: 500, margin: 0, color: '#f8f7f4' }}>
                             <Link to={gemUrl} style={{ color: '#f8f7f4', textDecoration: 'none' }}>
@@ -552,7 +737,7 @@ export default function LondonNeighbourhoodPage() {
                   </h2>
                 </div>
                 <span style={{ fontSize: '12px', color: 'rgba(248, 247, 244, 0.64)', fontWeight: 600 }}>
-                  {hood.stays.length} verified stays ▾
+                  {hood.stays.length} verified stays{activeMoodObj ? ` · Ranked for ${activeMoodObj.label}` : ''} ▾
                 </span>
               </summary>
 
@@ -592,7 +777,80 @@ export default function LondonNeighbourhoodPage() {
                 </div>
               )}
 
-              <div style={{ overflowX: 'auto', marginTop: '16px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginTop: '14px' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px' }}>
+                  <span style={{ fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(248,247,244,0.56)', marginRight: '2px' }}>
+                    Aesthetic
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectStayAesthetic(null)}
+                    style={{
+                      padding: '4px 10px',
+                      borderRadius: '999px',
+                      fontSize: '11.5px',
+                      fontWeight: 600,
+                      background: !stayAesthetic ? '#f8f7f4' : 'rgba(255,255,255,0.05)',
+                      border: !stayAesthetic ? '1px solid #f8f7f4' : '1px solid rgba(255,255,255,0.14)',
+                      color: !stayAesthetic ? '#0b0d10' : 'rgba(248,247,244,0.82)',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    All
+                  </button>
+                  {Object.values(STAY_AESTHETICS).map((aes) => (
+                    <button
+                      key={aes.id}
+                      type="button"
+                      onClick={() => handleSelectStayAesthetic(stayAesthetic === aes.id ? null : aes.id)}
+                      style={{
+                        padding: '4px 10px',
+                        borderRadius: '999px',
+                        fontSize: '11.5px',
+                        fontWeight: 600,
+                        background: stayAesthetic === aes.id ? '#f8f7f4' : 'rgba(255,255,255,0.05)',
+                        border: stayAesthetic === aes.id ? '1px solid #f8f7f4' : '1px solid rgba(255,255,255,0.14)',
+                        color: stayAesthetic === aes.id ? '#0b0d10' : 'rgba(248,247,244,0.82)',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      {aes.shortLabel}
+                    </button>
+                  ))}
+                </div>
+
+                {availableStayExclusions.length > 0 && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px' }}>
+                    <span style={{ fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(248,247,244,0.56)', marginRight: '2px' }}>
+                      Not for me
+                    </span>
+                    {availableStayExclusions.map((ex) => {
+                      const activeEx = excludedTraits.includes(ex.id);
+                      return (
+                        <button
+                          key={ex.id}
+                          type="button"
+                          onClick={() => handleToggleExcludedTrait(ex.id)}
+                          style={{
+                            padding: '4px 10px',
+                            borderRadius: '999px',
+                            fontSize: '11.5px',
+                            fontWeight: 600,
+                            background: activeEx ? 'rgba(148,163,184,0.24)' : 'rgba(255,255,255,0.05)',
+                            border: activeEx ? '1px solid rgba(203,213,225,0.5)' : '1px solid rgba(255,255,255,0.14)',
+                            color: activeEx ? '#f8fafc' : 'rgba(248,247,244,0.82)',
+                            cursor: 'pointer'
+                          }}
+                        >
+                          {ex.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              <div style={{ overflowX: 'auto', marginTop: '14px' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', textAlign: 'left' }}>
                   <thead>
                     <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.12)', color: 'rgba(248, 247, 244, 0.56)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
@@ -605,16 +863,56 @@ export default function LondonNeighbourhoodPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {hood.stays.map((stay) => {
+                    {displayedStays.map((stay) => {
                       const live = liveHotelsById[stay.id] || {};
                       const rate = live.liveRate || live.retailRate || stay.indicativeRate || stay.fallbackRetail || stay.nightlyRate || 245;
                       const stayUrl = `/destinations/london/${hood.slug}/stays/${stay.id}`;
+                      const isStayMoodMatch = Boolean(activeMoodObj && Array.isArray(stay.moodTags) && stay.moodTags.includes(activeMoodObj.id));
+                      const isStayFlagged = flaggedDirectoryStayIds.includes(stay.id);
                       return (
                         <tr key={stay.id} style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.06)', color: 'rgba(248, 247, 244, 0.84)' }}>
                           <td style={{ padding: '12px 12px 12px 0', fontWeight: 600 }}>
                             <Link to={stayUrl} style={{ color: '#f8f7f4', textDecoration: 'underline', textDecorationColor: 'rgba(230, 197, 135, 0.4)', textUnderlineOffset: '3px' }}>
                               {stay.name}
                             </Link>
+                            {isStayMoodMatch && (
+                              <span
+                                style={{
+                                  display: 'inline-block',
+                                  marginLeft: '8px',
+                                  fontSize: '10px',
+                                  fontWeight: 700,
+                                  letterSpacing: '0.07em',
+                                  textTransform: 'uppercase',
+                                  color: '#6ee7b7',
+                                  background: 'rgba(16, 185, 129, 0.16)',
+                                  border: '1px solid rgba(110, 231, 183, 0.42)',
+                                  borderRadius: '999px',
+                                  padding: '2px 7px',
+                                  verticalAlign: 'middle'
+                                }}
+                              >
+                                Mood Match
+                              </span>
+                            )}
+                            {isStayFlagged && (
+                              <span
+                                style={{
+                                  display: 'inline-block',
+                                  marginLeft: '8px',
+                                  fontSize: '10px',
+                                  fontWeight: 600,
+                                  color: '#cbd5e1',
+                                  background: 'rgba(148, 163, 184, 0.14)',
+                                  border: '1px solid rgba(148, 163, 184, 0.34)',
+                                  borderRadius: '999px',
+                                  padding: '2px 7px',
+                                  verticalAlign: 'middle'
+                                }}
+                              >
+                                Not for me
+                              </span>
+                            )}
                           </td>
                           <td style={{ padding: '12px', color: '#6ee7b7', fontWeight: 600 }}>{stay.vibeMatchBase}%</td>
                           <td style={{ padding: '12px' }}>{stay.bestFor || stay.loveThisIf}</td>

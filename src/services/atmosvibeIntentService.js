@@ -7,6 +7,7 @@
 import { ATMOSVIBE_SCHEMA_VERSION, ATMOSVIBE_AXES } from '../data/atmosvibeNeighbourhoods';
 import { ATMOSVIBE_CAS_SNAPSHOTS } from '../data/atmosvibeCasSnapshots';
 import { VIBE_TAG_BY_ID } from '../data/atmosvibeTrendTaxonomy';
+import { getCanonicalMoodById, INTENT_EVENTS, normaliseMoodId } from '../data/atmosvibeMoodTaxonomy';
 import { ATMOSVIBE_LONDON_EXPANSION } from '../data/atmosvibeLondonRegistry';
 
 const LOCAL_STREAM_KEY = 'atmosvibe_live_intent_stream_v1';
@@ -288,6 +289,25 @@ const EVENT_WEIGHTS = {
   card_save: { scoreType: 'cvis', weight: 0.50, level: 4 },
   inline_vibe_match_complete: { scoreType: 'cvis', weight: 0.45, level: 3 },
   vibe_match_complete: { scoreType: 'cvis', weight: 0.45, level: 3 },
+  [INTENT_EVENTS.VIBE_MATCH_BEAT_SELECTED]: { scoreType: 'cvis', weight: 0.15, level: 1 },
+  [INTENT_EVENTS.MODE_INFERRED]: { scoreType: 'cvis', weight: 0.35, level: 2 },
+  [INTENT_EVENTS.MODE_CONFIRMED]: { scoreType: 'cvis', weight: 0.50, level: 3 },
+  [INTENT_EVENTS.SCENE_PREFERENCE_SELECTED]: { scoreType: 'cvis', weight: 0.25, level: 2 },
+  [INTENT_EVENTS.INTEREST_TAG_SELECTED]: { scoreType: 'cvis', weight: 0.25, level: 2 },
+  [INTENT_EVENTS.STAY_AESTHETIC_SELECTED]: { scoreType: 'cvis', weight: 0.35, level: 3 },
+  [INTENT_EVENTS.ACOUSTIC_PREFERENCE_SELECTED]: { scoreType: 'cvis', weight: 0.35, level: 3 },
+  [INTENT_EVENTS.STAY_EXCLUSION_TOGGLED]: { scoreType: 'cvis', weight: 0.30, level: 3 },
+  [INTENT_EVENTS.INVENTORY_ITEM_SAVED]: { scoreType: 'cvis', weight: 0.50, level: 4 },
+  [INTENT_EVENTS.TRAVEL_CONTEXT_COMPLETED]: { scoreType: 'cis', weight: 0.65, level: 5 },
+  [INTENT_EVENTS.STAY_DETAIL_VIEWED]: { scoreType: 'cis', weight: 0.70, level: 5 },
+  [INTENT_EVENTS.ROOM_PHOTO_VIEWED]: { scoreType: 'cis', weight: 0.75, level: 6 },
+  [INTENT_EVENTS.ROOM_CATEGORY_SELECTED]: { scoreType: 'cis', weight: 0.78, level: 6 },
+  [INTENT_EVENTS.UPGRADE_ENGAGED]: { scoreType: 'cis', weight: 0.80, level: 6 },
+  [INTENT_EVENTS.BOOKING_CLICKED]: { scoreType: 'cis', weight: 0.85, level: 7 },
+  [INTENT_EVENTS.LOCAL_GEM_VIEWED]: { scoreType: 'cvis', weight: 0.30, level: 3 },
+  [INTENT_EVENTS.LOCAL_GEM_SAVED]: { scoreType: 'cvis', weight: 0.45, level: 4 },
+  [INTENT_EVENTS.LOCAL_ROUTE_STARTED]: { scoreType: 'cvis', weight: 0.50, level: 4 },
+  [INTENT_EVENTS.DIRECTIONS_CLICKED]: { scoreType: 'cvis', weight: 0.50, level: 4 },
   add_dates: { scoreType: 'cis', weight: 0.65, level: 5 },
   view_availability: { scoreType: 'cis', weight: 0.75, level: 6 },
   booking_click: { scoreType: 'cis', weight: 0.85, level: 7 },
@@ -379,12 +399,17 @@ export function computePartnerFlywheelMetrics(slug = 'richmond', records = []) {
   };
 
   const beat4Map = {};
+  const moodStats = {};
+  const scenePreferenceCounts = { iconic: 0, balanced: 0, insider: 0 };
+  const stayAestheticCounts = { characterful_layered: 0, minimal_refined: 0 };
 
   records.forEach((rec) => {
     if (rec?.sessionId) sessionSet.add(rec.sessionId);
     const evType = rec?.eventType || (rec?.vibeVector ? 'vibe_match_complete' : 'card_like');
     const inter = rec?.interaction || {};
     const activeTag = rec?.activeTrendTag || inter.activeTrendTag || null;
+    const rawMood = rec?.activeMood || inter.activeMood || null;
+    const recMood = rawMood ? (normaliseMoodId(rawMood) || rawMood) : null;
     const slot = rec?.slot || inter.slot || null;
     const entityId = rec?.entityId || inter.entityId || null;
     const entityName = rec?.entityName || inter.entityName || null;
@@ -392,17 +417,67 @@ export function computePartnerFlywheelMetrics(slug = 'richmond', records = []) {
     const fromEntityName = rec?.fromEntityName || inter.fromEntityName || null;
     const liked = typeof rec?.liked === 'boolean' ? rec.liked : inter.liked;
     const picks = rec?.picks || inter.picks || null;
+    const recScene = rec?.scenePreference || inter.scenePreference || null;
+    const recAesthetic = rec?.stayAesthetic || inter.stayAesthetic || null;
+
+    if (
+      (evType === INTENT_EVENTS.SCENE_PREFERENCE_SELECTED || evType === 'completed_booking' || evType === 'booking_click') &&
+      recScene &&
+      Object.prototype.hasOwnProperty.call(scenePreferenceCounts, recScene)
+    ) {
+      scenePreferenceCounts[recScene] += 1;
+    }
+
+    if (
+      (evType === INTENT_EVENTS.STAY_AESTHETIC_SELECTED || evType === INTENT_EVENTS.MODE_INFERRED || evType === 'completed_booking' || evType === 'booking_click') &&
+      recAesthetic &&
+      Object.prototype.hasOwnProperty.call(stayAestheticCounts, recAesthetic)
+    ) {
+      stayAestheticCounts[recAesthetic] += 1;
+    }
+
+    if (recMood && !(evType === 'card_like' && liked === false)) {
+      if (!moodStats[recMood]) {
+        moodStats[recMood] = {
+          moodId: recMood,
+          label: getCanonicalMoodById(recMood)?.label || recMood,
+          selects: 0,
+          inferredCount: 0,
+          confirmedCount: 0,
+          likes: 0,
+          swaps: 0,
+          roomViews: 0,
+          addDates: 0,
+          bookingClicks: 0,
+          completedBookings: 0,
+          totalEvents: 0
+        };
+      }
+      const ms = moodStats[recMood];
+      ms.totalEvents += 1;
+      if (evType === INTENT_EVENTS.MODE_INFERRED) {
+        ms.inferredCount += 1;
+      } else if (evType === INTENT_EVENTS.MODE_CONFIRMED || (evType === 'vibe_tile_select' && slot === 'mood_lens')) {
+        ms.selects += 1;
+        ms.confirmedCount += 1;
+      } else if (evType === 'card_like') ms.likes += 1;
+      else if (evType === 'card_swap') ms.swaps += 1;
+      else if (evType === 'view_availability' || evType === INTENT_EVENTS.ROOM_PHOTO_VIEWED) ms.roomViews += 1;
+      else if (evType === 'add_dates' || evType === INTENT_EVENTS.TRAVEL_CONTEXT_COMPLETED) ms.addDates += 1;
+      else if (evType === 'booking_click' || evType === INTENT_EVENTS.BOOKING_CLICKED) ms.bookingClicks += 1;
+      else if (evType === 'completed_booking') ms.completedBookings += 1;
+    }
 
     // 1. Funnel counts
-    if (evType === 'vibe_tile_select') funnel.vibeTileSelects += 1;
-    else if (evType === 'inline_vibe_match_complete' || evType === 'vibe_match_complete') funnel.vibeMatchCompletions += 1;
+    if (evType === 'vibe_tile_select' || evType === INTENT_EVENTS.MODE_CONFIRMED) funnel.vibeTileSelects += 1;
+    else if (evType === 'inline_vibe_match_complete' || evType === 'vibe_match_complete' || evType === INTENT_EVENTS.MODE_INFERRED) funnel.vibeMatchCompletions += 1;
     else if (evType === 'card_swap') funnel.swaps += 1;
     else if (evType === 'card_like') {
       if (liked !== false) funnel.likes += 1;
-    } else if (evType === 'card_save') funnel.saves += 1;
-    else if (evType === 'add_dates') funnel.addDates += 1;
-    else if (evType === 'view_availability') funnel.roomViews += 1;
-    else if (evType === 'booking_click') funnel.bookingClicks += 1;
+    } else if (evType === 'card_save' || evType === INTENT_EVENTS.INVENTORY_ITEM_SAVED || evType === INTENT_EVENTS.LOCAL_GEM_SAVED) funnel.saves += 1;
+    else if (evType === 'add_dates' || evType === INTENT_EVENTS.TRAVEL_CONTEXT_COMPLETED) funnel.addDates += 1;
+    else if (evType === 'view_availability' || evType === INTENT_EVENTS.ROOM_PHOTO_VIEWED) funnel.roomViews += 1;
+    else if (evType === 'booking_click' || evType === INTENT_EVENTS.BOOKING_CLICKED) funnel.bookingClicks += 1;
     else if (evType === 'completed_booking') funnel.completedBookings += 1;
 
     // 2. Tag-level CVIS / CIS attribution
@@ -540,6 +615,12 @@ export function computePartnerFlywheelMetrics(slug = 'richmond', records = []) {
     weak_demand: tagMetrics.filter((t) => t.quadrant === 'weak_demand')
   };
 
+  const moodMetrics = Object.values(moodStats).sort((a, b) => {
+    const aComm = a.roomViews + a.addDates + a.bookingClicks + a.completedBookings;
+    const bComm = b.roomViews + b.addDates + b.bookingClicks + b.completedBookings;
+    return bComm - aComm || b.totalEvents - a.totalEvents;
+  });
+
   return {
     neighbourhoodSlug: normSlug,
     totalEvents: records.length,
@@ -547,6 +628,9 @@ export function computePartnerFlywheelMetrics(slug = 'richmond', records = []) {
     commercialEventsTotal: funnel.addDates + funnel.roomViews + funnel.bookingClicks + funnel.completedBookings,
     funnel,
     tagMetrics,
+    moodMetrics,
+    scenePreferenceCounts,
+    stayAestheticCounts,
     quadrants,
     stayMatrix,
     beat4Split: { total: beat4Total, picks: beat4Picks },

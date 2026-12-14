@@ -376,6 +376,12 @@
   -webkit-backdrop-filter: blur(6px);
 }
 
+.vcb-matched-badge--mood {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: rgba(110, 231, 183, 0.58);
+  color: #6ee7b7;
+}
+
 /* ==========================================================================
    INLINE BEAT 01 VISUAL TEASER (OPTION A) + STICKY MATCH DOCK (OPTION C)
    ========================================================================== */
@@ -836,4 +842,219 @@
   margin-bottom: 6px;
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
+}
+
+/* ==========================================================================
+   V7 COMPACT LAUNCHER, PROVISIONAL MATCH, SCENE/INTERESTS & STAY REFINEMENTS
+   ========================================================================== */
+.vcb-inline-launcher {
+  background: rgba(17, 20, 25, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 16px;
+  padding: 15px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.vcb-inline-launcher-copy {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.vcb-inline-launcher-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(18px, 2.2vw, 22px);
+  font-weight: 500;
+  color: #f8f7f4;
+  margin: 0 0 4px 0;
+  line-height: 1.2;
+}
+
+.vcb-inline-launcher-sub {
+  margin: 0;
+  font-size: 12.5px;
+  color: rgba(248, 247, 244, 0.68);
+  line-height: 1.45;
+}
+
+.vcb-inline-launcher-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.vcb-inline-start-btn {
+  background: #ffffff;
+  color: #0b0d10;
+  border: none;
+  border-radius: 999px;
+  min-height: 40px;
+  padding: 8px 18px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.vcb-inline-start-btn:hover {
+  transform: translateY(-1px);
+  background: #f3e6cb;
+}
+
+.vcb-provisional-card {
+  gap: 12px;
+}
+
+.vcb-provisional-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  flex: 1 1 280px;
+}
+
+.vcb-provisional-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e6c587;
+  margin-bottom: 2px;
+}
+
+.vcb-provisional-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #f8f7f4;
+}
+
+.vcb-provisional-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(248, 247, 244, 0.85);
+}
+
+.vcb-provisional-secondary {
+  margin-top: 7px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: rgba(248, 247, 244, 0.65);
+}
+
+.vcb-provisional-sec-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(248, 247, 244, 0.86);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vcb-provisional-sec-chip.is-selected {
+  background: rgba(110, 231, 183, 0.16);
+  border-color: rgba(110, 231, 183, 0.45);
+  color: #6ee7b7;
+}
+
+.vcb-provisional-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.vcb-provisional-confirm-btn {
+  background: #e6c587;
+  color: #0b0d10;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vcb-flagged-notice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.vcb-stay-refine-panel {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vcb-stay-refine-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.vcb-stay-refine-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(248, 247, 244, 0.56);
+  margin-right: 2px;
+}
+
+.vcb-refine-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  color: rgba(248, 247, 244, 0.82);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.vcb-refine-chip.is-active {
+  background: #f8f7f4;
+  border-color: #f8f7f4;
+  color: #0b0d10;
+}
+
+.vcb-refine-chip.is-exclusion.is-active {
+  background: rgba(148, 163, 184, 0.24);
+  border-color: rgba(203, 213, 225, 0.5);
+  color: #f8fafc;
 }

@@ -5,6 +5,7 @@ import Layout from '../components/Layout';
 import Footer from '../components/Footer';
 import { completeSouthBankLiveBooking } from '../services/nuiteeLiveFeedService';
 import { writeAtmosvibeIntent } from '../services/atmosvibeIntentService';
+import { normaliseMoodId } from '../data/atmosvibeMoodTaxonomy';
 import { CheckCircle2, AlertTriangle, ArrowLeft, Calendar, ShieldCheck, Loader2 } from 'lucide-react';
 
 export default function BookingConfirmPage() {
@@ -47,6 +48,9 @@ export default function BookingConfirmPage() {
           eventType: 'completed_booking',
           neighbourhoodSlug: searchParams.get('hood') || pendingMeta?.neighbourhoodSlug || 'south-bank',
           activeTrendTag: searchParams.get('vibe') || pendingMeta?.activeTrendTag || null,
+          activeMood: normaliseMoodId(searchParams.get('mood') || pendingMeta?.activeMood) || null,
+          scenePreference: searchParams.get('scene') || pendingMeta?.scenePreference || null,
+          stayAesthetic: searchParams.get('aesthetic') || pendingMeta?.stayAesthetic || null,
           slot: 'stay',
           entityId: searchParams.get('hotel') || res.booking?.hotelId || pendingMeta?.hotelId || null,
           entityName: res.booking?.hotelName || pendingMeta?.hotelName || searchParams.get('hotel') || null

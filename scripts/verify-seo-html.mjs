@@ -61,7 +61,6 @@ function buildTargets() {
       expectProvenance: true,
       mustContain: [
         '<h1',
-        'Quick Answer:',
         'Love this if:',
         'Skip if:',
         'Sleep &amp; Sound',
@@ -92,7 +91,6 @@ function buildTargets() {
         minFaqs: 2,
         mustContain: [
           '<h1',
-          'Quick Answer:',
           'Sleep &amp; Sound',
           'Design &amp; Light',
           'Time-of-Day Shift',
@@ -125,7 +123,6 @@ function buildTargets() {
         minFaqs: 2,
         mustContain: [
           '<h1',
-          'Quick Answer:',
           'Love this if:',
           'Skip if:',
           'Sound &amp; Atmosphere',

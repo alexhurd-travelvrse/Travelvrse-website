@@ -20,18 +20,15 @@ import {
   buildComparisonMeta,
   buildHubH1,
   buildHubMeta,
-  buildHubQuickAnswer,
   buildNeighbourhoodFaqsList,
   buildNeighbourhoodJsonLd,
   buildPlaceFaqsList,
   buildPlaceJsonLd,
   buildPlaceLoveThisIf,
   buildPlaceMeta,
-  buildPlaceQuickAnswer,
   buildStayFaqsList,
   buildStayJsonLd,
   buildStayMeta,
-  buildStayQuickAnswer,
   buildVibeMatchH1,
   buildVibeMatchJsonLd,
   buildVibeMatchMeta,
@@ -258,7 +255,6 @@ function renderLondonHubBody(hood) {
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <span>${esc(hood.fullTitle)} (${esc(hood.postcode)})</span></nav>
       <p>Audited On-Site: ${esc(hood.lastFieldAudit || '2026-12-10')} &middot; Scouted by <a href="/scouts/alex-hurd">${esc(SCOUT_ALEX_HURD.name)} (${esc(SCOUT_ALEX_HURD.handle)})</a> &middot; <a href="https://atmosvibe.io/signatures/london/${esc(hood.slug)}">Vibe Data Verified by Atmosvibe</a></p>
       <h1>${esc(buildHubH1(hood))}</h1>
-      <p><strong>Quick Answer:</strong> ${esc(buildHubQuickAnswer(hood))}</p>
       ${hood.loveThisIf ? `<p><strong>Love this if:</strong> ${esc(hood.loveThisIf)}</p>` : ''}
       ${hood.skipThisIf ? `<p><strong>Skip if:</strong> ${esc(hood.skipThisIf)}</p>` : ''}
       <p><a href="${matchPath}">Start the 20-Second ${esc(hood.cityName)} Vibe Match &rarr;</a>${isSouthBank ? ' &middot; <a href="/play/sea-containers">Start Sea Containers Vibe Walk &rarr;</a>' : ''}</p>
@@ -304,7 +300,7 @@ function renderLondonStayBody(hood, stay) {
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="${hubPath}">${esc(hood.fullTitle)}</a> &rsaquo; <span>${esc(stay.name)}</span></nav>
       <p>${esc(stay.stayFormat || 'Boutique Stay')} &middot; ${esc(stay.postcode || hood.postcode)} &middot; ${stay.vibeMatchBase}% Vibe Match &middot; Verified by <a href="/scouts/alex-hurd">${esc(SCOUT_ALEX_HURD.name)}</a> &middot; <a href="https://atmosvibe.io/signatures/london/${esc(hood.slug)}">Atmosvibe Dataset</a></p>
       <h1>${esc(stay.name)}: 5-Pillar Vibe Signature &amp; Stay Guide</h1>
-      <p><strong>Quick Answer:</strong> ${esc(buildStayQuickAnswer(hood, stay))}</p>
+      <p>${esc(stay.bestFor)} &middot; ${esc(stay.walkability)}</p>
       ${stay.loveThisIf ? `<p><strong>Love this if:</strong> ${esc(stay.loveThisIf)}</p>` : ''}
       ${stay.avoidThisIf ? `<p><strong>Skip if:</strong> ${esc(stay.avoidThisIf)}</p>` : ''}
       <p>${esc(stay.address || hood.cityName)}, ${esc(stay.postcode || hood.postcode)}${stay.officialUrl ? ` &middot; <a href="${esc(stay.officialUrl)}" target="_blank" rel="noopener noreferrer">Official Property Website</a>` : ''} &middot; <a href="${hubPath}">Back to ${esc(hood.cityName)} Hub &rarr;</a></p>
@@ -357,7 +353,7 @@ function renderLondonPlaceBody(hood, gem) {
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="${hubPath}">${esc(hood.fullTitle)}</a> &rsaquo; <span>${esc(gem.name)}</span></nav>
       <p>${esc(gem.badge || hood.cityName)} &middot; ${esc(gem.walkTime)} &middot; ${esc(gem.address || hood.cityName)}, ${esc(gem.postcode || hood.postcode)} &middot; <a href="https://atmosvibe.io/signatures/london/${esc(hood.slug)}">Atmosvibe Dataset</a></p>
       <h1>${esc(gem.name)}: ${esc(hood.cityName)} Local Gem Signature</h1>
-      <p><strong>Quick Answer:</strong> ${esc(buildPlaceQuickAnswer(hood, gem))}</p>
+      <p>${esc(gem.desc)}</p>
       ${buildPlaceLoveThisIf(gem) ? `<p><strong>Love this if:</strong> ${esc(buildPlaceLoveThisIf(gem))}</p>` : ''}
       ${gem.skipThisIf ? `<p><strong>Skip if:</strong> ${esc(gem.skipThisIf)}</p>` : ''}
 

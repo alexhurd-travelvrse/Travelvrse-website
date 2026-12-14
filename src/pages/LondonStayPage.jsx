@@ -19,7 +19,7 @@ import Layout from '../components/Layout';
 import Footer from '../components/Footer';
 import FieldVerificationPanel from '../components/FieldVerificationPanel';
 import QuickAnswerFitStrip from '../components/QuickAnswerFitStrip';
-import { buildStayFaqsList, buildStayJsonLd, buildStayMeta, buildStayQuickAnswer, getStayBySlug, toAbsoluteImageUrl } from '../data/buildDestinationJsonLd';
+import { buildStayFaqsList, buildStayJsonLd, buildStayMeta, getStayBySlug, toAbsoluteImageUrl } from '../data/buildDestinationJsonLd';
 import { getComparisonForNeighbourhood } from '../data/londonComparisons';
 import { SITE_ORIGIN } from '../data/southBankCanonicalData';
 import { computeTripDates, getDefaultTripContext, savePortableTripContext } from '../services/vibeProfileStore';
@@ -277,8 +277,8 @@ export default function LondonStayPage() {
               {stay.name}: 5-Pillar Vibe Signature &amp; Stay Guide
             </h1>
 
-            <p style={{ fontSize: '15px', color: 'rgba(248, 247, 244, 0.84)', lineHeight: 1.65, margin: '0 0 8px 0', maxWidth: '880px' }}>
-              <strong style={{ color: '#e6c587' }}>Quick Answer:</strong> {buildStayQuickAnswer(hood, stay)}
+            <p style={{ fontSize: '15px', color: 'rgba(248, 247, 244, 0.82)', lineHeight: 1.55, margin: '0 0 8px 0', maxWidth: '880px' }}>
+              {stay.bestFor} · {stay.walkability}
             </p>
             <QuickAnswerFitStrip loveThisIf={stay.loveThisIf} skipThisIf={stay.avoidThisIf} />
 

@@ -18,8 +18,10 @@ function loadChecked(neighbourhoodId) {
 export default function VibeChecklistCard({
   neighbourhoodId = 'southbank',
   neighbourhoodName = 'South Bank',
-  pickIds = []
+  pickIds = [],
+  tone = 'dark'
 }) {
+  const isLight = tone === 'light';
   const rankedPool = useMemo(
     () => rankChecklistForUser(neighbourhoodId, pickIds),
     [neighbourhoodId, pickIds]
@@ -70,11 +72,12 @@ export default function VibeChecklistCard({
     <section
       aria-label={`${neighbourhoodName} Local Rituals & Vibe Checklist`}
       style={{
-        background: 'linear-gradient(145deg, rgba(11, 19, 36, 0.96) 0%, rgba(7, 17, 32, 0.96) 100%)',
-        border: '1px solid rgba(52, 211, 153, 0.28)',
+        background: isLight ? '#FFFFFF' : 'linear-gradient(145deg, rgba(11, 19, 36, 0.96) 0%, rgba(7, 17, 32, 0.96) 100%)',
+        border: isLight ? '1px solid rgba(16, 185, 129, 0.25)' : '1px solid rgba(52, 211, 153, 0.28)',
         borderRadius: '20px',
-        padding: '20px 22px',
-        marginBottom: '26px'
+        padding: '22px 24px',
+        marginBottom: '26px',
+        boxShadow: isLight ? '0 10px 30px rgba(17, 19, 24, 0.05)' : 'none'
       }}
     >
       <div style={{
@@ -90,16 +93,16 @@ export default function VibeChecklistCard({
             display: 'inline-flex',
             alignItems: 'center',
             gap: '6px',
-            fontSize: '10.5px',
+            fontSize: '11px',
             fontWeight: 800,
             letterSpacing: '0.9px',
             textTransform: 'uppercase',
-            color: '#34d399',
+            color: isLight ? '#059669' : '#34d399',
             marginBottom: '4px'
           }}>
             <Sparkles size={12} /> No Ticket Needed · Local Rituals
           </span>
-          <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 900, color: '#ffffff' }}>
+          <h2 style={{ margin: 0, fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 600, color: isLight ? '#111318' : '#ffffff' }}>
             Your {neighbourhoodName} Vibe Checklist ({tickedCount}/{visibleItems.length} saved)
           </h2>
         </div>
@@ -110,11 +113,11 @@ export default function VibeChecklistCard({
               type="button"
               onClick={() => setSwappedOffset((prev) => prev + 1)}
               style={{
-                background: 'rgba(255, 255, 255, 0.06)',
-                border: '1px solid rgba(255, 255, 255, 0.16)',
-                color: '#e2e8f0',
-                borderRadius: '10px',
-                padding: '8px 12px',
+                background: isLight ? '#F3F4F6' : 'rgba(255, 255, 255, 0.06)',
+                border: isLight ? '1px solid #E5E7EB' : '1px solid rgba(255, 255, 255, 0.16)',
+                color: isLight ? '#111318' : '#e2e8f0',
+                borderRadius: '999px',
+                padding: '8px 14px',
                 fontSize: '12px',
                 fontWeight: 700,
                 cursor: 'pointer',
@@ -131,13 +134,15 @@ export default function VibeChecklistCard({
             type="button"
             onClick={handleCopyChecklist}
             style={{
-              background: copied ? 'rgba(16, 185, 129, 0.24)' : 'linear-gradient(135deg, #38bdf8, #10b981)',
-              border: copied ? '1px solid rgba(52, 211, 153, 0.55)' : 'none',
-              color: copied ? '#6ee7b7' : '#04101d',
-              borderRadius: '10px',
-              padding: '8px 14px',
+              background: copied
+                ? (isLight ? '#ECFDF5' : 'rgba(16, 185, 129, 0.24)')
+                : 'linear-gradient(135deg, #059669, #4F46E5)',
+              border: copied ? (isLight ? '1px solid #6EE7B7' : '1px solid rgba(52, 211, 153, 0.55)') : 'none',
+              color: copied ? (isLight ? '#065F46' : '#6ee7b7') : '#FFFFFF',
+              borderRadius: '999px',
+              padding: '8px 15px',
               fontSize: '12px',
-              fontWeight: 900,
+              fontWeight: 800,
               cursor: 'pointer',
               display: 'inline-flex',
               alignItems: 'center',
@@ -170,8 +175,12 @@ export default function VibeChecklistCard({
                 display: 'flex',
                 alignItems: 'flex-start',
                 gap: '12px',
-                background: isChecked ? 'rgba(16, 185, 129, 0.1)' : 'rgba(255, 255, 255, 0.03)',
-                border: isChecked ? '1px solid rgba(52, 211, 153, 0.45)' : '1px solid rgba(255, 255, 255, 0.08)',
+                background: isChecked
+                  ? (isLight ? '#ECFDF5' : 'rgba(16, 185, 129, 0.1)')
+                  : (isLight ? '#FAF9F6' : 'rgba(255, 255, 255, 0.03)'),
+                border: isChecked
+                  ? (isLight ? '1px solid #6EE7B7' : '1px solid rgba(52, 211, 153, 0.45)')
+                  : (isLight ? '1px solid rgba(17, 19, 24, 0.07)' : '1px solid rgba(255, 255, 255, 0.08)'),
                 borderRadius: '14px',
                 padding: '12px 14px',
                 cursor: 'pointer',
@@ -184,12 +193,12 @@ export default function VibeChecklistCard({
                 borderRadius: '7px',
                 flexShrink: 0,
                 marginTop: '2px',
-                background: isChecked ? '#10b981' : 'rgba(255, 255, 255, 0.06)',
-                border: isChecked ? '1px solid #34d399' : '1px solid rgba(255, 255, 255, 0.25)',
+                background: isChecked ? '#059669' : (isLight ? '#FFFFFF' : 'rgba(255, 255, 255, 0.06)'),
+                border: isChecked ? '1px solid #059669' : (isLight ? '1px solid #D1D5DB' : '1px solid rgba(255, 255, 255, 0.25)'),
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#04101d'
+                color: '#FFFFFF'
               }}>
                 {isChecked && <Check size={14} strokeWidth={3} />}
               </div>
@@ -201,27 +210,27 @@ export default function VibeChecklistCard({
                     fontWeight: 800,
                     textTransform: 'uppercase',
                     letterSpacing: '0.6px',
-                    color: '#34d399',
-                    background: 'rgba(16, 185, 129, 0.14)',
-                    padding: '2px 7px',
+                    color: isLight ? '#065F46' : '#34d399',
+                    background: isLight ? '#D1FAE5' : 'rgba(16, 185, 129, 0.14)',
+                    padding: '2px 8px',
                     borderRadius: '999px'
                   }}>
                     {item.slot} · Free
                   </span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: '#7dd3fc', fontWeight: 700 }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: isLight ? '#4F46E5' : '#7dd3fc', fontWeight: 700 }}>
                     <Clock size={11} /> {item.timeWindow}
                   </span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: '#94a3b8', fontWeight: 600 }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: isLight ? '#6B7280' : '#94a3b8', fontWeight: 600 }}>
                     <MapPin size={11} /> {item.walkFromAnchor}
                   </span>
                 </div>
 
-                <div style={{ fontSize: '14.5px', fontWeight: 800, color: '#ffffff', marginBottom: '3px', lineHeight: 1.3 }}>
+                <div style={{ fontSize: '14.5px', fontWeight: 800, color: isLight ? '#111318' : '#ffffff', marginBottom: '3px', lineHeight: 1.3 }}>
                   {item.title}
                 </div>
-                <p style={{ margin: 0, fontSize: '12.5px', color: '#cbd5e1', lineHeight: 1.45 }}>
+                <p style={{ margin: 0, fontSize: '12.5px', color: isLight ? '#374151' : '#cbd5e1', lineHeight: 1.45 }}>
                   {item.why}{' '}
-                  <span style={{ color: '#64748b', fontSize: '11px', fontWeight: 700 }}>· Scout {item.nominatedBy}</span>
+                  <span style={{ color: isLight ? '#6B7280' : '#64748b', fontSize: '11px', fontWeight: 700 }}>· Scout {item.nominatedBy}</span>
                 </p>
               </div>
             </div>

@@ -350,6 +350,79 @@ export function getCanonicalMoodById(id) {
   return norm ? CANONICAL_MOODS[norm] : null;
 }
 
+export const DEFAULT_MOOD_ACCENT = {
+  hex: '#FF5733',
+  soft: '#FFF1EE',
+  border: '#FDBA74',
+  text: '#111318',
+  gradient: 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)',
+  glow: 'rgba(255, 87, 51, 0.16)'
+};
+
+export const MOOD_ACCENTS = {
+  unwind: {
+    hex: '#059669',
+    soft: '#ECFDF5',
+    border: '#6EE7B7',
+    text: '#065F46',
+    gradient: 'linear-gradient(135deg, #10B981, #059669)',
+    glow: 'rgba(16, 185, 129, 0.14)'
+  },
+  awe: {
+    hex: '#4F46E5',
+    soft: '#EEF2FF',
+    border: '#A5B4FC',
+    text: '#3730A3',
+    gradient: 'linear-gradient(135deg, #6366F1, #4F46E5)',
+    glow: 'rgba(79, 70, 229, 0.14)'
+  },
+  play: {
+    hex: '#FF5733',
+    soft: '#FFF1EE',
+    border: '#FDBA74',
+    text: '#C2410C',
+    gradient: 'linear-gradient(135deg, #FF5733, #F97316)',
+    glow: 'rgba(255, 87, 51, 0.14)'
+  },
+  connect: {
+    hex: '#E11D74',
+    soft: '#FDF2F8',
+    border: '#F9A8D4',
+    text: '#9D174D',
+    gradient: 'linear-gradient(135deg, #EC4899, #E11D74)',
+    glow: 'rgba(225, 29, 116, 0.14)'
+  },
+  curiosity: {
+    hex: '#D97706',
+    soft: '#FFFBEB',
+    border: '#FCD34D',
+    text: '#92400E',
+    gradient: 'linear-gradient(135deg, #F59E0B, #D97706)',
+    glow: 'rgba(217, 119, 6, 0.15)'
+  },
+  nostalgia: {
+    hex: '#7C3AED',
+    soft: '#F5F3FF',
+    border: '#C4B5FD',
+    text: '#5B21B6',
+    gradient: 'linear-gradient(135deg, #8B5CF6, #7C3AED)',
+    glow: 'rgba(124, 58, 237, 0.14)'
+  },
+  expressive: {
+    hex: '#7C3AED',
+    soft: '#F4FCE3',
+    border: '#84CC16',
+    text: '#1A2E05',
+    gradient: 'linear-gradient(135deg, #7C3AED, #EC4899)',
+    glow: 'rgba(132, 204, 22, 0.22)'
+  }
+};
+
+export function getMoodAccent(moodId) {
+  const norm = normaliseMoodId(moodId);
+  return (norm && MOOD_ACCENTS[norm]) || DEFAULT_MOOD_ACCENT;
+}
+
 /**
  * Only show "Not for me" stay exclusion chips that genuinely differentiate this hub's stays
  * (i.e. 1+ stays have the trait AND 1+ stays do not, so we never flag 100% of a hub's hotels).

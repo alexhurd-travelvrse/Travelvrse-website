@@ -15,7 +15,6 @@ import { getComparisonForNeighbourhood } from '../data/londonComparisons';
 import {
   buildHubH1,
   buildHubMeta,
-  buildHubQuickAnswer,
   buildNeighbourhoodFaqsList,
   buildNeighbourhoodJsonLd,
   getLondonNeighbourhoodBySlug
@@ -28,6 +27,7 @@ import {
   STAY_AESTHETICS,
   deriveVibeMatchProfile,
   getAvailableStayExclusions,
+  getMoodAccent,
   getSurfacedMoodsForNeighbourhood,
   normaliseMoodId,
   rankItemsForLens
@@ -65,6 +65,7 @@ export default function LondonNeighbourhoodPage() {
   const [acousticPreference, setAcousticPreference] = useState(null);
   const [excludedTraits, setExcludedTraits] = useState([]);
   const [provisionalProfile, setProvisionalProfile] = useState(null);
+  const [retakeMatchSignal, setRetakeMatchSignal] = useState(0);
 
   const activeMoodObj = useMemo(() => {
     const norm = normaliseMoodId(activeMood);
@@ -228,6 +229,29 @@ export default function LondonNeighbourhoodPage() {
     handleSelectMood(moodId, 'user');
   };
 
+  const handleResetAllFilters = () => {
+    setActiveTrendTag(null);
+    setActiveMood(null);
+    setMoodSource(null);
+    setScenePreference('balanced');
+    setDiscoveryInterest(null);
+    setStayAesthetic(null);
+    setAcousticPreference(null);
+    setExcludedTraits([]);
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete('vibe');
+        next.delete('mood');
+        next.delete('scene');
+        next.delete('interest');
+        next.delete('aesthetic');
+        return next;
+      },
+      { replace: true }
+    );
+  };
+
   const handleInlineMatchComplete = ({ savedProfile: nextProfile, picks: nextPicks, matchedTrendTag, v7Profile: nextV7Profile }) => {
     if (nextProfile) setSavedProfile(nextProfile);
     const computedProfile =
@@ -242,18 +266,22 @@ export default function LondonNeighbourhoodPage() {
       setStayAesthetic(computedProfile.stayAesthetic);
     }
 
+    const nextScene =
+      computedProfile?.sceneLean && SCENE_PREFERENCES[computedProfile.sceneLean]
+        ? computedProfile.sceneLean
+        : 'balanced';
+    setScenePreference(nextScene);
+
     if (matchedTrendTag) {
       setActiveTrendTag(matchedTrendTag);
     }
 
     let nextMood = activeMood;
-    if (!activeMood || moodSource !== 'user') {
-      const derivedMood = computedProfile?.provisionalMode?.id || null;
-      if (derivedMood) {
-        nextMood = derivedMood;
-        setActiveMood(derivedMood);
-        setMoodSource('vibe_match');
-      }
+    const derivedMood = computedProfile?.provisionalMode?.id || null;
+    if (derivedMood) {
+      nextMood = derivedMood;
+      setActiveMood(derivedMood);
+      setMoodSource('vibe_match');
     }
 
     setSearchParams(
@@ -262,6 +290,8 @@ export default function LondonNeighbourhoodPage() {
         if (matchedTrendTag) next.set('vibe', matchedTrendTag);
         if (nextAesthetic) next.set('aesthetic', nextAesthetic);
         if (nextMood) next.set('mood', nextMood);
+        if (nextScene && nextScene !== 'balanced') next.set('scene', nextScene);
+        else next.delete('scene');
         return next;
       },
       { replace: true }
@@ -374,6 +404,9 @@ export default function LondonNeighbourhoodPage() {
   const canonicalUrl = `https://www.travelvrse.com/destinations/london/${hood.slug}`;
   const { title: pageTitle, description: pageDesc } = buildHubMeta(hood);
 
+  const activeAccent = useMemo(() => getMoodAccent(activeMoodObj?.id), [activeMoodObj]);
+  const vibeMatchHref = `/vibe-match/${hood?.matchSlug || hood?.slug || slug}`;
+
   return (
     <Layout>
       <Helmet>
@@ -389,7 +422,7 @@ export default function LondonNeighbourhoodPage() {
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
-      <div style={{ background: '#0b0d10', color: '#f8f7f4', minHeight: '100vh', fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" }}>
+      <div style={{ background: '#FAF9F6', color: '#111318', minHeight: '100vh', fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" }}>
         <VibeConfirmationBoard
           slug={hood.slug}
           cityKey={hood.id}
@@ -397,10 +430,10 @@ export default function LondonNeighbourhoodPage() {
           postcode={hood.postcode}
           matchSlug={hood.matchSlug || hood.slug}
           hubH1={buildHubH1(hood)}
-          quickAnswer={buildHubQuickAnswer(hood)}
           loveThisIf={hood.loveThisIf || ''}
           skipThisIf={hood.skipThisIf || ''}
           layoutMode="destination"
+          theme="vibrant"
           picks={picks}
           gems={hood.gems || []}
           stays={hood.stays || []}
@@ -428,6 +461,10 @@ export default function LondonNeighbourhoodPage() {
           onSelectAcousticPreference={setAcousticPreference}
           excludedTraits={excludedTraits}
           onToggleExcludedTrait={handleToggleExcludedTrait}
+          hasMatched={Boolean(savedProfile?.picks?.length >= 4)}
+          provisionalProfile={provisionalProfile}
+          onResetAllFilters={handleResetAllFilters}
+          onOpenVibeMatch={() => setRetakeMatchSignal((n) => n + 1)}
           beforeGridSlot={
             trendSignal ? (
               <InlineVibeMatchTeaser
@@ -441,6 +478,8 @@ export default function LondonNeighbourhoodPage() {
                 moodSource={moodSource}
                 onConfirmMood={handleConfirmMood}
                 onMatchComplete={handleInlineMatchComplete}
+                hidePostMatchCard
+                openSignal={retakeMatchSignal}
               />
             ) : null
           }
@@ -453,18 +492,19 @@ export default function LondonNeighbourhoodPage() {
             <section
               id="destination-vibe-signature"
               style={{
-                background: '#111419',
-                border: '1px solid rgba(230, 197, 135, 0.22)',
-                borderRadius: '18px',
-                padding: '22px'
+                background: '#FFFFFF',
+                border: '1px solid rgba(17, 19, 24, 0.08)',
+                borderRadius: '20px',
+                padding: '24px',
+                boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)'
               }}
             >
               <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '12px', marginBottom: '16px' }}>
                 <div>
-                  <div style={{ fontSize: '10.5px', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#e6c587', fontWeight: 700, marginBottom: '4px' }}>
+                  <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.12em', color: '#4F46E5', fontWeight: 700, marginBottom: '4px' }}>
                     Atmosvibe Canonical Destination Signature · {hood.postcode}
                   </div>
-                  <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '22px', fontWeight: 500, margin: 0, color: '#f8f7f4' }}>
+                  <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '23px', fontWeight: 600, margin: 0, color: '#111318' }}>
                     How {hood.cityName} Actually Feels: 5-Pillar Vibe Signature
                   </h2>
                 </div>
@@ -472,60 +512,60 @@ export default function LondonNeighbourhoodPage() {
                   href={`https://atmosvibe.io/signatures/london/${hood.slug}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ fontSize: '12px', color: '#7dd3fc', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '2px' }}
+                  style={{ fontSize: '12px', color: '#4F46E5', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '2px' }}
                 >
                   View canonical {hood.cityName} sensory dataset on Atmosvibe ↗
                 </a>
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '12px', marginBottom: '16px' }}>
-                <div style={{ background: 'rgba(255, 255, 255, 0.025)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '14px', padding: '14px 16px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#6ee7b7', marginBottom: '6px' }}>
+                <div style={{ background: '#FAF9F6', border: '1px solid rgba(17, 19, 24, 0.07)', borderRadius: '14px', padding: '14px 16px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#059669', marginBottom: '6px' }}>
                     <Volume2 size={13} /> Sleep &amp; Sound
                   </div>
-                  <div style={{ fontSize: '14px', fontWeight: 600, color: '#f8f7f4', marginBottom: '5px' }}>
+                  <div style={{ fontSize: '14px', fontWeight: 700, color: '#111318', marginBottom: '5px' }}>
                     {hood.destinationVibeSignature.sleepAndSound?.headline}
                   </div>
-                  <p style={{ margin: 0, fontSize: '12.5px', color: 'rgba(248, 247, 244, 0.74)', lineHeight: 1.55 }}>
+                  <p style={{ margin: 0, fontSize: '12.5px', color: '#374151', lineHeight: 1.55 }}>
                     {hood.destinationVibeSignature.sleepAndSound?.summary}
                   </p>
                 </div>
 
-                <div style={{ background: 'rgba(255, 255, 255, 0.025)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '14px', padding: '14px 16px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#e6c587', marginBottom: '6px' }}>
+                <div style={{ background: '#FAF9F6', border: '1px solid rgba(17, 19, 24, 0.07)', borderRadius: '14px', padding: '14px 16px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#D97706', marginBottom: '6px' }}>
                     <Sun size={13} /> Design &amp; Light
                   </div>
-                  <div style={{ fontSize: '14px', fontWeight: 600, color: '#f8f7f4', marginBottom: '5px' }}>
+                  <div style={{ fontSize: '14px', fontWeight: 700, color: '#111318', marginBottom: '5px' }}>
                     {hood.destinationVibeSignature.designAndLight?.headline}
                   </div>
-                  <p style={{ margin: 0, fontSize: '12.5px', color: 'rgba(248, 247, 244, 0.74)', lineHeight: 1.55 }}>
+                  <p style={{ margin: 0, fontSize: '12.5px', color: '#374151', lineHeight: 1.55 }}>
                     {hood.destinationVibeSignature.designAndLight?.summary}
                   </p>
                 </div>
 
-                <div style={{ background: 'rgba(255, 255, 255, 0.025)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '14px', padding: '14px 16px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#7dd3fc', marginBottom: '6px' }}>
+                <div style={{ background: '#FAF9F6', border: '1px solid rgba(17, 19, 24, 0.07)', borderRadius: '14px', padding: '14px 16px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#E11D74', marginBottom: '6px' }}>
                     <Users size={13} /> Host Vibe
                   </div>
-                  <div style={{ fontSize: '14px', fontWeight: 600, color: '#f8f7f4', marginBottom: '5px' }}>
+                  <div style={{ fontSize: '14px', fontWeight: 700, color: '#111318', marginBottom: '5px' }}>
                     {hood.destinationVibeSignature.hostVibe?.headline}
                   </div>
-                  <p style={{ margin: 0, fontSize: '12.5px', color: 'rgba(248, 247, 244, 0.74)', lineHeight: 1.55 }}>
+                  <p style={{ margin: 0, fontSize: '12.5px', color: '#374151', lineHeight: 1.55 }}>
                     {hood.destinationVibeSignature.hostVibe?.summary}
                   </p>
                 </div>
 
-                <div style={{ background: 'rgba(255, 255, 255, 0.025)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '14px', padding: '14px 16px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#fbbf24', marginBottom: '6px' }}>
+                <div style={{ background: '#FAF9F6', border: '1px solid rgba(17, 19, 24, 0.07)', borderRadius: '14px', padding: '14px 16px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#4F46E5', marginBottom: '6px' }}>
                     <Clock size={13} /> Best Time &amp; Time-of-Day Shift
                   </div>
-                  <div style={{ fontSize: '13px', fontWeight: 600, color: '#f8f7f4', marginBottom: '6px', lineHeight: 1.45 }}>
+                  <div style={{ fontSize: '13px', fontWeight: 700, color: '#111318', marginBottom: '6px', lineHeight: 1.45 }}>
                     {hood.destinationVibeSignature.bestTimeOfDay}
                   </div>
-                  <div style={{ fontSize: '12px', color: 'rgba(248, 247, 244, 0.72)', lineHeight: 1.5, display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                    <span><strong>Morning:</strong> {hood.destinationVibeSignature.timeOfDayShift?.morning}</span>
-                    <span><strong>Golden Hour:</strong> {hood.destinationVibeSignature.timeOfDayShift?.goldenHour}</span>
-                    <span><strong>After Dark:</strong> {hood.destinationVibeSignature.timeOfDayShift?.afterDark}</span>
+                  <div style={{ fontSize: '12px', color: '#374151', lineHeight: 1.5, display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                    <span><strong style={{ color: '#111318' }}>Morning:</strong> {hood.destinationVibeSignature.timeOfDayShift?.morning}</span>
+                    <span><strong style={{ color: '#111318' }}>Golden Hour:</strong> {hood.destinationVibeSignature.timeOfDayShift?.goldenHour}</span>
+                    <span><strong style={{ color: '#111318' }}>After Dark:</strong> {hood.destinationVibeSignature.timeOfDayShift?.afterDark}</span>
                   </div>
                 </div>
               </div>
@@ -535,15 +575,15 @@ export default function LondonNeighbourhoodPage() {
                   {ATMOSVIBE_AXES.map((axis) => {
                     const score = hood.supplySignature[axis.key] ?? 50;
                     return (
-                      <div key={axis.key} style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.07)', borderRadius: '10px', padding: '10px 12px' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11.5px', fontWeight: 600, marginBottom: '5px' }}>
-                          <span style={{ color: '#f8f7f4' }}>{axis.label}</span>
-                          <span style={{ color: '#6ee7b7' }}>{score}/100</span>
+                      <div key={axis.key} style={{ background: '#F8FAFC', border: '1px solid rgba(17, 19, 24, 0.07)', borderRadius: '12px', padding: '10px 12px' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11.5px', fontWeight: 700, marginBottom: '5px' }}>
+                          <span style={{ color: '#111318' }}>{axis.label}</span>
+                          <span style={{ color: '#059669' }}>{score}/100</span>
                         </div>
-                        <div style={{ height: '5px', borderRadius: '999px', background: 'rgba(255,255,255,0.1)', overflow: 'hidden', marginBottom: '5px' }}>
-                          <div style={{ width: `${Math.min(100, score)}%`, height: '100%', background: 'linear-gradient(90deg, #38bdf8, #6ee7b7)', borderRadius: '999px' }} />
+                        <div style={{ height: '6px', borderRadius: '999px', background: 'rgba(17, 19, 24, 0.08)', overflow: 'hidden', marginBottom: '5px' }}>
+                          <div style={{ width: `${Math.min(100, score)}%`, height: '100%', background: 'linear-gradient(90deg, #4F46E5, #10B981)', borderRadius: '999px' }} />
                         </div>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10px', color: 'rgba(248, 247, 244, 0.5)' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10px', color: '#6B7280' }}>
                           <span>{axis.lowLabel}</span>
                           <span style={{ textAlign: 'right' }}>{axis.highLabel}</span>
                         </div>
@@ -555,7 +595,7 @@ export default function LondonNeighbourhoodPage() {
 
               {hood.dispersionCorridors?.length > 0 && (
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', paddingTop: '6px' }}>
-                  <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#6ee7b7', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                  <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#059669', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                     <MapPin size={12} /> Quiet Dispersion Corridors:
                   </span>
                   {hood.dispersionCorridors.map((corridor) => (
@@ -563,11 +603,12 @@ export default function LondonNeighbourhoodPage() {
                       key={corridor.id}
                       style={{
                         fontSize: '12px',
-                        color: 'rgba(248, 247, 244, 0.85)',
-                        background: 'rgba(110, 231, 183, 0.08)',
-                        border: '1px solid rgba(110, 231, 183, 0.24)',
+                        fontWeight: 600,
+                        color: '#065F46',
+                        background: '#ECFDF5',
+                        border: '1px solid #A7F3D0',
                         borderRadius: '999px',
-                        padding: '4px 10px'
+                        padding: '4px 11px'
                       }}
                     >
                       {corridor.name} · {corridor.walkFromPeak}
@@ -579,7 +620,7 @@ export default function LondonNeighbourhoodPage() {
           )}
 
           {/* 1. NON-BOOKABLE NEIGHBOURHOOD VIBE CHECKLIST (SEO/GEO ITEMLIST) */}
-          <VibeChecklistCard neighbourhoodId={hood.id} neighbourhoodName={hood.cityName} />
+          <VibeChecklistCard neighbourhoodId={hood.id} neighbourhoodName={hood.cityName} tone="light" />
 
           {/* 2. LAYERED NATIVE <details> LOCAL GEMS DIRECTORY (100% IN DOM FOR SEO/GEO) */}
           {hood.gems?.length > 0 && (
@@ -587,10 +628,11 @@ export default function LondonNeighbourhoodPage() {
               id="local-gems-directory"
               open
               style={{
-                background: '#111419',
-                border: '1px solid rgba(255, 255, 255, 0.09)',
-                borderRadius: '18px',
-                padding: '18px 22px'
+                background: '#FFFFFF',
+                border: '1px solid rgba(17, 19, 24, 0.08)',
+                borderRadius: '20px',
+                padding: '20px 24px',
+                boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)'
               }}
             >
               <summary
@@ -605,14 +647,14 @@ export default function LondonNeighbourhoodPage() {
                 }}
               >
                 <div>
-                  <div style={{ fontSize: '10.5px', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#6ee7b7', fontWeight: 600, marginBottom: '3px' }}>
+                  <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.12em', color: '#059669', fontWeight: 700, marginBottom: '3px' }}>
                     Field-Checked Local Gems · 5-Pillar Vibe Signatures
                   </div>
-                  <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '20px', fontWeight: 500, margin: 0, color: '#f8f7f4' }}>
+                  <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 600, margin: 0, color: '#111318' }}>
                     All {hood.gems.length} Independent {hood.cityName} Local Gems
                   </h2>
                 </div>
-                <span style={{ fontSize: '12px', color: 'rgba(248, 247, 244, 0.64)', fontWeight: 600 }}>
+                <span style={{ fontSize: '12px', color: '#4B5563', fontWeight: 600 }}>
                   {hood.gems.length} local spots{activeMoodObj ? ` · Ranked for ${activeMoodObj.label}` : ''} ▾
                 </span>
               </summary>
@@ -625,8 +667,8 @@ export default function LondonNeighbourhoodPage() {
                     <article
                       key={gem.id || gem.name}
                       style={{
-                        background: isGemMoodMatch ? 'rgba(16, 185, 129, 0.06)' : 'rgba(255, 255, 255, 0.025)',
-                        border: isGemMoodMatch ? '1px solid rgba(110, 231, 183, 0.34)' : '1px solid rgba(255, 255, 255, 0.08)',
+                        background: isGemMoodMatch ? activeAccent.soft : '#FAF9F6',
+                        border: isGemMoodMatch ? `1px solid ${activeAccent.border}` : '1px solid rgba(17, 19, 24, 0.07)',
                         borderRadius: '14px',
                         padding: '16px',
                         display: 'flex',
@@ -645,34 +687,34 @@ export default function LondonNeighbourhoodPage() {
                                 fontWeight: 700,
                                 letterSpacing: '0.08em',
                                 textTransform: 'uppercase',
-                                color: '#6ee7b7',
-                                background: 'rgba(16, 185, 129, 0.16)',
-                                border: '1px solid rgba(110, 231, 183, 0.42)',
+                                color: activeAccent.text,
+                                background: '#FFFFFF',
+                                border: `1px solid ${activeAccent.border}`,
                                 borderRadius: '999px',
-                                padding: '2px 8px'
+                                padding: '2px 9px'
                               }}
                             >
-                              Mood Match · {activeMoodObj.label}
+                              {activeMoodObj.label} Fit
                             </span>
                           </div>
                         )}
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px', marginBottom: '6px' }}>
-                          <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '18px', fontWeight: 500, margin: 0, color: '#f8f7f4' }}>
-                            <Link to={gemUrl} style={{ color: '#f8f7f4', textDecoration: 'none' }}>
+                          <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '18px', fontWeight: 600, margin: 0, color: '#111318' }}>
+                            <Link to={gemUrl} style={{ color: '#111318', textDecoration: 'none' }}>
                               {gem.name}
                             </Link>
                           </h3>
                           {(gem.walkTime || gem.badge) && (
-                            <span style={{ fontSize: '11px', color: '#6ee7b7', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                            <span style={{ fontSize: '11px', color: '#059669', fontWeight: 700, whiteSpace: 'nowrap' }}>
                               {gem.walkTime || gem.badge}
                             </span>
                           )}
                         </div>
-                        <p style={{ margin: '0 0 8px 0', fontSize: '12.5px', color: 'rgba(248, 247, 244, 0.78)', lineHeight: 1.55 }}>
+                        <p style={{ margin: '0 0 8px 0', fontSize: '12.5px', color: '#374151', lineHeight: 1.55 }}>
                           {gem.desc || gem.why || gem.tagline}
                         </p>
                         {gem.bestWindow && (
-                          <div style={{ fontSize: '12px', color: '#6ee7b7', fontWeight: 600 }}>
+                          <div style={{ fontSize: '12px', color: '#059669', fontWeight: 600 }}>
                             Best window: {gem.bestWindow}
                           </div>
                         )}
@@ -684,8 +726,8 @@ export default function LondonNeighbourhoodPage() {
                           alignItems: 'center',
                           gap: '5px',
                           fontSize: '12px',
-                          fontWeight: 600,
-                          color: '#7dd3fc',
+                          fontWeight: 700,
+                          color: '#4F46E5',
                           textDecoration: 'none',
                           marginTop: '4px'
                         }}
@@ -705,6 +747,7 @@ export default function LondonNeighbourhoodPage() {
             cityName={hood.cityName}
             tribes={hood.whoYoullMeetTribes}
             quiz={hood.localVibeQuiz}
+            tone="light"
           />
 
           {/* 3. LAYERED NATIVE <details> HOTEL COMPARISON & 5-PILLAR STAY SIGNATURES */}
@@ -713,10 +756,11 @@ export default function LondonNeighbourhoodPage() {
               id="hotel-compare-table"
               open
               style={{
-                background: '#111419',
-                border: '1px solid rgba(255, 255, 255, 0.09)',
-                borderRadius: '18px',
-                padding: '18px 22px'
+                background: '#FFFFFF',
+                border: '1px solid rgba(17, 19, 24, 0.08)',
+                borderRadius: '20px',
+                padding: '20px 24px',
+                boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)'
               }}
             >
               <summary
@@ -731,14 +775,14 @@ export default function LondonNeighbourhoodPage() {
                 }}
               >
                 <div>
-                  <div style={{ fontSize: '10.5px', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#e6c587', fontWeight: 600, marginBottom: '3px' }}>
+                  <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.12em', color: '#FF5733', fontWeight: 700, marginBottom: '3px' }}>
                     Quick Comparison · 5-Pillar Hotel Signatures
                   </div>
-                  <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '20px', fontWeight: 500, margin: 0, color: '#f8f7f4' }}>
+                  <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 600, margin: 0, color: '#111318' }}>
                     Compare {hood.cityName} Stays Side-by-Side
                   </h2>
                 </div>
-                <span style={{ fontSize: '12px', color: 'rgba(248, 247, 244, 0.64)', fontWeight: 600 }}>
+                <span style={{ fontSize: '12px', color: '#4B5563', fontWeight: 600 }}>
                   {hood.stays.length} verified stays{activeMoodObj ? ` · Ranked for ${activeMoodObj.label}` : ''} ▾
                 </span>
               </summary>
@@ -749,8 +793,8 @@ export default function LondonNeighbourhoodPage() {
                     marginTop: '14px',
                     padding: '12px 14px',
                     borderRadius: '12px',
-                    background: 'rgba(125, 211, 252, 0.08)',
-                    border: '1px solid rgba(125, 211, 252, 0.25)',
+                    background: '#EEF2FF',
+                    border: '1px solid #C7D2FE',
                     display: 'flex',
                     flexWrap: 'wrap',
                     alignItems: 'center',
@@ -758,7 +802,7 @@ export default function LondonNeighbourhoodPage() {
                     gap: '10px'
                   }}
                 >
-                  <span style={{ fontSize: '13px', color: '#f8f7f4', fontWeight: 600 }}>
+                  <span style={{ fontSize: '13px', color: '#1E1B4B', fontWeight: 600 }}>
                     Head-to-Head Scout Breakdown: {comparison.headline}
                   </span>
                   <Link
@@ -766,7 +810,7 @@ export default function LondonNeighbourhoodPage() {
                     style={{
                       fontSize: '12.5px',
                       fontWeight: 700,
-                      color: '#7dd3fc',
+                      color: '#4F46E5',
                       textDecoration: 'none',
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -781,20 +825,20 @@ export default function LondonNeighbourhoodPage() {
 
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginTop: '14px' }}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px' }}>
-                  <span style={{ fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(248,247,244,0.56)', marginRight: '2px' }}>
-                    Aesthetic
+                  <span style={{ fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#6B7280', marginRight: '2px' }}>
+                    Style
                   </span>
                   <button
                     type="button"
                     onClick={() => handleSelectStayAesthetic(null)}
                     style={{
-                      padding: '4px 10px',
+                      padding: '5px 11px',
                       borderRadius: '999px',
                       fontSize: '11.5px',
-                      fontWeight: 600,
-                      background: !stayAesthetic ? '#f8f7f4' : 'rgba(255,255,255,0.05)',
-                      border: !stayAesthetic ? '1px solid #f8f7f4' : '1px solid rgba(255,255,255,0.14)',
-                      color: !stayAesthetic ? '#0b0d10' : 'rgba(248,247,244,0.82)',
+                      fontWeight: 700,
+                      background: !stayAesthetic ? '#111318' : '#F3F4F6',
+                      border: !stayAesthetic ? '1px solid #111318' : '1px solid #E5E7EB',
+                      color: !stayAesthetic ? '#FFFFFF' : '#374151',
                       cursor: 'pointer'
                     }}
                   >
@@ -806,13 +850,13 @@ export default function LondonNeighbourhoodPage() {
                       type="button"
                       onClick={() => handleSelectStayAesthetic(stayAesthetic === aes.id ? null : aes.id)}
                       style={{
-                        padding: '4px 10px',
+                        padding: '5px 11px',
                         borderRadius: '999px',
                         fontSize: '11.5px',
-                        fontWeight: 600,
-                        background: stayAesthetic === aes.id ? '#f8f7f4' : 'rgba(255,255,255,0.05)',
-                        border: stayAesthetic === aes.id ? '1px solid #f8f7f4' : '1px solid rgba(255,255,255,0.14)',
-                        color: stayAesthetic === aes.id ? '#0b0d10' : 'rgba(248,247,244,0.82)',
+                        fontWeight: 700,
+                        background: stayAesthetic === aes.id ? '#111318' : '#F3F4F6',
+                        border: stayAesthetic === aes.id ? '1px solid #111318' : '1px solid #E5E7EB',
+                        color: stayAesthetic === aes.id ? '#FFFFFF' : '#374151',
                         cursor: 'pointer'
                       }}
                     >
@@ -823,8 +867,8 @@ export default function LondonNeighbourhoodPage() {
 
                 {availableStayExclusions.length > 0 && (
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px' }}>
-                    <span style={{ fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(248,247,244,0.56)', marginRight: '2px' }}>
-                      Not for me
+                    <span style={{ fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#6B7280', marginRight: '2px' }}>
+                      Dealbreakers
                     </span>
                     {availableStayExclusions.map((ex) => {
                       const activeEx = excludedTraits.includes(ex.id);
@@ -834,13 +878,13 @@ export default function LondonNeighbourhoodPage() {
                           type="button"
                           onClick={() => handleToggleExcludedTrait(ex.id)}
                           style={{
-                            padding: '4px 10px',
+                            padding: '5px 11px',
                             borderRadius: '999px',
                             fontSize: '11.5px',
-                            fontWeight: 600,
-                            background: activeEx ? 'rgba(148,163,184,0.24)' : 'rgba(255,255,255,0.05)',
-                            border: activeEx ? '1px solid rgba(203,213,225,0.5)' : '1px solid rgba(255,255,255,0.14)',
-                            color: activeEx ? '#f8fafc' : 'rgba(248,247,244,0.82)',
+                            fontWeight: 700,
+                            background: activeEx ? '#FFE4E6' : '#F3F4F6',
+                            border: activeEx ? '1px solid #FDA4AF' : '1px solid #E5E7EB',
+                            color: activeEx ? '#BE123C' : '#374151',
                             cursor: 'pointer'
                           }}
                         >
@@ -855,7 +899,7 @@ export default function LondonNeighbourhoodPage() {
               <div style={{ overflowX: 'auto', marginTop: '14px' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', textAlign: 'left' }}>
                   <thead>
-                    <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.12)', color: 'rgba(248, 247, 244, 0.56)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                    <tr style={{ borderBottom: '1px solid rgba(17, 19, 24, 0.12)', color: '#6B7280', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                       <th style={{ padding: '10px 12px 10px 0' }}>Stay</th>
                       <th style={{ padding: '10px 12px' }}>Vibe Match</th>
                       <th style={{ padding: '10px 12px' }}>Best For</th>
@@ -872,9 +916,9 @@ export default function LondonNeighbourhoodPage() {
                       const isStayMoodMatch = Boolean(activeMoodObj && Array.isArray(stay.moodTags) && stay.moodTags.includes(activeMoodObj.id));
                       const isStayFlagged = flaggedDirectoryStayIds.includes(stay.id);
                       return (
-                        <tr key={stay.id} style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.06)', color: 'rgba(248, 247, 244, 0.84)' }}>
-                          <td style={{ padding: '12px 12px 12px 0', fontWeight: 600 }}>
-                            <Link to={stayUrl} style={{ color: '#f8f7f4', textDecoration: 'underline', textDecorationColor: 'rgba(230, 197, 135, 0.4)', textUnderlineOffset: '3px' }}>
+                        <tr key={stay.id} style={{ borderBottom: '1px solid rgba(17, 19, 24, 0.06)', color: '#374151' }}>
+                          <td style={{ padding: '12px 12px 12px 0', fontWeight: 700, color: '#111318' }}>
+                            <Link to={stayUrl} style={{ color: '#111318', textDecoration: 'underline', textDecorationColor: 'rgba(79, 70, 229, 0.35)', textUnderlineOffset: '3px' }}>
                               {stay.name}
                             </Link>
                             {isStayMoodMatch && (
@@ -884,17 +928,17 @@ export default function LondonNeighbourhoodPage() {
                                   marginLeft: '8px',
                                   fontSize: '10px',
                                   fontWeight: 700,
-                                  letterSpacing: '0.07em',
+                                  letterSpacing: '0.06em',
                                   textTransform: 'uppercase',
-                                  color: '#6ee7b7',
-                                  background: 'rgba(16, 185, 129, 0.16)',
-                                  border: '1px solid rgba(110, 231, 183, 0.42)',
+                                  color: activeAccent.text,
+                                  background: activeAccent.soft,
+                                  border: `1px solid ${activeAccent.border}`,
                                   borderRadius: '999px',
-                                  padding: '2px 7px',
+                                  padding: '2px 8px',
                                   verticalAlign: 'middle'
                                 }}
                               >
-                                Mood Match
+                                {activeMoodObj.label} Fit
                               </span>
                             )}
                             {isStayFlagged && (
@@ -903,25 +947,25 @@ export default function LondonNeighbourhoodPage() {
                                   display: 'inline-block',
                                   marginLeft: '8px',
                                   fontSize: '10px',
-                                  fontWeight: 600,
-                                  color: '#cbd5e1',
-                                  background: 'rgba(148, 163, 184, 0.14)',
-                                  border: '1px solid rgba(148, 163, 184, 0.34)',
+                                  fontWeight: 700,
+                                  color: '#BE123C',
+                                  background: '#FFE4E6',
+                                  border: '1px solid #FDA4AF',
                                   borderRadius: '999px',
-                                  padding: '2px 7px',
+                                  padding: '2px 8px',
                                   verticalAlign: 'middle'
                                 }}
                               >
-                                Not for me
+                                Dealbreaker match
                               </span>
                             )}
                           </td>
-                          <td style={{ padding: '12px', color: '#6ee7b7', fontWeight: 600 }}>{stay.vibeMatchBase}%</td>
+                          <td style={{ padding: '12px', color: '#059669', fontWeight: 700 }}>{stay.vibeMatchBase}%</td>
                           <td style={{ padding: '12px' }}>{stay.bestFor || stay.loveThisIf}</td>
-                          <td style={{ padding: '12px', color: 'rgba(248, 247, 244, 0.64)' }}>{stay.walkability}</td>
-                          <td style={{ padding: '12px', textAlign: 'right', fontWeight: 700, color: '#f8f7f4', whiteSpace: 'nowrap' }}>£{rate}/nt</td>
+                          <td style={{ padding: '12px', color: '#6B7280' }}>{stay.walkability}</td>
+                          <td style={{ padding: '12px', textAlign: 'right', fontWeight: 700, color: '#111318', whiteSpace: 'nowrap' }}>£{rate}/nt</td>
                           <td style={{ padding: '12px 0 12px 12px', textAlign: 'right', whiteSpace: 'nowrap' }}>
-                            <Link to={stayUrl} style={{ color: '#7dd3fc', fontWeight: 600, fontSize: '12px', textDecoration: 'none' }}>
+                            <Link to={stayUrl} style={{ color: '#4F46E5', fontWeight: 700, fontSize: '12px', textDecoration: 'none' }}>
                               Read Full Stay Signature →
                             </Link>
                           </td>
@@ -939,18 +983,19 @@ export default function LondonNeighbourhoodPage() {
             <section
               id="curated-tours-signatures"
               style={{
-                background: '#111419',
-                border: '1px solid rgba(255, 255, 255, 0.09)',
-                borderRadius: '18px',
-                padding: '20px 22px'
+                background: '#FFFFFF',
+                border: '1px solid rgba(17, 19, 24, 0.08)',
+                borderRadius: '20px',
+                padding: '22px 24px',
+                boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)'
               }}
             >
-              <div style={{ fontSize: '10.5px', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#a78bfa', fontWeight: 600, marginBottom: '4px' }}>
+              <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.12em', color: '#7C3AED', fontWeight: 700, marginBottom: '4px' }}>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                   <Sparkles size={12} /> Guided Walks &amp; Sensory Experiences
                 </span>
               </div>
-              <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '20px', fontWeight: 500, margin: '0 0 14px 0', color: '#f8f7f4' }}>
+              <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 600, margin: '0 0 14px 0', color: '#111318' }}>
                 Curated {hood.cityName} Tours &amp; Experiences
               </h2>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '12px' }}>
@@ -958,50 +1003,50 @@ export default function LondonNeighbourhoodPage() {
                   <article
                     key={tour.id}
                     style={{
-                      background: 'rgba(255, 255, 255, 0.025)',
-                      border: '1px solid rgba(255, 255, 255, 0.08)',
+                      background: '#FAF9F6',
+                      border: '1px solid rgba(17, 19, 24, 0.07)',
                       borderRadius: '14px',
                       padding: '16px'
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px', marginBottom: '6px' }}>
-                      <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '17px', fontWeight: 500, margin: 0, color: '#f8f7f4' }}>
+                      <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '17px', fontWeight: 600, margin: 0, color: '#111318' }}>
                         {tour.name}
                       </h3>
-                      <span style={{ fontSize: '12px', color: '#6ee7b7', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                      <span style={{ fontSize: '12px', color: '#059669', fontWeight: 700, whiteSpace: 'nowrap' }}>
                         {tour.price ? `£${tour.price}` : tour.duration}
                       </span>
                     </div>
-                    <div style={{ fontSize: '11.5px', color: 'rgba(248, 247, 244, 0.56)', marginBottom: '8px' }}>
+                    <div style={{ fontSize: '11.5px', color: '#6B7280', marginBottom: '8px' }}>
                       {tour.category}{tour.duration ? ` · ${tour.duration}` : ''}
                     </div>
-                    <p style={{ margin: '0 0 8px 0', fontSize: '12.5px', color: 'rgba(248, 247, 244, 0.8)', lineHeight: 1.55 }}>
+                    <p style={{ margin: '0 0 8px 0', fontSize: '12.5px', color: '#374151', lineHeight: 1.55 }}>
                       {tour.whyShort}
                     </p>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '12px', color: 'rgba(248, 247, 244, 0.72)', lineHeight: 1.45 }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '12px', color: '#4B5563', lineHeight: 1.45 }}>
                       {tour.soundAndAtmosphere?.headline && (
-                        <div><strong style={{ color: '#6ee7b7' }}>Atmosphere:</strong> {tour.soundAndAtmosphere.headline}</div>
+                        <div><strong style={{ color: '#059669' }}>Atmosphere:</strong> {tour.soundAndAtmosphere.headline}</div>
                       )}
                       {tour.designAndSetting?.headline && (
-                        <div><strong style={{ color: '#e6c587' }}>Design &amp; Setting:</strong> {tour.designAndSetting.headline}</div>
+                        <div><strong style={{ color: '#D97706' }}>Design &amp; Setting:</strong> {tour.designAndSetting.headline}</div>
                       )}
                       {tour.timeOfDayShift && (
-                        <div><strong style={{ color: '#f8f7f4' }}>Time-of-Day Shift:</strong> {tour.timeOfDayShift.morning} · {tour.timeOfDayShift.evening}</div>
+                        <div><strong style={{ color: '#111318' }}>Time-of-Day Shift:</strong> {tour.timeOfDayShift.morning} · {tour.timeOfDayShift.evening}</div>
                       )}
                       {tour.hostVibe?.warmthVerdict && (
-                        <div><strong style={{ color: '#7dd3fc' }}>Host Vibe:</strong> {tour.hostVibe.warmthVerdict}</div>
+                        <div><strong style={{ color: '#4F46E5' }}>Host Vibe:</strong> {tour.hostVibe.warmthVerdict}</div>
                       )}
                       {tour.bestWindow && (
-                        <div><strong style={{ color: '#f8f7f4' }}>Best Window:</strong> {tour.bestWindow}</div>
+                        <div><strong style={{ color: '#111318' }}>Best Window:</strong> {tour.bestWindow}</div>
                       )}
                       {tour.whoYoullMeet && (
-                        <div><strong style={{ color: '#7dd3fc' }}>Who You’ll Meet:</strong> {tour.whoYoullMeet}</div>
+                        <div><strong style={{ color: '#E11D74' }}>Who You’ll Meet:</strong> {tour.whoYoullMeet}</div>
                       )}
                       {tour.insiderTip && (
-                        <div><strong style={{ color: '#e6c587' }}>Insider Tip:</strong> {tour.insiderTip}</div>
+                        <div><strong style={{ color: '#D97706' }}>Insider Tip:</strong> {tour.insiderTip}</div>
                       )}
                       {tour.skipThisIf && (
-                        <div style={{ color: 'rgba(248, 247, 244, 0.58)' }}><strong>Skip if:</strong> {tour.skipThisIf}</div>
+                        <div style={{ color: '#6B7280' }}><strong style={{ color: '#B45309' }}>Skip if:</strong> {tour.skipThisIf}</div>
                       )}
                     </div>
                   </article>
@@ -1014,16 +1059,17 @@ export default function LondonNeighbourhoodPage() {
           {faqsList.length > 0 && (
             <section
               style={{
-                background: '#111419',
-                border: '1px solid rgba(255, 255, 255, 0.09)',
-                borderRadius: '18px',
-                padding: '20px 22px'
+                background: '#FFFFFF',
+                border: '1px solid rgba(17, 19, 24, 0.08)',
+                borderRadius: '20px',
+                padding: '22px 24px',
+                boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)'
               }}
             >
-              <div style={{ fontSize: '10.5px', textTransform: 'uppercase', letterSpacing: '0.14em', color: 'rgba(248, 247, 244, 0.52)', fontWeight: 600, marginBottom: '4px' }}>
+              <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.12em', color: '#6B7280', fontWeight: 700, marginBottom: '4px' }}>
                 {hood.cityName} ({hood.postcode}) · Insider FAQ
               </div>
-              <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '20px', fontWeight: 500, margin: '0 0 14px 0', color: '#f8f7f4' }}>
+              <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 600, margin: '0 0 14px 0', color: '#111318' }}>
                 Frequently asked questions about {hood.cityName}
               </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -1032,17 +1078,17 @@ export default function LondonNeighbourhoodPage() {
                     key={idx}
                     open={idx === 0}
                     style={{
-                      background: 'rgba(255, 255, 255, 0.025)',
-                      border: '1px solid rgba(255, 255, 255, 0.08)',
+                      background: '#FAF9F6',
+                      border: '1px solid rgba(17, 19, 24, 0.07)',
                       borderRadius: '12px',
                       padding: '12px 14px'
                     }}
                   >
-                    <summary style={{ cursor: 'pointer', listStyle: 'none', color: '#f8f7f4', fontSize: '13.5px', fontWeight: 600, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
+                    <summary style={{ cursor: 'pointer', listStyle: 'none', color: '#111318', fontSize: '13.5px', fontWeight: 700, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
                       <span>{item.q}</span>
-                      <span style={{ color: '#e6c587', flexShrink: 0 }}>▾</span>
+                      <span style={{ color: '#4F46E5', flexShrink: 0 }}>▾</span>
                     </summary>
-                    <p style={{ margin: '8px 0 0 0', fontSize: '13px', color: 'rgba(248, 247, 244, 0.78)', lineHeight: 1.6 }}>
+                    <p style={{ margin: '8px 0 0 0', fontSize: '13px', color: '#374151', lineHeight: 1.6 }}>
                       {item.a}
                     </p>
                   </details>
@@ -1056,6 +1102,8 @@ export default function LondonNeighbourhoodPage() {
             hood={hood}
             address={`${hood.cityName}, London`}
             postcode={hood.postcode}
+            tone="light"
+            vibeMatchHref={vibeMatchHref}
           />
         </div>
       </div>

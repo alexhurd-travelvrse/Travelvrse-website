@@ -15,7 +15,7 @@ import Layout from '../components/Layout';
 import Footer from '../components/Footer';
 import FieldVerificationPanel from '../components/FieldVerificationPanel';
 import QuickAnswerFitStrip from '../components/QuickAnswerFitStrip';
-import { buildPlaceFaqsList, buildPlaceJsonLd, buildPlaceLoveThisIf, buildPlaceMeta, buildPlaceQuickAnswer, getPlaceBySlug, toAbsoluteImageUrl } from '../data/buildDestinationJsonLd';
+import { buildPlaceFaqsList, buildPlaceJsonLd, buildPlaceLoveThisIf, buildPlaceMeta, getPlaceBySlug, toAbsoluteImageUrl } from '../data/buildDestinationJsonLd';
 import { SITE_ORIGIN } from '../data/southBankCanonicalData';
 
 export default function LondonPlacePage() {
@@ -208,8 +208,8 @@ export default function LondonPlacePage() {
                 >
                   {gem.name}: {hood.cityName} Local Gem Signature
                 </h1>
-                <p style={{ fontSize: '15px', color: 'rgba(248, 247, 244, 0.84)', lineHeight: 1.65, margin: '0 0 8px 0' }}>
-                  <strong style={{ color: '#6ee7b7' }}>Quick Answer:</strong> {buildPlaceQuickAnswer(hood, gem)}
+                <p style={{ fontSize: '15px', color: 'rgba(248, 247, 244, 0.84)', lineHeight: 1.6, margin: '0 0 8px 0' }}>
+                  {gem.desc}
                 </p>
                 <QuickAnswerFitStrip loveThisIf={buildPlaceLoveThisIf(gem)} skipThisIf={gem.skipThisIf} />
                 <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>

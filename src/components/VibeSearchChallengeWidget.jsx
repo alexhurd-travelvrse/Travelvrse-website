@@ -21,6 +21,13 @@ import VibeConfirmationBoard from './VibeConfirmationBoard';
 import InlineVibeMatchTeaser from './InlineVibeMatchTeaser';
 import { getDestinationTrendSignal } from '../data/atmosvibeTrendSignals';
 import { ATMOSVIBE_NEIGHBOURHOODS } from '../data/atmosvibeNeighbourhoods';
+import {
+  SCENE_PREFERENCES,
+  STAY_AESTHETICS,
+  deriveVibeMatchProfile,
+  getSurfacedMoodsForNeighbourhood,
+  normaliseMoodId
+} from '../data/atmosvibeMoodTaxonomy';
 
 // Comprehensive DESTINATION-LEVEL Database (Focusing on the neighborhood, not a single hotel)
 const DESTINATION_DATABASE = {
@@ -805,12 +812,57 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
     return p || null;
   });
   const [sbSavedProfile, setSbSavedProfile] = useState(() => loadPortableVibeProfile('southbank'));
+  const sbSurfacedMoods = useMemo(
+    () =>
+      ATMOSVIBE_NEIGHBOURHOODS.southbank
+        ? getSurfacedMoodsForNeighbourhood(ATMOSVIBE_NEIGHBOURHOODS.southbank, southBankTrendSignal)
+        : [],
+    [southBankTrendSignal]
+  );
+  const [sbProvisionalProfile, setSbProvisionalProfile] = useState(() => {
+    const loaded = loadPortableVibeProfile('southbank');
+    if (loaded?.v7Profile) return loaded.v7Profile;
+    if (loaded?.picks?.length >= 4) return deriveVibeMatchProfile(loaded.picks, []);
+    return null;
+  });
+  const [sbActiveMood, setSbActiveMood] = useState(() => {
+    if (typeof window === 'undefined') return null;
+    return normaliseMoodId(new URLSearchParams(window.location.search).get('mood'));
+  });
+  const [sbMoodSource, setSbMoodSource] = useState(null);
+  const [sbScenePreference, setSbScenePreference] = useState(() => {
+    if (typeof window === 'undefined') return 'balanced';
+    const sc = new URLSearchParams(window.location.search).get('scene');
+    return sc && SCENE_PREFERENCES[sc] ? sc : 'balanced';
+  });
+  const [sbDiscoveryInterest, setSbDiscoveryInterest] = useState(null);
+  const [sbStayAesthetic, setSbStayAesthetic] = useState(null);
+  const [sbAcousticPreference, setSbAcousticPreference] = useState(null);
+  const [sbExcludedTraits, setSbExcludedTraits] = useState([]);
+  const [sbRetakeSignal, setSbRetakeSignal] = useState(0);
+
   const handleSelectSbTrendTag = (tagId) => {
     setActiveTrendTag(tagId || null);
     if (typeof window !== 'undefined') {
       const url = new URL(window.location.href);
       if (tagId) url.searchParams.set('vibe', tagId);
       else url.searchParams.delete('vibe');
+      window.history.replaceState({}, '', url.toString());
+    }
+  };
+
+  const handleResetSbFilters = () => {
+    setActiveTrendTag(null);
+    setSbActiveMood(null);
+    setSbMoodSource(null);
+    setSbScenePreference('balanced');
+    setSbDiscoveryInterest(null);
+    setSbStayAesthetic(null);
+    setSbAcousticPreference(null);
+    setSbExcludedTraits([]);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      ['vibe', 'mood', 'scene', 'interest', 'aesthetic'].forEach((k) => url.searchParams.delete(k));
       window.history.replaceState({}, '', url.toString());
     }
   };
@@ -2000,6 +2052,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
               cityName="South Bank"
               postcode="SE1"
               matchSlug="southbank"
+              theme="vibrant"
               picks={southBankPicks}
               gems={location.gems || []}
               stays={location.stayAnchors || []}
@@ -2011,6 +2064,32 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
               trendSignal={southBankTrendSignal}
               activeTrendTag={activeTrendTag}
               onSelectTrendTag={handleSelectSbTrendTag}
+              surfacedMoods={sbSurfacedMoods}
+              activeMood={sbActiveMood}
+              moodSource={sbMoodSource}
+              onSelectMood={(moodId, source = 'user') => {
+                const norm = normaliseMoodId(moodId);
+                setSbActiveMood(norm || null);
+                setSbMoodSource(norm ? source : null);
+              }}
+              scenePreference={sbScenePreference}
+              onSelectScenePreference={(sc) => setSbScenePreference(sc && SCENE_PREFERENCES[sc] ? sc : 'balanced')}
+              discoveryInterest={sbDiscoveryInterest}
+              onSelectDiscoveryInterest={setSbDiscoveryInterest}
+              stayAesthetic={sbStayAesthetic}
+              onSelectStayAesthetic={setSbStayAesthetic}
+              acousticPreference={sbAcousticPreference}
+              onSelectAcousticPreference={setSbAcousticPreference}
+              excludedTraits={sbExcludedTraits}
+              onToggleExcludedTrait={(traitId) =>
+                setSbExcludedTraits((prev) =>
+                  prev.includes(traitId) ? prev.filter((t) => t !== traitId) : [...prev, traitId]
+                )
+              }
+              hasMatched={Boolean(sbSavedProfile?.picks?.length >= 4)}
+              provisionalProfile={sbProvisionalProfile}
+              onResetAllFilters={handleResetSbFilters}
+              onOpenVibeMatch={() => setSbRetakeSignal((n) => n + 1)}
               beforeGridSlot={
                 southBankTrendSignal && ATMOSVIBE_NEIGHBOURHOODS.southbank ? (
                   <InlineVibeMatchTeaser
@@ -2021,9 +2100,29 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
                     trendSignal={southBankTrendSignal}
                     savedProfile={sbSavedProfile}
                     tripContext={tripContext}
-                    onMatchComplete={({ savedProfile: nextProfile, matchedTrendTag }) => {
+                    surfacedMoods={sbSurfacedMoods}
+                    provisionalProfile={sbProvisionalProfile}
+                    hidePostMatchCard
+                    openSignal={sbRetakeSignal}
+                    onMatchComplete={({ savedProfile: nextProfile, picks: nextPicks, matchedTrendTag, v7Profile: nextV7Profile }) => {
                       if (nextProfile) setSbSavedProfile(nextProfile);
+                      const computed =
+                        nextV7Profile ||
+                        deriveVibeMatchProfile(nextPicks || nextProfile?.picks || [], sbSurfacedMoods);
+                      setSbProvisionalProfile(computed);
                       if (matchedTrendTag) handleSelectSbTrendTag(matchedTrendTag);
+                      const nextScene =
+                        computed?.sceneLean && SCENE_PREFERENCES[computed.sceneLean]
+                          ? computed.sceneLean
+                          : 'balanced';
+                      setSbScenePreference(nextScene);
+                      if (computed?.stayAesthetic && STAY_AESTHETICS[computed.stayAesthetic]) {
+                        setSbStayAesthetic(computed.stayAesthetic);
+                      }
+                      if (computed?.provisionalMode?.id) {
+                        setSbActiveMood(computed.provisionalMode.id);
+                        setSbMoodSource('vibe_match');
+                      }
                       setTimeout(() => {
                         const el = document.getElementById('vcb-board-grid');
                         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });

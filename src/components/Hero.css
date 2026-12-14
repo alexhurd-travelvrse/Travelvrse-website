@@ -52,45 +52,49 @@
     text-shadow: none;
 }
 
-/* Option 3: Warm Editorial Light (Condé Nast Traveler / Kinfolk / Airbnb) */
+/* Option 3: Bright Sunlit Editorial Light (Travelvrse Brand Signature) */
 .hero-theme-3 {
-    background: #f5f2eb;
-    color: #141619;
+    background: #FAF9F6;
+    color: #111318;
 }
 .hero-theme-3 .hero-video {
-    opacity: 0.06;
+    opacity: 0.05;
 }
 .hero-theme-3 .hero-overlay {
-    background: linear-gradient(180deg, rgba(245, 242, 235, 0.86) 0%, rgba(245, 242, 235, 0.96) 75%, #f5f2eb 100%);
+    background:
+        radial-gradient(circle at 18% 24%, rgba(255, 87, 51, 0.12) 0%, transparent 48%),
+        radial-gradient(circle at 82% 22%, rgba(79, 70, 229, 0.11) 0%, transparent 50%),
+        radial-gradient(circle at 55% 78%, rgba(225, 29, 116, 0.07) 0%, transparent 45%),
+        linear-gradient(180deg, rgba(250, 249, 246, 0.86) 0%, rgba(250, 249, 246, 0.96) 75%, #FAF9F6 100%);
 }
 .hero-theme-3 .hero-headline {
     font-family: 'Playfair Display', Georgia, serif;
     font-size: clamp(2.65rem, 5vw, 4.35rem);
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.06;
     letter-spacing: -0.02em;
-    color: #141619;
+    color: #111318;
     text-shadow: none;
 }
 
 .hero-eyebrow-plain {
     font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: rgba(248, 247, 244, 0.62);
 }
 
 .hero-theme-3 .hero-eyebrow-plain {
-    color: rgba(20, 22, 25, 0.58);
+    color: #4F46E5;
 }
 
 .hero-cta-solid {
     background: #ffffff;
     color: #0b0d10;
     font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 0.94rem;
     letter-spacing: -0.01em;
     padding: 0.92rem 1.7rem;
@@ -102,23 +106,25 @@
     cursor: pointer;
     white-space: nowrap;
     text-decoration: none;
-    transition: transform 0.2s ease, opacity 0.2s ease;
+    transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
 }
 
 .hero-cta-solid:hover {
     transform: translateY(-1px);
-    opacity: 0.92;
+    opacity: 0.95;
     color: #0b0d10;
     text-decoration: none;
 }
 
 .hero-theme-3 .hero-cta-solid {
-    background: #141619;
-    color: #f5f2eb;
+    background: linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%);
+    color: #FFFFFF;
+    box-shadow: 0 10px 24px rgba(225, 29, 116, 0.26);
 }
 
 .hero-theme-3 .hero-cta-solid:hover {
-    color: #f5f2eb;
+    color: #FFFFFF;
+    box-shadow: 0 14px 30px rgba(225, 29, 116, 0.34);
 }
 
 .hero-cta-ghost {
@@ -131,7 +137,7 @@
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: rgba(255, 255, 255, 0.88);
     font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
-    font-weight: 500;
+    font-weight: 600;
     font-size: 0.92rem;
     text-decoration: none;
     transition: border-color 0.2s ease, background 0.2s ease;
@@ -145,14 +151,24 @@
 }
 
 .hero-theme-3 .hero-cta-ghost {
-    border: 1px solid rgba(20, 22, 25, 0.22);
-    color: #141619;
+    background: #FFFFFF;
+    border: 1px solid #D1D5DB;
+    color: #111318;
+    box-shadow: 0 2px 10px rgba(17, 19, 24, 0.04);
 }
 
 .hero-theme-3 .hero-cta-ghost:hover {
-    border-color: rgba(20, 22, 25, 0.55);
-    background: rgba(20, 22, 25, 0.05);
-    color: #141619;
+    border-color: #111318;
+    background: #F9FAFB;
+    color: #111318;
+}
+
+.hero-theme-3 .hero-iphone-chassis {
+    box-shadow:
+        0 28px 64px rgba(17, 19, 24, 0.24),
+        0 0 0 1px rgba(17, 19, 24, 0.14),
+        inset 0 1px 2px rgba(255, 255, 255, 0.35),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.6);
 }
 
 .hero-bg-container {
@@ -536,6 +552,10 @@
         border-radius: 22px;
         background: transparent;
         box-shadow: 0 22px 54px rgba(0, 0, 0, 0.58);
+    }
+
+    .hero-theme-3 .hero-iphone-chassis {
+        box-shadow: 0 20px 44px rgba(17, 19, 24, 0.18);
     }
 
     .hero-iphone-chassis::before,

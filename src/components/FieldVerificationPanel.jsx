@@ -10,7 +10,7 @@ export default function FieldVerificationPanel({
   postcode,
   auditDate,
   refreshDate = '2026-12-13',
-  tone = 'dark',
+  tone = 'light',
   vibeMatchHref = null
 }) {
   if (!hood) return null;

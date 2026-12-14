@@ -1,5 +1,8 @@
 .footer-section {
     background-color: var(--color-navy-deep);
+    color: #f8f7f4;
+    --color-text-main: #f8f7f4;
+    --color-text-muted: rgba(248, 247, 244, 0.56);
     position: relative;
     z-index: 10;
 }

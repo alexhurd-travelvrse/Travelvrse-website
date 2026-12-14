@@ -82,26 +82,25 @@ const BlogJournal = () => {
     }, []);
 
     return (
-        <section id="journal" className="journal-section section-padding">
+        <section id="journal" className="journal-section section-padding" style={{ background: '#FAF9F6', color: '#111318' }}>
             <div className="container">
                 <div className="section-header animate-fade-up" style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
 
                     <h2 className="journal-title" style={{ 
-                        fontFamily: "var(--font-display)",
+                        fontFamily: "'Playfair Display', Georgia, serif",
                         fontSize: 'clamp(2rem, 3.2vw, 2.75rem)', 
-                        fontWeight: '800', 
+                        fontWeight: '600', 
                         lineHeight: '1.15',
                         letterSpacing: '-0.02em',
-                        color: '#ffffff',
-                        marginBottom: '1rem',
-                        textShadow: '0 4px 20px rgba(0,0,0,0.5)'
+                        color: '#111318',
+                        marginBottom: '1rem'
                     }}>
-                        Our <span className="text-cyan">Journal</span>
+                        Our <span style={{ color: '#4F46E5' }}>Journal</span>
                     </h2>
 
                     <p className="subtitle" style={{ 
                         fontSize: 'clamp(0.95rem, 1.3vw, 1.1rem)', 
-                        color: 'rgba(230, 241, 255, 0.85)', 
+                        color: '#374151', 
                         maxWidth: '720px', 
                         margin: '0 auto',
                         lineHeight: '1.6'
@@ -123,31 +122,30 @@ const BlogJournal = () => {
                             href={post.link} 
                             target="_blank" 
                             rel="noopener noreferrer" 
-                            className={`glass-card journal-card animate-fade-up delay-${index + 1}`}
+                            className={`journal-card animate-fade-up delay-${index + 1}`}
                             style={{ 
                                 textDecoration: 'none', 
-                                color: 'inherit',
-                                borderRadius: '24px',
-                                border: '1px solid rgba(255,255,255,0.12)',
-                                background: 'rgba(10, 18, 30, 0.75)',
-                                backdropFilter: 'blur(16px)',
+                                color: '#111318',
+                                borderRadius: '20px',
+                                border: '1px solid rgba(17, 19, 24, 0.08)',
+                                background: '#FFFFFF',
+                                boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)',
                                 display: 'flex',
                                 flexDirection: 'column',
                                 overflow: 'hidden',
                                 transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
                             }}
                         >
-                            <div className="card-image-container" style={{ position: 'relative', height: '220px', overflow: 'hidden' }}>
+                            <div className="card-image-container" style={{ position: 'relative', height: '220px', overflow: 'hidden', background: '#E5E7EB' }}>
                                 <img src={post.image} alt={post.title} className="card-image" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                                <div className="card-overlay" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(5, 11, 20, 0.95) 0%, rgba(5, 11, 20, 0.2) 60%, transparent 100%)' }}></div>
+                                <div className="card-overlay" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(17, 19, 24, 0.42) 0%, transparent 55%)' }}></div>
                                 <span style={{
                                     position: 'absolute',
                                     top: '16px',
                                     right: '16px',
-                                    background: 'rgba(5, 11, 20, 0.8)',
-                                    backdropFilter: 'blur(8px)',
-                                    border: '1px solid rgba(56, 189, 248, 0.38)',
-                                    color: '#7dd3fc',
+                                    background: 'rgba(255, 255, 255, 0.94)',
+                                    border: '1px solid #C7D2FE',
+                                    color: '#4F46E5',
                                     fontSize: '0.7rem',
                                     fontWeight: '800',
                                     padding: '4px 10px',
@@ -159,25 +157,25 @@ const BlogJournal = () => {
                             </div>
 
                             <div className="card-content" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                                <div className="card-meta" style={{ display: 'flex', gap: '1rem', marginBottom: '0.75rem', fontSize: '0.82rem', color: 'var(--color-cyan-neon)' }}>
+                                <div className="card-meta" style={{ display: 'flex', gap: '1rem', marginBottom: '0.75rem', fontSize: '0.82rem', color: '#4F46E5', fontWeight: 600 }}>
                                     <span className="meta-item" style={{ display: 'flex', alignItems: 'center', gap: '5px' }}><Calendar size={13} /> {post.date}</span>
                                     <span className="meta-item" style={{ display: 'flex', alignItems: 'center', gap: '5px' }}><BookOpen size={13} /> {post.readTime}</span>
                                 </div>
 
                                 <h3 className="card-title" style={{ 
-                                    fontFamily: "'Outfit', system-ui, -apple-system, sans-serif",
-                                    fontSize: '1.25rem', 
-                                    fontWeight: '700', 
+                                    fontFamily: "'Playfair Display', Georgia, serif",
+                                    fontSize: '1.3rem', 
+                                    fontWeight: '600', 
                                     lineHeight: '1.3', 
                                     marginBottom: '0.75rem', 
-                                    color: '#ffffff' 
+                                    color: '#111318' 
                                 }}>
                                     {post.title}
                                 </h3>
 
                                 <p className="card-excerpt" style={{ 
                                     fontSize: '0.92rem', 
-                                    color: 'rgba(230, 241, 255, 0.72)', 
+                                    color: '#4B5563', 
                                     lineHeight: '1.55', 
                                     marginBottom: '1.5rem',
                                     flex: 1 
@@ -189,8 +187,8 @@ const BlogJournal = () => {
                                     display: 'inline-flex', 
                                     alignItems: 'center', 
                                     gap: '6px', 
-                                    color: '#7dd3fc', 
-                                    fontSize: '0.88rem', 
+                                    color: '#E11D74', 
+                                    fontSize: '0.84rem', 
                                     fontWeight: '700', 
                                     letterSpacing: '0.04em',
                                     textTransform: 'uppercase' 
@@ -207,8 +205,19 @@ const BlogJournal = () => {
                         href="https://travelvrse.substack.com" 
                         target="_blank" 
                         rel="noopener noreferrer" 
-                        className="hero-search-btn"
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}
+                        style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '10px',
+                            background: 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)',
+                            color: '#FFFFFF',
+                            padding: '14px 26px',
+                            borderRadius: '999px',
+                            fontSize: '0.95rem',
+                            fontWeight: 700,
+                            textDecoration: 'none',
+                            boxShadow: '0 8px 20px rgba(225, 29, 116, 0.25)'
+                        }}
                     >
                         <span>Subscribe &amp; Read All Articles</span>
                         <ArrowRight size={18} />

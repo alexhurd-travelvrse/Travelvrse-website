@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Users, HelpCircle, CheckCircle2, Sparkles, Clock } from 'lucide-react';
 
-export default function NeighbourhoodVibeWalkModule({ cityName, tribes = [], quiz = [], tone = 'dark' }) {
+export default function NeighbourhoodVibeWalkModule({ cityName, tribes = [], quiz = [], tone = 'light' }) {
   const [answers, setAnswers] = useState({});
   const isLight = tone === 'light';
 

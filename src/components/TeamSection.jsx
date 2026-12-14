@@ -59,15 +59,15 @@ const TeamSection = () => {
             <div className="container">
                 <div className="section-header text-center animate-fade-up" style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
                     <h2 className="team-title" style={{ 
-                        fontFamily: "'Outfit', system-ui, -apple-system, sans-serif",
+                        fontFamily: "'Playfair Display', Georgia, serif",
                         fontSize: 'clamp(2.4rem, 4.5vw, 3.5rem)',
-                        fontWeight: '800', 
+                        fontWeight: '600', 
                         letterSpacing: '-0.02em',
                         lineHeight: '1.15',
                         marginBottom: '1rem', 
-                        color: '#ffffff' 
+                        color: '#111318' 
                     }}>
-                        Our <span className="text-cyan">Team</span>
+                        Our <span style={{ color: '#4F46E5' }}>Team</span>
                     </h2>
 
                     <div style={{
@@ -92,24 +92,21 @@ const TeamSection = () => {
                                     alignItems: 'center',
                                     gap: '8px',
                                     padding: '7px 18px',
-                                    background: 'rgba(10, 18, 30, 0.72)',
-                                    backdropFilter: 'blur(16px)',
-                                    WebkitBackdropFilter: 'blur(16px)',
-                                    border: '1px solid rgba(255, 255, 255, 0.12)',
+                                    background: '#FFFFFF',
+                                    border: '1px solid rgba(17, 19, 24, 0.1)',
                                     borderRadius: '999px',
                                     fontSize: '0.86rem',
                                     fontWeight: '600',
-                                    color: 'rgba(240, 246, 255, 0.92)',
+                                    color: '#111318',
                                     letterSpacing: '0.02em',
-                                    boxShadow: '0 4px 20px rgba(0, 0, 0, 0.35)'
+                                    boxShadow: '0 4px 12px rgba(17, 19, 24, 0.04)'
                                 }}
                             >
                                 <span style={{ 
                                     width: '6px', 
                                     height: '6px', 
                                     borderRadius: '50%', 
-                                    background: i % 2 === 0 ? 'var(--color-cyan-neon, #00e5ff)' : 'var(--color-gold, #ffd700)',
-                                    boxShadow: i % 2 === 0 ? '0 0 8px rgba(0, 229, 255, 0.7)' : '0 0 8px rgba(255, 215, 0, 0.7)'
+                                    background: i % 2 === 0 ? '#4F46E5' : '#FF5733'
                                 }}></span>
                                 {domain}
                             </span>

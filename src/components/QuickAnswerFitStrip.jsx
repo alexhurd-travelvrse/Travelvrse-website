@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function QuickAnswerFitStrip({ loveThisIf = '', skipThisIf = '', compact = false, tone = 'dark' }) {
+export default function QuickAnswerFitStrip({ loveThisIf = '', skipThisIf = '', compact = false, tone = 'light' }) {
   if (!loveThisIf && !skipThisIf) return null;
   const isLight = tone === 'light';
 

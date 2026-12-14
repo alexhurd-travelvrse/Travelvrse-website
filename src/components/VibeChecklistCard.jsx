@@ -19,7 +19,7 @@ export default function VibeChecklistCard({
   neighbourhoodId = 'southbank',
   neighbourhoodName = 'South Bank',
   pickIds = [],
-  tone = 'dark'
+  tone = 'light'
 }) {
   const isLight = tone === 'light';
   const rankedPool = useMemo(

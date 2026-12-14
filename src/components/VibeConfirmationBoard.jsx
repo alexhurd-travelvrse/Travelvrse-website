@@ -1086,7 +1086,17 @@ export default function VibeConfirmationBoard({
       >
         <div>
           <div className="vcb-photo-stage">
-            <img src={stay.heroImg} alt={`${stay.name} — ${stay.roomTitle}`} />
+            <img
+              src={stay.heroImg}
+              alt={`${stay.name} — ${stay.roomTitle}`}
+              onError={(e) => {
+                const fb = stay.image || stay.photo || heroPhoto;
+                if (fb && !e.currentTarget.dataset.fb) {
+                  e.currentTarget.dataset.fb = '1';
+                  e.currentTarget.src = fb;
+                }
+              }}
+            />
             <div className="vcb-photo-scrim" />
             <span
               style={{
@@ -1339,35 +1349,42 @@ export default function VibeConfirmationBoard({
     >
       {/* TOP COMPACT VIBE HEADER + SYNCED DATES PILL (Zero Duplicate Retake Link) */}
       <div className="vcb-header">
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '8px' }}>
+        <div className="vcb-header-top">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
             <span className="vcb-postcode-badge">
               {cityName} · {postcode}
             </span>
-          </div>
-          <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(28px, 3.8vw, 40px)', fontWeight: 600, margin: 0, lineHeight: 1.08, letterSpacing: '-0.02em', color: '#111318' }}>
-            {isDestinationDeck ? (
-              hubH1 || <>Find your kind of <em style={{ fontStyle: 'italic', color: activeAccent.hex }}>{cityName}</em></>
-            ) : (
-              <>Your curated {cityName} <em style={{ fontStyle: 'italic', color: activeAccent.hex }}>trip board</em></>
+            {isDestinationDeck && (
+              <span className="vcb-header-kicker">
+                Local Gems · Boutique Stays · Walks
+              </span>
             )}
-          </h1>
-          {isDestinationDeck && (loveThisIf || skipThisIf) && (
-            <QuickAnswerFitStrip loveThisIf={loveThisIf} skipThisIf={skipThisIf} compact tone="light" />
-          )}
+          </div>
+
+          <button
+            type="button"
+            className="vcb-dates-pill"
+            onClick={() => setShowDatesSheet(true)}
+          >
+            <Calendar size={14} style={{ color: activeAccent.hex }} />
+            <span>
+              {tripContext.checkin ? `${formatShortDate(tripContext.checkin)} · ` : ''}
+              {tripContext.nights || 2} nts · {tripContext.guests || 2} guests
+            </span>
+          </button>
         </div>
 
-        <button
-          type="button"
-          className="vcb-dates-pill"
-          onClick={() => setShowDatesSheet(true)}
-        >
-          <Calendar size={14} style={{ color: activeAccent.hex }} />
-          <span>
-            {tripContext.checkin ? `${formatShortDate(tripContext.checkin)} · ` : ''}
-            {tripContext.nights || 2} nts · {tripContext.guests || 2} guests
-          </span>
-        </button>
+        <h1 className="vcb-hub-h1">
+          {isDestinationDeck ? (
+            hubH1 || <>Find your kind of <em style={{ fontStyle: 'italic', color: activeAccent.hex }}>{cityName}</em></>
+          ) : (
+            <>Your curated {cityName} <em style={{ fontStyle: 'italic', color: activeAccent.hex }}>trip board</em></>
+          )}
+        </h1>
+
+        {isDestinationDeck && (loveThisIf || skipThisIf) && (
+          <QuickAnswerFitStrip loveThisIf={loveThisIf} skipThisIf={skipThisIf} compact tone="light" />
+        )}
       </div>
 
       {/* IN DESTINATION DECK MODE: Inline 4-Tap Vibe Match Launcher (collapses completely once matched) */}

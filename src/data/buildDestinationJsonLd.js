@@ -22,7 +22,7 @@ export function toAbsoluteImageUrl(img) {
 
 export function buildHubH1(hood) {
   if (!hood) return 'London Neighbourhood Guide';
-  return `${hood.fullTitle} — Local Gems, Boutique Stays & Insider Guide`;
+  return `${hood.fullTitle} — Insider Guide`;
 }
 
 export function buildVibeMatchH1(hood) {

@@ -53,7 +53,7 @@ const Hero = () => {
     };
 
     return (
-        <section className="hero-section hero-theme-1">
+        <section className="hero-section hero-theme-3">
             <Helmet>
                 <title>Travelvrse | The Vibe-First Travel Guide — Step Into the Vibe Before You Book</title>
                 <meta
@@ -82,7 +82,7 @@ const Hero = () => {
                     </div>
 
                     <h1 className="hero-headline">
-                        Step into the <em style={{ fontStyle: 'italic', fontWeight: 500 }}>vibe</em> before you book
+                        Step into the <em style={{ fontStyle: 'italic', fontWeight: 500, color: '#E11D74' }}>vibe</em> before you book
                     </h1>
 
                     <ul style={{
@@ -107,19 +107,19 @@ const Hero = () => {
                                 fontFamily: "'Plus Jakarta Sans', Inter, system-ui, sans-serif",
                                 fontSize: 'clamp(0.94rem, 1.12vw, 1.03rem)',
                                 lineHeight: 1.5,
-                                color: 'rgba(248, 247, 244, 0.72)'
+                                color: '#374151'
                             }}>
                                 <span style={{
                                     fontSize: '0.72rem',
-                                    fontWeight: 600,
+                                    fontWeight: 700,
                                     letterSpacing: '0.08em',
-                                    color: 'rgba(248, 247, 244, 0.42)',
+                                    color: '#4F46E5',
                                     flexShrink: 0
                                 }}>
                                     {item.num}
                                 </span>
                                 <span>
-                                    <strong style={{ color: '#ffffff', fontWeight: 600 }}>{item.bold}</strong> {item.rest}
+                                    <strong style={{ color: '#111318', fontWeight: 700 }}>{item.bold}</strong> {item.rest}
                                 </span>
                             </li>
                         ))}
@@ -137,14 +137,14 @@ const Hero = () => {
                         </a>
                     </div>
 
-                    <div className="hero-proof-row" style={{ color: 'rgba(248, 247, 244, 0.52)' }}>
+                    <div className="hero-proof-row" style={{ color: '#6B7280' }}>
                         <span>
                             Powered by{' '}
                             <a
                                 href="https://atmosvibe.io"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                style={{ color: '#f8f7f4', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '3px' }}
+                                style={{ color: '#111318', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: '3px' }}
                             >
                                 Atmosvibe
                             </a>{' '}
@@ -152,7 +152,7 @@ const Hero = () => {
                         </span>
                         <Link
                             to="/partner"
-                            style={{ color: 'rgba(248, 247, 244, 0.78)', fontWeight: 500, textDecoration: 'none' }}
+                            style={{ color: '#4F46E5', fontWeight: 700, textDecoration: 'none' }}
                         >
                             For Travel Brands &amp; DMOs →
                         </Link>

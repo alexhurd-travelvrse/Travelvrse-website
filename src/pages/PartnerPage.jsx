@@ -8,31 +8,31 @@ import { ArrowRight, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 const CHALLENGES = [
   {
     num: '01',
-    accent: '#e6c587',
+    accent: '#FF5733',
     title: 'Low mobile conversion rates',
     body: 'Over 60% of travel starts on mobile, yet direct conversion for non-OTA travel brands remains tiny compared to desktop.'
   },
   {
     num: '02',
-    accent: '#6ee7b7',
+    accent: '#059669',
     title: 'Neighbourhoods come before rooms',
     body: 'Travellers research the neighbourhood and experiences they want to have first, then choose the hotel, cruise or tour that fits.'
   },
   {
     num: '03',
-    accent: '#7dd3fc',
+    accent: '#4F46E5',
     title: 'AI defaults to the biggest brands',
     body: 'AI answers repeat OTAs, big chains and crowded spots. Specific local content helps distinctive brands stand out for the right trips.'
   },
   {
     num: '04',
-    accent: '#f0ab8d',
+    accent: '#E11D74',
     title: 'Next-Gen expects interactivity',
     body: 'Modern travellers scroll straight past static room grids and text lists. They expect fast, visual, interactive discovery built for a phone screen.'
   },
   {
     num: '05',
-    accent: '#c4b5fd',
+    accent: '#7C3AED',
     title: 'No personalisation or atmosphere intent',
     body: 'Brands show every visitor the same generic page because they lack pre-booking data on the atmosphere, pace and experiences guests actually want.'
   }
@@ -41,31 +41,31 @@ const CHALLENGES = [
 const COMMERCIAL_OUTCOMES = [
   {
     num: '01',
-    accent: '#e6c587',
+    accent: '#FF5733',
     title: 'Close the mobile conversion gap',
     body: 'Turn short mobile visits into active two-way discovery instead of bounce traffic.'
   },
   {
     num: '02',
-    accent: '#6ee7b7',
+    accent: '#059669',
     title: 'Drive direct bookings',
     body: 'Convert matched guests straight inside your white-label journey on a simple licence fee, without OTA commissions.'
   },
   {
     num: '03',
-    accent: '#7dd3fc',
+    accent: '#4F46E5',
     title: 'Upsell rooms, experiences and tours',
     body: 'Recommend the right room category, dining table, spa slot or excursion based on each guest\'s Vibe Match.'
   },
   {
     num: '04',
-    accent: '#f0ab8d',
+    accent: '#E11D74',
     title: 'Showcase your strongest visuals dynamically',
     body: 'Lead with the photography and scenes that match what each individual traveller cares about most.'
   },
   {
     num: '05',
-    accent: '#c4b5fd',
+    accent: '#7C3AED',
     title: 'Get found in local search & AI',
     body: 'Anchor your brand as the local gateway for search and AI recommendations.'
   }
@@ -220,11 +220,11 @@ const PartnerPage = () => {
 
   const inputStyle = {
     width: '100%',
-    background: 'rgba(255, 255, 255, 0.04)',
-    border: '1px solid rgba(255, 255, 255, 0.14)',
+    background: '#F9FAFB',
+    border: '1px solid #D1D5DB',
     padding: '13px 15px',
     borderRadius: '10px',
-    color: '#f8f7f4',
+    color: '#111318',
     fontSize: '0.94rem',
     fontFamily: 'var(--font-main)'
   };
@@ -243,8 +243,8 @@ const PartnerPage = () => {
 
       <div
         style={{
-          background: '#0b0d10',
-          color: '#f8f7f4',
+          background: '#FAF9F6',
+          color: '#111318',
           fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
         }}
       >
@@ -255,8 +255,8 @@ const PartnerPage = () => {
           style={{
             position: 'relative',
             padding: 'clamp(3.75rem, 6.5vw, 5.25rem) 20px clamp(2.75rem, 5vw, 4rem) 20px',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-            background: '#0b0d10'
+            borderBottom: '1px solid rgba(17, 19, 24, 0.08)',
+            background: 'linear-gradient(180deg, #FFFDFB 0%, #FAF9F6 100%)'
           }}
         >
           <div
@@ -283,25 +283,25 @@ const PartnerPage = () => {
                 <span
                   style={{
                     fontSize: '11px',
-                    fontWeight: 600,
+                    fontWeight: 700,
                     letterSpacing: '0.16em',
                     textTransform: 'uppercase',
-                    color: 'rgba(248, 247, 244, 0.56)'
+                    color: '#4F46E5'
                   }}
                 >
                   For Travel Brands &amp; DMOs
                 </span>
-                <span style={{ color: 'rgba(248, 247, 244, 0.25)' }}>·</span>
+                <span style={{ color: '#D1D5DB' }}>·</span>
                 <a
                   href="https://atmosvibe.io"
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{
                     fontSize: '11px',
-                    fontWeight: 600,
+                    fontWeight: 700,
                     letterSpacing: '0.12em',
                     textTransform: 'uppercase',
-                    color: 'rgba(248, 247, 244, 0.84)',
+                    color: '#111318',
                     textDecoration: 'underline',
                     textUnderlineOffset: '3px'
                   }}
@@ -314,15 +314,15 @@ const PartnerPage = () => {
                 style={{
                   fontFamily: "'Playfair Display', Georgia, serif",
                   fontSize: 'clamp(2.35rem, 4.5vw, 3.75rem)',
-                  fontWeight: 500,
+                  fontWeight: 600,
                   lineHeight: 1.07,
                   letterSpacing: '-0.02em',
-                  color: '#f8f7f4',
+                  color: '#111318',
                   margin: '0 0 24px 0'
                 }}
               >
                 White-label mobile discovery{' '}
-                <em style={{ fontStyle: 'italic' }}>for travel brands &amp; DMOs</em>
+                <em style={{ fontStyle: 'italic', color: '#E11D74' }}>for travel brands &amp; DMOs</em>
               </h1>
 
               <div
@@ -335,28 +335,28 @@ const PartnerPage = () => {
               >
                 <div
                   style={{
-                    borderLeft: '2px solid rgba(248, 247, 244, 0.4)',
+                    borderLeft: '3px solid #4F46E5',
                     paddingLeft: '14px'
                   }}
                 >
-                  <div style={{ fontSize: '0.96rem', fontWeight: 600, color: '#f8f7f4', marginBottom: '2px' }}>
+                  <div style={{ fontSize: '0.96rem', fontWeight: 700, color: '#111318', marginBottom: '2px' }}>
                     Hotels, cruise &amp; tour brands
                   </div>
-                  <div style={{ fontSize: '0.93rem', color: 'rgba(248, 247, 244, 0.68)', lineHeight: 1.55 }}>
+                  <div style={{ fontSize: '0.93rem', color: '#374151', lineHeight: 1.55 }}>
                     Personalisation, higher mobile conversion and AI visibility.
                   </div>
                 </div>
 
                 <div
                   style={{
-                    borderLeft: '2px solid #6ee7b7',
+                    borderLeft: '3px solid #059669',
                     paddingLeft: '14px'
                   }}
                 >
-                  <div style={{ fontSize: '0.96rem', fontWeight: 600, color: '#f8f7f4', marginBottom: '2px' }}>
+                  <div style={{ fontSize: '0.96rem', fontWeight: 700, color: '#111318', marginBottom: '2px' }}>
                     DMOs &amp; tourism boards
                   </div>
-                  <div style={{ fontSize: '0.93rem', color: 'rgba(248, 247, 244, 0.68)', lineHeight: 1.55 }}>
+                  <div style={{ fontSize: '0.93rem', color: '#374151', lineHeight: 1.55 }}>
                     Visitor dispersion and live destination data.
                   </div>
                 </div>
@@ -375,7 +375,7 @@ const PartnerPage = () => {
                   borderRadius: '38px',
                   padding: '9px',
                   background: 'linear-gradient(145deg, #3a3f4a 0%, #1c1f26 48%, #2e333d 100%)',
-                  boxShadow: '0 28px 64px rgba(0, 0, 0, 0.72), inset 0 1px 1px rgba(255, 255, 255, 0.25)'
+                  boxShadow: '0 26px 56px rgba(17, 19, 24, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.25)'
                 }}
               >
                 <div
@@ -506,10 +506,10 @@ const PartnerPage = () => {
                 <span
                   style={{
                     fontSize: '11px',
-                    fontWeight: 600,
+                    fontWeight: 700,
                     letterSpacing: '0.16em',
                     textTransform: 'uppercase',
-                    color: 'rgba(248, 247, 244, 0.52)',
+                    color: '#FF5733',
                     display: 'block',
                     marginBottom: '10px'
                   }}
@@ -520,15 +520,15 @@ const PartnerPage = () => {
                   style={{
                     fontFamily: "'Playfair Display', Georgia, serif",
                     fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)',
-                    fontWeight: 500,
+                    fontWeight: 600,
                     lineHeight: 1.12,
                     letterSpacing: '-0.02em',
-                    color: '#f8f7f4',
+                    color: '#111318',
                     margin: 0
                   }}
                 >
                   Challenges facing travel brands{' '}
-                  <em style={{ fontStyle: 'italic' }}>selling direct</em>
+                  <em style={{ fontStyle: 'italic', color: '#E11D74' }}>selling direct</em>
                 </h2>
               </div>
 
@@ -545,13 +545,14 @@ const PartnerPage = () => {
                     minHeight: '40px',
                     padding: 0,
                     borderRadius: '50%',
-                    border: '1px solid rgba(255, 255, 255, 0.18)',
-                    background: 'rgba(255, 255, 255, 0.04)',
-                    color: '#f8f7f4',
+                    border: '1px solid #D1D5DB',
+                    background: '#FFFFFF',
+                    color: '#111318',
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    cursor: 'pointer'
+                    cursor: 'pointer',
+                    boxShadow: '0 2px 8px rgba(17, 19, 24, 0.05)'
                   }}
                 >
                   <ChevronLeft size={18} />
@@ -567,13 +568,14 @@ const PartnerPage = () => {
                     minHeight: '40px',
                     padding: 0,
                     borderRadius: '50%',
-                    border: '1px solid rgba(255, 255, 255, 0.18)',
-                    background: 'rgba(255, 255, 255, 0.04)',
-                    color: '#f8f7f4',
+                    border: '1px solid #D1D5DB',
+                    background: '#FFFFFF',
+                    color: '#111318',
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    cursor: 'pointer'
+                    cursor: 'pointer',
+                    boxShadow: '0 2px 8px rgba(17, 19, 24, 0.05)'
                   }}
                 >
                   <ChevronRight size={18} />
@@ -601,20 +603,21 @@ const PartnerPage = () => {
                   style={{
                     flex: '0 0 clamp(275px, 78vw, 332px)',
                     scrollSnapAlign: 'start',
-                    background: '#111419',
-                    border: '1px solid rgba(255, 255, 255, 0.09)',
-                    borderTop: `2px solid ${item.accent}`,
+                    background: '#FFFFFF',
+                    border: '1px solid rgba(17, 19, 24, 0.08)',
+                    borderTop: `3px solid ${item.accent}`,
                     borderRadius: '20px',
                     padding: '26px',
                     display: 'flex',
                     flexDirection: 'column',
-                    justifyContent: 'flex-start'
+                    justifyContent: 'flex-start',
+                    boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)'
                   }}
                 >
                   <div
                     style={{
                       fontSize: '12px',
-                      fontWeight: 700,
+                      fontWeight: 800,
                       letterSpacing: '0.14em',
                       color: item.accent,
                       marginBottom: '14px'
@@ -626,8 +629,8 @@ const PartnerPage = () => {
                     style={{
                       fontFamily: "'Playfair Display', Georgia, serif",
                       fontSize: '1.3rem',
-                      fontWeight: 500,
-                      color: '#f8f7f4',
+                      fontWeight: 600,
+                      color: '#111318',
                       margin: '0 0 10px 0',
                       lineHeight: 1.25
                     }}
@@ -637,7 +640,7 @@ const PartnerPage = () => {
                   <p
                     style={{
                       fontSize: '0.92rem',
-                      color: 'rgba(248, 247, 244, 0.68)',
+                      color: '#374151',
                       lineHeight: 1.6,
                       margin: 0
                     }}
@@ -664,7 +667,7 @@ const PartnerPage = () => {
                     padding: 0,
                     borderRadius: '999px',
                     border: 'none',
-                    background: activeChallengeIdx === idx ? item.accent : 'rgba(255, 255, 255, 0.2)',
+                    background: activeChallengeIdx === idx ? item.accent : 'rgba(17, 19, 24, 0.16)',
                     cursor: 'pointer',
                     transition: 'width 0.22s ease, background 0.22s ease'
                   }}
@@ -680,8 +683,8 @@ const PartnerPage = () => {
         <section
           style={{
             padding: 'clamp(3.75rem, 7vw, 5.5rem) 20px',
-            borderTop: '1px solid rgba(255, 255, 255, 0.07)',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.07)'
+            borderTop: '1px solid rgba(17, 19, 24, 0.08)',
+            borderBottom: '1px solid rgba(17, 19, 24, 0.08)'
           }}
         >
           <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
@@ -689,10 +692,10 @@ const PartnerPage = () => {
               <span
                 style={{
                   fontSize: '11px',
-                  fontWeight: 600,
+                  fontWeight: 700,
                   letterSpacing: '0.16em',
                   textTransform: 'uppercase',
-                  color: 'rgba(248, 247, 244, 0.52)',
+                  color: '#4F46E5',
                   display: 'block',
                   marginBottom: '10px'
                 }}
@@ -703,20 +706,20 @@ const PartnerPage = () => {
                 style={{
                   fontFamily: "'Playfair Display', Georgia, serif",
                   fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)',
-                  fontWeight: 500,
+                  fontWeight: 600,
                   lineHeight: 1.12,
                   letterSpacing: '-0.02em',
-                  color: '#f8f7f4',
+                  color: '#111318',
                   margin: '0 0 14px 0'
                 }}
               >
                 License either of our two{' '}
-                <em style={{ fontStyle: 'italic' }}>mobile-first journeys</em>
+                <em style={{ fontStyle: 'italic', color: '#E11D74' }}>mobile-first journeys</em>
               </h2>
               <p
                 style={{
                   fontSize: '1rem',
-                  color: 'rgba(248, 247, 244, 0.7)',
+                  color: '#374151',
                   lineHeight: 1.6,
                   margin: 0
                 }}
@@ -735,13 +738,14 @@ const PartnerPage = () => {
               {/* JOURNEY 1: VIBE MATCH */}
               <article
                 style={{
-                  background: '#111419',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  background: '#FFFFFF',
+                  border: '1px solid rgba(17, 19, 24, 0.08)',
                   borderRadius: '24px',
                   overflow: 'hidden',
                   display: 'flex',
                   flexDirection: 'column',
-                  justifyContent: 'space-between'
+                  justifyContent: 'space-between',
+                  boxShadow: '0 10px 30px rgba(17, 19, 24, 0.06)'
                 }}
               >
                 {/* Live Split Visual Preview */}
@@ -749,7 +753,7 @@ const PartnerPage = () => {
                   style={{
                     position: 'relative',
                     height: '290px',
-                    background: '#0b0d10',
+                    background: '#E5E7EB',
                     display: 'grid',
                     gridTemplateRows: '1fr 1fr',
                     gap: '2px'
@@ -765,7 +769,7 @@ const PartnerPage = () => {
                       style={{
                         position: 'absolute',
                         inset: 0,
-                        background: 'linear-gradient(180deg, rgba(11,13,16,0.45) 0%, rgba(11,13,16,0.2) 55%, rgba(11,13,16,0.72) 100%)'
+                        background: 'linear-gradient(180deg, rgba(17,19,24,0.08) 0%, rgba(17,19,24,0.12) 45%, rgba(17,19,24,0.78) 100%)'
                       }}
                     />
                     <span
@@ -774,12 +778,11 @@ const PartnerPage = () => {
                         top: '14px',
                         left: '14px',
                         fontSize: '10px',
-                        fontWeight: 600,
+                        fontWeight: 700,
                         letterSpacing: '0.12em',
                         textTransform: 'uppercase',
-                        color: 'rgba(248, 247, 244, 0.92)',
-                        background: 'rgba(11, 13, 16, 0.72)',
-                        border: '1px solid rgba(255, 255, 255, 0.18)',
+                        color: '#111318',
+                        background: 'rgba(255, 255, 255, 0.92)',
                         padding: '4px 10px',
                         borderRadius: '999px',
                         backdropFilter: 'blur(8px)'
@@ -811,7 +814,7 @@ const PartnerPage = () => {
                       style={{
                         position: 'absolute',
                         inset: 0,
-                        background: 'linear-gradient(180deg, rgba(11,13,16,0.25) 0%, rgba(11,13,16,0.72) 100%)'
+                        background: 'linear-gradient(180deg, rgba(17,19,24,0.08) 0%, rgba(17,19,24,0.78) 100%)'
                       }}
                     />
                     <span
@@ -838,16 +841,16 @@ const PartnerPage = () => {
                       width: '38px',
                       height: '38px',
                       borderRadius: '50%',
-                      background: '#0b0d10',
-                      border: '1px solid rgba(255, 255, 255, 0.3)',
-                      color: '#f8f7f4',
+                      background: '#FFFFFF',
+                      border: '1px solid rgba(17, 19, 24, 0.14)',
+                      color: '#111318',
                       fontSize: '11px',
-                      fontWeight: 700,
+                      fontWeight: 800,
                       letterSpacing: '0.08em',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      boxShadow: '0 8px 20px rgba(0, 0, 0, 0.6)'
+                      boxShadow: '0 8px 20px rgba(17, 19, 24, 0.24)'
                     }}
                   >
                     VS
@@ -860,10 +863,10 @@ const PartnerPage = () => {
                     <span
                       style={{
                         fontSize: '11px',
-                        fontWeight: 600,
+                        fontWeight: 700,
                         letterSpacing: '0.14em',
                         textTransform: 'uppercase',
-                        color: 'rgba(248, 247, 244, 0.48)'
+                        color: '#4F46E5'
                       }}
                     >
                       Journey 01
@@ -872,8 +875,8 @@ const PartnerPage = () => {
                       style={{
                         fontFamily: "'Playfair Display', Georgia, serif",
                         fontSize: '1.75rem',
-                        fontWeight: 500,
-                        color: '#f8f7f4',
+                        fontWeight: 600,
+                        color: '#111318',
                         margin: '6px 0 10px 0'
                       }}
                     >
@@ -882,7 +885,7 @@ const PartnerPage = () => {
                     <p
                       style={{
                         fontSize: '0.94rem',
-                        color: 'rgba(248, 247, 244, 0.72)',
+                        color: '#374151',
                         lineHeight: 1.6,
                         margin: 0
                       }}
@@ -891,13 +894,13 @@ const PartnerPage = () => {
                     </p>
                   </div>
 
-                  <div style={{ paddingTop: '14px', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                  <div style={{ paddingTop: '14px', borderTop: '1px solid rgba(17, 19, 24, 0.08)' }}>
                     <Link
                       to="/vibe-match/south-bank?autostart=1&ref=partner_card"
                       style={{
                         fontSize: '0.9rem',
-                        fontWeight: 600,
-                        color: '#f8f7f4',
+                        fontWeight: 700,
+                        color: '#4F46E5',
                         textDecoration: 'none',
                         display: 'inline-flex',
                         alignItems: 'center',
@@ -914,17 +917,18 @@ const PartnerPage = () => {
               {/* JOURNEY 2: VIBE WALK */}
               <article
                 style={{
-                  background: '#111419',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  background: '#FFFFFF',
+                  border: '1px solid rgba(17, 19, 24, 0.08)',
                   borderRadius: '24px',
                   overflow: 'hidden',
                   display: 'flex',
                   flexDirection: 'column',
-                  justifyContent: 'space-between'
+                  justifyContent: 'space-between',
+                  boxShadow: '0 10px 30px rgba(17, 19, 24, 0.06)'
                 }}
               >
                 {/* Live Vibe Walk Visual Preview */}
-                <div style={{ position: 'relative', height: '290px', background: '#0b0d10', overflow: 'hidden' }}>
+                <div style={{ position: 'relative', height: '290px', background: '#E5E7EB', overflow: 'hidden' }}>
                   <img
                     src="/media/southbank/teleport/sea-containers_experience_5_preview.jpg"
                     alt="Vibe Walk interactive preview: Leake Street Arches and Sea Containers South Bank"
@@ -934,7 +938,7 @@ const PartnerPage = () => {
                     style={{
                       position: 'absolute',
                       inset: 0,
-                      background: 'linear-gradient(180deg, rgba(11,13,16,0.45) 0%, rgba(11,13,16,0.12) 45%, rgba(11,13,16,0.88) 100%)'
+                      background: 'linear-gradient(180deg, rgba(17,19,24,0.06) 0%, rgba(17,19,24,0.12) 45%, rgba(17,19,24,0.82) 100%)'
                     }}
                   />
                   <span
@@ -943,12 +947,11 @@ const PartnerPage = () => {
                       top: '14px',
                       left: '14px',
                       fontSize: '10px',
-                      fontWeight: 600,
+                      fontWeight: 700,
                       letterSpacing: '0.12em',
                       textTransform: 'uppercase',
-                      color: 'rgba(248, 247, 244, 0.92)',
-                      background: 'rgba(11, 13, 16, 0.72)',
-                      border: '1px solid rgba(255, 255, 255, 0.18)',
+                      color: '#111318',
+                      background: 'rgba(255, 255, 255, 0.92)',
                       padding: '4px 10px',
                       borderRadius: '999px',
                       backdropFilter: 'blur(8px)'
@@ -968,28 +971,28 @@ const PartnerPage = () => {
                       gap: '8px',
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                      background: 'rgba(11, 13, 16, 0.78)',
-                      border: '1px solid rgba(255, 255, 255, 0.16)',
+                      background: 'rgba(255, 255, 255, 0.94)',
+                      border: '1px solid rgba(17, 19, 24, 0.1)',
                       borderRadius: '14px',
                       padding: '10px 12px',
                       backdropFilter: 'blur(10px)'
                     }}
                   >
                     <div>
-                      <div style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.1em', color: 'rgba(248, 247, 244, 0.56)', textTransform: 'uppercase' }}>
+                      <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em', color: '#4F46E5', textTransform: 'uppercase' }}>
                         5 Stops · Hotel + Street
                       </div>
-                      <div style={{ fontSize: '13px', fontWeight: 600, color: '#f8f7f4', marginTop: '2px' }}>
+                      <div style={{ fontSize: '13px', fontWeight: 700, color: '#111318', marginTop: '2px' }}>
                         Sea Containers &amp; Leake Street Arches
                       </div>
                     </div>
                     <span
                       style={{
                         fontSize: '11px',
-                        fontWeight: 600,
-                        background: '#ffffff',
-                        color: '#0b0d10',
-                        padding: '5px 10px',
+                        fontWeight: 700,
+                        background: 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)',
+                        color: '#FFFFFF',
+                        padding: '6px 11px',
                         borderRadius: '999px',
                         whiteSpace: 'nowrap'
                       }}
@@ -1005,10 +1008,10 @@ const PartnerPage = () => {
                     <span
                       style={{
                         fontSize: '11px',
-                        fontWeight: 600,
+                        fontWeight: 700,
                         letterSpacing: '0.14em',
                         textTransform: 'uppercase',
-                        color: 'rgba(248, 247, 244, 0.48)'
+                        color: '#E11D74'
                       }}
                     >
                       Journey 02
@@ -1017,8 +1020,8 @@ const PartnerPage = () => {
                       style={{
                         fontFamily: "'Playfair Display', Georgia, serif",
                         fontSize: '1.75rem',
-                        fontWeight: 500,
-                        color: '#f8f7f4',
+                        fontWeight: 600,
+                        color: '#111318',
                         margin: '6px 0 10px 0'
                       }}
                     >
@@ -1027,7 +1030,7 @@ const PartnerPage = () => {
                     <p
                       style={{
                         fontSize: '0.94rem',
-                        color: 'rgba(248, 247, 244, 0.72)',
+                        color: '#374151',
                         lineHeight: 1.6,
                         margin: 0
                       }}
@@ -1036,13 +1039,13 @@ const PartnerPage = () => {
                     </p>
                   </div>
 
-                  <div style={{ paddingTop: '14px', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                  <div style={{ paddingTop: '14px', borderTop: '1px solid rgba(17, 19, 24, 0.08)' }}>
                     <a
                       href="/play/sea-containers"
                       style={{
                         fontSize: '0.9rem',
-                        fontWeight: 600,
-                        color: '#f8f7f4',
+                        fontWeight: 700,
+                        color: '#E11D74',
                         textDecoration: 'none',
                         display: 'inline-flex',
                         alignItems: 'center',
@@ -1078,10 +1081,10 @@ const PartnerPage = () => {
                 <span
                   style={{
                     fontSize: '11px',
-                    fontWeight: 600,
+                    fontWeight: 700,
                     letterSpacing: '0.16em',
                     textTransform: 'uppercase',
-                    color: 'rgba(248, 247, 244, 0.52)',
+                    color: '#059669',
                     display: 'block',
                     marginBottom: '10px'
                   }}
@@ -1092,15 +1095,15 @@ const PartnerPage = () => {
                   style={{
                     fontFamily: "'Playfair Display', Georgia, serif",
                     fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)',
-                    fontWeight: 500,
+                    fontWeight: 600,
                     lineHeight: 1.12,
                     letterSpacing: '-0.02em',
-                    color: '#f8f7f4',
+                    color: '#111318',
                     margin: 0
                   }}
                 >
                   Promote your brand across every channel{' '}
-                  <em style={{ fontStyle: 'italic' }}>and convert direct</em>
+                  <em style={{ fontStyle: 'italic', color: '#4F46E5' }}>and convert direct</em>
                 </h2>
               </div>
 
@@ -1116,13 +1119,14 @@ const PartnerPage = () => {
                     minHeight: '40px',
                     padding: 0,
                     borderRadius: '50%',
-                    border: '1px solid rgba(255, 255, 255, 0.18)',
-                    background: 'rgba(255, 255, 255, 0.04)',
-                    color: '#f8f7f4',
+                    border: '1px solid #D1D5DB',
+                    background: '#FFFFFF',
+                    color: '#111318',
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    cursor: 'pointer'
+                    cursor: 'pointer',
+                    boxShadow: '0 2px 8px rgba(17, 19, 24, 0.05)'
                   }}
                 >
                   <ChevronLeft size={18} />
@@ -1138,13 +1142,14 @@ const PartnerPage = () => {
                     minHeight: '40px',
                     padding: 0,
                     borderRadius: '50%',
-                    border: '1px solid rgba(255, 255, 255, 0.18)',
-                    background: 'rgba(255, 255, 255, 0.04)',
-                    color: '#f8f7f4',
+                    border: '1px solid #D1D5DB',
+                    background: '#FFFFFF',
+                    color: '#111318',
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    cursor: 'pointer'
+                    cursor: 'pointer',
+                    boxShadow: '0 2px 8px rgba(17, 19, 24, 0.05)'
                   }}
                 >
                   <ChevronRight size={18} />
@@ -1172,20 +1177,21 @@ const PartnerPage = () => {
                   style={{
                     flex: '0 0 clamp(275px, 78vw, 332px)',
                     scrollSnapAlign: 'start',
-                    background: '#111419',
-                    border: '1px solid rgba(255, 255, 255, 0.09)',
-                    borderTop: `2px solid ${item.accent}`,
+                    background: '#FFFFFF',
+                    border: '1px solid rgba(17, 19, 24, 0.08)',
+                    borderTop: `3px solid ${item.accent}`,
                     borderRadius: '20px',
                     padding: '26px',
                     display: 'flex',
                     flexDirection: 'column',
-                    justifyContent: 'flex-start'
+                    justifyContent: 'flex-start',
+                    boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)'
                   }}
                 >
                   <div
                     style={{
                       fontSize: '12px',
-                      fontWeight: 700,
+                      fontWeight: 800,
                       letterSpacing: '0.14em',
                       color: item.accent,
                       marginBottom: '14px'
@@ -1197,8 +1203,8 @@ const PartnerPage = () => {
                     style={{
                       fontFamily: "'Playfair Display', Georgia, serif",
                       fontSize: '1.25rem',
-                      fontWeight: 500,
-                      color: '#f8f7f4',
+                      fontWeight: 600,
+                      color: '#111318',
                       margin: '0 0 10px 0',
                       lineHeight: 1.25
                     }}
@@ -1208,7 +1214,7 @@ const PartnerPage = () => {
                   <p
                     style={{
                       fontSize: '0.92rem',
-                      color: 'rgba(248, 247, 244, 0.68)',
+                      color: '#374151',
                       lineHeight: 1.6,
                       margin: 0
                     }}
@@ -1234,7 +1240,7 @@ const PartnerPage = () => {
                     padding: 0,
                     borderRadius: '999px',
                     border: 'none',
-                    background: activeOutcomeIdx === idx ? item.accent : 'rgba(255, 255, 255, 0.2)',
+                    background: activeOutcomeIdx === idx ? item.accent : 'rgba(17, 19, 24, 0.16)',
                     cursor: 'pointer',
                     transition: 'width 0.22s ease, background 0.22s ease'
                   }}
@@ -1250,8 +1256,8 @@ const PartnerPage = () => {
         <section
           style={{
             padding: 'clamp(3.75rem, 7vw, 5.5rem) 20px',
-            borderTop: '1px solid rgba(255, 255, 255, 0.07)',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.07)'
+            borderTop: '1px solid rgba(17, 19, 24, 0.08)',
+            borderBottom: '1px solid rgba(17, 19, 24, 0.08)'
           }}
         >
           <div
@@ -1266,20 +1272,21 @@ const PartnerPage = () => {
             {/* BUSINESS INTELLIGENCE */}
             <div
               style={{
-                background: 'linear-gradient(160deg, #131720 0%, #111419 100%)',
-                border: '1px solid rgba(230, 197, 135, 0.22)',
-                borderTop: '2px solid #e6c587',
+                background: '#FFFFFF',
+                border: '1px solid rgba(17, 19, 24, 0.08)',
+                borderTop: '3px solid #FF5733',
                 borderRadius: '24px',
-                padding: 'clamp(26px, 4vw, 36px)'
+                padding: 'clamp(26px, 4vw, 36px)',
+                boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)'
               }}
             >
               <span
                 style={{
                   fontSize: '11px',
-                  fontWeight: 600,
+                  fontWeight: 700,
                   letterSpacing: '0.16em',
                   textTransform: 'uppercase',
-                  color: '#e6c587',
+                  color: '#FF5733',
                   display: 'block',
                   marginBottom: '10px'
                 }}
@@ -1290,9 +1297,9 @@ const PartnerPage = () => {
                 style={{
                   fontFamily: "'Playfair Display', Georgia, serif",
                   fontSize: 'clamp(1.65rem, 2.8vw, 2.15rem)',
-                  fontWeight: 500,
+                  fontWeight: 600,
                   lineHeight: 1.15,
-                  color: '#f8f7f4',
+                  color: '#111318',
                   margin: '0 0 22px 0'
                 }}
               >
@@ -1305,14 +1312,14 @@ const PartnerPage = () => {
                     key={sig.title}
                     style={{
                       paddingBottom: '16px',
-                      borderBottom: '1px solid rgba(255, 255, 255, 0.07)'
+                      borderBottom: '1px solid rgba(17, 19, 24, 0.07)'
                     }}
                   >
                     <div
                       style={{
                         fontSize: '0.98rem',
-                        fontWeight: 600,
-                        color: '#f8f7f4',
+                        fontWeight: 700,
+                        color: '#111318',
                         marginBottom: '4px'
                       }}
                     >
@@ -1321,7 +1328,7 @@ const PartnerPage = () => {
                     <p
                       style={{
                         fontSize: '0.9rem',
-                        color: 'rgba(248, 247, 244, 0.68)',
+                        color: '#374151',
                         lineHeight: 1.55,
                         margin: 0
                       }}
@@ -1336,25 +1343,26 @@ const PartnerPage = () => {
             {/* FOR DMOS: DISPERSION & DATA */}
             <div
               style={{
-                background: 'linear-gradient(160deg, rgba(16, 46, 39, 0.34) 0%, #111419 100%)',
-                border: '1px solid rgba(110, 231, 183, 0.22)',
-                borderTop: '2px solid #6ee7b7',
+                background: '#ECFDF5',
+                border: '1px solid #6EE7B7',
+                borderTop: '3px solid #059669',
                 borderRadius: '24px',
                 padding: 'clamp(26px, 4vw, 36px)',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                gap: '24px'
+                gap: '24px',
+                boxShadow: '0 10px 30px rgba(5, 150, 105, 0.06)'
               }}
             >
               <div>
                 <span
                   style={{
                     fontSize: '11px',
-                    fontWeight: 600,
+                    fontWeight: 700,
                     letterSpacing: '0.16em',
                     textTransform: 'uppercase',
-                    color: '#6ee7b7',
+                    color: '#059669',
                     display: 'block',
                     marginBottom: '10px'
                   }}
@@ -1365,19 +1373,19 @@ const PartnerPage = () => {
                   style={{
                     fontFamily: "'Playfair Display', Georgia, serif",
                     fontSize: 'clamp(1.65rem, 2.8vw, 2.15rem)',
-                    fontWeight: 500,
+                    fontWeight: 600,
                     lineHeight: 1.15,
-                    color: '#f8f7f4',
+                    color: '#111318',
                     margin: '0 0 16px 0'
                   }}
                 >
                   Built for visitor dispersion{' '}
-                  <em style={{ fontStyle: 'italic', color: '#6ee7b7' }}>and destination data</em>
+                  <em style={{ fontStyle: 'italic', color: '#059669' }}>and destination data</em>
                 </h2>
                 <p
                   style={{
                     fontSize: '0.94rem',
-                    color: 'rgba(248, 247, 244, 0.76)',
+                    color: '#065F46',
                     lineHeight: 1.65,
                     margin: '0 0 20px 0'
                   }}
@@ -1392,8 +1400,8 @@ const PartnerPage = () => {
                     'Capture live first-party mood, pace and neighbourhood demand data to guide campaigns and funding bids'
                   ].map((point) => (
                     <div key={point} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-                      <Check size={16} style={{ color: '#6ee7b7', flexShrink: 0, marginTop: '3px' }} />
-                      <span style={{ fontSize: '0.9rem', color: 'rgba(248, 247, 244, 0.8)', lineHeight: 1.55 }}>
+                      <Check size={16} style={{ color: '#059669', flexShrink: 0, marginTop: '3px' }} />
+                      <span style={{ fontSize: '0.9rem', color: '#065F46', lineHeight: 1.55 }}>
                         {point}
                       </span>
                     </div>
@@ -1401,13 +1409,13 @@ const PartnerPage = () => {
                 </div>
               </div>
 
-              <div style={{ paddingTop: '16px', borderTop: '1px solid rgba(110, 231, 183, 0.14)' }}>
+              <div style={{ paddingTop: '16px', borderTop: '1px solid #A7F3D0' }}>
                 <a
                   href="#partner-signup"
                   style={{
                     fontSize: '0.9rem',
-                    fontWeight: 600,
-                    color: '#6ee7b7',
+                    fontWeight: 700,
+                    color: '#059669',
                     textDecoration: 'none',
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -1440,10 +1448,10 @@ const PartnerPage = () => {
               <span
                 style={{
                   fontSize: '11px',
-                  fontWeight: 600,
+                  fontWeight: 700,
                   letterSpacing: '0.16em',
                   textTransform: 'uppercase',
-                  color: 'rgba(248, 247, 244, 0.52)',
+                  color: '#4F46E5',
                   display: 'block',
                   marginBottom: '10px'
                 }}
@@ -1454,20 +1462,20 @@ const PartnerPage = () => {
                 style={{
                   fontFamily: "'Playfair Display', Georgia, serif",
                   fontSize: 'clamp(2rem, 3.6vw, 2.9rem)',
-                  fontWeight: 500,
+                  fontWeight: 600,
                   lineHeight: 1.1,
                   letterSpacing: '-0.02em',
-                  color: '#f8f7f4',
+                  color: '#111318',
                   margin: '0 0 18px 0'
                 }}
               >
                 Sign up to become a{' '}
-                <em style={{ fontStyle: 'italic' }}>launch partner</em>
+                <em style={{ fontStyle: 'italic', color: '#E11D74' }}>launch partner</em>
               </h2>
               <p
                 style={{
                   fontSize: '0.98rem',
-                  color: 'rgba(248, 247, 244, 0.72)',
+                  color: '#374151',
                   lineHeight: 1.65,
                   margin: '0 0 26px 0',
                   maxWidth: '480px'
@@ -1483,8 +1491,8 @@ const PartnerPage = () => {
                   'Atmosvibe intent and neighbourhood benchmarking dashboard'
                 ].map((line) => (
                   <div key={line} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <Check size={15} style={{ color: 'rgba(248, 247, 244, 0.78)', flexShrink: 0 }} />
-                    <span style={{ fontSize: '0.9rem', color: 'rgba(248, 247, 244, 0.76)' }}>{line}</span>
+                    <Check size={15} style={{ color: '#059669', flexShrink: 0 }} />
+                    <span style={{ fontSize: '0.9rem', color: '#374151', fontWeight: 500 }}>{line}</span>
                   </div>
                 ))}
               </div>
@@ -1492,12 +1500,12 @@ const PartnerPage = () => {
 
             <div
               style={{
-                background: 'linear-gradient(160deg, #141821 0%, #111419 100%)',
-                border: '1px solid rgba(230, 197, 135, 0.24)',
-                borderTop: '2px solid #e6c587',
+                background: '#FFFFFF',
+                border: '1px solid rgba(17, 19, 24, 0.08)',
+                borderTop: '3px solid #4F46E5',
                 borderRadius: '24px',
                 padding: 'clamp(26px, 4vw, 38px)',
-                boxShadow: '0 24px 60px rgba(0, 0, 0, 0.45)'
+                boxShadow: '0 14px 36px rgba(17, 19, 24, 0.06)'
               }}
             >
               {!submitted ? (
@@ -1505,10 +1513,10 @@ const PartnerPage = () => {
                   <div
                     style={{
                       fontSize: '11px',
-                      fontWeight: 600,
+                      fontWeight: 700,
                       letterSpacing: '0.16em',
                       textTransform: 'uppercase',
-                      color: 'rgba(248, 247, 244, 0.5)',
+                      color: '#4F46E5',
                       marginBottom: '8px'
                     }}
                   >
@@ -1518,8 +1526,8 @@ const PartnerPage = () => {
                     style={{
                       fontFamily: "'Playfair Display', Georgia, serif",
                       fontSize: '1.75rem',
-                      fontWeight: 500,
-                      color: '#f8f7f4',
+                      fontWeight: 600,
+                      color: '#111318',
                       margin: '0 0 6px 0'
                     }}
                   >
@@ -1528,7 +1536,7 @@ const PartnerPage = () => {
                   <p
                     style={{
                       fontSize: '0.9rem',
-                      color: 'rgba(248, 247, 244, 0.62)',
+                      color: '#4B5563',
                       margin: '0 0 22px 0'
                     }}
                   >
@@ -1542,7 +1550,7 @@ const PartnerPage = () => {
                     </div>
                     <input type="email" name="email" placeholder="Work Email" required style={inputStyle} />
                     <input type="text" name="company" placeholder="Brand, Hotel or Destination Name" required style={inputStyle} />
-                    <select name="propertyType" required style={{ ...inputStyle, background: '#171b22' }}>
+                    <select name="propertyType" required style={{ ...inputStyle, background: '#F9FAFB', color: '#111318' }}>
                       <option value="">Organisation Type</option>
                       <option value="hotels">Hotel / Resort</option>
                       <option value="tour-operator">Tour Operator</option>
@@ -1550,7 +1558,7 @@ const PartnerPage = () => {
                       <option value="dmo">DMO / Tourism Board</option>
                       <option value="landmark">Attraction / Landmark</option>
                     </select>
-                    <select name="journeyInterest" style={{ ...inputStyle, background: '#171b22' }}>
+                    <select name="journeyInterest" style={{ ...inputStyle, background: '#F9FAFB', color: '#111318' }}>
                       <option value="">Interested In (Optional)</option>
                       <option value="vibe-match">White-Label Vibe Match</option>
                       <option value="vibe-walk">White-Label Vibe Walk</option>
@@ -1563,18 +1571,19 @@ const PartnerPage = () => {
                       style={{
                         marginTop: '8px',
                         width: '100%',
-                        background: '#ffffff',
-                        color: '#0b0d10',
+                        background: 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)',
+                        color: '#FFFFFF',
                         border: 'none',
                         borderRadius: '999px',
                         padding: '14px 22px',
                         fontSize: '0.95rem',
-                        fontWeight: 600,
+                        fontWeight: 700,
                         cursor: 'pointer',
                         display: 'inline-flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        gap: '8px'
+                        gap: '8px',
+                        boxShadow: '0 8px 20px rgba(225, 29, 116, 0.25)'
                       }}
                     >
                       <span>{loading ? 'Sending...' : 'Sign Up as Partner'}</span>
@@ -1588,14 +1597,14 @@ const PartnerPage = () => {
                     style={{
                       fontFamily: "'Playfair Display', Georgia, serif",
                       fontSize: '1.9rem',
-                      fontWeight: 500,
-                      color: '#f8f7f4',
+                      fontWeight: 600,
+                      color: '#111318',
                       marginBottom: '12px'
                     }}
                   >
                     Thank you for registering
                   </h3>
-                  <p style={{ color: 'rgba(248, 247, 244, 0.7)', fontSize: '0.95rem', lineHeight: 1.6, margin: 0 }}>
+                  <p style={{ color: '#4B5563', fontSize: '0.95rem', lineHeight: 1.6, margin: 0 }}>
                     Your enquiry has been received. Our partnerships team will be in touch within 24 hours.
                   </p>
                 </div>
@@ -1610,17 +1619,17 @@ const PartnerPage = () => {
         <section
           style={{
             padding: '0 20px clamp(4rem, 7vw, 5.5rem) 20px',
-            borderTop: '1px solid rgba(255, 255, 255, 0.07)'
+            borderTop: '1px solid rgba(17, 19, 24, 0.08)'
           }}
         >
           <div style={{ maxWidth: '1120px', margin: '0 auto', paddingTop: 'clamp(3rem, 5vw, 4rem)' }}>
             <span
               style={{
                 fontSize: '11px',
-                fontWeight: 600,
+                fontWeight: 700,
                 letterSpacing: '0.16em',
                 textTransform: 'uppercase',
-                color: 'rgba(248, 247, 244, 0.52)',
+                color: '#4F46E5',
                 display: 'block',
                 marginBottom: '8px'
               }}
@@ -1631,8 +1640,8 @@ const PartnerPage = () => {
               style={{
                 fontFamily: "'Playfair Display', Georgia, serif",
                 fontSize: 'clamp(1.6rem, 2.8vw, 2.2rem)',
-                fontWeight: 500,
-                color: '#f8f7f4',
+                fontWeight: 600,
+                color: '#111318',
                 margin: '0 0 22px 0'
               }}
             >
@@ -1646,10 +1655,11 @@ const PartnerPage = () => {
                   <div
                     key={item.q}
                     style={{
-                      background: '#111419',
-                      border: '1px solid rgba(255, 255, 255, 0.09)',
+                      background: '#FFFFFF',
+                      border: '1px solid rgba(17, 19, 24, 0.08)',
                       borderRadius: '14px',
-                      padding: '15px 18px'
+                      padding: '15px 18px',
+                      boxShadow: '0 4px 14px rgba(17, 19, 24, 0.04)'
                     }}
                   >
                     <button
@@ -1660,10 +1670,10 @@ const PartnerPage = () => {
                         minHeight: 0,
                         background: 'transparent',
                         border: 'none',
-                        color: '#f8f7f4',
+                        color: '#111318',
                         textAlign: 'left',
                         fontSize: '0.96rem',
-                        fontWeight: 600,
+                        fontWeight: 700,
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
@@ -1673,7 +1683,7 @@ const PartnerPage = () => {
                       }}
                     >
                       <span>{item.q}</span>
-                      <span style={{ color: '#6ee7b7', fontSize: '1.1rem', flexShrink: 0 }}>
+                      <span style={{ color: '#4F46E5', fontSize: '1.1rem', flexShrink: 0, fontWeight: 700 }}>
                         {isOpen ? '−' : '+'}
                       </span>
                     </button>
@@ -1682,7 +1692,7 @@ const PartnerPage = () => {
                         style={{
                           margin: '10px 0 0 0',
                           fontSize: '0.92rem',
-                          color: 'rgba(248, 247, 244, 0.72)',
+                          color: '#374151',
                           lineHeight: 1.65
                         }}
                       >

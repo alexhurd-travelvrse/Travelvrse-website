@@ -175,7 +175,8 @@ const MarketplacePage = () => {
     return (
         <Layout>
             <div className="marketplace-page" style={{ 
-                background: '#0b0d10', 
+                background: '#FAF9F6', 
+                color: '#111318',
                 minHeight: '100vh',
                 paddingTop: '48px',
                 paddingBottom: '100px',
@@ -215,24 +216,24 @@ const MarketplacePage = () => {
                     </Helmet>
 
                     <div style={{ textAlign: 'center', marginBottom: '64px' }}>
-                        <div className="animate-fade-up" style={{ marginBottom: '1rem', fontSize: '11px', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(248, 247, 244, 0.56)' }}>
+                        <div className="animate-fade-up" style={{ marginBottom: '1rem', fontSize: '11px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#4F46E5' }}>
                             EXPLORE · THE VIBE-FIRST TRAVEL GUIDE
                         </div>
 
                         <h1 className="hero-title animate-fade-up delay-1" style={{ 
                             fontFamily: "var(--font-display)",
                             fontSize: 'clamp(2.6rem, 5.2vw, 4.1rem)', 
-                            fontWeight: 500,
+                            fontWeight: 600,
                             letterSpacing: '-0.02em',
                             lineHeight: '1.08',
                             marginBottom: '18px',
-                            color: '#f8f7f4'
+                            color: '#111318'
                         }}>
-                            All Destinations &amp; <em style={{ fontStyle: 'italic' }}>Vibe Walks</em>
+                            All Destinations &amp; <em style={{ fontStyle: 'italic', color: '#E11D74' }}>Vibe Walks</em>
                         </h1>
 
                         <p className="animate-fade-up delay-2" style={{ 
-                            color: 'rgba(248, 247, 244, 0.72)', 
+                            color: '#374151', 
                             fontSize: 'clamp(1rem, 1.3vw, 1.12rem)', 
                             maxWidth: '720px', 
                             margin: '0 auto',
@@ -246,10 +247,10 @@ const MarketplacePage = () => {
                     <div style={{ marginBottom: '52px' }}>
                         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '18px' }}>
                             <div>
-                                <span style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(248, 247, 244, 0.54)' }}>
+                                <span style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#059669' }}>
                                     Live Now · Atmosvibe Verified
                                 </span>
-                                <h2 style={{ fontFamily: "var(--font-display)", fontSize: '28px', fontWeight: 500, margin: '6px 0 0 0', color: '#f8f7f4' }}>
+                                <h2 style={{ fontFamily: "var(--font-display)", fontSize: '28px', fontWeight: 600, margin: '6px 0 0 0', color: '#111318' }}>
                                     6 London Neighbourhood Guides
                                 </h2>
                             </div>
@@ -270,25 +271,26 @@ const MarketplacePage = () => {
                                         borderRadius: '20px',
                                         overflow: 'hidden',
                                         minHeight: '220px',
-                                        backgroundImage: `linear-gradient(180deg, rgba(11,13,16,0.2) 0%, rgba(11,13,16,0.92) 100%), url(${hood.photo})`,
+                                        backgroundImage: `linear-gradient(180deg, rgba(17,19,24,0.06) 0%, rgba(17,19,24,0.22) 52%, rgba(17,19,24,0.88) 100%), url(${hood.photo})`,
                                         backgroundSize: 'cover',
                                         backgroundPosition: 'center',
                                         padding: '18px',
                                         display: 'flex',
                                         flexDirection: 'column',
-                                        justifyContent: 'space-between'
+                                        justifyContent: 'space-between',
+                                        boxShadow: '0 10px 30px rgba(17, 19, 24, 0.08)'
                                     }}
                                 >
-                                    <span style={{ alignSelf: 'flex-start', fontSize: '10.5px', fontWeight: 600, letterSpacing: '0.06em', color: 'rgba(248, 247, 244, 0.92)', background: 'rgba(11, 13, 16, 0.62)', border: '1px solid rgba(255, 255, 255, 0.16)', padding: '4px 10px', borderRadius: '999px', backdropFilter: 'blur(8px)' }}>
+                                    <span style={{ alignSelf: 'flex-start', fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.06em', color: '#111318', background: 'rgba(255, 255, 255, 0.92)', border: '1px solid rgba(17, 19, 24, 0.1)', padding: '4px 10px', borderRadius: '999px', backdropFilter: 'blur(8px)' }}>
                                         {hood.postcode}
                                     </span>
                                     <div>
-                                        <h3 style={{ fontFamily: "var(--font-display)", margin: '0 0 12px 0', fontSize: '22px', fontWeight: 500, color: '#f8f7f4' }}>{hood.name}</h3>
+                                        <h3 style={{ fontFamily: "var(--font-display)", margin: '0 0 12px 0', fontSize: '22px', fontWeight: 600, color: '#ffffff' }}>{hood.name}</h3>
                                         <div style={{ display: 'flex', gap: '8px' }}>
-                                            <Link to={hood.matchUrl} style={{ flex: 1, background: '#ffffff', color: '#0b0d10', padding: '9px 12px', borderRadius: '999px', fontSize: '12px', fontWeight: 600, textDecoration: 'none', textAlign: 'center' }}>
+                                            <Link to={hood.matchUrl} style={{ flex: 1, background: 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)', color: '#FFFFFF', padding: '9px 12px', borderRadius: '999px', fontSize: '12px', fontWeight: 700, textDecoration: 'none', textAlign: 'center', boxShadow: '0 6px 16px rgba(225, 29, 116, 0.28)' }}>
                                                 Take Vibe Match
                                             </Link>
-                                            <Link to={hood.guideUrl} style={{ background: 'rgba(11, 13, 16, 0.72)', border: '1px solid rgba(255,255,255,0.2)', color: '#f8f7f4', padding: '9px 14px', borderRadius: '999px', fontSize: '12px', fontWeight: 500, textDecoration: 'none' }}>
+                                            <Link to={hood.guideUrl} style={{ background: 'rgba(255, 255, 255, 0.94)', color: '#111318', padding: '9px 14px', borderRadius: '999px', fontSize: '12px', fontWeight: 700, textDecoration: 'none' }}>
                                                 Guide
                                             </Link>
                                         </div>
@@ -303,16 +305,16 @@ const MarketplacePage = () => {
                         justifyContent: 'space-between', 
                         alignItems: 'center', 
                         padding: '0 12px 16px 12px',
-                        borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+                        borderBottom: '1px solid rgba(17, 19, 24, 0.08)',
                         marginBottom: '28px',
                         flexWrap: 'wrap',
                         gap: '12px'
                     }}>
                         <div>
-                            <h2 style={{ fontSize: '20px', fontWeight: 700, margin: '0 0 4px 0', color: '#ffffff' }}>
+                            <h2 style={{ fontFamily: "var(--font-display)", fontSize: '24px', fontWeight: 600, margin: '0 0 4px 0', color: '#111318' }}>
                                 All Global Destinations &amp; Verified Stays
                             </h2>
-                            <p style={{ margin: 0, fontSize: '13px', color: '#94a3b8' }}>
+                            <p style={{ margin: 0, fontSize: '13.5px', color: '#4B5563' }}>
                                 Launch mobile 3D spatial challenges to claim direct rate credits
                             </p>
                         </div>
@@ -327,45 +329,44 @@ const MarketplacePage = () => {
                         {cities.map((city, index) => (
                             <div 
                                 key={`${city.name}-${city.vibe || 'base'}`} 
-                                className={`glass-card animate-fade-up delay-${(index % 3) + 1}`}
+                                className={`animate-fade-up delay-${(index % 3) + 1}`}
                                 style={{ 
                                     padding: '0',
                                     borderRadius: '24px', 
                                     overflow: 'hidden',
                                     display: 'flex',
                                     flexDirection: 'column',
-                                    background: 'rgba(10, 18, 30, 0.75)',
-                                    backdropFilter: 'blur(16px)',
-                                    border: '1px solid rgba(255, 255, 255, 0.12)',
-                                    boxShadow: '0 16px 40px rgba(0, 0, 0, 0.4)',
+                                    background: '#FFFFFF',
+                                    border: '1px solid rgba(17, 19, 24, 0.08)',
+                                    boxShadow: '0 10px 30px rgba(17, 19, 24, 0.06)',
                                     transition: 'all 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
                                     cursor: city.url ? 'pointer' : 'default'
                                 }}
                                 onClick={(e) => handleExperienceClick(city, e)}
                                 onMouseOver={(e) => {
                                     if (city.url) {
-                                        e.currentTarget.style.transform = 'translateY(-8px)';
-                                        e.currentTarget.style.boxShadow = '0 25px 50px rgba(0, 229, 255, 0.22), 0 0 25px rgba(255, 215, 0, 0.15)';
-                                        e.currentTarget.style.borderColor = 'rgba(255, 215, 0, 0.35)';
+                                        e.currentTarget.style.transform = 'translateY(-6px)';
+                                        e.currentTarget.style.boxShadow = '0 20px 44px rgba(79, 70, 229, 0.14)';
+                                        e.currentTarget.style.borderColor = '#C7D2FE';
                                     }
                                 }}
                                 onMouseOut={(e) => {
                                     if (city.url) {
                                         e.currentTarget.style.transform = 'translateY(0)';
-                                        e.currentTarget.style.boxShadow = '0 16px 40px rgba(0, 0, 0, 0.4)';
-                                        e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.12)';
+                                        e.currentTarget.style.boxShadow = '0 10px 30px rgba(17, 19, 24, 0.06)';
+                                        e.currentTarget.style.borderColor = 'rgba(17, 19, 24, 0.08)';
                                     }
                                 }}
                             >
-                                <div style={{ height: '300px', position: 'relative', overflow: 'hidden' }}>
+                                <div style={{ height: '290px', position: 'relative', overflow: 'hidden', background: '#E5E7EB' }}>
                                     {city.isProtected && (
                                         <div style={{
                                             position: 'absolute',
                                             top: '16px',
                                             right: '16px',
-                                            background: 'rgba(5, 11, 20, 0.88)',
-                                            border: '1px solid rgba(255, 215, 0, 0.5)',
-                                            color: '#ffd700',
+                                            background: 'rgba(255, 255, 255, 0.94)',
+                                            border: '1px solid #FCD34D',
+                                            color: '#92400E',
                                             fontSize: '0.72rem',
                                             fontWeight: '800',
                                             letterSpacing: '0.08em',
@@ -375,7 +376,7 @@ const MarketplacePage = () => {
                                             alignItems: 'center',
                                             gap: '5px',
                                             backdropFilter: 'blur(10px)',
-                                            boxShadow: '0 4px 15px rgba(0,0,0,0.5)',
+                                            boxShadow: '0 4px 14px rgba(17, 19, 24, 0.14)',
                                             zIndex: 2
                                         }}>
                                             <Lock size={11} />
@@ -396,7 +397,7 @@ const MarketplacePage = () => {
                                     <div style={{ 
                                         position: 'absolute', 
                                         inset: 0, 
-                                        background: 'linear-gradient(to top, rgba(5, 11, 20, 0.95) 0%, rgba(5, 11, 20, 0.4) 50%, transparent 100%)',
+                                        background: 'linear-gradient(to top, rgba(17, 19, 24, 0.9) 0%, rgba(17, 19, 24, 0.25) 52%, transparent 100%)',
                                         display: 'flex',
                                         flexDirection: 'column',
                                         justifyContent: 'flex-end',
@@ -405,21 +406,21 @@ const MarketplacePage = () => {
                                         padding: '28px'
                                     }}>
                                         <h3 style={{ 
-                                            fontFamily: "'Outfit', system-ui, -apple-system, sans-serif",
+                                            fontFamily: "'Playfair Display', Georgia, serif",
                                             color: '#ffffff', 
                                             margin: 0, 
                                             fontSize: '2rem',
-                                            fontWeight: '800',
+                                            fontWeight: '700',
                                             letterSpacing: '-0.02em',
-                                            textShadow: '0 2px 10px rgba(0,0,0,0.6)'
+                                            textShadow: '0 2px 10px rgba(0,0,0,0.55)'
                                         }}>
                                             {city.name}
                                         </h3>
 
                                         <div style={{ 
-                                            color: 'var(--color-gold-champagne, #FFD700)', 
+                                            color: '#FDBA74', 
                                             fontWeight: '700', 
-                                            fontSize: '0.95rem', 
+                                            fontSize: '0.92rem', 
                                             textTransform: 'uppercase', 
                                             letterSpacing: '0.08em', 
                                             marginTop: '6px',
@@ -432,7 +433,7 @@ const MarketplacePage = () => {
                                         </div>
 
                                         <p style={{ 
-                                            color: 'rgba(230, 241, 255, 0.78)', 
+                                            color: 'rgba(255, 255, 255, 0.88)', 
                                             margin: '6px 0 0', 
                                             fontSize: '0.94rem',
                                             lineHeight: '1.45',
@@ -446,7 +447,7 @@ const MarketplacePage = () => {
                                     </div>
                                 </div>
 
-                                {/* Compact 25% smaller Try on Mobile action container */}
+                                {/* Compact sunlit card footer */}
                                 <div style={{ padding: '16px 24px', flexGrow: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', gap: '6px' }}>
                                     {city.url ? (
                                         city.openDirect ? (
@@ -462,9 +463,9 @@ const MarketplacePage = () => {
                                                         alignItems: 'center',
                                                         justifyContent: 'center',
                                                         gap: '8px',
-                                                        padding: '0.58rem 1.3rem',
+                                                        padding: '0.62rem 1.3rem',
                                                         fontSize: '0.84rem',
-                                                        fontWeight: '800',
+                                                        fontWeight: '700',
                                                         borderRadius: '999px',
                                                         textDecoration: 'none'
                                                     }}
@@ -474,10 +475,10 @@ const MarketplacePage = () => {
                                                 </Link>
                                                 <span style={{
                                                     textAlign: 'center',
-                                                    fontSize: '0.67rem',
-                                                    color: 'rgba(230, 241, 255, 0.55)',
+                                                    fontSize: '0.72rem',
+                                                    color: '#6B7280',
                                                     fontWeight: '600',
-                                                    letterSpacing: '0.03em'
+                                                    letterSpacing: '0.02em'
                                                 }}>
                                                     {city.ctaSublabel || 'Open live destination hub'}
                                                 </span>
@@ -493,35 +494,35 @@ const MarketplacePage = () => {
                                                     alignItems: 'center', 
                                                     justifyContent: 'center', 
                                                     gap: '8px',
-                                                    padding: '0.58rem 1.3rem',
+                                                    padding: '0.62rem 1.3rem',
                                                     fontSize: '0.84rem',
-                                                    fontWeight: '800',
+                                                    fontWeight: '700',
                                                     borderRadius: '999px',
                                                     ...(city.isProtected ? {
-                                                        background: 'linear-gradient(135deg, #ffd700 0%, #ffb300 100%)',
-                                                        color: '#050b14',
+                                                        background: '#111318',
+                                                        color: '#FFFFFF',
                                                         border: 'none',
-                                                        boxShadow: '0 4px 20px rgba(255, 215, 0, 0.3)'
+                                                        boxShadow: '0 6px 18px rgba(17, 19, 24, 0.18)'
                                                     } : {})
                                                 }}
                                             >
                                                 {city.isProtected ? <Lock size={14} /> : <Smartphone size={14} />}
                                                 <span>{city.isProtected ? 'Exclusive Access' : 'Try on Mobile'}</span>
-                                                <QrCode size={13} style={{ opacity: 0.8 }} />
+                                                <QrCode size={13} style={{ opacity: 0.85 }} />
                                             </button>
                                             <span style={{ 
                                                 textAlign: 'center', 
-                                                fontSize: '0.67rem', 
-                                                color: 'rgba(230, 241, 255, 0.55)',
+                                                fontSize: '0.72rem', 
+                                                color: '#6B7280',
                                                 fontWeight: '600',
-                                                letterSpacing: '0.03em'
+                                                letterSpacing: '0.02em'
                                             }}>
                                                 {city.isProtected ? 'Password protected • Scan QR or tap to launch' : 'Scan QR on desktop or tap to launch'}
                                             </span>
                                         </>
                                         )
                                     ) : (
-                                        <button className="btn btn-outline" style={{ width: 'auto', minWidth: '180px', opacity: '0.5', cursor: 'not-allowed', borderStyle: 'dashed', borderRadius: '999px', padding: '0.58rem 1.3rem', fontSize: '0.84rem' }}>
+                                        <button className="btn btn-outline" style={{ width: 'auto', minWidth: '180px', opacity: '0.65', cursor: 'not-allowed', borderStyle: 'dashed', borderRadius: '999px', padding: '0.58rem 1.3rem', fontSize: '0.84rem', color: '#6B7280' }}>
                                             Coming Soon
                                         </button>
                                     )}
@@ -538,9 +539,9 @@ const MarketplacePage = () => {
                     style={{
                         position: 'fixed',
                         inset: 0,
-                        backgroundColor: 'rgba(5, 11, 20, 0.88)',
-                        backdropFilter: 'blur(16px)',
-                        WebkitBackdropFilter: 'blur(16px)',
+                        backgroundColor: 'rgba(17, 19, 24, 0.65)',
+                        backdropFilter: 'blur(14px)',
+                        WebkitBackdropFilter: 'blur(14px)',
                         zIndex: 9999,
                         display: 'flex',
                         alignItems: 'center',
@@ -551,15 +552,14 @@ const MarketplacePage = () => {
                 >
                     <div 
                         style={{
-                            background: 'rgba(10, 18, 30, 0.95)',
-                            backdropFilter: 'blur(24px)',
-                            border: '1px solid rgba(255, 215, 0, 0.3)',
-                            borderRadius: '22px',
-                            maxWidth: '350px',
+                            background: '#FFFFFF',
+                            border: '1px solid rgba(17, 19, 24, 0.1)',
+                            borderRadius: '24px',
+                            maxWidth: '360px',
                             width: '100%',
-                            padding: '24px 20px',
+                            padding: '26px 22px',
                             position: 'relative',
-                            boxShadow: '0 20px 50px rgba(0, 0, 0, 0.85), 0 0 35px rgba(0, 229, 255, 0.12)',
+                            boxShadow: '0 24px 60px rgba(17, 19, 24, 0.25)',
                             textAlign: 'center',
                             animation: 'modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
                         }}
@@ -572,11 +572,12 @@ const MarketplacePage = () => {
                                 position: 'absolute',
                                 top: '14px',
                                 right: '14px',
-                                background: 'rgba(255, 255, 255, 0.08)',
-                                border: '1px solid rgba(255, 255, 255, 0.15)',
-                                color: '#ffffff',
-                                width: '30px',
-                                height: '30px',
+                                background: '#F3F4F6',
+                                border: '1px solid #E5E7EB',
+                                color: '#111318',
+                                width: '32px',
+                                height: '32px',
+                                minHeight: 0,
                                 borderRadius: '50%',
                                 display: 'flex',
                                 alignItems: 'center',
@@ -584,27 +585,25 @@ const MarketplacePage = () => {
                                 cursor: 'pointer',
                                 transition: 'all 0.2s ease'
                             }}
-                            onMouseOver={(e) => e.currentTarget.style.background = 'rgba(255, 255, 255, 0.2)'}
-                            onMouseOut={(e) => e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)'}
+                            onMouseOver={(e) => e.currentTarget.style.background = '#E5E7EB'}
+                            onMouseOut={(e) => e.currentTarget.style.background = '#F3F4F6'}
                             aria-label="Close"
                         >
                             <X size={15} />
                         </button>
 
                         {/* Eyebrow Badge */}
-                        <div className="hero-executive-badge" style={{ marginBottom: '0.75rem', padding: '3px 12px' }}>
-                            <span className="badge-status-dot"></span>
-                            <span className="badge-tag" style={{ fontSize: '0.65rem' }}>MOBILE-FIRST</span>
-                            <span className="badge-divider"></span>
-                            <span className="badge-text" style={{ fontSize: '0.67rem' }}>{selectedModalCity.name}</span>
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#EEF2FF', border: '1px solid #C7D2FE', borderRadius: '999px', padding: '4px 12px', marginBottom: '0.75rem' }}>
+                            <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#059669' }} />
+                            <span style={{ fontSize: '0.68rem', fontWeight: 800, color: '#4F46E5', letterSpacing: '0.06em' }}>MOBILE-FIRST · {selectedModalCity.name}</span>
                         </div>
 
                         {/* Title & Vibe */}
                         <h2 style={{
-                            fontFamily: "'Outfit', system-ui, -apple-system, sans-serif",
-                            fontSize: '1.45rem',
-                            fontWeight: '800',
-                            color: '#ffffff',
+                            fontFamily: "'Playfair Display', Georgia, serif",
+                            fontSize: '1.5rem',
+                            fontWeight: '700',
+                            color: '#111318',
                             margin: '0 0 4px 0',
                             lineHeight: '1.2'
                         }}>
@@ -612,7 +611,7 @@ const MarketplacePage = () => {
                         </h2>
 
                         <div style={{
-                            color: 'var(--color-gold-champagne, #FFD700)',
+                            color: '#E11D74',
                             fontWeight: '700',
                             fontSize: '0.8rem',
                             textTransform: 'uppercase',
@@ -623,9 +622,9 @@ const MarketplacePage = () => {
                         </div>
 
                         <p style={{
-                            color: 'rgba(230, 241, 255, 0.8)',
-                            fontSize: '0.82rem',
-                            lineHeight: '1.45',
+                            color: '#4B5563',
+                            fontSize: '0.84rem',
+                            lineHeight: '1.5',
                             margin: '0 auto 16px auto',
                             maxWidth: '300px'
                         }}>
@@ -637,17 +636,17 @@ const MarketplacePage = () => {
                             display: 'inline-flex',
                             flexDirection: 'column',
                             alignItems: 'center',
-                            background: '#ffffff',
+                            background: '#FAF9F6',
                             padding: '10px',
                             borderRadius: '16px',
-                            boxShadow: '0 10px 25px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 215, 0, 0.25)',
-                            border: '2.5px solid var(--color-gold, #FFD700)',
+                            boxShadow: '0 8px 20px rgba(79, 70, 229, 0.1)',
+                            border: '2px solid #4F46E5',
                             marginBottom: '16px'
                         }}>
                             <img 
-                                src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&margin=3&color=050B14&bgcolor=FFFFFF&data=${encodeURIComponent(selectedModalCity.url)}`}
+                                src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&margin=3&color=111318&bgcolor=FFFFFF&data=${encodeURIComponent(selectedModalCity.url)}`}
                                 alt={`QR Code for ${selectedModalCity.name}`}
-                                style={{ width: '145px', height: '145px', display: 'block' }}
+                                style={{ width: '145px', height: '145px', display: 'block', borderRadius: '8px' }}
                             />
                         </div>
 
@@ -659,10 +658,10 @@ const MarketplacePage = () => {
                                     display: 'inline-flex',
                                     alignItems: 'center',
                                     gap: '6px',
-                                    padding: '6px 13px',
-                                    background: copied ? 'rgba(16, 185, 129, 0.2)' : 'rgba(255, 255, 255, 0.08)',
-                                    border: `1px solid ${copied ? 'rgba(16, 185, 129, 0.5)' : 'rgba(255, 255, 255, 0.18)'}`,
-                                    color: copied ? '#10b981' : '#ffffff',
+                                    padding: '7px 14px',
+                                    background: copied ? '#ECFDF5' : '#FFFFFF',
+                                    border: `1px solid ${copied ? '#6EE7B7' : '#D1D5DB'}`,
+                                    color: copied ? '#065F46' : '#111318',
                                     borderRadius: '999px',
                                     fontSize: '0.78rem',
                                     fontWeight: '700',
@@ -682,10 +681,10 @@ const MarketplacePage = () => {
                                     display: 'inline-flex',
                                     alignItems: 'center',
                                     gap: '6px',
-                                    padding: '6px 13px',
-                                    background: 'rgba(37, 211, 102, 0.15)',
-                                    border: '1px solid rgba(37, 211, 102, 0.4)',
-                                    color: '#25D366',
+                                    padding: '7px 14px',
+                                    background: '#ECFDF5',
+                                    border: '1px solid #6EE7B7',
+                                    color: '#065F46',
                                     borderRadius: '999px',
                                     fontSize: '0.78rem',
                                     fontWeight: '700',
@@ -700,7 +699,7 @@ const MarketplacePage = () => {
                         </div>
 
                         {/* Desktop Fallback Option */}
-                        <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.1)', paddingTop: '14px' }}>
+                        <div style={{ borderTop: '1px solid rgba(17, 19, 24, 0.08)', paddingTop: '14px' }}>
                             <a
                                 href={selectedModalCity.url}
                                 target="_blank"
@@ -709,14 +708,11 @@ const MarketplacePage = () => {
                                     display: 'inline-flex',
                                     alignItems: 'center',
                                     gap: '6px',
-                                    color: 'rgba(230, 241, 255, 0.65)',
+                                    color: '#4F46E5',
                                     fontSize: '0.82rem',
-                                    fontWeight: '500',
-                                    textDecoration: 'none',
-                                    transition: 'color 0.2s ease'
+                                    fontWeight: '700',
+                                    textDecoration: 'none'
                                 }}
-                                onMouseOver={(e) => e.currentTarget.style.color = '#ffffff'}
-                                onMouseOut={(e) => e.currentTarget.style.color = 'rgba(230, 241, 255, 0.65)'}
                             >
                                 <span>Or open preview in desktop browser anyway</span>
                                 <ExternalLink size={12} />

@@ -165,7 +165,7 @@ export default function ConsumerHomeSections() {
   };
 
   return (
-    <div style={{ background: '#0b0d10', color: '#f8f7f4', fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" }}>
+    <div style={{ background: '#FAF9F6', color: '#111318', fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" }}>
       {/* SECTION 1: EDITORIAL LONDON NEIGHBOURHOOD DROPS (ALL 6 LONDON CARDS) */}
       <section
         id="london-vibe-drops"
@@ -182,23 +182,23 @@ export default function ConsumerHomeSections() {
           <div>
             <span style={{
               fontSize: '11px',
-              fontWeight: 600,
+              fontWeight: 700,
               letterSpacing: '0.16em',
               textTransform: 'uppercase',
-              color: 'rgba(248, 247, 244, 0.54)'
+              color: '#4F46E5'
             }}>
               London Neighbourhoods
             </span>
             <h2 style={{
               fontFamily: "'Playfair Display', Georgia, serif",
               fontSize: 'clamp(28px, 3.6vw, 42px)',
-              fontWeight: 500,
+              fontWeight: 600,
               margin: '8px 0 0 0',
               letterSpacing: '-0.02em',
               lineHeight: 1.1,
-              color: '#f8f7f4'
+              color: '#111318'
             }}>
-              Pick a neighbourhood. <em style={{ fontStyle: 'italic' }}>Feel it in 20 seconds</em>
+              Pick a neighbourhood. <em style={{ fontStyle: 'italic', color: '#E11D74' }}>Feel it in 20 seconds</em>
             </h2>
           </div>
 
@@ -206,8 +206,8 @@ export default function ConsumerHomeSections() {
             to="/marketplace"
             style={{
               fontSize: '13px',
-              fontWeight: 600,
-              color: 'rgba(248, 247, 244, 0.78)',
+              fontWeight: 700,
+              color: '#4F46E5',
               textDecoration: 'none',
               display: 'inline-flex',
               alignItems: 'center',
@@ -219,7 +219,7 @@ export default function ConsumerHomeSections() {
           </Link>
         </div>
 
-        {/* MONOCHROME MOOD FILTER RAIL */}
+        {/* BRIGHT MOOD FILTER RAIL */}
         <div
           style={{
             display: 'flex',
@@ -241,12 +241,13 @@ export default function ConsumerHomeSections() {
                   flexShrink: 0,
                   padding: '8px 16px',
                   borderRadius: '999px',
-                  border: active ? '1px solid #ffffff' : '1px solid rgba(255, 255, 255, 0.12)',
-                  background: active ? '#ffffff' : 'rgba(255, 255, 255, 0.03)',
-                  color: active ? '#0b0d10' : 'rgba(248, 247, 244, 0.72)',
+                  border: active ? '1px solid transparent' : '1px solid rgba(17, 19, 24, 0.12)',
+                  background: active ? 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)' : '#FFFFFF',
+                  color: active ? '#FFFFFF' : '#374151',
                   fontSize: '12.5px',
-                  fontWeight: 600,
+                  fontWeight: 700,
                   cursor: 'pointer',
+                  boxShadow: active ? '0 6px 16px rgba(225, 29, 116, 0.24)' : '0 2px 6px rgba(17, 19, 24, 0.04)',
                   transition: 'all 0.2s ease'
                 }}
               >
@@ -256,7 +257,7 @@ export default function ConsumerHomeSections() {
           })}
         </div>
 
-        {/* 6 SLEEK EDITORIAL NEIGHBOURHOOD CARDS (UNOBSTRUCTED PHOTO + CLEAN BODY) */}
+        {/* 6 SLEEK EDITORIAL NEIGHBOURHOOD CARDS (UNOBSTRUCTED PHOTO + CLEAN LIGHT BODY) */}
         <div
           style={{
             display: 'grid',
@@ -274,12 +275,12 @@ export default function ConsumerHomeSections() {
                   position: 'relative',
                   borderRadius: '20px',
                   overflow: 'hidden',
-                  background: '#111419',
-                  border: '1px solid rgba(255, 255, 255, 0.09)',
+                  background: '#FFFFFF',
+                  border: '1px solid rgba(17, 19, 24, 0.08)',
                   display: 'flex',
                   flexDirection: 'column',
-                  boxShadow: '0 16px 40px rgba(0, 0, 0, 0.4)',
-                  transition: 'transform 0.28s ease, border-color 0.28s ease'
+                  boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)',
+                  transition: 'transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease'
                 }}
               >
                 {/* Unobstructed Top Editorial Photograph */}
@@ -290,7 +291,7 @@ export default function ConsumerHomeSections() {
                     display: 'block',
                     height: '236px',
                     overflow: 'hidden',
-                    background: '#171b22',
+                    background: '#E5E7EB',
                     textDecoration: 'none'
                   }}
                 >
@@ -308,21 +309,21 @@ export default function ConsumerHomeSections() {
                   <div style={{
                     position: 'absolute',
                     inset: 0,
-                    background: 'linear-gradient(180deg, rgba(11,13,16,0.24) 0%, rgba(11,13,16,0) 42%, rgba(17,20,25,0.45) 100%)',
+                    background: 'linear-gradient(180deg, rgba(17,19,24,0.06) 0%, rgba(17,19,24,0) 52%, rgba(17,19,24,0.34) 100%)',
                     pointerEvents: 'none'
                   }} />
 
-                  {/* Whisper-Quiet Top-Left Postcode Pill */}
+                  {/* Crisp Sunlit Top-Left Postcode Pill */}
                   <span style={{
                     position: 'absolute',
                     top: '12px',
                     left: '12px',
                     fontSize: '10.5px',
-                    fontWeight: 600,
+                    fontWeight: 700,
                     letterSpacing: '0.06em',
-                    background: 'rgba(11, 13, 16, 0.62)',
-                    border: '1px solid rgba(255, 255, 255, 0.14)',
-                    color: 'rgba(248, 247, 244, 0.92)',
+                    background: 'rgba(255, 255, 255, 0.92)',
+                    border: '1px solid rgba(17, 19, 24, 0.1)',
+                    color: '#111318',
                     padding: '4px 10px',
                     borderRadius: '999px',
                     backdropFilter: 'blur(10px)',
@@ -334,7 +335,7 @@ export default function ConsumerHomeSections() {
                   </span>
                 </Link>
 
-                {/* Minimal Frosted Heart Save */}
+                {/* Crisp White Frosted Heart Save */}
                 <button
                   type="button"
                   onClick={() => toggleSave(drop.id)}
@@ -349,9 +350,9 @@ export default function ConsumerHomeSections() {
                     minWidth: 0,
                     padding: 0,
                     borderRadius: '50%',
-                    background: 'rgba(11, 13, 16, 0.62)',
-                    border: isSaved ? '1px solid rgba(251, 113, 133, 0.6)' : '1px solid rgba(255, 255, 255, 0.16)',
-                    color: isSaved ? '#fb7185' : 'rgba(248, 247, 244, 0.9)',
+                    background: 'rgba(255, 255, 255, 0.92)',
+                    border: isSaved ? '1px solid #FDA4AF' : '1px solid rgba(17, 19, 24, 0.1)',
+                    color: isSaved ? '#E11D74' : '#111318',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -361,7 +362,7 @@ export default function ConsumerHomeSections() {
                     zIndex: 5
                   }}
                 >
-                  <Heart size={14} fill={isSaved ? '#fb7185' : 'none'} />
+                  <Heart size={14} fill={isSaved ? '#E11D74' : 'none'} />
                 </button>
 
                 {/* Sleek Editorial Body Below Photo */}
@@ -377,21 +378,21 @@ export default function ConsumerHomeSections() {
                       <h3 style={{
                         fontFamily: "'Playfair Display', Georgia, serif",
                         fontSize: '22px',
-                        fontWeight: 500,
+                        fontWeight: 600,
                         margin: 0,
                         letterSpacing: '-0.015em',
-                        color: '#f8f7f4'
+                        color: '#111318'
                       }}>
                         {drop.name}
                       </h3>
-                      <span style={{ fontSize: '11px', fontWeight: 500, color: 'rgba(248, 247, 244, 0.48)', whiteSpace: 'nowrap' }}>
+                      <span style={{ fontSize: '11px', fontWeight: 700, color: '#059669', whiteSpace: 'nowrap' }}>
                         {drop.stats.split('·')[0].trim()}
                       </span>
                     </div>
 
                     <p style={{
                       fontSize: '13.5px',
-                      color: 'rgba(248, 247, 244, 0.68)',
+                      color: '#4B5563',
                       lineHeight: 1.55,
                       margin: '0 0 18px 0'
                     }}>
@@ -406,21 +407,22 @@ export default function ConsumerHomeSections() {
                     justifyContent: 'space-between',
                     gap: '10px',
                     paddingTop: '14px',
-                    borderTop: '1px solid rgba(255, 255, 255, 0.08)'
+                    borderTop: '1px solid rgba(17, 19, 24, 0.08)'
                   }}>
                     <Link
                       to={drop.matchUrl}
                       style={{
-                        background: '#ffffff',
-                        color: '#0b0d10',
+                        background: 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)',
+                        color: '#FFFFFF',
                         padding: '9px 16px',
                         borderRadius: '999px',
                         fontSize: '12.5px',
-                        fontWeight: 600,
+                        fontWeight: 700,
                         textDecoration: 'none',
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '6px',
+                        boxShadow: '0 6px 16px rgba(225, 29, 116, 0.2)',
                         transition: 'opacity 0.2s ease'
                       }}
                     >
@@ -431,9 +433,9 @@ export default function ConsumerHomeSections() {
                     <Link
                       to={drop.guideUrl}
                       style={{
-                        color: 'rgba(248, 247, 244, 0.72)',
+                        color: '#4F46E5',
                         fontSize: '12.5px',
-                        fontWeight: 500,
+                        fontWeight: 700,
                         textDecoration: 'none',
                         padding: '6px 4px',
                         display: 'inline-flex',
@@ -458,21 +460,22 @@ export default function ConsumerHomeSections() {
             position: 'relative',
             borderRadius: '24px',
             overflow: 'hidden',
-            border: '1px solid rgba(255, 255, 255, 0.11)',
-            backgroundImage: 'linear-gradient(95deg, rgba(11, 13, 16, 0.96) 0%, rgba(17, 20, 25, 0.88) 54%, rgba(11, 13, 16, 0.52) 100%), url(/media/southbank/queens-walk.jpg)',
+            border: '1px solid rgba(17, 19, 24, 0.12)',
+            backgroundImage: 'linear-gradient(95deg, rgba(17, 19, 24, 0.9) 0%, rgba(17, 19, 24, 0.72) 52%, rgba(17, 19, 24, 0.34) 100%), url(/media/southbank/queens-walk.jpg)',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
-            padding: 'clamp(28px, 4.5vw, 44px)'
+            padding: 'clamp(28px, 4.5vw, 44px)',
+            boxShadow: '0 18px 42px rgba(17, 19, 24, 0.14)'
           }}
         >
           <div style={{ marginBottom: '26px' }}>
             <span style={{
               display: 'inline-block',
               fontSize: '11px',
-              fontWeight: 600,
+              fontWeight: 700,
               letterSpacing: '0.16em',
               textTransform: 'uppercase',
-              color: 'rgba(248, 247, 244, 0.58)',
+              color: '#FDBA74',
               marginBottom: '12px'
             }}>
               South Bank Vibe Walk · Live Flagship
@@ -481,17 +484,17 @@ export default function ConsumerHomeSections() {
             <h2 style={{
               fontFamily: "'Playfair Display', Georgia, serif",
               fontSize: 'clamp(26px, 3.4vw, 38px)',
-              fontWeight: 500,
+              fontWeight: 600,
               lineHeight: 1.1,
               margin: '0 0 12px 0',
               letterSpacing: '-0.02em',
-              color: '#f8f7f4'
+              color: '#ffffff'
             }}>
               Don’t just scroll photos. <em style={{ fontStyle: 'italic' }}>Walk the hotel &amp; street</em>
             </h2>
 
-            <p style={{ fontSize: '14.5px', color: 'rgba(248, 247, 244, 0.74)', lineHeight: 1.6, margin: 0, maxWidth: '640px' }}>
-              Step inside the <strong style={{ color: '#f8f7f4', fontWeight: 600 }}>South Bank neighbourhood</strong> and actually see what’s trending — explore <strong style={{ color: '#f8f7f4', fontWeight: 600 }}>Sea Containers London</strong> and 5 real stops along the river before you book.
+            <p style={{ fontSize: '14.5px', color: 'rgba(255, 255, 255, 0.88)', lineHeight: 1.6, margin: 0, maxWidth: '640px' }}>
+              Step inside the <strong style={{ color: '#ffffff', fontWeight: 700 }}>South Bank neighbourhood</strong> and actually see what’s trending — explore <strong style={{ color: '#ffffff', fontWeight: 700 }}>Sea Containers London</strong> and 5 real stops along the river before you book.
             </p>
           </div>
 
@@ -522,8 +525,8 @@ export default function ConsumerHomeSections() {
                   scrollSnapAlign: 'start',
                   borderRadius: '14px',
                   overflow: 'hidden',
-                  border: '1px solid rgba(255, 255, 255, 0.12)',
-                  backgroundImage: `linear-gradient(180deg, rgba(11,13,16,0.16) 0%, rgba(11,13,16,0.92) 100%), url(${stop.img})`,
+                  border: '1px solid rgba(255, 255, 255, 0.18)',
+                  backgroundImage: `linear-gradient(180deg, rgba(11,13,16,0.08) 0%, rgba(11,13,16,0.88) 100%), url(${stop.img})`,
                   backgroundSize: 'cover',
                   backgroundPosition: 'center',
                   padding: '10px 12px',
@@ -536,19 +539,18 @@ export default function ConsumerHomeSections() {
                 <span style={{
                   alignSelf: 'flex-start',
                   fontSize: '10px',
-                  fontWeight: 600,
+                  fontWeight: 700,
                   letterSpacing: '0.08em',
-                  color: 'rgba(248, 247, 244, 0.88)',
-                  background: 'rgba(11, 13, 16, 0.72)',
-                  border: '1px solid rgba(255, 255, 255, 0.16)',
+                  color: '#111318',
+                  background: 'rgba(255, 255, 255, 0.92)',
                   padding: '2px 8px',
                   borderRadius: '999px'
                 }}>
                   {stop.num}
                 </span>
                 <div>
-                  <div style={{ fontSize: '13.5px', fontWeight: 600, color: '#f8f7f4', lineHeight: 1.25 }}>{stop.name}</div>
-                  <div style={{ fontSize: '11.5px', color: 'rgba(248, 247, 244, 0.68)', marginTop: '2px' }}>{stop.note}</div>
+                  <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#ffffff', lineHeight: 1.25 }}>{stop.name}</div>
+                  <div style={{ fontSize: '11.5px', color: 'rgba(255, 255, 255, 0.78)', marginTop: '2px' }}>{stop.note}</div>
                 </div>
               </a>
             ))}
@@ -558,16 +560,17 @@ export default function ConsumerHomeSections() {
             <a
               href="/play/sea-containers"
               style={{
-                background: '#ffffff',
-                color: '#0b0d10',
+                background: 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)',
+                color: '#FFFFFF',
                 padding: '12px 22px',
                 borderRadius: '999px',
                 fontSize: '13.5px',
-                fontWeight: 600,
+                fontWeight: 700,
                 textDecoration: 'none',
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '8px'
+                gap: '8px',
+                boxShadow: '0 8px 20px rgba(225, 29, 116, 0.28)'
               }}
             >
               <span>Start South Bank Vibe Walk</span>
@@ -576,13 +579,13 @@ export default function ConsumerHomeSections() {
             <Link
               to="/destinations/london/south-bank"
               style={{
-                background: 'rgba(255, 255, 255, 0.04)',
-                border: '1px solid rgba(248, 247, 244, 0.22)',
-                color: '#f8f7f4',
+                background: 'rgba(255, 255, 255, 0.94)',
+                border: '1px solid rgba(255, 255, 255, 0.4)',
+                color: '#111318',
                 padding: '12px 20px',
                 borderRadius: '999px',
                 fontSize: '13.5px',
-                fontWeight: 500,
+                fontWeight: 700,
                 textDecoration: 'none'
               }}
             >
@@ -596,54 +599,56 @@ export default function ConsumerHomeSections() {
       <section style={{ padding: '0 20px 80px 20px', maxWidth: '1160px', margin: '0 auto' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
           <div style={{
-            background: '#111419',
-            border: '1px solid rgba(255, 255, 255, 0.09)',
+            background: '#FFFFFF',
+            border: '1px solid rgba(17, 19, 24, 0.08)',
             borderRadius: '20px',
             padding: '28px',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
-            gap: '18px'
+            gap: '18px',
+            boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)'
           }}>
             <div>
-              <span style={{ fontSize: '11px', fontWeight: 600, color: 'rgba(248, 247, 244, 0.52)', letterSpacing: '0.14em', textTransform: 'uppercase', display: 'inline-block' }}>
+              <span style={{ fontSize: '11px', fontWeight: 700, color: '#E11D74', letterSpacing: '0.14em', textTransform: 'uppercase', display: 'inline-block' }}>
                 For Local Scouts &amp; Creators
               </span>
-              <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '24px', fontWeight: 500, margin: '10px 0 8px 0', color: '#f8f7f4', lineHeight: 1.2 }}>
+              <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '24px', fontWeight: 600, margin: '10px 0 8px 0', color: '#111318', lineHeight: 1.2 }}>
                 Turn your neighbourhood taste into a live Vibe Match
               </h3>
-              <p style={{ fontSize: '13.5px', color: 'rgba(248, 247, 244, 0.68)', lineHeight: 1.6, margin: 0 }}>
+              <p style={{ fontSize: '13.5px', color: '#374151', lineHeight: 1.6, margin: 0 }}>
                 Curate local trade-offs, attach your handle to real stays and gems, and earn when travellers match and book through your drop.
               </p>
             </div>
-            <Link to="/creator" style={{ fontSize: '13px', fontWeight: 600, color: '#f8f7f4', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <Link to="/creator" style={{ fontSize: '13px', fontWeight: 700, color: '#E11D74', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
               <span>Explore Creator Program</span>
               <ArrowRight size={14} />
             </Link>
           </div>
 
           <div style={{
-            background: '#111419',
-            border: '1px solid rgba(255, 255, 255, 0.09)',
+            background: '#FFFFFF',
+            border: '1px solid rgba(17, 19, 24, 0.08)',
             borderRadius: '20px',
             padding: '28px',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
-            gap: '18px'
+            gap: '18px',
+            boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)'
           }}>
             <div>
-              <span style={{ fontSize: '11px', fontWeight: 600, color: 'rgba(248, 247, 244, 0.52)', letterSpacing: '0.14em', textTransform: 'uppercase', display: 'inline-block' }}>
+              <span style={{ fontSize: '11px', fontWeight: 700, color: '#4F46E5', letterSpacing: '0.14em', textTransform: 'uppercase', display: 'inline-block' }}>
                 For Travel Brands &amp; DMOs
               </span>
-              <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '24px', fontWeight: 500, margin: '10px 0 8px 0', color: '#f8f7f4', lineHeight: 1.2 }}>
+              <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '24px', fontWeight: 600, margin: '10px 0 8px 0', color: '#111318', lineHeight: 1.2 }}>
                 Turn local sensory discovery into direct bookings
               </h3>
-              <p style={{ fontSize: '13.5px', color: 'rgba(248, 247, 244, 0.68)', lineHeight: 1.6, margin: 0 }}>
+              <p style={{ fontSize: '13.5px', color: '#374151', lineHeight: 1.6, margin: 0 }}>
                 Showcase your property with a Vibe Walk, capture verified Atmosvibe demand signals, and guide high-intent guests straight to your direct booking flow.
               </p>
             </div>
-            <Link to="/partner" style={{ fontSize: '13px', fontWeight: 600, color: '#f8f7f4', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <Link to="/partner" style={{ fontSize: '13px', fontWeight: 700, color: '#4F46E5', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
               <span>Partner With Travelvrse</span>
               <ArrowRight size={14} />
             </Link>
@@ -662,7 +667,7 @@ export default function ConsumerHomeSections() {
             position: 'fixed',
             inset: 0,
             zIndex: 9999,
-            background: 'rgba(2, 6, 23, 0.82)',
+            background: 'rgba(17, 19, 24, 0.65)',
             backdropFilter: 'blur(10px)',
             display: 'flex',
             alignItems: 'center',
@@ -677,15 +682,15 @@ export default function ConsumerHomeSections() {
               maxWidth: '440px',
               borderRadius: '24px',
               overflow: 'hidden',
-              background: '#111419',
-              border: '1px solid rgba(255, 255, 255, 0.14)',
-              boxShadow: '0 24px 64px rgba(0, 0, 0, 0.72)'
+              background: '#FFFFFF',
+              border: '1px solid rgba(17, 19, 24, 0.1)',
+              boxShadow: '0 24px 64px rgba(17, 19, 24, 0.28)'
             }}
           >
             <div style={{
               position: 'relative',
               height: '180px',
-              backgroundImage: `linear-gradient(180deg, rgba(11,13,16,0.2) 0%, rgba(17,20,25,0.96) 100%), url(${previewDrop.photo})`,
+              backgroundImage: `linear-gradient(180deg, rgba(17,19,24,0.08) 0%, rgba(17,19,24,0.88) 100%), url(${previewDrop.photo})`,
               backgroundSize: 'cover',
               backgroundPosition: 'center',
               padding: '16px',
@@ -696,11 +701,10 @@ export default function ConsumerHomeSections() {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{
                   fontSize: '10.5px',
-                  fontWeight: 600,
+                  fontWeight: 700,
                   letterSpacing: '0.06em',
-                  color: 'rgba(248, 247, 244, 0.9)',
-                  background: 'rgba(11, 13, 16, 0.74)',
-                  border: '1px solid rgba(255, 255, 255, 0.16)',
+                  color: '#111318',
+                  background: 'rgba(255, 255, 255, 0.92)',
                   padding: '4px 10px',
                   borderRadius: '999px'
                 }}>
@@ -717,9 +721,9 @@ export default function ConsumerHomeSections() {
                     minWidth: 0,
                     padding: 0,
                     borderRadius: '50%',
-                    background: 'rgba(11, 13, 16, 0.74)',
-                    border: '1px solid rgba(255,255,255,0.2)',
-                    color: '#f8f7f4',
+                    background: 'rgba(255, 255, 255, 0.92)',
+                    border: '1px solid rgba(17,19,24,0.1)',
+                    color: '#111318',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -730,17 +734,17 @@ export default function ConsumerHomeSections() {
                 </button>
               </div>
               <div>
-                <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", margin: 0, fontSize: '26px', fontWeight: 500, color: '#f8f7f4' }}>
+                <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", margin: 0, fontSize: '26px', fontWeight: 600, color: '#ffffff' }}>
                   {previewDrop.name}
                 </h3>
-                <p style={{ margin: '4px 0 0 0', fontSize: '12.5px', color: 'rgba(248, 247, 244, 0.72)' }}>
+                <p style={{ margin: '4px 0 0 0', fontSize: '12.5px', color: 'rgba(255, 255, 255, 0.85)' }}>
                   {previewDrop.tagline}
                 </p>
               </div>
             </div>
 
             <div style={{ padding: '18px 20px 22px 20px' }}>
-              <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(248, 247, 244, 0.52)', marginBottom: '10px' }}>
+              <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#4F46E5', marginBottom: '10px' }}>
                 4 Planned Vibe Match Beats
               </div>
               <div style={{ display: 'grid', gap: '8px', marginBottom: '18px' }}>
@@ -751,16 +755,16 @@ export default function ConsumerHomeSections() {
                       display: 'flex',
                       alignItems: 'center',
                       gap: '10px',
-                      background: 'rgba(255, 255, 255, 0.04)',
-                      border: '1px solid rgba(255, 255, 255, 0.08)',
+                      background: '#FAF9F6',
+                      border: '1px solid rgba(17, 19, 24, 0.08)',
                       borderRadius: '12px',
                       padding: '10px 12px',
                       fontSize: '12.5px',
-                      fontWeight: 600,
-                      color: '#f8f7f4'
+                      fontWeight: 700,
+                      color: '#111318'
                     }}
                   >
-                    <span style={{ color: 'rgba(248, 247, 244, 0.45)', fontSize: '11px' }}>0{idx + 1}</span>
+                    <span style={{ color: '#4F46E5', fontSize: '11px' }}>0{idx + 1}</span>
                     <span>{beat}</span>
                   </div>
                 ))}
@@ -772,17 +776,13 @@ export default function ConsumerHomeSections() {
                   onClick={() => toggleSave(previewDrop.id)}
                   style={{
                     flex: 1,
-                    background: savedIds.includes(previewDrop.id)
-                      ? 'rgba(244, 63, 94, 0.16)'
-                      : 'rgba(255, 255, 255, 0.06)',
-                    border: savedIds.includes(previewDrop.id)
-                      ? '1px solid rgba(244, 63, 94, 0.5)'
-                      : '1px solid rgba(255, 255, 255, 0.18)',
-                    color: savedIds.includes(previewDrop.id) ? '#fda4af' : '#f8f7f4',
+                    background: savedIds.includes(previewDrop.id) ? '#FDF2F8' : '#FFFFFF',
+                    border: savedIds.includes(previewDrop.id) ? '1px solid #F9A8D4' : '1px solid #D1D5DB',
+                    color: savedIds.includes(previewDrop.id) ? '#9D174D' : '#111318',
                     padding: '11px 14px',
                     borderRadius: '999px',
                     fontSize: '12.5px',
-                    fontWeight: 600,
+                    fontWeight: 700,
                     cursor: 'pointer'
                   }}
                 >
@@ -793,14 +793,15 @@ export default function ConsumerHomeSections() {
                   onClick={() => setPreviewDrop(null)}
                   style={{
                     flex: 1,
-                    background: '#ffffff',
-                    color: '#0b0d10',
+                    background: 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)',
+                    color: '#FFFFFF',
                     padding: '11px 14px',
                     borderRadius: '999px',
                     fontSize: '12.5px',
-                    fontWeight: 600,
+                    fontWeight: 700,
                     textDecoration: 'none',
-                    textAlign: 'center'
+                    textAlign: 'center',
+                    boxShadow: '0 6px 16px rgba(225, 29, 116, 0.22)'
                   }}
                 >
                   Try South Bank Live →

@@ -50,11 +50,11 @@ const CookiePolicyPage = () => {
 
       <section
         style={{
-          background: 'linear-gradient(180deg, #0b0d10 0%, #0a1324 50%, #07090e 100%)',
-          color: '#f8fafc',
+          background: '#FAF9F6',
+          color: '#111318',
           padding: '60px 20px 100px 20px',
           minHeight: '85vh',
-          fontFamily: 'Inter, system-ui, sans-serif'
+          fontFamily: "'Plus Jakarta Sans', Inter, system-ui, sans-serif"
         }}
       >
         <div style={{ maxWidth: '880px', margin: '0 auto' }}>
@@ -66,10 +66,10 @@ const CookiePolicyPage = () => {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                color: '#38bdf8',
+                color: '#4F46E5',
                 textDecoration: 'none',
                 fontSize: '14px',
-                fontWeight: 600
+                fontWeight: 700
               }}
             >
               <ArrowLeft size={16} /> Return to Home
@@ -77,7 +77,7 @@ const CookiePolicyPage = () => {
           </div>
 
           {/* Header */}
-          <div style={{ marginBottom: '48px', borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: '32px' }}>
+          <div style={{ marginBottom: '48px', borderBottom: '1px solid rgba(17, 19, 24, 0.1)', paddingBottom: '32px' }}>
             <div
               style={{
                 display: 'inline-flex',
@@ -85,22 +85,22 @@ const CookiePolicyPage = () => {
                 gap: '8px',
                 padding: '6px 14px',
                 borderRadius: '999px',
-                background: 'rgba(56, 189, 248, 0.12)',
-                border: '1px solid rgba(56, 189, 248, 0.3)',
-                color: '#38bdf8',
-                fontSize: '13px',
-                fontWeight: 600,
+                background: '#EEF2FF',
+                border: '1px solid #C7D2FE',
+                color: '#4F46E5',
+                fontSize: '12px',
+                fontWeight: 700,
                 letterSpacing: '0.05em',
                 textTransform: 'uppercase',
                 marginBottom: '16px'
               }}
             >
-              <Cookie size={16} /> Compliance &amp; Privacy Transparency
+              <Cookie size={15} /> Compliance &amp; Privacy Transparency
             </div>
-            <h1 style={{ fontSize: '38px', fontWeight: 800, letterSpacing: '-0.02em', margin: '0 0 12px 0' }}>
+            <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '40px', fontWeight: 600, letterSpacing: '-0.02em', margin: '0 0 12px 0', color: '#111318' }}>
               Travelvrse Cookie Policy
             </h1>
-            <p style={{ color: '#94a3b8', fontSize: '15px', margin: 0 }}>
+            <p style={{ color: '#6B7280', fontSize: '15px', margin: 0 }}>
               Last updated: November 2026 &bull; Compliant with UK PECR, UK GDPR &amp; EU ePrivacy Directive
             </p>
           </div>
@@ -108,25 +108,24 @@ const CookiePolicyPage = () => {
           {/* Interactive Consent Management Box */}
           <div
             style={{
-              background: 'rgba(15, 23, 42, 0.75)',
-              border: '1px solid rgba(56, 189, 248, 0.25)',
-              borderRadius: '16px',
+              background: '#FFFFFF',
+              border: '1px solid #C7D2FE',
+              borderRadius: '20px',
               padding: '24px 28px',
               marginBottom: '48px',
-              boxShadow: '0 12px 30px rgba(0, 0, 0, 0.35)',
-              backdropFilter: 'blur(10px)'
+              boxShadow: '0 10px 30px rgba(79, 70, 229, 0.06)'
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
-              <Sliders size={22} color="#38bdf8" />
-              <h2 style={{ fontSize: '20px', fontWeight: 700, margin: 0 }}>Your Current Preference</h2>
+              <Sliders size={22} color="#4F46E5" />
+              <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 600, margin: 0, color: '#111318' }}>Your Current Preference</h2>
             </div>
-            <p style={{ color: '#cbd5e1', fontSize: '14px', lineHeight: 1.6, margin: '0 0 20px 0' }}>
+            <p style={{ color: '#374151', fontSize: '14px', lineHeight: 1.6, margin: '0 0 20px 0' }}>
               You have full control over non-essential performance tracking on this device. Essential cookies required
               for security and demo authentication remain active.
             </p>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
               <button
                 onClick={() => updateConsent('accepted')}
                 style={{
@@ -134,10 +133,10 @@ const CookiePolicyPage = () => {
                   alignItems: 'center',
                   gap: '8px',
                   padding: '10px 20px',
-                  borderRadius: '8px',
-                  background: consentStatus === 'accepted' ? '#10b981' : 'rgba(255,255,255,0.06)',
-                  color: consentStatus === 'accepted' ? '#042f1a' : '#cbd5e1',
-                  border: consentStatus === 'accepted' ? '1px solid #10b981' : '1px solid rgba(255,255,255,0.15)',
+                  borderRadius: '999px',
+                  background: consentStatus === 'accepted' ? '#059669' : '#FFFFFF',
+                  color: consentStatus === 'accepted' ? '#FFFFFF' : '#374151',
+                  border: consentStatus === 'accepted' ? '1px solid #059669' : '1px solid #D1D5DB',
                   fontWeight: 700,
                   fontSize: '14px',
                   cursor: 'pointer',
@@ -154,10 +153,10 @@ const CookiePolicyPage = () => {
                   alignItems: 'center',
                   gap: '8px',
                   padding: '10px 20px',
-                  borderRadius: '8px',
-                  background: consentStatus === 'rejected' ? '#ef4444' : 'rgba(255,255,255,0.06)',
-                  color: consentStatus === 'rejected' ? '#ffffff' : '#cbd5e1',
-                  border: consentStatus === 'rejected' ? '1px solid #ef4444' : '1px solid rgba(255,255,255,0.15)',
+                  borderRadius: '999px',
+                  background: consentStatus === 'rejected' ? '#BE123C' : '#FFFFFF',
+                  color: consentStatus === 'rejected' ? '#FFFFFF' : '#374151',
+                  border: consentStatus === 'rejected' ? '1px solid #BE123C' : '1px solid #D1D5DB',
                   fontWeight: 700,
                   fontSize: '14px',
                   cursor: 'pointer',
@@ -167,9 +166,9 @@ const CookiePolicyPage = () => {
                 <XCircle size={16} /> Essential Only (Decline Analytics)
               </button>
 
-              <span style={{ fontSize: '13px', color: '#94a3b8' }}>
+              <span style={{ fontSize: '13px', color: '#4B5563' }}>
                 Status:{' '}
-                <strong style={{ color: consentStatus === 'accepted' ? '#34d399' : '#f87171' }}>
+                <strong style={{ color: consentStatus === 'accepted' ? '#059669' : '#BE123C' }}>
                   {consentStatus === 'accepted' ? 'All Cookies Accepted' : 'Essential Only (Analytics Blocked)'}
                 </strong>
               </span>
@@ -180,10 +179,10 @@ const CookiePolicyPage = () => {
                 style={{
                   marginTop: '16px',
                   padding: '10px 16px',
-                  borderRadius: '8px',
-                  background: 'rgba(56, 189, 248, 0.15)',
-                  border: '1px solid rgba(56, 189, 248, 0.3)',
-                  color: '#38bdf8',
+                  borderRadius: '10px',
+                  background: '#EEF2FF',
+                  border: '1px solid #C7D2FE',
+                  color: '#4F46E5',
                   fontSize: '13px',
                   fontWeight: 600
                 }}
@@ -194,15 +193,15 @@ const CookiePolicyPage = () => {
           </div>
 
           {/* Section 1: Introduction */}
-          <div style={{ marginBottom: '40px', lineHeight: 1.7, fontSize: '15px', color: '#cbd5e1' }}>
-            <h2 style={{ fontSize: '24px', fontWeight: 700, color: '#f8fafc', marginBottom: '14px' }}>
+          <div style={{ marginBottom: '40px', lineHeight: 1.7, fontSize: '15px', color: '#374151' }}>
+            <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '25px', fontWeight: 600, color: '#111318', marginBottom: '14px' }}>
               1. What Are Cookies and Local Storage?
             </h2>
             <p>
               Cookies are small data files placed on your browser or device when you visit a website. In addition to
               traditional HTTP cookies, modern web applications make use of browser storage technologies such as{' '}
-              <strong style={{ color: '#f8fafc' }}>HTML5 LocalStorage</strong> and{' '}
-              <strong style={{ color: '#f8fafc' }}>SessionStorage</strong> to store user preferences, state, and security
+              <strong style={{ color: '#111318' }}>HTML5 LocalStorage</strong> and{' '}
+              <strong style={{ color: '#111318' }}>SessionStorage</strong> to store user preferences, state, and security
               tokens safely on your local device.
             </p>
             <p>
@@ -212,28 +211,29 @@ const CookiePolicyPage = () => {
           </div>
 
           {/* Section 2: Categories */}
-          <div style={{ marginBottom: '40px', lineHeight: 1.7, fontSize: '15px', color: '#cbd5e1' }}>
-            <h2 style={{ fontSize: '24px', fontWeight: 700, color: '#f8fafc', marginBottom: '14px' }}>
+          <div style={{ marginBottom: '40px', lineHeight: 1.7, fontSize: '15px', color: '#374151' }}>
+            <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '25px', fontWeight: 600, color: '#111318', marginBottom: '14px' }}>
               2. How Travelvrse Uses Storage Technologies
             </h2>
             <p>We classify the storage mechanisms used on this site into the following categories:</p>
 
-            <div style={{ display: 'grid', gap: '20px', marginTop: '20px' }}>
+            <div style={{ display: 'grid', gap: '16px', marginTop: '20px' }}>
               <div
                 style={{
-                  background: 'rgba(255,255,255,0.03)',
-                  border: '1px solid rgba(255,255,255,0.08)',
-                  borderRadius: '12px',
-                  padding: '20px'
+                  background: '#FFFFFF',
+                  border: '1px solid rgba(17, 19, 24, 0.08)',
+                  borderRadius: '16px',
+                  padding: '20px',
+                  boxShadow: '0 6px 20px rgba(17, 19, 24, 0.04)'
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-                  <Shield size={18} color="#34d399" />
-                  <h3 style={{ fontSize: '17px', fontWeight: 600, color: '#f8fafc', margin: 0 }}>
+                  <Shield size={18} color="#059669" />
+                  <h3 style={{ fontSize: '17px', fontWeight: 700, color: '#111318', margin: 0 }}>
                     A. Strictly Necessary (Essential)
                   </h3>
                 </div>
-                <p style={{ margin: 0, fontSize: '14px', color: '#94a3b8' }}>
+                <p style={{ margin: 0, fontSize: '14px', color: '#4B5563' }}>
                   These storage elements are essential for the website to function securely and cannot be disabled in our
                   systems. For example, when accessing client or investor preview portals (such as the South Bank 3D
                   destination challenge), session storage verifies authorized access without transmitting personal credentials.
@@ -242,20 +242,21 @@ const CookiePolicyPage = () => {
 
               <div
                 style={{
-                  background: 'rgba(255,255,255,0.03)',
-                  border: '1px solid rgba(255,255,255,0.08)',
-                  borderRadius: '12px',
-                  padding: '20px'
+                  background: '#FFFFFF',
+                  border: '1px solid rgba(17, 19, 24, 0.08)',
+                  borderRadius: '16px',
+                  padding: '20px',
+                  boxShadow: '0 6px 20px rgba(17, 19, 24, 0.04)'
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-                  <Cookie size={18} color="#38bdf8" />
-                  <h3 style={{ fontSize: '17px', fontWeight: 600, color: '#f8fafc', margin: 0 }}>
+                  <Cookie size={18} color="#4F46E5" />
+                  <h3 style={{ fontSize: '17px', fontWeight: 700, color: '#111318', margin: 0 }}>
                     B. Performance &amp; Analytics (Non-Essential)
                   </h3>
                 </div>
-                <p style={{ margin: 0, fontSize: '14px', color: '#94a3b8' }}>
-                  We utilize lightweight performance telemetry provided by <strong style={{ color: '#cbd5e1' }}>Vercel Analytics</strong> to
+                <p style={{ margin: 0, fontSize: '14px', color: '#4B5563' }}>
+                  We utilize lightweight performance telemetry provided by <strong style={{ color: '#111318' }}>Vercel Analytics</strong> to
                   measure Core Web Vitals (speed, page load latency, layout stability) and aggregate page impressions. Vercel
                   Analytics does not sell your data, does not track you across external sites, and anonymizes IP data. You can opt out
                   at any time using the toggle above or the banner.
@@ -264,22 +265,23 @@ const CookiePolicyPage = () => {
 
               <div
                 style={{
-                  background: 'rgba(255,255,255,0.03)',
-                  border: '1px solid rgba(255,255,255,0.08)',
-                  borderRadius: '12px',
-                  padding: '20px'
+                  background: '#FFFFFF',
+                  border: '1px solid rgba(17, 19, 24, 0.08)',
+                  borderRadius: '16px',
+                  padding: '20px',
+                  boxShadow: '0 6px 20px rgba(17, 19, 24, 0.04)'
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-                  <Sliders size={18} color="#a78bfa" />
-                  <h3 style={{ fontSize: '17px', fontWeight: 600, color: '#f8fafc', margin: 0 }}>
+                  <Sliders size={18} color="#7C3AED" />
+                  <h3 style={{ fontSize: '17px', fontWeight: 700, color: '#111318', margin: 0 }}>
                     C. Anonymous Local Intent Telemetry (Client-Side)
                   </h3>
                 </div>
-                <p style={{ margin: 0, fontSize: '14px', color: '#94a3b8' }}>
+                <p style={{ margin: 0, fontSize: '14px', color: '#4B5563' }}>
                   To deliver tailored pre-trip atmospheric gem recommendations and simulate footfall dispersal for destination
                   management organizations, anonymous intent interactions (such as vibe card clicks) may be stored locally
-                  in your browser's local storage (<code style={{ color: '#38bdf8' }}>travelvrse_vibe_intent_telemetry_v1</code>). This
+                  in your browser's local storage (<code style={{ color: '#4F46E5', background: '#EEF2FF', padding: '1px 5px', borderRadius: '4px' }}>travelvrse_vibe_intent_telemetry_v1</code>). This
                   telemetry is tied solely to your local session and contains no personal identity data.
                 </p>
               </div>
@@ -287,65 +289,65 @@ const CookiePolicyPage = () => {
           </div>
 
           {/* Section 3: Cookie Inventory Table */}
-          <div style={{ marginBottom: '40px', lineHeight: 1.7, fontSize: '15px', color: '#cbd5e1' }}>
-            <h2 style={{ fontSize: '24px', fontWeight: 700, color: '#f8fafc', marginBottom: '14px' }}>
+          <div style={{ marginBottom: '40px', lineHeight: 1.7, fontSize: '15px', color: '#374151' }}>
+            <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '25px', fontWeight: 600, color: '#111318', marginBottom: '14px' }}>
               3. Inventory of Cookies and Local Storage
             </h2>
 
-            <div style={{ overflowX: 'auto', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)' }}>
+            <div style={{ overflowX: 'auto', borderRadius: '16px', border: '1px solid rgba(17, 19, 24, 0.08)', background: '#FFFFFF', boxShadow: '0 6px 20px rgba(17, 19, 24, 0.04)' }}>
               <table
                 style={{
                   width: '100%',
                   borderCollapse: 'collapse',
                   textAlign: 'left',
                   fontSize: '13px',
-                  background: 'rgba(15, 23, 42, 0.5)'
+                  background: '#FFFFFF'
                 }}
               >
                 <thead>
-                  <tr style={{ background: 'rgba(255,255,255,0.05)', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-                    <th style={{ padding: '14px 16px', color: '#f8fafc', fontWeight: 600 }}>Identifier</th>
-                    <th style={{ padding: '14px 16px', color: '#f8fafc', fontWeight: 600 }}>Provider</th>
-                    <th style={{ padding: '14px 16px', color: '#f8fafc', fontWeight: 600 }}>Category</th>
-                    <th style={{ padding: '14px 16px', color: '#f8fafc', fontWeight: 600 }}>Purpose</th>
-                    <th style={{ padding: '14px 16px', color: '#f8fafc', fontWeight: 600 }}>Duration</th>
+                  <tr style={{ background: '#F8FAFC', borderBottom: '1px solid #E5E7EB' }}>
+                    <th style={{ padding: '14px 16px', color: '#111318', fontWeight: 700 }}>Identifier</th>
+                    <th style={{ padding: '14px 16px', color: '#111318', fontWeight: 700 }}>Provider</th>
+                    <th style={{ padding: '14px 16px', color: '#111318', fontWeight: 700 }}>Category</th>
+                    <th style={{ padding: '14px 16px', color: '#111318', fontWeight: 700 }}>Purpose</th>
+                    <th style={{ padding: '14px 16px', color: '#111318', fontWeight: 700 }}>Duration</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                    <td style={{ padding: '14px 16px', fontFamily: 'monospace', color: '#38bdf8' }}>travelvrse_authorized</td>
-                    <td style={{ padding: '14px 16px' }}>Travelvrse</td>
-                    <td style={{ padding: '14px 16px' }}>Strictly Necessary</td>
-                    <td style={{ padding: '14px 16px', color: '#94a3b8' }}>Maintains session state when accessing password-gated demo hubs.</td>
-                    <td style={{ padding: '14px 16px' }}>Session (Cleared on browser close)</td>
+                  <tr style={{ borderBottom: '1px solid rgba(17, 19, 24, 0.07)' }}>
+                    <td style={{ padding: '14px 16px', fontFamily: 'monospace', color: '#4F46E5', fontWeight: 600 }}>travelvrse_authorized</td>
+                    <td style={{ padding: '14px 16px', color: '#111318' }}>Travelvrse</td>
+                    <td style={{ padding: '14px 16px', color: '#374151' }}>Strictly Necessary</td>
+                    <td style={{ padding: '14px 16px', color: '#4B5563' }}>Maintains session state when accessing password-gated demo hubs.</td>
+                    <td style={{ padding: '14px 16px', color: '#374151' }}>Session (Cleared on browser close)</td>
                   </tr>
-                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                    <td style={{ padding: '14px 16px', fontFamily: 'monospace', color: '#38bdf8' }}>travelvrse_cookie_consent</td>
-                    <td style={{ padding: '14px 16px' }}>Travelvrse</td>
-                    <td style={{ padding: '14px 16px' }}>Preferences</td>
-                    <td style={{ padding: '14px 16px', color: '#94a3b8' }}>Stores your acceptance or rejection of analytics cookies.</td>
-                    <td style={{ padding: '14px 16px' }}>1 Year (LocalStorage)</td>
+                  <tr style={{ borderBottom: '1px solid rgba(17, 19, 24, 0.07)' }}>
+                    <td style={{ padding: '14px 16px', fontFamily: 'monospace', color: '#4F46E5', fontWeight: 600 }}>travelvrse_cookie_consent</td>
+                    <td style={{ padding: '14px 16px', color: '#111318' }}>Travelvrse</td>
+                    <td style={{ padding: '14px 16px', color: '#374151' }}>Preferences</td>
+                    <td style={{ padding: '14px 16px', color: '#4B5563' }}>Stores your acceptance or rejection of analytics cookies.</td>
+                    <td style={{ padding: '14px 16px', color: '#374151' }}>1 Year (LocalStorage)</td>
                   </tr>
-                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                    <td style={{ padding: '14px 16px', fontFamily: 'monospace', color: '#38bdf8' }}>ignore_analytics</td>
-                    <td style={{ padding: '14px 16px' }}>Travelvrse</td>
-                    <td style={{ padding: '14px 16px' }}>Preferences</td>
-                    <td style={{ padding: '14px 16px', color: '#94a3b8' }}>Allows developers and testers to permanently block self-traffic from telemetry.</td>
-                    <td style={{ padding: '14px 16px' }}>10 Years (Cookie &amp; LocalStorage)</td>
+                  <tr style={{ borderBottom: '1px solid rgba(17, 19, 24, 0.07)' }}>
+                    <td style={{ padding: '14px 16px', fontFamily: 'monospace', color: '#4F46E5', fontWeight: 600 }}>ignore_analytics</td>
+                    <td style={{ padding: '14px 16px', color: '#111318' }}>Travelvrse</td>
+                    <td style={{ padding: '14px 16px', color: '#374151' }}>Preferences</td>
+                    <td style={{ padding: '14px 16px', color: '#4B5563' }}>Allows developers and testers to permanently block self-traffic from telemetry.</td>
+                    <td style={{ padding: '14px 16px', color: '#374151' }}>10 Years (Cookie &amp; LocalStorage)</td>
                   </tr>
-                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                    <td style={{ padding: '14px 16px', fontFamily: 'monospace', color: '#38bdf8' }}>travelvrse_vibe_intent_telemetry_v1</td>
-                    <td style={{ padding: '14px 16px' }}>Travelvrse</td>
-                    <td style={{ padding: '14px 16px' }}>Functionality</td>
-                    <td style={{ padding: '14px 16px', color: '#94a3b8' }}>Anonymous local storage recording vibe selections to tune local gem recommendations.</td>
-                    <td style={{ padding: '14px 16px' }}>Persistent (LocalStorage)</td>
+                  <tr style={{ borderBottom: '1px solid rgba(17, 19, 24, 0.07)' }}>
+                    <td style={{ padding: '14px 16px', fontFamily: 'monospace', color: '#4F46E5', fontWeight: 600 }}>travelvrse_vibe_intent_telemetry_v1</td>
+                    <td style={{ padding: '14px 16px', color: '#111318' }}>Travelvrse</td>
+                    <td style={{ padding: '14px 16px', color: '#374151' }}>Functionality</td>
+                    <td style={{ padding: '14px 16px', color: '#4B5563' }}>Anonymous local storage recording vibe selections to tune local gem recommendations.</td>
+                    <td style={{ padding: '14px 16px', color: '#374151' }}>Persistent (LocalStorage)</td>
                   </tr>
                   <tr>
-                    <td style={{ padding: '14px 16px', fontFamily: 'monospace', color: '#38bdf8' }}>_vercel_insights</td>
-                    <td style={{ padding: '14px 16px' }}>Vercel Inc.</td>
-                    <td style={{ padding: '14px 16px' }}>Analytics</td>
-                    <td style={{ padding: '14px 16px', color: '#94a3b8' }}>Aggregated page metrics and Core Web Vitals telemetry. No cross-site profiling.</td>
-                    <td style={{ padding: '14px 16px' }}>Per Session Beacon</td>
+                    <td style={{ padding: '14px 16px', fontFamily: 'monospace', color: '#4F46E5', fontWeight: 600 }}>_vercel_insights</td>
+                    <td style={{ padding: '14px 16px', color: '#111318' }}>Vercel Inc.</td>
+                    <td style={{ padding: '14px 16px', color: '#374151' }}>Analytics</td>
+                    <td style={{ padding: '14px 16px', color: '#4B5563' }}>Aggregated page metrics and Core Web Vitals telemetry. No cross-site profiling.</td>
+                    <td style={{ padding: '14px 16px', color: '#374151' }}>Per Session Beacon</td>
                   </tr>
                 </tbody>
               </table>
@@ -353,8 +355,8 @@ const CookiePolicyPage = () => {
           </div>
 
           {/* Section 4: Managing Through Browsers */}
-          <div style={{ marginBottom: '40px', lineHeight: 1.7, fontSize: '15px', color: '#cbd5e1' }}>
-            <h2 style={{ fontSize: '24px', fontWeight: 700, color: '#f8fafc', marginBottom: '14px' }}>
+          <div style={{ marginBottom: '40px', lineHeight: 1.7, fontSize: '15px', color: '#374151' }}>
+            <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '25px', fontWeight: 600, color: '#111318', marginBottom: '14px' }}>
               4. How to Manage Cookies in Your Browser
             </h2>
             <p>
@@ -367,7 +369,7 @@ const CookiePolicyPage = () => {
                   href="https://support.google.com/chrome/answer/95647"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ color: '#38bdf8', textDecoration: 'none' }}
+                  style={{ color: '#4F46E5', fontWeight: 600, textDecoration: 'none' }}
                 >
                   Manage cookies in Google Chrome &rarr;
                 </a>
@@ -377,7 +379,7 @@ const CookiePolicyPage = () => {
                   href="https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ color: '#38bdf8', textDecoration: 'none' }}
+                  style={{ color: '#4F46E5', fontWeight: 600, textDecoration: 'none' }}
                 >
                   Manage cookies in Apple Safari &rarr;
                 </a>
@@ -387,7 +389,7 @@ const CookiePolicyPage = () => {
                   href="https://support.mozilla.org/en-US/kb/enhanced-tracking-protection-firefox-desktop"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ color: '#38bdf8', textDecoration: 'none' }}
+                  style={{ color: '#4F46E5', fontWeight: 600, textDecoration: 'none' }}
                 >
                   Manage cookies in Mozilla Firefox &rarr;
                 </a>
@@ -397,7 +399,7 @@ const CookiePolicyPage = () => {
                   href="https://support.microsoft.com/en-us/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ color: '#38bdf8', textDecoration: 'none' }}
+                  style={{ color: '#4F46E5', fontWeight: 600, textDecoration: 'none' }}
                 >
                   Manage cookies in Microsoft Edge &rarr;
                 </a>
@@ -408,24 +410,25 @@ const CookiePolicyPage = () => {
           {/* Section 5: Contact */}
           <div
             style={{
-              background: 'rgba(255,255,255,0.02)',
-              border: '1px solid rgba(255,255,255,0.08)',
-              borderRadius: '16px',
+              background: '#FFFFFF',
+              border: '1px solid rgba(17, 19, 24, 0.08)',
+              borderRadius: '20px',
               padding: '28px',
               fontSize: '15px',
-              color: '#94a3b8'
+              color: '#4B5563',
+              boxShadow: '0 6px 20px rgba(17, 19, 24, 0.04)'
             }}
           >
-            <h2 style={{ fontSize: '20px', fontWeight: 700, color: '#f8fafc', marginBottom: '10px' }}>
+            <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 600, color: '#111318', marginBottom: '10px' }}>
               5. Questions or Inquiries
             </h2>
             <p style={{ margin: '0 0 12px 0' }}>
               If you have any questions regarding this Cookie Policy or our data handling practices, please contact:
             </p>
-            <p style={{ margin: 0, color: '#cbd5e1' }}>
-              <strong style={{ color: '#f8fafc' }}>Travelvrse Data Privacy Officer</strong><br />
+            <p style={{ margin: 0, color: '#374151' }}>
+              <strong style={{ color: '#111318' }}>Travelvrse Data Privacy Officer</strong><br />
               Email:{' '}
-              <a href="mailto:privacy@travelvrse.com" style={{ color: '#38bdf8', textDecoration: 'none' }}>
+              <a href="mailto:privacy@travelvrse.com" style={{ color: '#4F46E5', fontWeight: 600, textDecoration: 'none' }}>
                 privacy@travelvrse.com
               </a>
               <br />
@@ -434,7 +437,7 @@ const CookiePolicyPage = () => {
                 href="https://usgrant.travelvrse.com/privacy"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: '#38bdf8', textDecoration: 'none', marginRight: '16px' }}
+                style={{ color: '#4F46E5', fontWeight: 600, textDecoration: 'none', marginRight: '16px' }}
               >
                 Privacy Policy <ExternalLink size={12} style={{ display: 'inline' }} />
               </a>
@@ -442,7 +445,7 @@ const CookiePolicyPage = () => {
                 href="https://usgrant.travelvrse.com/terms"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: '#38bdf8', textDecoration: 'none' }}
+                style={{ color: '#4F46E5', fontWeight: 600, textDecoration: 'none' }}
               >
                 Terms &amp; Conditions <ExternalLink size={12} style={{ display: 'inline' }} />
               </a>

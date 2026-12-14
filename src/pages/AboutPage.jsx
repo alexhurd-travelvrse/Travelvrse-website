@@ -19,17 +19,17 @@ const AboutPage = () => {
 
       <div
         style={{
-          background: '#0b0d10',
-          color: '#f8f7f4',
+          background: '#FAF9F6',
+          color: '#111318',
           fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
         }}
       >
-        {/* 2-COLUMN EDITORIAL HERO (MATCHING /partner & HOMEPAGE) */}
+        {/* 2-COLUMN EDITORIAL HERO (BRIGHT SUNLIT EDITORIAL) */}
         <section
           style={{
             padding: 'clamp(3.75rem, 6.5vw, 5.25rem) 20px clamp(2.75rem, 5vw, 4rem) 20px',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-            background: '#0b0d10'
+            borderBottom: '1px solid rgba(17, 19, 24, 0.08)',
+            background: 'linear-gradient(180deg, #FFFDFB 0%, #FAF9F6 100%)'
           }}
         >
           <div
@@ -56,25 +56,25 @@ const AboutPage = () => {
                 <span
                   style={{
                     fontSize: '11px',
-                    fontWeight: 600,
+                    fontWeight: 700,
                     letterSpacing: '0.16em',
                     textTransform: 'uppercase',
-                    color: 'rgba(248, 247, 244, 0.56)'
+                    color: '#4F46E5'
                   }}
                 >
                   About Travelvrse
                 </span>
-                <span style={{ color: 'rgba(248, 247, 244, 0.25)' }}>·</span>
+                <span style={{ color: '#D1D5DB' }}>·</span>
                 <a
                   href="https://atmosvibe.io"
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{
                     fontSize: '11px',
-                    fontWeight: 600,
+                    fontWeight: 700,
                     letterSpacing: '0.12em',
                     textTransform: 'uppercase',
-                    color: 'rgba(248, 247, 244, 0.84)',
+                    color: '#111318',
                     textDecoration: 'underline',
                     textUnderlineOffset: '3px'
                   }}
@@ -87,15 +87,15 @@ const AboutPage = () => {
                 style={{
                   fontFamily: "'Playfair Display', Georgia, serif",
                   fontSize: 'clamp(2.35rem, 4.5vw, 3.75rem)',
-                  fontWeight: 500,
+                  fontWeight: 600,
                   lineHeight: 1.07,
                   letterSpacing: '-0.02em',
-                  color: '#f8f7f4',
+                  color: '#111318',
                   margin: '0 0 24px 0'
                 }}
               >
                 Built for travellers who choose{' '}
-                <em style={{ fontStyle: 'italic' }}>the neighbourhood first</em>
+                <em style={{ fontStyle: 'italic', color: '#E11D74' }}>the neighbourhood first</em>
               </h1>
 
               <div
@@ -108,28 +108,28 @@ const AboutPage = () => {
               >
                 <div
                   style={{
-                    borderLeft: '2px solid rgba(248, 247, 244, 0.4)',
+                    borderLeft: '2px solid #4F46E5',
                     paddingLeft: '14px'
                   }}
                 >
-                  <div style={{ fontSize: '0.96rem', fontWeight: 600, color: '#f8f7f4', marginBottom: '2px' }}>
+                  <div style={{ fontSize: '0.96rem', fontWeight: 700, color: '#111318', marginBottom: '2px' }}>
                     Real local atmosphere
                   </div>
-                  <div style={{ fontSize: '0.93rem', color: 'rgba(248, 247, 244, 0.68)', lineHeight: 1.55 }}>
+                  <div style={{ fontSize: '0.93rem', color: '#374151', lineHeight: 1.55 }}>
                     We complement what is already online with curated local insight, independent gems and verified neighbourhood context.
                   </div>
                 </div>
 
                 <div
                   style={{
-                    borderLeft: '2px solid #6ee7b7',
+                    borderLeft: '2px solid #059669',
                     paddingLeft: '14px'
                   }}
                 >
-                  <div style={{ fontSize: '0.96rem', fontWeight: 600, color: '#f8f7f4', marginBottom: '2px' }}>
+                  <div style={{ fontSize: '0.96rem', fontWeight: 700, color: '#111318', marginBottom: '2px' }}>
                     Interactive mobile discovery
                   </div>
-                  <div style={{ fontSize: '0.93rem', color: 'rgba(248, 247, 244, 0.68)', lineHeight: 1.55 }}>
+                  <div style={{ fontSize: '0.93rem', color: '#374151', lineHeight: 1.55 }}>
                     Pairing Atmosvibe sensory intelligence with Vibe Match and Vibe Walk journeys for travellers, hospitality brands and DMOs.
                   </div>
                 </div>
@@ -139,22 +139,22 @@ const AboutPage = () => {
             {/* RIGHT COLUMN: EDITORIAL NEIGHBOURHOOD PROOF CARD */}
             <div
               style={{
-                background: '#111419',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                background: '#FFFFFF',
+                border: '1px solid rgba(17, 19, 24, 0.08)',
                 borderRadius: '24px',
                 overflow: 'hidden',
-                boxShadow: '0 24px 56px rgba(0, 0, 0, 0.55)'
+                boxShadow: '0 16px 40px rgba(17, 19, 24, 0.08)'
               }}
             >
-              <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: '3px', height: '280px', background: '#0b0d10' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: '3px', height: '280px', background: '#FAF9F6' }}>
                 <div style={{ position: 'relative', overflow: 'hidden' }}>
                   <img
                     src="/media/southbank/southbank-hero-sunlit.jpg"
                     alt="South Bank, London SE1"
                     style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                   />
-                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,13,16,0.1) 0%, rgba(11,13,16,0.78) 100%)' }} />
-                  <span style={{ position: 'absolute', bottom: '12px', left: '12px', fontSize: '11px', fontWeight: 600, color: '#f8f7f4' }}>
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(17,19,24,0) 45%, rgba(17,19,24,0.75) 100%)' }} />
+                  <span style={{ position: 'absolute', bottom: '12px', left: '12px', fontSize: '11px', fontWeight: 700, color: '#ffffff' }}>
                     South Bank · SE1
                   </span>
                 </div>
@@ -164,8 +164,8 @@ const AboutPage = () => {
                     alt="Richmond, London TW9"
                     style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                   />
-                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,13,16,0.1) 0%, rgba(11,13,16,0.78) 100%)' }} />
-                  <span style={{ position: 'absolute', bottom: '12px', left: '12px', fontSize: '11px', fontWeight: 600, color: '#f8f7f4' }}>
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(17,19,24,0) 45%, rgba(17,19,24,0.75) 100%)' }} />
+                  <span style={{ position: 'absolute', bottom: '12px', left: '12px', fontSize: '11px', fontWeight: 700, color: '#ffffff' }}>
                     Richmond · TW9
                   </span>
                 </div>
@@ -181,14 +181,14 @@ const AboutPage = () => {
                 }}
               >
                 <div>
-                  <div style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(248, 247, 244, 0.48)' }}>
+                  <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#059669' }}>
                     London Flagship · Verified on Foot
                   </div>
-                  <div style={{ fontSize: '13.5px', fontWeight: 600, color: '#f8f7f4', marginTop: '2px' }}>
+                  <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#111318', marginTop: '2px' }}>
                     6 London Neighbourhoods · Team &amp; Research Journal Below
                   </div>
                 </div>
-                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#6ee7b7', flexShrink: 0 }} />
+                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#059669', flexShrink: 0 }} />
               </div>
             </div>
           </div>

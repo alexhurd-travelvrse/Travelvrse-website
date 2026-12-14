@@ -6,17 +6,17 @@ import { ArrowRight, Instagram, Youtube } from 'lucide-react';
 
 const CREATOR_PILLARS = [
   {
-    accent: 'rgba(248, 247, 244, 0.42)',
+    accent: '#E11D74',
     title: 'Curate real neighbourhood taste',
     body: 'Turn the local cafés, independent makers, quiet windows and stays you actually recommend into a live 20-second Vibe Match.'
   },
   {
-    accent: '#6ee7b7',
+    accent: '#059669',
     title: 'Earn when travellers match and book',
     body: 'Attach your handle to your drops and earn from qualified engagement and direct bookings generated through your neighbourhood guides.'
   },
   {
-    accent: '#7dd3fc',
+    accent: '#4F46E5',
     title: 'Verified Scout authority',
     body: 'Get credited across Travelvrse guides, Atmosvibe local signatures and AI search citations as a named field-verified local scout.'
   }
@@ -55,11 +55,11 @@ const CreatorPage = () => {
 
   const inputStyle = {
     width: '100%',
-    background: 'rgba(255, 255, 255, 0.04)',
-    border: '1px solid rgba(255, 255, 255, 0.14)',
+    background: '#F9FAFB',
+    border: '1px solid #D1D5DB',
     padding: '13px 15px',
     borderRadius: '10px',
-    color: '#f8f7f4',
+    color: '#111318',
     fontSize: '0.94rem',
     fontFamily: 'var(--font-main)'
   };
@@ -77,8 +77,8 @@ const CreatorPage = () => {
 
       <div
         style={{
-          background: '#0b0d10',
-          color: '#f8f7f4',
+          background: '#FAF9F6',
+          color: '#111318',
           fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
         }}
       >
@@ -115,25 +115,25 @@ const CreatorPage = () => {
                 <span
                   style={{
                     fontSize: '11px',
-                    fontWeight: 600,
+                    fontWeight: 700,
                     letterSpacing: '0.16em',
                     textTransform: 'uppercase',
-                    color: 'rgba(248, 247, 244, 0.56)'
+                    color: '#E11D74'
                   }}
                 >
                   For Local Scouts &amp; Creators
                 </span>
-                <span style={{ color: 'rgba(248, 247, 244, 0.25)' }}>·</span>
+                <span style={{ color: '#D1D5DB' }}>·</span>
                 <a
                   href="https://atmosvibe.io"
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{
                     fontSize: '11px',
-                    fontWeight: 600,
+                    fontWeight: 700,
                     letterSpacing: '0.12em',
                     textTransform: 'uppercase',
-                    color: 'rgba(248, 247, 244, 0.84)',
+                    color: '#111318',
                     textDecoration: 'underline',
                     textUnderlineOffset: '3px'
                   }}
@@ -146,15 +146,15 @@ const CreatorPage = () => {
                 style={{
                   fontFamily: "'Playfair Display', Georgia, serif",
                   fontSize: 'clamp(2.35rem, 4.5vw, 3.7rem)',
-                  fontWeight: 500,
+                  fontWeight: 600,
                   lineHeight: 1.07,
                   letterSpacing: '-0.02em',
-                  color: '#f8f7f4',
+                  color: '#111318',
                   margin: '0 0 24px 0'
                 }}
               >
                 Turn your local taste into{' '}
-                <em style={{ fontStyle: 'italic' }}>interactive Vibe Matches</em>
+                <em style={{ fontStyle: 'italic', color: '#E11D74' }}>interactive Vibe Matches</em>
               </h1>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '540px' }}>
@@ -162,14 +162,14 @@ const CreatorPage = () => {
                   <div
                     key={pillar.title}
                     style={{
-                      borderLeft: `2px solid ${pillar.accent}`,
+                      borderLeft: `3px solid ${pillar.accent}`,
                       paddingLeft: '14px'
                     }}
                   >
-                    <div style={{ fontSize: '0.96rem', fontWeight: 600, color: '#f8f7f4', marginBottom: '2px' }}>
+                    <div style={{ fontSize: '0.96rem', fontWeight: 700, color: '#111318', marginBottom: '2px' }}>
                       {pillar.title}
                     </div>
-                    <div style={{ fontSize: '0.92rem', color: 'rgba(248, 247, 244, 0.68)', lineHeight: 1.55 }}>
+                    <div style={{ fontSize: '0.92rem', color: '#374151', lineHeight: 1.55 }}>
                       {pillar.body}
                     </div>
                   </div>
@@ -180,12 +180,12 @@ const CreatorPage = () => {
             {/* RIGHT COLUMN: CREATOR COHORT SIGN-UP */}
             <div
               style={{
-                background: 'linear-gradient(160deg, #141821 0%, #111419 100%)',
-                border: '1px solid rgba(255, 255, 255, 0.12)',
-                borderTop: '2px solid #6ee7b7',
+                background: '#FFFFFF',
+                border: '1px solid rgba(17, 19, 24, 0.08)',
+                borderTop: '3px solid #E11D74',
                 borderRadius: '24px',
                 padding: 'clamp(26px, 4vw, 38px)',
-                boxShadow: '0 24px 60px rgba(0, 0, 0, 0.5)'
+                boxShadow: '0 14px 36px rgba(17, 19, 24, 0.06)'
               }}
             >
               {!submitted ? (
@@ -193,10 +193,10 @@ const CreatorPage = () => {
                   <div
                     style={{
                       fontSize: '11px',
-                      fontWeight: 600,
+                      fontWeight: 700,
                       letterSpacing: '0.16em',
                       textTransform: 'uppercase',
-                      color: '#6ee7b7',
+                      color: '#059669',
                       marginBottom: '8px'
                     }}
                   >
@@ -205,9 +205,9 @@ const CreatorPage = () => {
                   <h2
                     style={{
                       fontFamily: "'Playfair Display', Georgia, serif",
-                      fontSize: '1.8rem',
-                      fontWeight: 500,
-                      color: '#f8f7f4',
+                      fontSize: '1.85rem',
+                      fontWeight: 600,
+                      color: '#111318',
                       margin: '0 0 6px 0'
                     }}
                   >
@@ -215,7 +215,7 @@ const CreatorPage = () => {
                   </h2>
                   <p
                     style={{
-                      color: 'rgba(248, 247, 244, 0.64)',
+                      color: '#4B5563',
                       margin: '0 0 22px 0',
                       fontSize: '0.9rem'
                     }}
@@ -229,16 +229,16 @@ const CreatorPage = () => {
 
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '12px' }}>
                       <div style={{ position: 'relative' }}>
-                        <Instagram size={15} style={{ position: 'absolute', left: '13px', top: '50%', transform: 'translateY(-50%)', color: 'rgba(248, 247, 244, 0.42)' }} />
+                        <Instagram size={15} style={{ position: 'absolute', left: '13px', top: '50%', transform: 'translateY(-50%)', color: '#6B7280' }} />
                         <input type="text" name="instagram" placeholder="Instagram" style={{ ...inputStyle, paddingLeft: '36px' }} />
                       </div>
                       <div style={{ position: 'relative' }}>
-                        <Youtube size={15} style={{ position: 'absolute', left: '13px', top: '50%', transform: 'translateY(-50%)', color: 'rgba(248, 247, 244, 0.42)' }} />
+                        <Youtube size={15} style={{ position: 'absolute', left: '13px', top: '50%', transform: 'translateY(-50%)', color: '#6B7280' }} />
                         <input type="text" name="tiktok_youtube" placeholder="TikTok / YouTube" style={{ ...inputStyle, paddingLeft: '36px' }} />
                       </div>
                     </div>
 
-                    <select name="propertyType" required style={{ ...inputStyle, background: '#171b22' }}>
+                    <select name="propertyType" required style={{ ...inputStyle, background: '#F9FAFB', color: '#111318' }}>
                       <option value="">Preferred Focus</option>
                       <option value="neighbourhood-guides">Neighbourhood Guides &amp; Local Gems</option>
                       <option value="hotels">Boutique Hotels &amp; Stays</option>
@@ -253,18 +253,19 @@ const CreatorPage = () => {
                       style={{
                         marginTop: '8px',
                         width: '100%',
-                        background: '#ffffff',
-                        color: '#0b0d10',
+                        background: 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)',
+                        color: '#FFFFFF',
                         border: 'none',
                         borderRadius: '999px',
                         padding: '14px 22px',
                         fontSize: '0.95rem',
-                        fontWeight: 600,
+                        fontWeight: 700,
                         cursor: 'pointer',
                         display: 'inline-flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        gap: '8px'
+                        gap: '8px',
+                        boxShadow: '0 8px 20px rgba(225, 29, 116, 0.25)'
                       }}
                     >
                       <span>{loading ? 'Sending...' : 'Apply to Creator Cohort'}</span>
@@ -278,14 +279,14 @@ const CreatorPage = () => {
                     style={{
                       fontFamily: "'Playfair Display', Georgia, serif",
                       fontSize: '1.85rem',
-                      fontWeight: 500,
-                      color: '#f8f7f4',
+                      fontWeight: 600,
+                      color: '#111318',
                       marginBottom: '12px'
                     }}
                   >
                     Application received
                   </h3>
-                  <p style={{ color: 'rgba(248, 247, 244, 0.7)', fontSize: '0.95rem', lineHeight: 1.6, margin: 0 }}>
+                  <p style={{ color: '#4B5563', fontSize: '0.95rem', lineHeight: 1.6, margin: 0 }}>
                     We’re reviewing applications for our creator cohort and will be in touch soon.
                   </p>
                 </div>

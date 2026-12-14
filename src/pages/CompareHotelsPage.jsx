@@ -68,8 +68,8 @@ export default function CompareHotelsPage() {
         <div
           style={{
             minHeight: '70vh',
-            background: '#0b0d10',
-            color: '#f8f7f4',
+            background: '#FAF9F6',
+            color: '#111318',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -78,17 +78,18 @@ export default function CompareHotelsPage() {
             textAlign: 'center'
           }}
         >
-          <h1 style={{ fontSize: '28px', marginBottom: '10px' }}>Comparison Not Found</h1>
-          <p style={{ color: '#94a3b8', marginBottom: '18px' }}>Explore our verified London hotel side-by-side comparisons.</p>
+          <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '28px', marginBottom: '10px', color: '#111318' }}>Comparison Not Found</h1>
+          <p style={{ color: '#4B5563', marginBottom: '18px' }}>Explore our verified London hotel side-by-side comparisons.</p>
           <Link
             to="/compare/sea-containers-vs-bankside-hotel"
             style={{
-              background: '#38bdf8',
-              color: '#0b0d10',
-              padding: '11px 18px',
+              background: 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)',
+              color: '#FFFFFF',
+              padding: '11px 20px',
               borderRadius: '999px',
               fontWeight: 700,
-              textDecoration: 'none'
+              textDecoration: 'none',
+              boxShadow: '0 8px 20px rgba(225, 29, 116, 0.25)'
             }}
           >
             Compare Sea Containers vs. Bankside Hotel
@@ -154,8 +155,8 @@ export default function CompareHotelsPage() {
 
       <div
         style={{
-          background: 'linear-gradient(180deg, #0b0d10 0%, #070e1c 45%, #0b0d10 100%)',
-          color: '#f8fafc',
+          background: '#FAF9F6',
+          color: '#111318',
           minHeight: '100vh',
           padding: '24px 20px 80px 20px',
           fontFamily: "'Plus Jakarta Sans', Inter, system-ui, sans-serif"
@@ -170,18 +171,18 @@ export default function CompareHotelsPage() {
               alignItems: 'center',
               gap: '6px',
               fontSize: '12.5px',
-              color: '#94a3b8',
+              color: '#6B7280',
               marginBottom: '14px',
               flexWrap: 'wrap'
             }}
           >
-            <Link to="/" style={{ color: '#94a3b8', textDecoration: 'none' }}>Home</Link>
-            <ChevronRight size={13} color="#475569" />
-            <Link to={hubPath} style={{ color: '#94a3b8', textDecoration: 'none' }}>
+            <Link to="/" style={{ color: '#6B7280', textDecoration: 'none', fontWeight: 500 }}>Home</Link>
+            <ChevronRight size={13} color="#9CA3AF" />
+            <Link to={hubPath} style={{ color: '#4B5563', textDecoration: 'none', fontWeight: 500 }}>
               {hood.fullTitle} ({hood.postcode})
             </Link>
-            <ChevronRight size={13} color="#475569" />
-            <span style={{ color: '#38bdf8', fontWeight: 700 }}>{stayA.name} vs. {stayB.name}</span>
+            <ChevronRight size={13} color="#9CA3AF" />
+            <span style={{ color: '#4F46E5', fontWeight: 700 }}>{stayA.name} vs. {stayB.name}</span>
           </nav>
 
           {/* Header */}
@@ -194,18 +195,18 @@ export default function CompareHotelsPage() {
                   gap: '5px',
                   padding: '4px 10px',
                   borderRadius: '999px',
-                  background: 'rgba(16, 185, 129, 0.12)',
-                  border: '1px solid rgba(52, 211, 153, 0.3)',
-                  color: '#34d399',
+                  background: '#ECFDF5',
+                  border: '1px solid #6EE7B7',
+                  color: '#065F46',
                   fontSize: '11.5px',
                   fontWeight: 700
                 }}
               >
-                <CalendarCheck size={13} /> Audited On-Site · {comparison.auditedLabel}
+                <CalendarCheck size={13} color="#059669" /> Audited On-Site · {comparison.auditedLabel}
               </span>
               <Link
                 to="/scouts/alex-hurd"
-                style={{ fontSize: '12.5px', color: '#7dd3fc', textDecoration: 'none', fontWeight: 600 }}
+                style={{ fontSize: '12.5px', color: '#4F46E5', textDecoration: 'none', fontWeight: 700 }}
               >
                 Verified by {SCOUT_ALEX_HURD.name} ({SCOUT_ALEX_HURD.handle}) →
               </Link>
@@ -213,7 +214,7 @@ export default function CompareHotelsPage() {
                 href={`https://atmosvibe.io/signatures/london/${hood.slug}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ fontSize: '12px', color: '#e6c587', textDecoration: 'underline', textUnderlineOffset: '2px' }}
+                style={{ fontSize: '12px', color: '#C2410C', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '2px' }}
               >
                 Atmosvibe {hood.cityName} Dataset ↗
               </a>
@@ -221,24 +222,34 @@ export default function CompareHotelsPage() {
 
             <h1
               style={{
-                fontSize: 'clamp(26px, 3.6vw, 38px)',
-                fontWeight: 900,
-                lineHeight: 1.15,
+                fontFamily: "'Playfair Display', Georgia, serif",
+                fontSize: 'clamp(28px, 3.8vw, 40px)',
+                fontWeight: 600,
+                lineHeight: 1.14,
                 margin: '0 0 12px 0',
-                background: 'linear-gradient(135deg, #ffffff 45%, #93c5fd 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent'
+                color: '#111318'
               }}
             >
               {comparison.headline}
             </h1>
 
-            <p style={{ fontSize: '15.5px', color: '#cbd5e1', lineHeight: 1.65, maxWidth: '840px', margin: '0 0 10px 0' }}>
+            <p style={{ fontSize: '15.5px', color: '#374151', lineHeight: 1.65, maxWidth: '840px', margin: '0 0 12px 0' }}>
               {comparison.subtitle}
             </p>
-            <p style={{ fontSize: '13.5px', color: '#e6c587', lineHeight: 1.55, maxWidth: '840px', margin: 0 }}>
-              <strong>Verdict Summary:</strong> {comparison.verdictSummary}
-            </p>
+            <div
+              style={{
+                background: '#EEF2FF',
+                border: '1px solid #C7D2FE',
+                borderRadius: '14px',
+                padding: '12px 16px',
+                fontSize: '13.5px',
+                color: '#1E1B4B',
+                lineHeight: 1.55,
+                maxWidth: '840px'
+              }}
+            >
+              <strong style={{ color: '#4F46E5' }}>Verdict Summary:</strong> {comparison.verdictSummary}
+            </div>
           </header>
 
           {/* Quick Verdict Cards */}
@@ -253,31 +264,32 @@ export default function CompareHotelsPage() {
           >
             <div
               style={{
-                background: 'rgba(15, 23, 42, 0.78)',
-                border: '1px solid rgba(56, 189, 248, 0.3)',
-                borderRadius: '18px',
-                padding: '20px',
+                background: '#FFFFFF',
+                border: '1px solid #C7D2FE',
+                borderRadius: '20px',
+                padding: '22px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                gap: '12px'
+                gap: '12px',
+                boxShadow: '0 10px 30px rgba(79, 70, 229, 0.06)'
               }}
             >
               <div>
-                <div style={{ fontSize: '11px', fontWeight: 800, color: '#38bdf8', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '6px' }}>
+                <div style={{ fontSize: '11px', fontWeight: 800, color: '#4F46E5', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '6px' }}>
                   Choose {stayA.name} if…
                 </div>
-                <h2 style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 8px 0', color: '#ffffff' }}>
+                <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 600, margin: '0 0 8px 0', color: '#111318' }}>
                   {stayA.name}
                 </h2>
-                <p style={{ fontSize: '13.5px', color: '#cbd5e1', lineHeight: 1.55, margin: '0 0 12px 0' }}>
+                <p style={{ fontSize: '13.5px', color: '#374151', lineHeight: 1.55, margin: '0 0 12px 0' }}>
                   {stayA.loveThisIf}
                 </p>
-                <div style={{ fontSize: '12.5px', color: '#fcd34d', lineHeight: 1.45 }}>
+                <div style={{ fontSize: '12.5px', color: '#92400E', background: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: '10px', padding: '10px 12px', lineHeight: 1.45 }}>
                   <strong>Good to know:</strong> {stayA.avoidThisIf}
                 </div>
               </div>
-              <Link to={stayAPath} style={{ fontSize: '13px', fontWeight: 700, color: '#7dd3fc', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              <Link to={stayAPath} style={{ fontSize: '13px', fontWeight: 700, color: '#4F46E5', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                 <span>Explore {stayA.name} Full Vibe Signature</span>
                 <ArrowRight size={13} />
               </Link>
@@ -285,31 +297,32 @@ export default function CompareHotelsPage() {
 
             <div
               style={{
-                background: 'rgba(15, 23, 42, 0.78)',
-                border: '1px solid rgba(167, 139, 250, 0.3)',
-                borderRadius: '18px',
-                padding: '20px',
+                background: '#FFFFFF',
+                border: '1px solid #DDD6FE',
+                borderRadius: '20px',
+                padding: '22px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                gap: '12px'
+                gap: '12px',
+                boxShadow: '0 10px 30px rgba(124, 58, 237, 0.06)'
               }}
             >
               <div>
-                <div style={{ fontSize: '11px', fontWeight: 800, color: '#a78bfa', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '6px' }}>
+                <div style={{ fontSize: '11px', fontWeight: 800, color: '#7C3AED', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '6px' }}>
                   Choose {stayB.name} if…
                 </div>
-                <h2 style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 8px 0', color: '#ffffff' }}>
+                <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 600, margin: '0 0 8px 0', color: '#111318' }}>
                   {stayB.name}
                 </h2>
-                <p style={{ fontSize: '13.5px', color: '#cbd5e1', lineHeight: 1.55, margin: '0 0 12px 0' }}>
+                <p style={{ fontSize: '13.5px', color: '#374151', lineHeight: 1.55, margin: '0 0 12px 0' }}>
                   {stayB.loveThisIf}
                 </p>
-                <div style={{ fontSize: '12.5px', color: '#fcd34d', lineHeight: 1.45 }}>
+                <div style={{ fontSize: '12.5px', color: '#92400E', background: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: '10px', padding: '10px 12px', lineHeight: 1.45 }}>
                   <strong>Good to know:</strong> {stayB.avoidThisIf}
                 </div>
               </div>
-              <Link to={stayBPath} style={{ fontSize: '13px', fontWeight: 700, color: '#c4b5fd', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              <Link to={stayBPath} style={{ fontSize: '13px', fontWeight: 700, color: '#7C3AED', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                 <span>Explore {stayB.name} Full Vibe Signature</span>
                 <ArrowRight size={13} />
               </Link>
@@ -320,116 +333,117 @@ export default function CompareHotelsPage() {
           <section
             aria-labelledby="side-by-side-heading"
             style={{
-              background: 'rgba(15, 23, 42, 0.72)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              borderRadius: '18px',
-              padding: '22px',
-              marginBottom: '28px'
+              background: '#FFFFFF',
+              border: '1px solid rgba(17, 19, 24, 0.08)',
+              borderRadius: '20px',
+              padding: '24px',
+              marginBottom: '28px',
+              boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)'
             }}
           >
-            <h2 id="side-by-side-heading" style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 16px 0', color: '#ffffff' }}>
+            <h2 id="side-by-side-heading" style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '22px', fontWeight: 600, margin: '0 0 16px 0', color: '#111318' }}>
               Verified Side-by-Side Comparison ({hood.postcode}) · 5-Pillar Vibe Signatures
             </h2>
 
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13.5px', textAlign: 'left', minWidth: '640px' }}>
                 <thead>
-                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.12)', color: '#94a3b8', fontSize: '11.5px', textTransform: 'uppercase' }}>
-                    <th style={{ padding: '10px 12px', width: '22%' }}>Dimension</th>
-                    <th style={{ padding: '10px 12px', width: '39%', color: '#7dd3fc' }}>
-                      <Link to={stayAPath} style={{ color: '#7dd3fc', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+                  <tr style={{ background: '#F8FAFC', borderBottom: '1px solid #E5E7EB', color: '#6B7280', fontSize: '11.5px', textTransform: 'uppercase' }}>
+                    <th style={{ padding: '12px', width: '22%' }}>Dimension</th>
+                    <th style={{ padding: '12px', width: '39%', color: '#4F46E5' }}>
+                      <Link to={stayAPath} style={{ color: '#4F46E5', textDecoration: 'underline', textUnderlineOffset: '3px', fontWeight: 800 }}>
                         {stayA.name}
                       </Link>
                     </th>
-                    <th style={{ padding: '10px 12px', width: '39%', color: '#c4b5fd' }}>
-                      <Link to={stayBPath} style={{ color: '#c4b5fd', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+                    <th style={{ padding: '12px', width: '39%', color: '#7C3AED' }}>
+                      <Link to={stayBPath} style={{ color: '#7C3AED', textDecoration: 'underline', textUnderlineOffset: '3px', fontWeight: 800 }}>
                         {stayB.name}
                       </Link>
                     </th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                    <td style={{ padding: '12px', fontWeight: 700, color: '#e2e8f0' }}>Address &amp; Postcode</td>
-                    <td style={{ padding: '12px', color: '#cbd5e1' }}>{addressA}</td>
-                    <td style={{ padding: '12px', color: '#cbd5e1' }}>{addressB}</td>
+                  <tr style={{ borderBottom: '1px solid rgba(17, 19, 24, 0.07)' }}>
+                    <td style={{ padding: '12px', fontWeight: 700, color: '#111318' }}>Address &amp; Postcode</td>
+                    <td style={{ padding: '12px', color: '#374151' }}>{addressA}</td>
+                    <td style={{ padding: '12px', color: '#374151' }}>{addressB}</td>
                   </tr>
-                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                    <td style={{ padding: '12px', fontWeight: 700, color: '#e2e8f0' }}>{comparison.anchorA.label}</td>
-                    <td style={{ padding: '12px', color: '#7dd3fc', fontWeight: 700 }}>{comparison.anchorA.valA}</td>
-                    <td style={{ padding: '12px', color: '#c4b5fd', fontWeight: 700 }}>{comparison.anchorA.valB}</td>
+                  <tr style={{ borderBottom: '1px solid rgba(17, 19, 24, 0.07)' }}>
+                    <td style={{ padding: '12px', fontWeight: 700, color: '#111318' }}>{comparison.anchorA.label}</td>
+                    <td style={{ padding: '12px', color: '#4F46E5', fontWeight: 700 }}>{comparison.anchorA.valA}</td>
+                    <td style={{ padding: '12px', color: '#7C3AED', fontWeight: 700 }}>{comparison.anchorA.valB}</td>
                   </tr>
-                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                    <td style={{ padding: '12px', fontWeight: 700, color: '#e2e8f0' }}>{comparison.anchorB.label}</td>
-                    <td style={{ padding: '12px', color: '#cbd5e1' }}>{comparison.anchorB.valA}</td>
-                    <td style={{ padding: '12px', color: '#cbd5e1' }}>{comparison.anchorB.valB}</td>
+                  <tr style={{ borderBottom: '1px solid rgba(17, 19, 24, 0.07)' }}>
+                    <td style={{ padding: '12px', fontWeight: 700, color: '#111318' }}>{comparison.anchorB.label}</td>
+                    <td style={{ padding: '12px', color: '#374151' }}>{comparison.anchorB.valA}</td>
+                    <td style={{ padding: '12px', color: '#374151' }}>{comparison.anchorB.valB}</td>
                   </tr>
-                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                    <td style={{ padding: '12px', fontWeight: 700, color: '#e2e8f0' }}>
+                  <tr style={{ borderBottom: '1px solid rgba(17, 19, 24, 0.07)' }}>
+                    <td style={{ padding: '12px', fontWeight: 700, color: '#111318' }}>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                        <Volume2 size={14} color="#38bdf8" /> Evening Acoustic Feel (Sleep &amp; Sound)
+                        <Volume2 size={14} color="#059669" /> Evening Acoustic Feel (Sleep &amp; Sound)
                       </span>
                     </td>
-                    <td style={{ padding: '12px', color: '#cbd5e1', lineHeight: 1.55 }}>{acousticA}</td>
-                    <td style={{ padding: '12px', color: '#cbd5e1', lineHeight: 1.55 }}>{acousticB}</td>
+                    <td style={{ padding: '12px', color: '#374151', lineHeight: 1.55 }}>{acousticA}</td>
+                    <td style={{ padding: '12px', color: '#374151', lineHeight: 1.55 }}>{acousticB}</td>
                   </tr>
-                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                    <td style={{ padding: '12px', fontWeight: 700, color: '#e2e8f0' }}>
+                  <tr style={{ borderBottom: '1px solid rgba(17, 19, 24, 0.07)' }}>
+                    <td style={{ padding: '12px', fontWeight: 700, color: '#111318' }}>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                        <Sun size={14} color="#fbbf24" /> Design &amp; Light
+                        <Sun size={14} color="#D97706" /> Design &amp; Light
                       </span>
                     </td>
-                    <td style={{ padding: '12px', color: '#cbd5e1', lineHeight: 1.55 }}>{lightA}</td>
-                    <td style={{ padding: '12px', color: '#cbd5e1', lineHeight: 1.55 }}>{lightB}</td>
+                    <td style={{ padding: '12px', color: '#374151', lineHeight: 1.55 }}>{lightA}</td>
+                    <td style={{ padding: '12px', color: '#374151', lineHeight: 1.55 }}>{lightB}</td>
                   </tr>
-                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                    <td style={{ padding: '12px', fontWeight: 700, color: '#e2e8f0' }}>
+                  <tr style={{ borderBottom: '1px solid rgba(17, 19, 24, 0.07)' }}>
+                    <td style={{ padding: '12px', fontWeight: 700, color: '#111318' }}>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                        <Clock size={14} color="#e6c587" /> Time-of-Day Shift
+                        <Clock size={14} color="#4F46E5" /> Time-of-Day Shift
                       </span>
                     </td>
-                    <td style={{ padding: '12px', color: '#cbd5e1', lineHeight: 1.55 }}>
-                      <div><strong>Morning:</strong> {stayA.timeOfDayShift?.morning}</div>
-                      <div><strong>Golden Hour:</strong> {stayA.timeOfDayShift?.goldenHour}</div>
-                      <div><strong>After Dark:</strong> {stayA.timeOfDayShift?.afterDark}</div>
+                    <td style={{ padding: '12px', color: '#374151', lineHeight: 1.55 }}>
+                      <div><strong style={{ color: '#111318' }}>Morning:</strong> {stayA.timeOfDayShift?.morning}</div>
+                      <div><strong style={{ color: '#111318' }}>Golden Hour:</strong> {stayA.timeOfDayShift?.goldenHour}</div>
+                      <div><strong style={{ color: '#111318' }}>After Dark:</strong> {stayA.timeOfDayShift?.afterDark}</div>
                     </td>
-                    <td style={{ padding: '12px', color: '#cbd5e1', lineHeight: 1.55 }}>
-                      <div><strong>Morning:</strong> {stayB.timeOfDayShift?.morning}</div>
-                      <div><strong>Golden Hour:</strong> {stayB.timeOfDayShift?.goldenHour}</div>
-                      <div><strong>After Dark:</strong> {stayB.timeOfDayShift?.afterDark}</div>
+                    <td style={{ padding: '12px', color: '#374151', lineHeight: 1.55 }}>
+                      <div><strong style={{ color: '#111318' }}>Morning:</strong> {stayB.timeOfDayShift?.morning}</div>
+                      <div><strong style={{ color: '#111318' }}>Golden Hour:</strong> {stayB.timeOfDayShift?.goldenHour}</div>
+                      <div><strong style={{ color: '#111318' }}>After Dark:</strong> {stayB.timeOfDayShift?.afterDark}</div>
                     </td>
                   </tr>
-                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                    <td style={{ padding: '12px', fontWeight: 700, color: '#e2e8f0' }}>
+                  <tr style={{ borderBottom: '1px solid rgba(17, 19, 24, 0.07)' }}>
+                    <td style={{ padding: '12px', fontWeight: 700, color: '#111318' }}>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                        <Users size={14} color="#6ee7b7" /> Host Vibe &amp; Service
+                        <Users size={14} color="#E11D74" /> Host Vibe &amp; Service
                       </span>
                     </td>
-                    <td style={{ padding: '12px', color: '#cbd5e1', lineHeight: 1.55 }}>
-                      <strong>{stayA.hostVibe?.warmthVerdict}</strong> — {stayA.hostVibe?.archetype}. {stayA.hostVibe?.arrivalTip}
+                    <td style={{ padding: '12px', color: '#374151', lineHeight: 1.55 }}>
+                      <strong style={{ color: '#111318' }}>{stayA.hostVibe?.warmthVerdict}</strong> — {stayA.hostVibe?.archetype}. {stayA.hostVibe?.arrivalTip}
                     </td>
-                    <td style={{ padding: '12px', color: '#cbd5e1', lineHeight: 1.55 }}>
-                      <strong>{stayB.hostVibe?.warmthVerdict}</strong> — {stayB.hostVibe?.archetype}. {stayB.hostVibe?.arrivalTip}
+                    <td style={{ padding: '12px', color: '#374151', lineHeight: 1.55 }}>
+                      <strong style={{ color: '#111318' }}>{stayB.hostVibe?.warmthVerdict}</strong> — {stayB.hostVibe?.archetype}. {stayB.hostVibe?.arrivalTip}
                     </td>
                   </tr>
-                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                    <td style={{ padding: '12px', fontWeight: 700, color: '#e2e8f0' }}>Best Time of Day</td>
-                    <td style={{ padding: '12px', color: '#cbd5e1', lineHeight: 1.5 }}>{stayA.bestWindow}</td>
-                    <td style={{ padding: '12px', color: '#cbd5e1', lineHeight: 1.5 }}>{stayB.bestWindow}</td>
+                  <tr style={{ borderBottom: '1px solid rgba(17, 19, 24, 0.07)' }}>
+                    <td style={{ padding: '12px', fontWeight: 700, color: '#111318' }}>Best Time of Day</td>
+                    <td style={{ padding: '12px', color: '#374151', lineHeight: 1.5 }}>{stayA.bestWindow}</td>
+                    <td style={{ padding: '12px', color: '#374151', lineHeight: 1.5 }}>{stayB.bestWindow}</td>
                   </tr>
-                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                    <td style={{ padding: '12px', fontWeight: 700, color: '#e2e8f0' }}>On-Site Spaces</td>
-                    <td style={{ padding: '12px', color: '#cbd5e1', lineHeight: 1.5 }}>
+                  <tr style={{ borderBottom: '1px solid rgba(17, 19, 24, 0.07)' }}>
+                    <td style={{ padding: '12px', fontWeight: 700, color: '#111318' }}>On-Site Spaces</td>
+                    <td style={{ padding: '12px', color: '#374151', lineHeight: 1.5 }}>
                       {(stayA.onsiteVenues || []).map((v) => v.name).join(' · ')}
                     </td>
-                    <td style={{ padding: '12px', color: '#cbd5e1', lineHeight: 1.5 }}>
+                    <td style={{ padding: '12px', color: '#374151', lineHeight: 1.5 }}>
                       {(stayB.onsiteVenues || []).map((v) => v.name).join(' · ')}
                     </td>
                   </tr>
                   <tr>
-                    <td style={{ padding: '12px', fontWeight: 700, color: '#e2e8f0' }}>Indicative Rate</td>
-                    <td style={{ padding: '12px', color: '#34d399', fontWeight: 800 }}>{rateA}</td>
-                    <td style={{ padding: '12px', color: '#34d399', fontWeight: 800 }}>{rateB}</td>
+                    <td style={{ padding: '12px', fontWeight: 700, color: '#111318' }}>Indicative Rate</td>
+                    <td style={{ padding: '12px', color: '#059669', fontWeight: 800 }}>{rateA}</td>
+                    <td style={{ padding: '12px', color: '#059669', fontWeight: 800 }}>{rateB}</td>
                   </tr>
                 </tbody>
               </table>
@@ -439,10 +453,10 @@ export default function CompareHotelsPage() {
           {/* Interactive CTA Banner */}
           <section
             style={{
-              background: 'linear-gradient(135deg, rgba(2, 132, 199, 0.2), rgba(16, 185, 129, 0.16))',
-              border: '1px solid rgba(56, 189, 248, 0.35)',
-              borderRadius: '18px',
-              padding: '22px 24px',
+              background: 'linear-gradient(135deg, #FFF5F2 0%, #EEF2FF 100%)',
+              border: '1px solid #C7D2FE',
+              borderRadius: '20px',
+              padding: '24px',
               marginBottom: '28px',
               display: 'flex',
               flexWrap: 'wrap',
@@ -452,13 +466,13 @@ export default function CompareHotelsPage() {
             }}
           >
             <div style={{ maxWidth: '600px' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#7dd3fc', fontSize: '11.5px', fontWeight: 800, textTransform: 'uppercase', marginBottom: '4px' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#E11D74', fontSize: '11.5px', fontWeight: 800, textTransform: 'uppercase', marginBottom: '4px' }}>
                 <Sparkles size={13} /> Still Undecided?
               </div>
-              <h3 style={{ fontSize: '18px', fontWeight: 800, margin: '0 0 4px 0', color: '#ffffff' }}>
+              <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '20px', fontWeight: 600, margin: '0 0 4px 0', color: '#111318' }}>
                 Test Your {hood.cityName} Vibe &amp; Check Live Member Rates
               </h3>
-              <p style={{ fontSize: '13px', color: '#cbd5e1', margin: 0 }}>
+              <p style={{ fontSize: '13.5px', color: '#374151', margin: 0 }}>
                 Explore the full {hood.cityName} guide for live Nuitée rates, walkable local gems, and your 20-second visual Vibe Match.
               </p>
             </div>
@@ -466,16 +480,17 @@ export default function CompareHotelsPage() {
               <Link
                 to={hubPath}
                 style={{
-                  background: 'linear-gradient(135deg, #0284c7, #10b981)',
-                  color: '#ffffff',
-                  padding: '11px 18px',
-                  borderRadius: '10px',
+                  background: 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)',
+                  color: '#FFFFFF',
+                  padding: '11px 20px',
+                  borderRadius: '999px',
                   fontSize: '13.5px',
-                  fontWeight: 800,
+                  fontWeight: 700,
                   textDecoration: 'none',
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '7px'
+                  gap: '7px',
+                  boxShadow: '0 8px 20px rgba(225, 29, 116, 0.25)'
                 }}
               >
                 <span>Open {hood.cityName} Hub</span>
@@ -484,11 +499,11 @@ export default function CompareHotelsPage() {
               <Link
                 to={`/vibe-match/${hood.matchSlug || hood.slug}`}
                 style={{
-                  background: 'rgba(255,255,255,0.08)',
-                  border: '1px solid rgba(255,255,255,0.2)',
-                  color: '#ffffff',
-                  padding: '11px 16px',
-                  borderRadius: '10px',
+                  background: '#FFFFFF',
+                  border: '1px solid #D1D5DB',
+                  color: '#111318',
+                  padding: '11px 18px',
+                  borderRadius: '999px',
                   fontSize: '13px',
                   fontWeight: 700,
                   textDecoration: 'none'
@@ -503,14 +518,15 @@ export default function CompareHotelsPage() {
           {comparisonFaqs.length > 0 && (
             <section
               style={{
-                background: 'rgba(15, 23, 42, 0.72)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
-                borderRadius: '16px',
-                padding: '20px',
-                marginBottom: '24px'
+                background: '#FFFFFF',
+                border: '1px solid rgba(17, 19, 24, 0.08)',
+                borderRadius: '20px',
+                padding: '24px',
+                marginBottom: '24px',
+                boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)'
               }}
             >
-              <h2 style={{ fontSize: '18px', fontWeight: 800, margin: '0 0 12px 0', color: '#ffffff' }}>
+              <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '20px', fontWeight: 600, margin: '0 0 12px 0', color: '#111318' }}>
                 Frequently Asked Questions: {stayA.name} vs. {stayB.name}
               </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -519,16 +535,16 @@ export default function CompareHotelsPage() {
                     key={idx}
                     open={idx === 0}
                     style={{
-                      background: 'rgba(255,255,255,0.03)',
-                      border: '1px solid rgba(255,255,255,0.09)',
+                      background: '#FAF9F6',
+                      border: '1px solid rgba(17, 19, 24, 0.07)',
                       borderRadius: '12px',
                       padding: '12px 14px'
                     }}
                   >
-                    <summary style={{ cursor: 'pointer', fontSize: '13.5px', fontWeight: 700, color: '#f8fafc' }}>
+                    <summary style={{ cursor: 'pointer', fontSize: '13.5px', fontWeight: 700, color: '#111318' }}>
                       {item.q}
                     </summary>
-                    <p style={{ margin: '8px 0 0 0', fontSize: '13px', color: '#cbd5e1', lineHeight: 1.6 }}>
+                    <p style={{ margin: '8px 0 0 0', fontSize: '13px', color: '#374151', lineHeight: 1.6 }}>
                       {item.a}
                     </p>
                   </details>
@@ -541,14 +557,15 @@ export default function CompareHotelsPage() {
           {otherComparisons.length > 0 && (
             <section
               style={{
-                background: 'rgba(15, 23, 42, 0.65)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-                borderRadius: '16px',
-                padding: '20px',
-                marginBottom: '24px'
+                background: '#FFFFFF',
+                border: '1px solid rgba(17, 19, 24, 0.08)',
+                borderRadius: '20px',
+                padding: '24px',
+                marginBottom: '24px',
+                boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)'
               }}
             >
-              <h2 style={{ fontSize: '17px', fontWeight: 800, margin: '0 0 12px 0', color: '#ffffff' }}>
+              <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '19px', fontWeight: 600, margin: '0 0 12px 0', color: '#111318' }}>
                 More Verified London Hotel Comparisons
               </h2>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px' }}>
@@ -557,14 +574,14 @@ export default function CompareHotelsPage() {
                     key={c.slug}
                     to={`/compare/${c.slug}`}
                     style={{
-                      background: 'rgba(255,255,255,0.03)',
-                      border: '1px solid rgba(255,255,255,0.09)',
+                      background: '#FAF9F6',
+                      border: '1px solid rgba(17, 19, 24, 0.07)',
                       borderRadius: '12px',
                       padding: '12px 14px',
                       textDecoration: 'none',
-                      color: '#e2e8f0',
+                      color: '#111318',
                       fontSize: '13px',
-                      fontWeight: 600
+                      fontWeight: 700
                     }}
                   >
                     {c.headline}

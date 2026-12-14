@@ -97,28 +97,28 @@ export default function BookingConfirmPage() {
       <div
         style={{
           minHeight: '80vh',
-          background: 'linear-gradient(180deg, #0b0d10 0%, #070e1c 100%)',
-          color: '#f8fafc',
+          background: '#FAF9F6',
+          color: '#111318',
           padding: '48px 20px 80px 20px',
-          fontFamily: 'Inter, system-ui, sans-serif'
+          fontFamily: "'Plus Jakarta Sans', Inter, system-ui, sans-serif"
         }}
       >
         <div
           style={{
             maxWidth: '580px',
             margin: '0 auto',
-            background: 'rgba(15, 23, 42, 0.85)',
-            border: '1px solid rgba(56, 189, 248, 0.3)',
+            background: '#FFFFFF',
+            border: '1px solid rgba(17, 19, 24, 0.08)',
             borderRadius: '20px',
             padding: '28px',
-            boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)'
+            boxShadow: '0 10px 30px rgba(17, 19, 24, 0.06)'
           }}
         >
           {status === 'loading' && (
             <div style={{ textAlign: 'center', padding: '24px 0' }}>
-              <Loader2 size={36} color="#38bdf8" style={{ animation: 'spin 1s linear infinite', marginBottom: '12px' }} />
-              <h1 style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 8px 0' }}>Finalizing Your Reservation…</h1>
-              <p style={{ fontSize: '13.5px', color: '#94a3b8', margin: 0 }}>
+              <Loader2 size={36} color="#4F46E5" style={{ animation: 'spin 1s linear infinite', marginBottom: '12px' }} />
+              <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '22px', fontWeight: 600, margin: '0 0 8px 0', color: '#111318' }}>Finalizing Your Reservation…</h1>
+              <p style={{ fontSize: '13.5px', color: '#4B5563', margin: 0 }}>
                 Confirming your stay directly with the hotel via Nuitée. Please do not close this window.
               </p>
             </div>
@@ -126,8 +126,8 @@ export default function BookingConfirmPage() {
 
           {status === 'needs_guest' && (
             <form onSubmit={handleManualConfirm}>
-              <h1 style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 8px 0' }}>Complete Your Reservation</h1>
-              <p style={{ fontSize: '13px', color: '#94a3b8', margin: '0 0 18px 0' }}>
+              <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '22px', fontWeight: 600, margin: '0 0 8px 0', color: '#111318' }}>Complete Your Reservation</h1>
+              <p style={{ fontSize: '13px', color: '#4B5563', margin: '0 0 18px 0' }}>
                 Payment succeeded! Enter the lead guest details below to issue your hotel confirmation code.
               </p>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '12px' }}>
@@ -136,14 +136,14 @@ export default function BookingConfirmPage() {
                   placeholder="First name"
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
-                  style={{ padding: '10px 12px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.16)', background: 'rgba(0,0,0,0.35)', color: '#fff' }}
+                  style={{ padding: '10px 12px', borderRadius: '10px', border: '1px solid #D1D5DB', background: '#F9FAFB', color: '#111318' }}
                 />
                 <input
                   required
                   placeholder="Last name"
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
-                  style={{ padding: '10px 12px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.16)', background: 'rgba(0,0,0,0.35)', color: '#fff' }}
+                  style={{ padding: '10px 12px', borderRadius: '10px', border: '1px solid #D1D5DB', background: '#F9FAFB', color: '#111318' }}
                 />
               </div>
               <input
@@ -152,19 +152,20 @@ export default function BookingConfirmPage() {
                 placeholder="Confirmation email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                style={{ width: '100%', boxSizing: 'border-box', padding: '10px 12px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.16)', background: 'rgba(0,0,0,0.35)', color: '#fff', marginBottom: '16px' }}
+                style={{ width: '100%', boxSizing: 'border-box', padding: '10px 12px', borderRadius: '10px', border: '1px solid #D1D5DB', background: '#F9FAFB', color: '#111318', marginBottom: '16px' }}
               />
               <button
                 type="submit"
                 style={{
                   width: '100%',
-                  background: 'linear-gradient(135deg, #10b981, #059669)',
-                  color: '#fff',
+                  background: 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)',
+                  color: '#FFFFFF',
                   border: 'none',
                   padding: '12px',
-                  borderRadius: '10px',
-                  fontWeight: 800,
-                  cursor: 'pointer'
+                  borderRadius: '999px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  boxShadow: '0 8px 20px rgba(225, 29, 116, 0.25)'
                 }}
               >
                 Issue Hotel Confirmation
@@ -174,41 +175,41 @@ export default function BookingConfirmPage() {
 
           {status === 'confirmed' && booking && (
             <div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(16, 185, 129, 0.16)', border: '1px solid rgba(52, 211, 153, 0.4)', color: '#34d399', padding: '5px 12px', borderRadius: '999px', fontSize: '11.5px', fontWeight: 800, marginBottom: '14px' }}>
-                <CheckCircle2 size={14} /> RESERVATION CONFIRMED
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#ECFDF5', border: '1px solid #6EE7B7', color: '#065F46', padding: '5px 12px', borderRadius: '999px', fontSize: '11.5px', fontWeight: 800, marginBottom: '14px' }}>
+                <CheckCircle2 size={14} color="#059669" /> RESERVATION CONFIRMED
               </div>
-              <h1 style={{ fontSize: '24px', fontWeight: 900, margin: '0 0 6px 0' }}>
+              <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '26px', fontWeight: 600, margin: '0 0 6px 0', color: '#111318' }}>
                 {booking.hotel?.name || pendingMeta?.hotelName || 'Your Stay Is Confirmed'}
               </h1>
-              <p style={{ fontSize: '13.5px', color: '#94a3b8', margin: '0 0 18px 0' }}>
-                Confirmation sent to <strong style={{ color: '#e2e8f0' }}>{booking.guestInfo?.guestEmail || email}</strong>
+              <p style={{ fontSize: '13.5px', color: '#4B5563', margin: '0 0 18px 0' }}>
+                Confirmation sent to <strong style={{ color: '#111318' }}>{booking.guestInfo?.guestEmail || email}</strong>
               </p>
 
-              <div style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '14px', padding: '16px', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', marginBottom: '20px' }}>
+              <div style={{ background: '#FAF9F6', border: '1px solid rgba(17, 19, 24, 0.08)', borderRadius: '14px', padding: '16px', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', marginBottom: '20px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <span style={{ color: '#94a3b8' }}>Booking Reference:</span>
-                  <strong style={{ color: '#38bdf8' }}>{booking.bookingId}</strong>
+                  <span style={{ color: '#6B7280' }}>Booking Reference:</span>
+                  <strong style={{ color: '#4F46E5' }}>{booking.bookingId}</strong>
                 </div>
                 {booking.hotelConfirmationCode && (
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span style={{ color: '#94a3b8' }}>Hotel Confirmation Code:</span>
-                    <strong style={{ color: '#34d399' }}>{booking.hotelConfirmationCode}</strong>
+                    <span style={{ color: '#6B7280' }}>Hotel Confirmation Code:</span>
+                    <strong style={{ color: '#059669' }}>{booking.hotelConfirmationCode}</strong>
                   </div>
                 )}
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <span style={{ color: '#94a3b8', display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Calendar size={13} /> Dates:</span>
-                  <strong>{booking.checkin || pendingMeta?.checkin} → {booking.checkout || pendingMeta?.checkout}</strong>
+                  <span style={{ color: '#6B7280', display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Calendar size={13} /> Dates:</span>
+                  <strong style={{ color: '#111318' }}>{booking.checkin || pendingMeta?.checkin} → {booking.checkout || pendingMeta?.checkout}</strong>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '8px' }}>
-                  <span style={{ color: '#94a3b8' }}>Total Paid:</span>
-                  <strong style={{ color: '#34d399', fontSize: '15px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid rgba(17, 19, 24, 0.08)', paddingTop: '8px' }}>
+                  <span style={{ color: '#6B7280' }}>Total Paid:</span>
+                  <strong style={{ color: '#059669', fontSize: '15px' }}>
                     {booking.currency || pendingMeta?.currency || 'GBP'} {Number(booking.price || pendingMeta?.totalPrice || 0).toFixed(2)}
                   </strong>
                 </div>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: '#94a3b8', marginBottom: '20px' }}>
-                <ShieldCheck size={14} color="#34d399" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: '#6B7280', marginBottom: '20px' }}>
+                <ShieldCheck size={14} color="#059669" />
                 <span>Fulfilled securely via Nuitée LiteAPI v3.0</span>
               </div>
 
@@ -218,11 +219,11 @@ export default function BookingConfirmPage() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  background: 'rgba(56, 189, 248, 0.14)',
-                  border: '1px solid rgba(56, 189, 248, 0.35)',
-                  color: '#7dd3fc',
-                  padding: '10px 16px',
-                  borderRadius: '10px',
+                  background: '#EEF2FF',
+                  border: '1px solid #C7D2FE',
+                  color: '#4F46E5',
+                  padding: '10px 18px',
+                  borderRadius: '999px',
                   textDecoration: 'none',
                   fontSize: '13px',
                   fontWeight: 700
@@ -235,11 +236,11 @@ export default function BookingConfirmPage() {
 
           {status === 'error' && (
             <div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(239, 68, 68, 0.15)', color: '#fca5a5', padding: '5px 12px', borderRadius: '999px', fontSize: '11.5px', fontWeight: 800, marginBottom: '12px' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#FFF1F2', border: '1px solid #FDA4AF', color: '#BE123C', padding: '5px 12px', borderRadius: '999px', fontSize: '11.5px', fontWeight: 800, marginBottom: '12px' }}>
                 <AlertTriangle size={14} /> BOOKING ISSUE
               </div>
-              <h1 style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 8px 0' }}>We couldn’t finalize that reservation</h1>
-              <p style={{ fontSize: '13.5px', color: '#cbd5e1', lineHeight: 1.55, margin: '0 0 18px 0' }}>
+              <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '22px', fontWeight: 600, margin: '0 0 8px 0', color: '#111318' }}>We couldn’t finalize that reservation</h1>
+              <p style={{ fontSize: '13.5px', color: '#374151', lineHeight: 1.55, margin: '0 0 18px 0' }}>
                 {errorMsg}
               </p>
               <Link
@@ -248,13 +249,14 @@ export default function BookingConfirmPage() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  background: 'linear-gradient(135deg, #0284c7, #6366f1)',
-                  color: '#ffffff',
-                  padding: '10px 16px',
-                  borderRadius: '10px',
+                  background: 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)',
+                  color: '#FFFFFF',
+                  padding: '10px 18px',
+                  borderRadius: '999px',
                   textDecoration: 'none',
                   fontSize: '13px',
-                  fontWeight: 800
+                  fontWeight: 700,
+                  boxShadow: '0 8px 20px rgba(225, 29, 116, 0.25)'
                 }}
               >
                 <ArrowLeft size={14} /> Return to South Bank Hub

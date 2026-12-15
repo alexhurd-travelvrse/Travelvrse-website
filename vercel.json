@@ -14,6 +14,11 @@
       "source": "/vibe-match/southbank",
       "destination": "https://www.travelvrse.com/vibe-match/south-bank",
       "permanent": true
+    },
+    {
+      "source": "/destinations/london/:slug/hotels/:stayId",
+      "destination": "https://www.travelvrse.com/destinations/london/:slug/stays/:stayId",
+      "permanent": true
     }
   ],
   "headers": [

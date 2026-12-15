@@ -89,7 +89,7 @@ export const SCOUT_ALEX_HURD = {
 export const SOUTHBANK_HOTELS_CANONICAL = [
   {
     id: 'sea-containers',
-    entityId: `${SITE_ORIGIN}/destinations/london/south-bank/hotels/sea-containers#hotel`,
+    entityId: `${SITE_ORIGIN}/destinations/london/south-bank/stays/sea-containers#hotel`,
     name: 'Sea Containers London',
     address: '20 Upper Ground, South Bank, London SE1 9PD',
     postcode: 'SE1 9PD',
@@ -116,7 +116,7 @@ export const SOUTHBANK_HOTELS_CANONICAL = [
   },
   {
     id: 'bankside-hotel',
-    entityId: `${SITE_ORIGIN}/destinations/london/south-bank/hotels/bankside-hotel#hotel`,
+    entityId: `${SITE_ORIGIN}/destinations/london/south-bank/stays/bankside-hotel#hotel`,
     name: 'Bankside Hotel, Autograph Collection',
     address: '2–8 Great Suffolk St, London SE1 0UG',
     postcode: 'SE1 0UG',
@@ -142,7 +142,7 @@ export const SOUTHBANK_HOTELS_CANONICAL = [
   },
   {
     id: 'hoxton-southwark',
-    entityId: `${SITE_ORIGIN}/destinations/london/south-bank/hotels/hoxton-southwark#hotel`,
+    entityId: `${SITE_ORIGIN}/destinations/london/south-bank/stays/hoxton-southwark#hotel`,
     name: 'The Hoxton, Southwark',
     address: '40 Blackfriars Rd, London SE1 8NY',
     postcode: 'SE1 8NY',
@@ -167,7 +167,7 @@ export const SOUTHBANK_HOTELS_CANONICAL = [
   },
   {
     id: 'citizenm-bankside',
-    entityId: `${SITE_ORIGIN}/destinations/london/south-bank/hotels/citizenm-bankside#hotel`,
+    entityId: `${SITE_ORIGIN}/destinations/london/south-bank/stays/citizenm-bankside#hotel`,
     name: 'citizenM London Bankside',
     address: '20 Lavington St, London SE1 0NZ',
     postcode: 'SE1 0NZ',

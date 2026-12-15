@@ -161,7 +161,7 @@ function renderLondonHubBody(hood) {
         <ul>${trendSignal.topTrendingTags
           .map(
             (t) =>
-              `<li><strong><a href="${hubPath}?vibe=${esc(t.tagId)}">${esc(t.tag?.label || t.tagId)}</a>${t.isPulse ? ' (Live Seasonal Pulse)' : ''}:</strong> ${esc(t.whisper)}${t.evidenceSources?.length ? ` <em>(Sources: ${esc(t.evidenceSources.join(', '))})</em>` : ''}</li>`
+              `<li><strong>${esc(t.tag?.label || t.tagId)}${t.isPulse ? ' (Live Seasonal Pulse)' : ''}:</strong> ${esc(t.whisper)}${t.evidenceSources?.length ? ` <em>(Sources: ${esc(t.evidenceSources.join(', '))})</em>` : ''}</li>`
           )
           .join('')}</ul>
       </section>`

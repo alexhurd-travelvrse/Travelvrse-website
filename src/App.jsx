@@ -26,6 +26,9 @@ import { trackAiSearchReferrer } from './services/vibeIntentTelemetry';
 import CookieConsentBanner from './components/CookieConsentBanner';
 import PersistentSpotifyDock from './components/PersistentSpotifyDock';
 import { SpotifyPlayerProvider } from './context/SpotifyPlayerContext';
+import { TripBackpackProvider } from './context/TripBackpackContext';
+import FlyToBackpackOverlay from './components/FlyToBackpackOverlay';
+import TripBackpackDrawer from './components/TripBackpackDrawer';
 import MobileSimulatorWrapper from './components/MobileSimulatorWrapper';
 import LightweightMobileChallengeDemo from './components/LightweightMobileChallengeDemo';
 import MobileVibePullChallenge from './components/MobileVibePullChallenge';
@@ -314,6 +317,7 @@ const ConsumerHome = () => {
 const App = () => {
   return (
     <HelmetProvider>
+      <TripBackpackProvider>
       <SpotifyPlayerProvider>
       <Router>
         <ScrollToTop />
@@ -372,8 +376,11 @@ const App = () => {
           </Routes>
         </MobileSimulatorWrapper>
         <PersistentSpotifyDock />
+        <FlyToBackpackOverlay />
+        <TripBackpackDrawer />
       </Router>
       </SpotifyPlayerProvider>
+      </TripBackpackProvider>
       {typeof window !== 'undefined' && !['localhost', '127.0.0.1'].includes(window.location.hostname) && (
         <Analytics
           beforeSend={(event) => {

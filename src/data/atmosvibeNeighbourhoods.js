@@ -333,7 +333,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
             a: 'Gabriel’s Wharf zero-chain craft courtyard is just 2 minutes (120m) along Upper Ground, Tate Modern is a 4-minute riverfront walk, and Lower Marsh cafés sit 6 minutes inland.'
           }
         ],
-        vibeWalk: { enabled: true, url: '/play/sea-containers' }
+        vibeWalk: { enabled: true, url: '/destinations/london/south-bank/stays/sea-containers#step-inside-3d', ctaLabel: 'Step Inside 3D' }
       },
       {
         id: 'bankside-hotel',

@@ -19,6 +19,9 @@ import Layout from '../components/Layout';
 import Footer from '../components/Footer';
 import FieldVerificationPanel from '../components/FieldVerificationPanel';
 import QuickAnswerFitStrip from '../components/QuickAnswerFitStrip';
+import StepInside3DCard from '../components/StepInside3DCard';
+import { getScout3DForStay } from '../data/southBankScoutPins';
+import { trackStepInside3DEvent } from '../services/vibeIntentTelemetry';
 import { buildStayFaqsList, buildStayJsonLd, buildStayMeta, getStayBySlug, toAbsoluteImageUrl } from '../data/buildDestinationJsonLd';
 import { getComparisonForNeighbourhood } from '../data/londonComparisons';
 import { SITE_ORIGIN } from '../data/southBankCanonicalData';
@@ -28,6 +31,8 @@ import { fetchLiveLondonNuiteeFeeds, rankPhotosByVibe } from '../services/nuitee
 export default function LondonStayPage() {
   const { slug, stayId } = useParams();
   const { hood, stay } = useMemo(() => getStayBySlug(slug, stayId), [slug, stayId]);
+  const scout3D = useMemo(() => getScout3DForStay(hood?.slug, stay?.id), [hood?.slug, stay?.id]);
+  const [open3DTrigger, setOpen3DTrigger] = useState(null);
   const comparison = useMemo(() => (hood ? getComparisonForNeighbourhood(hood.slug) : null), [hood]);
   const stayFaqs = useMemo(() => buildStayFaqsList(hood, stay), [hood, stay]);
   const jsonLd = useMemo(() => (hood && stay ? buildStayJsonLd(hood, stay) : null), [hood, stay]);
@@ -503,6 +508,13 @@ export default function LondonStayPage() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '9px' }}>
                   <Link
                     to={`/booking/confirm?hotel=${encodeURIComponent(stay.id)}&tier=normal&checkin=${encodeURIComponent(tripContext.checkin)}&nights=${tripContext.nights}&guests=${tripContext.guests}&hood=${encodeURIComponent(hood.slug)}`}
+                    onClick={() =>
+                      trackStepInside3DEvent('booking_cta_click', {
+                        hoodSlug: hood.slug,
+                        stayId: stay.id,
+                        rate: nightlyRate
+                      })
+                    }
                     style={{
                       minHeight: '44px',
                       borderRadius: '999px',
@@ -546,8 +558,35 @@ export default function LondonStayPage() {
                       <span>Back to {hood.cityName} Guide</span>
                     </Link>
 
-                    {stay.vibeWalk?.enabled && vibeWalkUrl && (
-                      isExternalWalk ? (
+                    {scout3D ? (
+                      <button
+                        type="button"
+                        onClick={() => setOpen3DTrigger({ ts: Date.now(), sceneId: scout3D.primaryScene.id })}
+                        style={{
+                          flex: 1,
+                          minHeight: '40px',
+                          borderRadius: '999px',
+                          background: '#FFF1EE',
+                          border: '1px solid #FDBA74',
+                          color: '#C2410C',
+                          fontSize: '12.5px',
+                          fontWeight: 700,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '5px',
+                          padding: '0 12px',
+                          cursor: 'pointer',
+                          fontFamily: 'inherit'
+                        }}
+                      >
+                        <Sparkles size={13} />
+                        <span>Step Inside 3D</span>
+                      </button>
+                    ) : (
+                      stay.vibeWalk?.enabled &&
+                      vibeWalkUrl &&
+                      (isExternalWalk ? (
                         <a
                           href={vibeWalkUrl}
                           target="_blank"
@@ -595,13 +634,22 @@ export default function LondonStayPage() {
                           <Sparkles size={13} />
                           <span>{stay.vibeWalk.ctaLabel || 'Step Inside Vibe Walk'}</span>
                         </Link>
-                      )
+                      ))
                     )}
                   </div>
                 </div>
               </div>
             </div>
           </header>
+
+          {scout3D && (
+            <StepInside3DCard
+              scout3D={scout3D}
+              hoodSlug={hood.slug}
+              hoodName={hood.cityName}
+              openTrigger={open3DTrigger}
+            />
+          )}
 
           {/* 5-Pillar Atmosvibe Property Signature */}
           <section

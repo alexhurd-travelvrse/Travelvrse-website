@@ -12,6 +12,9 @@ import {
   Users,
   X
 } from 'lucide-react';
+import { SOUTH_BANK_EXPLORE_SCENES } from '../data/southBankScoutPins';
+import StepInside3DModal from './StepInside3DModal';
+import { trackStepInside3DEvent } from '../services/vibeIntentTelemetry';
 
 const LONDON_DROPS = [
   {
@@ -151,6 +154,19 @@ export default function ConsumerHomeSections() {
     }
   });
   const [previewDrop, setPreviewDrop] = useState(null);
+  const [home3DModal, setHome3DModal] = useState({ isOpen: false, scene: null });
+
+  const openHome3DScene = (sceneKey, source) => {
+    const scene = SOUTH_BANK_EXPLORE_SCENES[sceneKey];
+    if (!scene) return;
+    trackStepInside3DEvent('step_inside_open', {
+      hoodSlug: 'south-bank',
+      sceneId: scene.id,
+      context: 'hub',
+      source
+    });
+    setHome3DModal({ isOpen: true, scene });
+  };
 
   const visibleDrops = selectedMood === 'All London (6)'
     ? LONDON_DROPS
@@ -494,14 +510,14 @@ export default function ConsumerHomeSections() {
             </h2>
 
             <p style={{ fontSize: '14.5px', color: 'rgba(255, 255, 255, 0.88)', lineHeight: 1.6, margin: 0, maxWidth: '640px' }}>
-              Step inside the <strong style={{ color: '#ffffff', fontWeight: 700 }}>South Bank neighbourhood</strong> and actually see what’s trending — explore <strong style={{ color: '#ffffff', fontWeight: 700 }}>Sea Containers London</strong> and 5 real stops along the river before you book.
+              Step inside the <strong style={{ color: '#ffffff', fontWeight: 700 }}>South Bank neighbourhood</strong> and actually see what’s trending — explore <strong style={{ color: '#ffffff', fontWeight: 700 }}>Sea Containers London’s public spaces</strong> and 4 real stops along the river before you book (Atmospheric 3D Editions — no hotel bedrooms).
             </p>
           </div>
 
-          {/* 5 REAL SOUTH BANK VIBE WALK STOPS */}
+          {/* 4 PUBLIC & STREET SOUTH BANK 3D STOPS (NO HOTEL BEDROOMS) */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(5, minmax(170px, 1fr))',
+            gridTemplateColumns: 'repeat(4, minmax(190px, 1fr))',
             overflowX: 'auto',
             scrollSnapType: 'x mandatory',
             gap: '12px',
@@ -509,15 +525,15 @@ export default function ConsumerHomeSections() {
             paddingBottom: '4px'
           }}>
             {[
-              { num: '01', name: 'Room With a View', note: 'Sea Containers balcony', img: '/media/southbank/teleport/sea-containers_experience_1_preview.jpg' },
-              { num: '02', name: 'Nautical Lobby', note: 'Tom Dixon hull & bar', img: '/media/southbank/teleport/sea-containers_experience_2_preview.jpg' },
-              { num: '03', name: 'Tate Modern', note: 'Turbine Hall & river', img: '/media/southbank/teleport/sea-containers_experience_3_preview.jpg' },
-              { num: '04', name: 'Agua Spa', note: 'Calm sanctuary', img: '/media/southbank/teleport/sea-containers_experience_4_preview.jpg' },
-              { num: '05', name: 'Leake Street Arches', note: 'Legal street-art tunnel', img: '/media/southbank/teleport/sea-containers_experience_5_preview.jpg' }
+              { num: '01', name: 'Nautical Lobby', note: 'Tom Dixon hull & bar', sceneKey: 'sea-containers-lobby', img: '/media/southbank/teleport/sea-containers_experience_2_preview.jpg' },
+              { num: '02', name: 'Agua Spa', note: 'Subterranean calm sanctuary', sceneKey: 'sea-containers-agua-spa', img: '/media/southbank/teleport/sea-containers_experience_4_preview.jpg' },
+              { num: '03', name: 'Tate Modern', note: 'Turbine Hall & river', sceneKey: 'tate-modern', img: '/media/southbank/teleport/sea-containers_experience_3_preview.jpg' },
+              { num: '04', name: 'Leake Street Arches', note: 'Legal street-art tunnel', sceneKey: 'leake-street', img: '/media/southbank/teleport/sea-containers_experience_5_preview.jpg' }
             ].map((stop) => (
-              <a
+              <button
                 key={stop.num}
-                href="/play/sea-containers"
+                type="button"
+                onClick={() => openHome3DScene(stop.sceneKey, 'home_stop_card')}
                 className="vibe-stop-card"
                 style={{
                   position: 'relative',
@@ -533,7 +549,10 @@ export default function ConsumerHomeSections() {
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
-                  textDecoration: 'none'
+                  textDecoration: 'none',
+                  textAlign: 'left',
+                  cursor: 'pointer',
+                  fontFamily: 'inherit'
                 }}
               >
                 <span style={{
@@ -552,13 +571,14 @@ export default function ConsumerHomeSections() {
                   <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#ffffff', lineHeight: 1.25 }}>{stop.name}</div>
                   <div style={{ fontSize: '11.5px', color: 'rgba(255, 255, 255, 0.78)', marginTop: '2px' }}>{stop.note}</div>
                 </div>
-              </a>
+              </button>
             ))}
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-            <a
-              href="/play/sea-containers"
+            <button
+              type="button"
+              onClick={() => openHome3DScene('sea-containers-lobby', 'home_primary_cta')}
               style={{
                 background: 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)',
                 color: '#FFFFFF',
@@ -566,16 +586,18 @@ export default function ConsumerHomeSections() {
                 borderRadius: '999px',
                 fontSize: '13.5px',
                 fontWeight: 700,
-                textDecoration: 'none',
+                border: 'none',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                boxShadow: '0 8px 20px rgba(225, 29, 116, 0.28)'
+                boxShadow: '0 8px 20px rgba(225, 29, 116, 0.28)',
+                cursor: 'pointer',
+                fontFamily: 'inherit'
               }}
             >
-              <span>Start South Bank Vibe Walk</span>
+              <span>Step Inside South Bank 3D</span>
               <ArrowRight size={15} />
-            </a>
+            </button>
             <Link
               to="/destinations/london/south-bank"
               style={{
@@ -811,6 +833,15 @@ export default function ConsumerHomeSections() {
           </div>
         </div>
       )}
+
+      <StepInside3DModal
+        isOpen={home3DModal.isOpen}
+        scene={home3DModal.scene}
+        context="hub"
+        hoodSlug="south-bank"
+        hoodName="South Bank"
+        onClose={() => setHome3DModal({ isOpen: false, scene: null })}
+      />
     </div>
   );
 }

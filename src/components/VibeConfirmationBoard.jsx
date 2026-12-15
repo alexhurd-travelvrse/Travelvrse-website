@@ -38,6 +38,7 @@ import {
   Users
 } from 'lucide-react';
 import { useSpotifyPlayer } from '../context/SpotifyPlayerContext';
+import { extractCoordsFromEvent, useTripBackpack } from '../context/TripBackpackContext';
 import { normalizeSoundtrackCityKey, resolveVibeSoundtrack, triggerVibeHaptic } from '../services/vibeSoundtrackService';
 import { rankPhotosByVibe } from '../services/nuiteeLiveFeedService';
 import { trackCoreFunnelEvent } from '../services/vibeIntentTelemetry';
@@ -70,7 +71,8 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       tag: 'Rooftop & Views',
       note: 'Candlelit Thames skyline cocktails on the 12th floor with live vinyl sets and wrap-around river terrace.',
       photo: '/media/southbank/pull-rooftop-buzz.jpg',
-      vibeWalkUrl: '/play/sea-containers'
+      sceneId: 'sea-containers-lobby',
+      vibeWalkUrl: '/destinations/london/south-bank/stays/sea-containers#step-inside-3d'
     },
     {
       id: 'agua-spa-se1',
@@ -79,7 +81,8 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       tag: 'Wellness & Calm',
       note: 'Quiet subterranean Tom Dixon sanctuary with steam rooms, botanical treatments and serene relaxation pods.',
       photo: '/media/southbank/teleport/sea-containers_experience_4_preview.jpg',
-      vibeWalkUrl: '/play/sea-containers'
+      sceneId: 'sea-containers-agua-spa',
+      vibeWalkUrl: '/destinations/london/south-bank/stays/sea-containers#step-inside-3d'
     },
     {
       id: 'sea-containers-lobby-bar',
@@ -88,7 +91,8 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       tag: 'Design & Cocktails',
       note: 'Copper-hull lobby leading into Ryan Chetiyawardana\'s world-renowned riverfront cocktail bar.',
       photo: '/media/southbank/teleport/sea-containers_experience_2_preview.jpg',
-      vibeWalkUrl: '/play/sea-containers'
+      sceneId: 'sea-containers-lobby',
+      vibeWalkUrl: '/destinations/london/south-bank/stays/sea-containers#step-inside-3d'
     }
   ],
   richmond: [
@@ -251,10 +255,12 @@ export default function VibeConfirmationBoard({
   provisionalProfile = null,
   onResetAllFilters = null,
   onOpenVibeMatch = null,
+  onOpen3DScene = null,
   theme = 'vibrant'
 }) {
   const isDestinationDeck = layoutMode === 'destination';
   const spotifyPlayer = useSpotifyPlayer();
+  const tripBackpack = useTripBackpack();
   const [hasScrolledPastHero, setHasScrolledPastHero] = useState(false);
 
   useEffect(() => {
@@ -377,11 +383,21 @@ export default function VibeConfirmationBoard({
 
   const onsiteItems = useMemo(() => {
     const stayVenues = (stays || []).flatMap((stay) =>
-      (stay.onsiteVenues || []).map((v) => ({
-        ...v,
-        hotel: stay.name,
-        vibeWalkUrl: stay.vibeWalk?.enabled ? stay.vibeWalk.url : v.vibeWalkUrl
-      }))
+      (stay.onsiteVenues || []).map((v) => {
+        const mappedSceneId =
+          v.sceneId ||
+          (/spa|agua/i.test(`${v.id || ''} ${v.name || ''}`)
+            ? 'sea-containers-agua-spa'
+            : stay.id === 'sea-containers'
+              ? 'sea-containers-lobby'
+              : null);
+        return {
+          ...v,
+          hotel: stay.name,
+          sceneId: mappedSceneId,
+          vibeWalkUrl: v.vibeWalkUrl || (stay.vibeWalk?.enabled ? stay.vibeWalk.url : null)
+        };
+      })
     );
     if (stayVenues.length > 0) return stayVenues;
     const key = HOTEL_ONSITE_BY_NEIGHBOURHOOD[cityKey]
@@ -970,7 +986,7 @@ export default function VibeConfirmationBoard({
     }
   };
 
-  const handleToggleLike = (slot, itemId, itemName) => {
+  const handleToggleLike = (slot, itemId, itemName, event = null, packMeta = null) => {
     triggerVibeHaptic('tap');
     const compositeKey = `${slot}:${itemId}`;
     const nextLiked = !likedMap[compositeKey];
@@ -980,6 +996,34 @@ export default function VibeConfirmationBoard({
       window.localStorage.setItem(getLikesKey(slug), JSON.stringify(nextMap));
     } catch {
       /* ignore telemetry storage errors */
+    }
+
+    if (tripBackpack) {
+      const fallbackType = slot === 'upgraded_stay' || slot === 'normal_stay'
+        ? 'stay'
+        : slot === 'vibe_gem'
+          ? 'gem'
+          : 'move';
+      const packId = packMeta?.id || `${fallbackType}:${slug}:${itemId}`;
+      if (nextLiked) {
+        tripBackpack.packItem(
+          {
+            id: packId,
+            type: packMeta?.type || fallbackType,
+            shortLabel: packMeta?.shortLabel || itemName,
+            title: packMeta?.title || itemName,
+            subtitle: packMeta?.subtitle || '',
+            hoodSlug: slug,
+            hoodName: cityName,
+            href: packMeta?.href || `/destinations/london/${slug}`,
+            rate: packMeta?.rate || null,
+            emoji: packMeta?.emoji || (fallbackType === 'stay' ? '🏨' : fallbackType === 'gem' ? '📍' : '✨')
+          },
+          extractCoordsFromEvent(event)
+        );
+      } else {
+        tripBackpack.unpackItem(packId);
+      }
     }
 
     const telemetryPayload = {
@@ -1171,7 +1215,18 @@ export default function VibeConfirmationBoard({
               type="button"
               className={`vcb-like-btn ${isLiked ? 'is-liked' : ''}`}
               aria-label={`Like ${stay.name}`}
-              onClick={() => handleToggleLike(slotKey, stay.id, `${stay.name} (${tier})`)}
+              onClick={(e) =>
+                handleToggleLike(slotKey, stay.id, `${stay.name} (${tier})`, e, {
+                  id: `stay:${slug}:${stay.id}`,
+                  type: 'stay',
+                  shortLabel: stay.name,
+                  title: stay.name,
+                  subtitle: stay.bestFor || stay.walkability || `${cityName} Hotel`,
+                  href: `/destinations/london/${slug}/stays/${stay.id}`,
+                  rate: stay.nightlyRate || stay.indicativeRate,
+                  emoji: '🏨'
+                })
+              }
             >
               <Heart size={16} fill={isLiked ? '#ffffff' : 'none'} />
             </button>
@@ -1828,7 +1883,17 @@ export default function VibeConfirmationBoard({
                   type="button"
                   className={`vcb-like-btn ${likedMap[`vibe_gem:${activeGem.id || activeGem.name}`] ? 'is-liked' : ''}`}
                   aria-label={`Like ${activeGem.name}`}
-                  onClick={() => handleToggleLike('vibe_gem', activeGem.id || activeGem.name, activeGem.name)}
+                  onClick={(e) =>
+                    handleToggleLike('vibe_gem', activeGem.id || activeGem.name, activeGem.name, e, {
+                      id: `gem:${slug}:${activeGem.id || activeGem.name}`,
+                      type: 'gem',
+                      shortLabel: activeGem.name,
+                      title: activeGem.name,
+                      subtitle: activeGem.walkTime || activeGem.bestWindow || cityName,
+                      href: activeGem.id ? `/destinations/london/${slug}/places/${activeGem.id}` : `/destinations/london/${slug}`,
+                      emoji: '📍'
+                    })
+                  }
                 >
                   <Heart size={16} fill={likedMap[`vibe_gem:${activeGem.id || activeGem.name}`] ? '#ffffff' : 'none'} />
                 </button>
@@ -1977,7 +2042,17 @@ export default function VibeConfirmationBoard({
                 type="button"
                 className={`vcb-like-btn ${likedMap[`hotel_onsite:${activeOnsite.id}`] ? 'is-liked' : ''}`}
                 aria-label={`Like ${activeOnsite.name}`}
-                onClick={() => handleToggleLike('hotel_onsite', activeOnsite.id, activeOnsite.name)}
+                onClick={(e) =>
+                  handleToggleLike('hotel_onsite', activeOnsite.id, activeOnsite.name, e, {
+                    id: `onsite:${slug}:${activeOnsite.id}`,
+                    type: 'gem',
+                    shortLabel: activeOnsite.name,
+                    title: activeOnsite.name,
+                    subtitle: `${activeOnsite.hotel} · ${activeOnsite.tag}`,
+                    href: `/destinations/london/${slug}`,
+                    emoji: '🍸'
+                  })
+                }
               >
                 <Heart size={16} fill={likedMap[`hotel_onsite:${activeOnsite.id}`] ? '#ffffff' : 'none'} />
               </button>
@@ -1994,26 +2069,50 @@ export default function VibeConfirmationBoard({
               <p style={{ fontSize: '13px', color: '#1F2937', lineHeight: 1.55, margin: '0 0 12px 0' }}>
                 {activeOnsite.note}
               </p>
-              {activeOnsite.vibeWalkUrl && (
-                <a
-                  href={activeOnsite.vibeWalkUrl}
+              {onOpen3DScene && activeOnsite.sceneId ? (
+                <button
+                  type="button"
+                  onClick={() => onOpen3DScene(activeOnsite.sceneId)}
                   style={{
                     fontSize: '12px',
                     fontWeight: 700,
                     color: '#111318',
-                    textDecoration: 'none',
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '6px',
                     padding: '7px 13px',
                     borderRadius: '999px',
                     background: '#F3F4F6',
-                    border: '1px solid #D1D5DB'
+                    border: '1px solid #D1D5DB',
+                    cursor: 'pointer',
+                    fontFamily: 'inherit'
                   }}
                 >
                   <Box size={13} />
-                  <span>Preview in Vibe Walk</span>
-                </a>
+                  <span>Step Inside 3D</span>
+                </button>
+              ) : (
+                activeOnsite.vibeWalkUrl && (
+                  <Link
+                    to={activeOnsite.vibeWalkUrl}
+                    style={{
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      color: '#111318',
+                      textDecoration: 'none',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      padding: '7px 13px',
+                      borderRadius: '999px',
+                      background: '#F3F4F6',
+                      border: '1px solid #D1D5DB'
+                    }}
+                  >
+                    <Box size={13} />
+                    <span>Step Inside 3D</span>
+                  </Link>
+                )
               )}
             </div>
           </div>
@@ -2042,7 +2141,23 @@ export default function VibeConfirmationBoard({
                 type="button"
                 className={`vcb-like-btn ${likedMap[`tour:${activeTour.id || activeTour.name || activeTour.title}`] ? 'is-liked' : ''}`}
                 aria-label={`Like ${activeTour.name || activeTour.title}`}
-                onClick={() => handleToggleLike('tour', activeTour.id || activeTour.name || activeTour.title, activeTour.name || activeTour.title)}
+                onClick={(e) =>
+                  handleToggleLike(
+                    'tour',
+                    activeTour.id || activeTour.name || activeTour.title,
+                    activeTour.name || activeTour.title,
+                    e,
+                    {
+                      id: `tour:${slug}:${activeTour.id || activeTour.name || activeTour.title}`,
+                      type: 'move',
+                      shortLabel: activeTour.name || activeTour.title,
+                      title: activeTour.name || activeTour.title,
+                      subtitle: activeTour.duration || 'Guided Walk',
+                      href: `/destinations/london/${slug}`,
+                      emoji: '🧭'
+                    }
+                  )
+                }
               >
                 <Heart size={16} fill={likedMap[`tour:${activeTour.id || activeTour.name || activeTour.title}`] ? '#ffffff' : 'none'} />
               </button>
@@ -2132,7 +2247,17 @@ export default function VibeConfirmationBoard({
                 type="button"
                 className={`vcb-like-btn ${likedMap[`music:${activeMusic.id}`] ? 'is-liked' : ''}`}
                 aria-label={`Like ${activeMusic.title}`}
-                onClick={() => handleToggleLike('music', activeMusic.id, activeMusic.title)}
+                onClick={(e) =>
+                  handleToggleLike('music', activeMusic.id, activeMusic.title, e, {
+                    id: `music:${slug}:${activeMusic.id}`,
+                    type: 'move',
+                    shortLabel: activeMusic.title,
+                    title: activeMusic.title,
+                    subtitle: `${activeMusic.moodLabel} Soundtrack`,
+                    href: `/destinations/london/${slug}`,
+                    emoji: '🎵'
+                  })
+                }
               >
                 <Heart size={16} fill={likedMap[`music:${activeMusic.id}`] ? '#ffffff' : 'none'} />
               </button>

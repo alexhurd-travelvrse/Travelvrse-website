@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Clock, Copy, MapPin, RefreshCw, Sparkles } from 'lucide-react';
+import { ArrowRight, Backpack, Check, Clock, MapPin, RefreshCw, Sparkles } from 'lucide-react';
 import { rankChecklistForUser } from '../data/atmosvibeChecklists';
+import { extractCoordsFromEvent, useTripBackpack } from '../context/TripBackpackContext';
 
 const STORAGE_PREFIX = 'travelvrse_vibe_checklist_v1_';
 
@@ -33,9 +34,9 @@ export default function VibeChecklistCard({
     [neighbourhoodId, pickIds]
   );
 
+  const backpack = useTripBackpack();
   const [checkedIds, setCheckedIds] = useState(() => loadChecked(neighbourhoodId));
   const [swappedOffset, setSwappedOffset] = useState(0);
-  const [copied, setCopied] = useState(false);
 
   const visibleItems = useMemo(() => {
     if (swappedOffset === 0 || rankedPool.length <= 1) return rankedPool;
@@ -43,7 +44,10 @@ export default function VibeChecklistCard({
     return [...rankedPool.slice(shift), ...rankedPool.slice(0, shift)];
   }, [rankedPool, swappedOffset]);
 
-  const toggleItem = (id) => {
+  const toggleItem = (item, event = null) => {
+    const id = typeof item === 'string' ? item : item?.id;
+    if (!id) return;
+    const wasChecked = checkedIds.includes(id);
     setCheckedIds((prev) => {
       const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
       try {
@@ -51,37 +55,29 @@ export default function VibeChecklistCard({
       } catch {}
       return next;
     });
-  };
-
-  const handleCopyChecklist = () => {
-    const chosen = visibleItems.filter((item) => checkedIds.includes(item.id));
-    const listToShare = chosen.length > 0 ? chosen : visibleItems;
-    const timingLines = hasDayTiming
-      ? [
-          bestTimeOfDay ? `Best windows: ${bestTimeOfDay}` : null,
-          timeOfDayShift?.morning ? `Morning: ${timeOfDayShift.morning}` : null,
-          timeOfDayShift?.goldenHour ? `Golden Hour: ${timeOfDayShift.goldenHour}` : null,
-          timeOfDayShift?.afterDark ? `After Dark: ${timeOfDayShift.afterDark}` : null,
-          ''
-        ].filter((v) => v !== null)
-      : [];
-    const lines = [
-      hasDayTiming
-        ? `My ${neighbourhoodName} Day Plan & Free Walk (Travelvrse · Powered by Atmosvibe)`
-        : `My ${neighbourhoodName} Vibe Checklist (Travelvrse · Powered by Atmosvibe)`,
-      '',
-      ...timingLines,
-      ...listToShare.map(
-        (item, idx) => `${idx + 1}. [${checkedIds.includes(item.id) ? 'x' : ' '}] ${item.title} (${item.timeWindow} · ${item.walkFromAnchor})\n   ${item.why}`
-      ),
-      '',
-      `Full guide: https://www.travelvrse.com/destinations/london/${neighbourhoodId === 'southbank' ? 'south-bank' : neighbourhoodId}`
-    ];
-    try {
-      navigator.clipboard?.writeText(lines.join('\n'));
-    } catch {}
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2200);
+    if (backpack && typeof item === 'object') {
+      const packId = `move:${resolvedSlug}:${item.id}`;
+      if (!wasChecked) {
+        backpack.packItem(
+          {
+            id: packId,
+            type: 'move',
+            shortLabel: item.title,
+            title: item.title,
+            subtitle: `${item.timeWindow} · ${item.walkFromAnchor}`,
+            hoodSlug: resolvedSlug,
+            hoodName: neighbourhoodName,
+            href: item.placeSlug
+              ? `/destinations/london/${resolvedSlug}/places/${item.placeSlug}`
+              : `/destinations/london/${resolvedSlug}`,
+            emoji: '🥾'
+          },
+          extractCoordsFromEvent(event)
+        );
+      } else {
+        backpack.unpackItem(packId);
+      }
+    }
   };
 
   const tickedCount = visibleItems.filter((i) => checkedIds.includes(i.id)).length;
@@ -187,13 +183,11 @@ export default function VibeChecklistCard({
           )}
           <button
             type="button"
-            onClick={handleCopyChecklist}
+            onClick={() => backpack?.openDrawer()}
             style={{
-              background: copied
-                ? (isLight ? '#ECFDF5' : 'rgba(16, 185, 129, 0.24)')
-                : 'linear-gradient(135deg, #059669, #4F46E5)',
-              border: copied ? (isLight ? '1px solid #6EE7B7' : '1px solid rgba(52, 211, 153, 0.55)') : 'none',
-              color: copied ? (isLight ? '#065F46' : '#6ee7b7') : '#FFFFFF',
+              background: 'linear-gradient(135deg, #059669, #4F46E5)',
+              border: 'none',
+              color: '#FFFFFF',
               borderRadius: '999px',
               padding: '8px 15px',
               fontSize: '12px',
@@ -204,12 +198,8 @@ export default function VibeChecklistCard({
               gap: '6px'
             }}
           >
-            <Copy size={13} />
-            <span>
-              {hasDayTiming
-                ? (copied ? 'Day Plan Copied ✓' : 'Copy Day Plan to WhatsApp')
-                : (copied ? 'Copied for Notes / WhatsApp ✓' : 'Copy to Notes / WhatsApp')}
-            </span>
+            <Backpack size={13} />
+            <span>Open My Backpack ({backpack?.count || 0})</span>
           </button>
         </div>
       </div>
@@ -283,14 +273,14 @@ export default function VibeChecklistCard({
           return (
             <div
               key={item.id}
-              onClick={() => toggleItem(item.id)}
+              onClick={(e) => toggleItem(item, e)}
               role="checkbox"
               aria-checked={isChecked}
               tabIndex={0}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  toggleItem(item.id);
+                  toggleItem(item, e);
                 }
               }}
               style={{

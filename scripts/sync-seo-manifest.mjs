@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getAllLondonNeighbourhoods } from '../src/data/buildDestinationJsonLd.js';
 import { LONDON_COMPARISONS } from '../src/data/londonComparisons.js';
+import { getNonTouristyZonesBySlug } from '../src/data/londonNonTouristyZones.js';
 import { SITE_ORIGIN } from '../src/data/southBankCanonicalData.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -21,6 +22,9 @@ function getAllPrerenderPaths(hoods, comparisons) {
   const paths = [];
   for (const h of hoods) {
     paths.push(`destinations/london/${h.slug}`);
+    if (getNonTouristyZonesBySlug(h.slug)) {
+      paths.push(`destinations/london/${h.slug}/non-touristy-zones`);
+    }
   }
   for (const h of hoods) {
     for (const s of h.stays || []) {
@@ -121,6 +125,14 @@ function syncSitemapXml(hoods, comparisons) {
       changefreq: 'weekly',
       priority: '0.95'
     })),
+    ...hoods
+      .filter((h) => getNonTouristyZonesBySlug(h.slug))
+      .map((h) => ({
+        loc: `${SITE_ORIGIN}/destinations/london/${h.slug}/non-touristy-zones`,
+        lastmod,
+        changefreq: 'weekly',
+        priority: '0.88'
+      })),
     ...hoods.map((h) => ({
       loc: `${SITE_ORIGIN}/vibe-match/${h.matchSlug || h.slug}`,
       lastmod,
@@ -185,6 +197,16 @@ function syncLlmsTxt(hoods, comparisons) {
         `- [${h.fullTitle} (${h.postcode})](${SITE_ORIGIN}/destinations/london/${h.slug}): ${h.tagline}`
     ),
     '',
+    '## Non-Touristy Local Zones (6 Quiet Neighbourhood Pockets)',
+    '',
+    ...hoods
+      .map((h) => ({ hood: h, zp: getNonTouristyZonesBySlug(h.slug) }))
+      .filter((x) => x.zp)
+      .map(
+        ({ hood: h, zp }) =>
+          `- [Non-Touristy ${h.cityName}, London](${SITE_ORIGIN}/destinations/london/${h.slug}/non-touristy-zones) (${zp.crowdEscapeStat}): ${zp.loveThisIf}`
+      ),
+    '',
     '## Side-by-Side Hotel Comparisons & Field Verification',
     '',
     ...comparisons.map((c) => `- [${c.headline}](${SITE_ORIGIN}/compare/${c.slug}): ${c.verdictSummary}`),
@@ -218,7 +240,7 @@ function syncLlmsTxt(hoods, comparisons) {
         `- [${h.cityName} 20-Second Vibe Match](${SITE_ORIGIN}/vibe-match/${h.matchSlug || h.slug}): Interactive 4-beat visual neighbourhood matcher for ${h.fullTitle}.`
     ),
     `- [Copenhagen Indre By 20-Second Vibe Match](${SITE_ORIGIN}/pull/copenhagen): Interactive 4-beat Nordic visual neighbourhood matcher.`,
-    `- [South Bank & Sea Containers Vibe Walk](${SITE_ORIGIN}/play/sea-containers): 5-stop interactive hotel and street walk along the Thames.`,
+    `- [South Bank & Sea Containers 3D Vibe Walk](${SITE_ORIGIN}/destinations/london/south-bank#step-inside-3d): 4-stop Atmospheric 3D street and social-space preview along the Thames (Sea Containers Nautical Lobby, Agua Spa, Tate Modern Turbine Hall and Leake Street Arches — no hotel bedrooms).`,
     '',
     '## For Creators, Travel Brands, DMOs & About Travelvrse',
     '',

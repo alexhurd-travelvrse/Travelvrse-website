@@ -50,13 +50,15 @@ function buildTargets() {
       mustContain: [
         '<h1',
         'Step into the vibe before you book',
+        '/destinations/london/south-bank#step-inside-3d',
         '/destinations/london/south-bank',
         '/destinations/london/richmond',
         '/vibe-match/south-bank',
         '/marketplace',
         '/partner',
         'application/ld+json'
-      ]
+      ],
+      mustNotContain: ['Room With a View', 'sea-containers_experience_1_preview.jpg']
     }
   ];
 
@@ -94,7 +96,19 @@ function buildTargets() {
         ...(h.stays || []).map((s) => `/stays/${s.id}`),
         ...(h.gems || []).map((g) => `/places/${g.id}`)
       ],
-      mustContainDecoded: [buildHubH1(h), ...storySnippets, ...tourSnippets]
+      mustContainDecoded: [
+        buildHubH1(h),
+        ...storySnippets,
+        ...tourSnippets,
+        ...(h.slug === 'south-bank'
+          ? [
+              'Step Inside South Bank 3D Social & Street Previews',
+              'Floors 7–10 Noise Rule',
+              'Blavatnik South Entrance Shortcut',
+              'Catch Live Mural Artists Painting'
+            ]
+          : [])
+      ]
     });
 
     const zoneProfile = getNonTouristyZonesBySlug(h.slug);
@@ -159,7 +173,14 @@ function buildTargets() {
         mustContainDecoded: [
           s.officialUrl,
           ...(s.onsiteVenues || []).map((v) => v.name),
-          s.sensoryScores ? `${s.sensoryScores.acousticCalm}/100` : null
+          s.sensoryScores ? `${s.sensoryScores.acousticCalm}/100` : null,
+          ...(h.slug === 'south-bank' && s.id === 'sea-containers'
+            ? [
+                'Floors 7–10 Noise Rule',
+                'Which floor is quietest at Sea Containers London?',
+                'Riverside Door Shortcut'
+              ]
+            : [])
         ].filter(Boolean)
       });
     }
@@ -190,7 +211,19 @@ function buildTargets() {
           'application/ld+json'
         ],
         mustContainDecoded: [
-          g.sensoryScores ? `${g.sensoryScores.acousticCalm}/100` : null
+          g.sensoryScores ? `${g.sensoryScores.acousticCalm}/100` : null,
+          ...(h.slug === 'south-bank' && g.id === 'tate-modern-winter-light'
+            ? [
+                'Blavatnik South Entrance Shortcut',
+                'Which entrance to Tate Modern avoids weekend crowds?'
+              ]
+            : []),
+          ...(h.slug === 'south-bank' && g.id === 'leake-street'
+            ? [
+                'Catch Live Mural Artists Painting',
+                'When can you actually see street artists painting at Leake Street Arches?'
+              ]
+            : [])
         ].filter(Boolean)
       });
     }
@@ -479,7 +512,8 @@ for (const target of TARGETS) {
     ['Meets minimum FAQ count', minFaqsOk && stayPlaceFaqHelperOk],
     [`All internal links resolve to static/canonical routes (${unprerenderedLinks.join(', ')})`, unprerenderedLinks.length === 0],
     ...target.mustContain.map((snippet) => [`Contains "${snippet}"`, html.includes(snippet)]),
-    ...(target.mustContainDecoded || []).map((snippet) => [`Contains decoded "${snippet.slice(0, 48)}"`, decodedShell.includes(snippet)])
+    ...(target.mustContainDecoded || []).map((snippet) => [`Contains decoded "${snippet.slice(0, 48)}"`, decodedShell.includes(snippet)]),
+    ...(target.mustNotContain || []).map((snippet) => [`Excludes "${snippet}"`, !html.includes(snippet) && !decodedShell.includes(snippet)])
   ];
 
   const allOk = checks.every(([, ok]) => ok);

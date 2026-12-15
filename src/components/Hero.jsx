@@ -4,6 +4,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { triggerVibeHaptic } from '../services/vibeSoundtrackService';
 import { useSpotifyPlayer } from '../context/SpotifyPlayerContext';
+import { SOUTH_BANK_EXPLORE_SCENES } from '../data/southBankScoutPins';
+import StepInside3DModal from './StepInside3DModal';
+import { trackStepInside3DEvent } from '../services/vibeIntentTelemetry';
 import './Hero.css';
 
 const SCREEN_DURATION_MS = 3600; // Equal 3.6s rotation across all 4 screens
@@ -21,6 +24,7 @@ const Hero = () => {
     const [isStagePaused, setIsStagePaused] = useState(false);
     const [walkBeaconScouted, setWalkBeaconScouted] = useState(false);
     const [stayHearted, setStayHearted] = useState(false);
+    const [hero3DModalOpen, setHero3DModalOpen] = useState(false);
 
     useEffect(() => {
         if (isStagePaused || pickedSide) return;
@@ -679,10 +683,18 @@ const Hero = () => {
                                             <p style={{ margin: '0 0 12px 0', fontSize: '12px', color: 'rgba(226,232,240,0.86)', lineHeight: 1.4 }}>
                                                 Step inside London’s 300m legal street-art tunnel and feel the atmosphere before you book.
                                             </p>
-                                            <a
-                                                href="https://ted-lasso-vibe-challenge.vercel.app/play/sea-containers"
-                                                target="_blank"
-                                                rel="noopener noreferrer"
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    triggerVibeHaptic('tap');
+                                                    trackStepInside3DEvent('step_inside_open', {
+                                                        hoodSlug: 'south-bank',
+                                                        sceneId: 'leake-street',
+                                                        context: 'place',
+                                                        source: 'home_hero_phone'
+                                                    });
+                                                    setHero3DModalOpen(true);
+                                                }}
                                                 style={{
                                                     width: '100%',
                                                     height: '40px',
@@ -691,16 +703,18 @@ const Hero = () => {
                                                     color: '#070d19',
                                                     fontSize: '12.5px',
                                                     fontWeight: 800,
-                                                    textDecoration: 'none',
+                                                    border: 'none',
                                                     display: 'inline-flex',
                                                     alignItems: 'center',
                                                     justifyContent: 'center',
-                                                    gap: '6px'
+                                                    gap: '6px',
+                                                    cursor: 'pointer',
+                                                    fontFamily: 'inherit'
                                                 }}
                                             >
                                                 <Box size={14} />
-                                                <span>Step Inside Vibe Walk</span>
-                                            </a>
+                                                <span>Step Inside 3D Preview</span>
+                                            </button>
                                         </div>
                                     </div>
                                 </div>
@@ -983,6 +997,14 @@ const Hero = () => {
                     </div>
                 </div>
             </div>
+            <StepInside3DModal
+                isOpen={hero3DModalOpen}
+                scene={SOUTH_BANK_EXPLORE_SCENES['leake-street']}
+                context="place"
+                hoodSlug="south-bank"
+                hoodName="South Bank"
+                onClose={() => setHero3DModalOpen(false)}
+            />
         </section>
     );
 };

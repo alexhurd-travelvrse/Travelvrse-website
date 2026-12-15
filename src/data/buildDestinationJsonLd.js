@@ -13,6 +13,7 @@ import { ATMOSVIBE_CHECKLIST_POOLS } from './atmosvibeChecklists.js';
 import { getDestinationTrendSignal } from './atmosvibeTrendSignals.js';
 import { getNonTouristyZonesBySlug } from './londonNonTouristyZones.js';
 import { SCOUT_ALEX_HURD, SITE_ORIGIN, ATMOSVIBE_ORIGIN } from './southBankCanonicalData.js';
+import { getScout3DForPlace, getScout3DForStay } from './southBankScoutPins.js';
 
 export { ATMOSVIBE_SCHEMA_VERSION };
 
@@ -253,24 +254,36 @@ export function buildNeighbourhoodFaqsList(hood) {
 export function buildStayFaqsList(hood, stay) {
   if (!hood || !stay) return [];
   const faqs = [...(stay.faqs || [])];
-  if (faqs.length >= 2) return faqs;
-
-  const existingQuestions = faqs.map((f) => f.q.toLowerCase());
-  const hasSleepFaq = existingQuestions.some((q) => /sleep|quiet|noise|sound/.test(q));
-
-  if (!hasSleepFaq && stay.sleepAndSound) {
-    faqs.push({
-      q: `How quiet are rooms at ${stay.name} (${stay.postcode || hood.postcode}) at night?`,
-      a: `${stay.sleepAndSound.headline}. ${stay.sleepAndSound.bedroomQuiet} ${stay.sleepAndSound.roomTip || ''}`.trim()
-    });
-  }
 
   if (faqs.length < 2) {
-    const venueList = (stay.onsiteVenues || []).map((v) => v.name).join(', ');
-    faqs.push({
-      q: `What is the best time of day and walkable vibe around ${stay.name}?`,
-      a: `Peak atmosphere hits during ${stay.bestWindow}.${venueList ? ` On-site highlights include ${venueList}.` : ''} Local pairing: ${stay.sixtyMetrePairing || stay.walkability}`
-    });
+    const existingQuestions = faqs.map((f) => f.q.toLowerCase());
+    const hasSleepFaq = existingQuestions.some((q) => /sleep|quiet|noise|sound/.test(q));
+
+    if (!hasSleepFaq && stay.sleepAndSound) {
+      faqs.push({
+        q: `How quiet are rooms at ${stay.name} (${stay.postcode || hood.postcode}) at night?`,
+        a: `${stay.sleepAndSound.headline}. ${stay.sleepAndSound.bedroomQuiet} ${stay.sleepAndSound.roomTip || ''}`.trim()
+      });
+    }
+
+    if (faqs.length < 2) {
+      const venueList = (stay.onsiteVenues || []).map((v) => v.name).join(', ');
+      faqs.push({
+        q: `What is the best time of day and walkable vibe around ${stay.name}?`,
+        a: `Peak atmosphere hits during ${stay.bestWindow}.${venueList ? ` On-site highlights include ${venueList}.` : ''} Local pairing: ${stay.sixtyMetrePairing || stay.walkability}`
+      });
+    }
+  }
+
+  const scout3D = getScout3DForStay(hood.slug, stay.id);
+  const tacticalFaqs = scout3D?.tacticalFaqs || [];
+  const seen = new Set(faqs.map((f) => f.q.trim().toLowerCase()));
+  for (const tf of tacticalFaqs) {
+    const key = tf.q.trim().toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      faqs.push(tf);
+    }
   }
 
   return faqs;
@@ -279,23 +292,35 @@ export function buildStayFaqsList(hood, stay) {
 export function buildPlaceFaqsList(hood, gem) {
   if (!hood || !gem) return [];
   const faqs = [...(gem.faqs || [])];
-  if (faqs.length >= 2) return faqs;
-
-  const existingQuestions = faqs.map((f) => f.q.toLowerCase());
-  const hasWindowFaq = existingQuestions.some((q) => /best time|when|crowds|window/.test(q));
-
-  if (!hasWindowFaq) {
-    faqs.push({
-      q: `When is the best time to visit ${gem.name} in ${hood.cityName} without crowds?`,
-      a: `Aim for ${gem.bestWindow}. ${gem.timeOfDayShift?.morning || ''} Sound note: ${gem.soundAndAtmosphere?.headline || gem.desc}`.trim()
-    });
-  }
 
   if (faqs.length < 2) {
-    faqs.push({
-      q: `What should first-time visitors know before heading to ${gem.name}?`,
-      a: `Local tip: ${gem.insiderTip} Good to know (skip if): ${gem.skipThisIf}`
-    });
+    const existingQuestions = faqs.map((f) => f.q.toLowerCase());
+    const hasWindowFaq = existingQuestions.some((q) => /best time|when|crowds|window/.test(q));
+
+    if (!hasWindowFaq) {
+      faqs.push({
+        q: `When is the best time to visit ${gem.name} in ${hood.cityName} without crowds?`,
+        a: `Aim for ${gem.bestWindow}. ${gem.timeOfDayShift?.morning || ''} Sound note: ${gem.soundAndAtmosphere?.headline || gem.desc}`.trim()
+      });
+    }
+
+    if (faqs.length < 2) {
+      faqs.push({
+        q: `What should first-time visitors know before heading to ${gem.name}?`,
+        a: `Local tip: ${gem.insiderTip} Good to know (skip if): ${gem.skipThisIf}`
+      });
+    }
+  }
+
+  const scout3D = getScout3DForPlace(hood.slug, gem.id);
+  const tacticalFaqs = scout3D?.tacticalFaqs || [];
+  const seen = new Set(faqs.map((f) => f.q.trim().toLowerCase()));
+  for (const tf of tacticalFaqs) {
+    const key = tf.q.trim().toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      faqs.push(tf);
+    }
   }
 
   return faqs;
@@ -531,7 +556,14 @@ export function buildStayJsonLd(hood, stay) {
       '@type': 'PropertyValue',
       name: '60-Metre Local Pairing',
       value: stay.sixtyMetrePairing
-    }
+    },
+    ...(getScout3DForStay(hood.slug, stay.id)?.scenes || []).flatMap((scene) =>
+      (scene.pins || []).map((p) => ({
+        '@type': 'PropertyValue',
+        name: `Scout Field Note — ${p.title}`,
+        value: p.summary
+      }))
+    )
   ].filter(Boolean);
 
   return {
@@ -652,7 +684,14 @@ export function buildPlaceJsonLd(hood, gem) {
       '@type': 'PropertyValue',
       name: 'Local Insider Tip',
       value: gem.insiderTip
-    }
+    },
+    ...(getScout3DForPlace(hood.slug, gem.id)?.scenes || []).flatMap((scene) =>
+      (scene.pins || []).map((p) => ({
+        '@type': 'PropertyValue',
+        name: `Scout Field Note — ${p.title}`,
+        value: p.summary
+      }))
+    )
   ].filter(Boolean);
 
   return {

@@ -13,6 +13,7 @@ import { ATMOSVIBE_CHECKLIST_POOLS } from '../src/data/atmosvibeChecklists.js';
 import { getDestinationTrendSignal } from '../src/data/atmosvibeTrendSignals.js';
 import { LONDON_COMPARISONS, getComparisonForNeighbourhood } from '../src/data/londonComparisons.js';
 import { getNonTouristyZonesBySlug } from '../src/data/londonNonTouristyZones.js';
+import { getScout3DForHub, getScout3DForPlace, getScout3DForStay } from '../src/data/southBankScoutPins.js';
 import {
   ATMOSVIBE_SCHEMA_VERSION,
   TRAVELVRSE_ORG_NODE,
@@ -101,7 +102,7 @@ function renderHomeBody() {
       <section aria-label="Explore Travelvrse">
         <h2>Vibe Walks, Scouts &amp; B2B Platform</h2>
         <ul>
-          <li><a href="/play/sea-containers">South Bank &amp; Sea Containers 3D Vibe Walk</a></li>
+          <li><a href="/destinations/london/south-bank#step-inside-3d">South Bank 3D Vibe Walk (4 Public &amp; Street Stops)</a></li>
           <li><a href="/play/ted-lasso">Richmond Neighbourhood Vibe Walk</a></li>
           <li><a href="/play/25-hours">Copenhagen Indre By Vibe Walk</a></li>
           <li><a href="/marketplace">All Destinations &amp; Vibe Walks Marketplace</a></li>
@@ -316,12 +317,13 @@ function renderLondonHubBody(hood) {
       <h1>${esc(buildHubH1(hood))}</h1>
       ${hood.loveThisIf ? `<p><strong>Love this if:</strong> ${esc(hood.loveThisIf)}</p>` : ''}
       ${hood.skipThisIf ? `<p><strong>Skip if:</strong> ${esc(hood.skipThisIf)}</p>` : ''}
-      <p><a href="${matchPath}">Start the 20-Second ${esc(hood.cityName)} Vibe Match &rarr;</a>${isSouthBank ? ' &middot; <a href="/play/sea-containers">Start Sea Containers Vibe Walk &rarr;</a>' : ''}</p>
+      <p><a href="${matchPath}">Start the 20-Second ${esc(hood.cityName)} Vibe Match &rarr;</a>${isSouthBank ? ' &middot; <a href="/destinations/london/south-bank#step-inside-3d">Step Inside South Bank 3D Vibe Walk (4 Public &amp; Street Stops) &rarr;</a>' : ''}</p>
       ${trendingHtml}
       ${seasonalSouthBankHtml}
       ${destinationSigHtml}
       ${renderStoryBeatsHtml(hood)}
       ${checklistHtml ? `<section><h2>${esc(hood.cityName)} Local Rituals &amp; Vibe Checklist</h2><ul>${checklistHtml}</ul></section>` : ''}
+      ${renderScoutFieldNotesHtml(getScout3DForHub(hood.slug))}
       <section>
         <h2>Compare All ${hood.stays.length} ${esc(hood.slug === 'south-bank' ? 'South Bank (Southbank)' : hood.cityName)} Hotels Side-by-Side (${esc(hood.postcode)})</h2>
         ${comparison ? `<p><a href="/compare/${esc(comparison.slug)}">Read full side-by-side comparison: ${esc(comparison.headline)} &rarr;</a></p>` : ''}
@@ -348,11 +350,37 @@ function renderLondonHubBody(hood) {
   `;
 }
 
+function renderScoutFieldNotesHtml(scout3D) {
+  if (!scout3D || !scout3D.scenes?.length) return '';
+  const scenesHtml = scout3D.scenes
+    .map(
+      (scene) => `
+      <article>
+        <h3>${esc(scene.venueName)} &mdash; ${esc(scene.name)} (${esc(scene.editionLabel || 'Atmospheric 3D Edition')})</h3>
+        <ul>${(scene.pins || [])
+          .map(
+            (p) =>
+              `<li><strong>${esc(p.title)}</strong> (${esc(p.category)}): ${esc(p.summary)}</li>`
+          )
+          .join('')}</ul>
+      </article>`
+    )
+    .join('');
+
+  return `
+      <section aria-label="Field-Checked Scout Notes & Step Inside 3D">
+        <h2>${esc(scout3D.heading)}</h2>
+        <p>${esc(scout3D.subheading)}</p>
+        ${scenesHtml}
+      </section>`;
+}
+
 function renderLondonStayBody(hood, stay) {
   const hubPath = `/destinations/london/${hood.slug}`;
   const comparison = getComparisonForNeighbourhood(hood.slug);
   const otherStays = (hood.stays || []).filter((s) => s.id !== stay.id);
   const stayFaqs = buildStayFaqsList(hood, stay);
+  const stayScout3DHtml = renderScoutFieldNotesHtml(getScout3DForStay(hood.slug, stay.id));
 
   return `
     <main>
@@ -363,6 +391,7 @@ function renderLondonStayBody(hood, stay) {
       ${stay.loveThisIf ? `<p><strong>Love this if:</strong> ${esc(stay.loveThisIf)}</p>` : ''}
       ${stay.avoidThisIf ? `<p><strong>Skip if:</strong> ${esc(stay.avoidThisIf)}</p>` : ''}
       <p>${esc(stay.address || hood.cityName)}, ${esc(stay.postcode || hood.postcode)}${stay.officialUrl ? ` &middot; <a href="${esc(stay.officialUrl)}" target="_blank" rel="noopener noreferrer">Official Property Website</a>` : ''} &middot; <a href="${hubPath}">Back to ${esc(hood.cityName)} Hub &rarr;</a></p>
+      ${stayScout3DHtml}
 
       <section>
         <h2>5-Pillar Atmosvibe Property Vibe Signature</h2>
@@ -406,6 +435,7 @@ function renderLondonPlaceBody(hood, gem) {
   const siblingGems = (hood.gems || []).filter((g) => g.id !== gem.id);
   const placeFaqs = buildPlaceFaqsList(hood, gem);
   const matchPath = `/vibe-match/${hood.matchSlug || hood.slug}`;
+  const placeScout3DHtml = renderScoutFieldNotesHtml(getScout3DForPlace(hood.slug, gem.id));
 
   return `
     <main>
@@ -415,6 +445,7 @@ function renderLondonPlaceBody(hood, gem) {
       <p>${esc(gem.desc)}</p>
       ${buildPlaceLoveThisIf(gem) ? `<p><strong>Love this if:</strong> ${esc(buildPlaceLoveThisIf(gem))}</p>` : ''}
       ${gem.skipThisIf ? `<p><strong>Skip if:</strong> ${esc(gem.skipThisIf)}</p>` : ''}
+      ${placeScout3DHtml}
 
       <section>
         <h2>5-Pillar Atmosvibe Local Gem Signature</h2>
@@ -584,7 +615,7 @@ function renderVibeMatchBody(hood) {
       <h2>${esc(hood.cityName)}, London Vibe Match &mdash; Find Your Travel Style</h2>
       <p>4 quick visual trade-offs (20 seconds) to match ${esc(hoodLabel)} to your mood and surface your best-fitting verified boutique stays and independent local gems.</p>
       ${renderStoryBeatsHtml(hood)}
-      <p><a href="/destinations/london/${esc(hood.slug)}">Explore the Full ${esc(hood.cityName)} Guide &amp; Hotels &rarr;</a>${isSouthBank ? ' &middot; <a href="/play/sea-containers">Start Sea Containers 3D Vibe Walk &rarr;</a>' : ''}</p>
+      <p><a href="/destinations/london/${esc(hood.slug)}">Explore the Full ${esc(hood.cityName)} Guide &amp; Hotels &rarr;</a>${isSouthBank ? ' &middot; <a href="/destinations/london/south-bank#step-inside-3d">Step Inside South Bank 3D Vibe Walk (4 Public &amp; Street Stops) &rarr;</a>' : ''}</p>
     </main>
   `;
 }
@@ -837,7 +868,7 @@ const ROUTES = [
         <h2>Interactive Experiences</h2>
         <ul>
           <li><a href="/vibe-match/south-bank">South Bank 20-Second Vibe Match</a></li>
-          <li><a href="/play/sea-containers">South Bank &amp; Sea Containers 3D Vibe Walk</a></li>
+          <li><a href="/destinations/london/south-bank#step-inside-3d">South Bank 3D Vibe Walk (4 Public &amp; Street Stops)</a></li>
           <li><a href="/play/25-hours">Copenhagen 25hours Hotel Indre By Vibe Walk</a></li>
           <li><a href="/play/ted-lasso">Richmond Ted Lasso Neighbourhood Vibe Walk</a></li>
         </ul>
@@ -936,7 +967,7 @@ const ROUTES = [
         <h2>Two White-Label Mobile Journeys</h2>
         <ul>
           <li><strong>Vibe Match:</strong> 20-second visual duel capturing each traveller&rsquo;s mood, pace and style before revealing matched rooms, local gems and tailored upsells. <a href="/vibe-match/south-bank">Experience South Bank Vibe Match live &rarr;</a></li>
-          <li><strong>Vibe Walk:</strong> Interactive property and neighbourhood street previews that build genuine pre-booking confidence. <a href="/play/sea-containers">Experience Sea Containers Vibe Walk live &rarr;</a></li>
+          <li><strong>Vibe Walk:</strong> Interactive property and neighbourhood street previews that build genuine pre-booking confidence. <a href="/destinations/london/south-bank#step-inside-3d">Experience South Bank 3D Vibe Walk live &rarr;</a></li>
         </ul>
         <h2>Commercial Outcomes Across Every Channel</h2>
         <ul>

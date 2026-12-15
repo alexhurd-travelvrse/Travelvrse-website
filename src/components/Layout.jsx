@@ -1,13 +1,16 @@
 import React, { useState } from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Backpack, Menu, X } from 'lucide-react';
+import { useTripBackpack } from '../context/TripBackpackContext';
 import './Layout.css';
+import './TripBackpack.css';
 
 
 const Layout = ({ children }) => {
     const location = useLocation();
     const navigate = useNavigate();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const backpack = useTripBackpack();
 
     const handleExploreClick = (e) => {
         e.preventDefault();
@@ -53,21 +56,40 @@ const Layout = ({ children }) => {
                         </span>
                     </Link>
 
-                    {/* Mobile Menu Button */}
-                    <button 
-                        className="mobile-menu-btn" 
-                        onClick={() => setIsMenuOpen(!isMenuOpen)}
-                        aria-label="Toggle menu"
-                    >
-                        {isMenuOpen ? <X size={32} /> : <Menu size={32} />}
-                    </button>
+                    <div className="header-right-group">
+                        <nav className={`header-nav ${isMenuOpen ? 'open' : ''}`}>
+                            <a href="/#london-vibe-drops" className="nav-link" onClick={handleExploreClick}>EXPLORE</a>
+                            <Link to="/creator" className="nav-link" onClick={() => setIsMenuOpen(false)}>CREATORS</Link>
+                            <Link to="/partner" className="nav-link" onClick={() => setIsMenuOpen(false)}>FOR TRAVEL BRANDS &amp; DMOS</Link>
+                            <Link to="/about" className="nav-link" onClick={() => setIsMenuOpen(false)}>ABOUT</Link>
+                        </nav>
 
-                    <nav className={`header-nav ${isMenuOpen ? 'open' : ''}`}>
-                        <a href="/#london-vibe-drops" className="nav-link" onClick={handleExploreClick}>EXPLORE</a>
-                        <Link to="/creator" className="nav-link" onClick={() => setIsMenuOpen(false)}>CREATORS</Link>
-                        <Link to="/partner" className="nav-link" onClick={() => setIsMenuOpen(false)}>FOR TRAVEL BRANDS &amp; DMOS</Link>
-                        <Link to="/about" className="nav-link" onClick={() => setIsMenuOpen(false)}>ABOUT</Link>
-                    </nav>
+                        {backpack && (
+                            <button
+                                id="travelvrse-backpack-btn"
+                                type="button"
+                                className={`tv-backpack-header-btn ${(backpack.count || 0) > 0 ? 'has-items' : ''} ${backpack.landedPulse ? 'is-bouncing' : ''}`}
+                                onClick={() => {
+                                    setIsMenuOpen(false);
+                                    backpack.openDrawer();
+                                }}
+                                aria-label={`Open My Backpack (${backpack.count || 0} saved items)`}
+                            >
+                                <Backpack size={15} />
+                                <span className="tv-backpack-header-label">My Backpack</span>
+                                <span className="tv-backpack-count-pill">{backpack.count || 0}</span>
+                            </button>
+                        )}
+
+                        {/* Mobile Menu Button */}
+                        <button
+                            className="mobile-menu-btn"
+                            onClick={() => setIsMenuOpen(!isMenuOpen)}
+                            aria-label="Toggle menu"
+                        >
+                            {isMenuOpen ? <X size={30} /> : <Menu size={30} />}
+                        </button>
+                    </div>
                 </div>
             </header>
 

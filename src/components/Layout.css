@@ -17,11 +17,27 @@
     justify-content: space-between;
     align-items: center;
     height: 100%;
+    gap: 10px;
+}
+
+.header-right-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 .nav-logo {
     height: 54px;
     width: auto;
+}
+
+@media (max-width: 639px) {
+    .nav-logo {
+        height: 44px;
+    }
+    .header-right-group {
+        gap: 6px;
+    }
 }
 
 /* Mobile-First Navigation Base */

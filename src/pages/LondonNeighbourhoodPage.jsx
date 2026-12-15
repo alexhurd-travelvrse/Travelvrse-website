@@ -8,6 +8,8 @@ import VibeChecklistCard from '../components/VibeChecklistCard';
 import VibeConfirmationBoard from '../components/VibeConfirmationBoard';
 import InlineVibeMatchTeaser from '../components/InlineVibeMatchTeaser';
 import FieldVerificationPanel from '../components/FieldVerificationPanel';
+import StepInside3DCard from '../components/StepInside3DCard';
+import { getScout3DForHub } from '../data/southBankScoutPins';
 import { ATMOSVIBE_CHECKLIST_POOLS } from '../data/atmosvibeChecklists';
 import { getComparisonForNeighbourhood } from '../data/londonComparisons';
 import { getNonTouristyZonesBySlug } from '../data/londonNonTouristyZones';
@@ -38,6 +40,8 @@ export default function LondonNeighbourhoodPage() {
   const { slug } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const hood = useMemo(() => getLondonNeighbourhoodBySlug(slug), [slug]);
+  const scout3D = useMemo(() => getScout3DForHub(hood?.slug), [hood?.slug]);
+  const [open3DTrigger, setOpen3DTrigger] = useState(null);
   const trendSignal = useMemo(() => (hood ? getDestinationTrendSignal(hood.slug) : null), [hood]);
   const surfacedMoods = useMemo(
     () => (hood ? getSurfacedMoodsForNeighbourhood(hood, trendSignal) : []),
@@ -483,6 +487,7 @@ export default function LondonNeighbourhoodPage() {
           provisionalProfile={provisionalProfile}
           onResetAllFilters={handleResetAllFilters}
           onOpenVibeMatch={() => setRetakeMatchSignal((n) => n + 1)}
+          onOpen3DScene={scout3D ? (sceneId) => setOpen3DTrigger({ ts: Date.now(), sceneId }) : undefined}
           beforeGridSlot={
             trendSignal ? (
               <InlineVibeMatchTeaser
@@ -731,6 +736,15 @@ export default function LondonNeighbourhoodPage() {
                 </table>
               </div>
             </details>
+          )}
+
+          {scout3D && (
+            <StepInside3DCard
+              scout3D={scout3D}
+              hoodSlug={hood.slug}
+              hoodName={hood.cityName}
+              openTrigger={open3DTrigger}
+            />
           )}
 
           {/* 2. UNIFIED DAY TIMING & FREE WALK PLANNER */}

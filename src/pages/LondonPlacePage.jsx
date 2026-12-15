@@ -15,12 +15,15 @@ import Layout from '../components/Layout';
 import Footer from '../components/Footer';
 import FieldVerificationPanel from '../components/FieldVerificationPanel';
 import QuickAnswerFitStrip from '../components/QuickAnswerFitStrip';
+import StepInside3DCard from '../components/StepInside3DCard';
+import { getScout3DForPlace } from '../data/southBankScoutPins';
 import { buildPlaceFaqsList, buildPlaceJsonLd, buildPlaceLoveThisIf, buildPlaceMeta, getPlaceBySlug, toAbsoluteImageUrl } from '../data/buildDestinationJsonLd';
 import { SITE_ORIGIN } from '../data/southBankCanonicalData';
 
 export default function LondonPlacePage() {
   const { slug, gemId } = useParams();
   const { hood, gem } = useMemo(() => getPlaceBySlug(slug, gemId), [slug, gemId]);
+  const scout3D = useMemo(() => getScout3DForPlace(hood?.slug, gem?.id), [hood?.slug, gem?.id]);
   const placeFaqs = useMemo(() => buildPlaceFaqsList(hood, gem), [hood, gem]);
   const jsonLd = useMemo(() => (hood && gem ? buildPlaceJsonLd(hood, gem) : null), [hood, gem]);
 
@@ -269,6 +272,14 @@ export default function LondonPlacePage() {
               )}
             </div>
           </header>
+
+          {scout3D && (
+            <StepInside3DCard
+              scout3D={scout3D}
+              hoodSlug={hood.slug}
+              hoodName={hood.cityName}
+            />
+          )}
 
           {/* 5-Pillar Atmosvibe Local Gem Signature */}
           <section

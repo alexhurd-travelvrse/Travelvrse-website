@@ -13,14 +13,14 @@
 - [Soho, London (W1)](https://www.travelvrse.com/destinations/london/soho): Vinyl basements, late-night jazz bars, tucked-away courtyards and West End theatre energy.
 - [Shoreditch, London (E1 / E2)](https://www.travelvrse.com/destinations/london/shoreditch): Street-art alleys, indie concept stores, rooftop pools and Brick Lane spice nights.
 
-## Non-Touristy Zones & Quiet Local Pockets (6 London Guides)
+## Non-Touristy Local Zones (6 Quiet Neighbourhood Pockets)
 
-- [Non-Touristy South Bank (SE1)](https://www.travelvrse.com/destinations/london/south-bank/non-touristy-zones): 2–6 min inland (120m–480m) off Queen's Walk — Gabriel's Wharf makers, Lower Marsh coffee corridor, Leake Street Arches & BFI Mediatheque.
-- [Non-Touristy Richmond (TW9)](https://www.travelvrse.com/destinations/london/richmond/non-touristy-zones): 60m–15 min along Green & Towpath — Coach & Horses on North Green, Petersham Meadows & Nurseries, and Paved Court Georgian alley.
-- [Non-Touristy Fulham Pier & Putney (SW6 / SW15)](https://www.travelvrse.com/destinations/london/fulham-putney/non-touristy-zones): 2–3 min onto Embankment & Park — Putney Embankment Boathouse Row and Bishop's Park plane-tree promenade.
-- [Non-Touristy Borough & Bermondsey (SE1)](https://www.travelvrse.com/destinations/london/borough-bermondsey/non-touristy-zones): 6–10 min east of Borough Market — Bermondsey Street independent village strip and Maltby Street Ropewalk railway arches.
-- [Non-Touristy Soho (W1)](https://www.travelvrse.com/destinations/london/soho/non-touristy-zones): 1–2 min off Oxford & Carnaby Streets — Berwick Street vinyl & tailors and Kingly Court three-storey independent courtyard.
-- [Non-Touristy Shoreditch (E1 / E2)](https://www.travelvrse.com/destinations/london/shoreditch/non-touristy-zones): 3–4 min north off Shoreditch High St — Redchurch Street design studios and Arnold Circus raised Victorian bandstand garden.
+- [Non-Touristy South Bank, London](https://www.travelvrse.com/destinations/london/south-bank/non-touristy-zones) (2–6 min inland (120m–480m)): You want riverfront art and Thames views by day without getting stuck in tour-bus crowds, chains or station-front bottlenecks.
+- [Non-Touristy Richmond, London](https://www.travelvrse.com/destinations/london/richmond/non-touristy-zones) (60m–15 min along Green & Towpath): You love village greens, heritage bookshop alleys, peaceful riverside towpaths and proper neighbourhood pubs with room to sit.
+- [Non-Touristy Fulham Pier & Putney, London](https://www.travelvrse.com/destinations/london/fulham-putney/non-touristy-zones) (2–4 min off Putney Bridge): You enjoy leafy river walks, rowing-club mornings, Tudor walled gardens and relaxed waterfront terraces without central London density.
+- [Non-Touristy Borough & Bermondsey, London](https://www.travelvrse.com/destinations/london/borough-bermondsey/non-touristy-zones) (6–10 min east off London Bridge): You care about serious specialty coffee, contemporary art galleries, small-batch sourdough and rail-arch makers rather than tourist queues.
+- [Non-Touristy Soho, London](https://www.travelvrse.com/destinations/london/soho/non-touristy-zones) (1–2 min off Oxford & Carnaby Streets): You want central West End energy anchored in vinyl record shops, independent open-air courtyards and tucked-away espresso lanes.
+- [Non-Touristy Shoreditch, London](https://www.travelvrse.com/destinations/london/shoreditch/non-touristy-zones) (3–4 min north off Shoreditch High St): You appreciate independent perfumers, wood-fired bakeries, Arts & Crafts architecture and calm raised garden benches.
 
 ## Side-by-Side Hotel Comparisons & Field Verification
 
@@ -127,7 +127,7 @@
 - [Soho 20-Second Vibe Match](https://www.travelvrse.com/vibe-match/soho): Interactive 4-beat visual neighbourhood matcher for Soho, London.
 - [Shoreditch 20-Second Vibe Match](https://www.travelvrse.com/vibe-match/shoreditch): Interactive 4-beat visual neighbourhood matcher for Shoreditch, London.
 - [Copenhagen Indre By 20-Second Vibe Match](https://www.travelvrse.com/pull/copenhagen): Interactive 4-beat Nordic visual neighbourhood matcher.
-- [South Bank & Sea Containers Vibe Walk](https://www.travelvrse.com/play/sea-containers): 5-stop interactive hotel and street walk along the Thames.
+- [South Bank & Sea Containers 3D Vibe Walk](https://www.travelvrse.com/destinations/london/south-bank#step-inside-3d): 4-stop Atmospheric 3D street and social-space preview along the Thames (Sea Containers Nautical Lobby, Agua Spa, Tate Modern Turbine Hall and Leake Street Arches — no hotel bedrooms).
 
 ## For Creators, Travel Brands, DMOs & About Travelvrse
 

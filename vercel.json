@@ -6,6 +6,11 @@
       "permanent": true
     },
     {
+      "source": "/destinations/london/:slug/hotels/:stayId",
+      "destination": "https://www.travelvrse.com/destinations/london/:slug/stays/:stayId",
+      "permanent": true
+    },
+    {
       "source": "/pull/southbank",
       "destination": "https://www.travelvrse.com/vibe-match/south-bank",
       "permanent": true
@@ -13,11 +18,6 @@
     {
       "source": "/vibe-match/southbank",
       "destination": "https://www.travelvrse.com/vibe-match/south-bank",
-      "permanent": true
-    },
-    {
-      "source": "/destinations/london/:slug/hotels/:stayId",
-      "destination": "https://www.travelvrse.com/destinations/london/:slug/stays/:stayId",
       "permanent": true
     }
   ],
@@ -78,44 +78,44 @@
       "destination": "/destinations/london/south-bank/index.html"
     },
     {
-      "source": "/destinations/london/richmond",
-      "destination": "/destinations/london/richmond/index.html"
-    },
-    {
-      "source": "/destinations/london/fulham-putney",
-      "destination": "/destinations/london/fulham-putney/index.html"
-    },
-    {
-      "source": "/destinations/london/borough-bermondsey",
-      "destination": "/destinations/london/borough-bermondsey/index.html"
-    },
-    {
-      "source": "/destinations/london/soho",
-      "destination": "/destinations/london/soho/index.html"
-    },
-    {
-      "source": "/destinations/london/shoreditch",
-      "destination": "/destinations/london/shoreditch/index.html"
-    },
-    {
       "source": "/destinations/london/south-bank/non-touristy-zones",
       "destination": "/destinations/london/south-bank/non-touristy-zones/index.html"
+    },
+    {
+      "source": "/destinations/london/richmond",
+      "destination": "/destinations/london/richmond/index.html"
     },
     {
       "source": "/destinations/london/richmond/non-touristy-zones",
       "destination": "/destinations/london/richmond/non-touristy-zones/index.html"
     },
     {
+      "source": "/destinations/london/fulham-putney",
+      "destination": "/destinations/london/fulham-putney/index.html"
+    },
+    {
       "source": "/destinations/london/fulham-putney/non-touristy-zones",
       "destination": "/destinations/london/fulham-putney/non-touristy-zones/index.html"
+    },
+    {
+      "source": "/destinations/london/borough-bermondsey",
+      "destination": "/destinations/london/borough-bermondsey/index.html"
     },
     {
       "source": "/destinations/london/borough-bermondsey/non-touristy-zones",
       "destination": "/destinations/london/borough-bermondsey/non-touristy-zones/index.html"
     },
     {
+      "source": "/destinations/london/soho",
+      "destination": "/destinations/london/soho/index.html"
+    },
+    {
       "source": "/destinations/london/soho/non-touristy-zones",
       "destination": "/destinations/london/soho/non-touristy-zones/index.html"
+    },
+    {
+      "source": "/destinations/london/shoreditch",
+      "destination": "/destinations/london/shoreditch/index.html"
     },
     {
       "source": "/destinations/london/shoreditch/non-touristy-zones",

@@ -268,3 +268,15 @@ export function trackCoreFunnelEvent(eventName, properties = {}) {
     // Ignore if analytics script not loaded
   }
 }
+
+export function trackStepInside3DEvent(eventName, payload = {}) {
+  if (typeof window === 'undefined') return;
+  const current = getVibeIntentTelemetry();
+  current.totalIntentEvents = (current.totalIntentEvents || 0) + 1;
+  current.lastActionLog = [
+    { ts: new Date().toLocaleTimeString(), type: String(eventName || '3D_EVENT').toUpperCase(), detail: payload.sceneName || payload.pinTitle || payload.stayId || payload.hoodSlug || '3D' },
+    ...(current.lastActionLog || []).slice(0, 7)
+  ];
+  saveVibeIntentTelemetry(current);
+  trackCoreFunnelEvent(eventName, payload);
+}

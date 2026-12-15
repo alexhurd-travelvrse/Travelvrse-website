@@ -184,7 +184,7 @@ const MarketplacePage = () => {
             }}>
                 <div className="container">
                     <Helmet>
-                        <title>All Destinations &amp; Vibe Walks | The Vibe-First Travel Guide | Travelvrse</title>
+                        <title>All London Guides &amp; 3D Vibe Walks | Travelvrse</title>
                         <meta name="description" content="Explore Vibe Matches, Vibe Walks and Atmosvibe-verified local guides across London, Copenhagen, Las Vegas, Barcelona, Seoul and Dubai." />
                         <link rel="canonical" href="https://www.travelvrse.com/marketplace" />
                         <script type="application/ld+json">

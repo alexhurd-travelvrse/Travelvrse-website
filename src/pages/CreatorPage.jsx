@@ -67,10 +67,10 @@ const CreatorPage = () => {
   return (
     <Layout>
       <Helmet>
-        <title>For Local Scouts &amp; Creators | Travelvrse — The Vibe-First Travel Guide</title>
+        <title>For Local Scouts &amp; Creators | Travelvrse</title>
         <meta
           name="description"
-          content="Turn your neighbourhood knowledge into live Vibe Matches on Travelvrse. Curate local stays and independent gems, build Verified Scout authority and earn when travellers book."
+          content="Turn your neighbourhood taste into live Vibe Matches on Travelvrse, curate local stays and independent gems, and earn as a Verified Scout."
         />
         <link rel="canonical" href="https://www.travelvrse.com/creator" />
       </Helmet>

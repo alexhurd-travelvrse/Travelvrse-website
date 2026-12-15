@@ -60,6 +60,61 @@ function withOrgNode(doc) {
   return hasOrg ? doc : { ...doc, '@graph': [TRAVELVRSE_ORG_NODE, ...doc['@graph']] };
 }
 
+const PRERENDER_SHELL_HEAD_ASSETS = [
+  `<script>document.documentElement.classList.add('js-hydrating');window.setTimeout(function(){document.documentElement.classList.remove('js-hydrating');},8000);</script>`,
+  `<style>html,body{background:#0b0d10;margin:0;padding:0}html.js-hydrating .prerender-seo-shell{display:none!important}.prerender-seo-shell{background:#0b0d10;color:#cbd5e1;min-height:100vh;font-family:'Plus Jakarta Sans',Inter,system-ui,-apple-system,sans-serif;padding:48px 20px;max-width:1120px;margin:0 auto}.prerender-seo-shell h1,.prerender-seo-shell h2,.prerender-seo-shell h3{color:#f8f7f4;letter-spacing:-0.02em}.prerender-seo-shell a{color:#7dd3fc;text-decoration:none}.prerender-seo-shell table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}.prerender-seo-shell th,.prerender-seo-shell td{border:1px solid rgba(255,255,255,0.08);padding:10px 12px;text-align:left;vertical-align:top}.prerender-seo-shell th{background:rgba(17,20,25,0.9);color:#94a3b8}</style>`
+].join('\n    ');
+
+function injectHomeShell(baseHtml, bodyHtml) {
+  let html = baseHtml.replace('</head>', `    ${PRERENDER_SHELL_HEAD_ASSETS}\n  </head>`);
+  html = html.replace(
+    '<div id="root"></div>',
+    `<div id="root"><div class="prerender-seo-shell">${bodyHtml}</div></div>`
+  );
+  return html;
+}
+
+function renderHomeBody() {
+  const londonHoods = getAllLondonNeighbourhoods();
+  return `
+    <main>
+      <p><strong>Travelvrse</strong> &middot; The Vibe-First Travel Guide, powered by <a href="https://atmosvibe.io">Atmosvibe</a></p>
+      <h1>Step into the vibe before you book &mdash; The Vibe-First Travel Guide</h1>
+      <p>The Vibe-First Travel Guide, powered by Atmosvibe. Match London neighbourhoods to your mood in 20 seconds, compare field-checked boutique hotels and explore interactive Vibe Walks before you book.</p>
+      <section aria-label="London Neighbourhood Hotel Guides and Vibe Matches">
+        <h2>London Neighbourhood Hotel Guides &amp; 20-Second Vibe Matches</h2>
+        <ul>
+          ${londonHoods
+            .map(
+              (h) =>
+                `<li><strong><a href="/destinations/london/${esc(h.slug)}">${esc(h.fullTitle)} Hotels &amp; Guide</a></strong> (${esc(h.postcode)}): ${esc(h.tagline)} &middot; <a href="/vibe-match/${esc(h.matchSlug || h.slug)}">20s Vibe Match</a> &middot; <a href="/destinations/london/${esc(h.slug)}/non-touristy-zones">Non-Touristy Zones</a></li>`
+            )
+            .join('\n          ')}
+        </ul>
+      </section>
+      <section aria-label="Head-to-Head London Hotel Comparisons">
+        <h2>Head-to-Head London Hotel Comparisons</h2>
+        <ul>
+          ${LONDON_COMPARISONS.map((c) => `<li><a href="/compare/${esc(c.slug)}">${esc(c.headline)}</a></li>`).join('\n          ')}
+        </ul>
+      </section>
+      <section aria-label="Explore Travelvrse">
+        <h2>Vibe Walks, Scouts &amp; B2B Platform</h2>
+        <ul>
+          <li><a href="/play/sea-containers">South Bank &amp; Sea Containers 3D Vibe Walk</a></li>
+          <li><a href="/play/ted-lasso">Richmond Neighbourhood Vibe Walk</a></li>
+          <li><a href="/play/25-hours">Copenhagen Indre By Vibe Walk</a></li>
+          <li><a href="/marketplace">All Destinations &amp; Vibe Walks Marketplace</a></li>
+          <li><a href="/scouts/alex-hurd">Verified Local Scout: Alex Hurd (@AlexCulture)</a></li>
+          <li><a href="/creator">For Local Scouts &amp; Creators</a></li>
+          <li><a href="/partner">For Hotels, Travel Brands &amp; DMOs</a></li>
+          <li><a href="/about">About Travelvrse &amp; Vibe Insights</a></li>
+        </ul>
+      </section>
+    </main>
+  `;
+}
+
 function injectIntoTemplate(
   baseHtml,
   {
@@ -100,8 +155,7 @@ function injectIntoTemplate(
     `<meta data-rh="true" name="twitter:description" content="${esc(description)}" />`,
     `<meta data-rh="true" name="twitter:image" content="${esc(ogImage)}" />`,
     `<script data-rh="true" type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
-    `<script>document.documentElement.classList.add('js-hydrating');window.setTimeout(function(){document.documentElement.classList.remove('js-hydrating');},8000);</script>`,
-    `<style>html,body{background:#0b0d10;margin:0;padding:0}html.js-hydrating .prerender-seo-shell{display:none!important}.prerender-seo-shell{background:#0b0d10;color:#cbd5e1;min-height:100vh;font-family:'Plus Jakarta Sans',Inter,system-ui,-apple-system,sans-serif;padding:48px 20px;max-width:1120px;margin:0 auto}.prerender-seo-shell h1,.prerender-seo-shell h2,.prerender-seo-shell h3{color:#f8f7f4;letter-spacing:-0.02em}.prerender-seo-shell a{color:#7dd3fc;text-decoration:none}.prerender-seo-shell table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}.prerender-seo-shell th,.prerender-seo-shell td{border:1px solid rgba(255,255,255,0.08);padding:10px 12px;text-align:left;vertical-align:top}.prerender-seo-shell th{background:rgba(17,20,25,0.9);color:#94a3b8}</style>`
+    PRERENDER_SHELL_HEAD_ASSETS
   ].join('\n    ');
 
   html = html.replace('</head>', `    ${headInject}\n  </head>`);
@@ -952,7 +1006,12 @@ function main() {
     fs.writeFileSync(siblingHtml, rendered, 'utf8');
     console.log(`[prerender] OK -> /${route.routePath}/index.html (${(rendered.length / 1024).toFixed(1)} KB)`);
   }
-  console.log(`[prerender] Complete: ${ROUTES.length} static routes generated.`);
+
+  // Prerender root homepage (/) AFTER generating subroutes from the clean Vite shell
+  const homeHtml = injectHomeShell(baseHtml, renderHomeBody());
+  fs.writeFileSync(BASE_HTML_PATH, homeHtml, 'utf8');
+  console.log(`[prerender] OK -> /index.html (${(homeHtml.length / 1024).toFixed(1)} KB)`);
+  console.log(`[prerender] Complete: ${ROUTES.length + 1} static routes generated (including /).`);
 }
 
 main();

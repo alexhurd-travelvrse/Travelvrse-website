@@ -232,10 +232,10 @@ const PartnerPage = () => {
   return (
     <Layout>
       <Helmet>
-        <title>White-Label Mobile Discovery for Hotels, Cruise, Tour Brands &amp; DMOs | Travelvrse</title>
+        <title>White-Label Discovery for Travel Brands &amp; DMOs | Travelvrse</title>
         <meta
           name="description"
-          content="Increase mobile direct booking conversion, personalisation and AI search visibility (GEO) for hotels, cruise and tour brands, and drive visitor dispersion and destination intent data for DMOs with Travelvrse."
+          content="Lift mobile booking conversion, personalisation and AI search visibility (GEO) for hotels, cruise, tour brands &amp; DMOs on a simple licence fee."
         />
         <link rel="canonical" href="https://www.travelvrse.com/partner" />
         <script type="application/ld+json">{JSON.stringify(PARTNER_JSON_LD)}</script>

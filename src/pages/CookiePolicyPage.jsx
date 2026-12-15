@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Layout from '../components/Layout';
 import Footer from '../components/Footer';
 import { Helmet } from 'react-helmet-async';
-import { Shield, Cookie, CheckCircle2, XCircle, Sliders, ExternalLink, ArrowLeft } from 'lucide-react';
+import { Shield, Cookie, CheckCircle2, XCircle, Sliders, ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const CookiePolicyPage = () => {
@@ -430,24 +430,6 @@ const CookiePolicyPage = () => {
               Email:{' '}
               <a href="mailto:privacy@travelvrse.com" style={{ color: '#4F46E5', fontWeight: 600, textDecoration: 'none' }}>
                 privacy@travelvrse.com
-              </a>
-              <br />
-              Related Policies:{' '}
-              <a
-                href="https://usgrant.travelvrse.com/privacy"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: '#4F46E5', fontWeight: 600, textDecoration: 'none', marginRight: '16px' }}
-              >
-                Privacy Policy <ExternalLink size={12} style={{ display: 'inline' }} />
-              </a>
-              <a
-                href="https://usgrant.travelvrse.com/terms"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: '#4F46E5', fontWeight: 600, textDecoration: 'none' }}
-              >
-                Terms &amp; Conditions <ExternalLink size={12} style={{ display: 'inline' }} />
               </a>
             </p>
           </div>

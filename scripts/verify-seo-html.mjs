@@ -41,7 +41,24 @@ function unescHtml(str = '') {
 
 function buildTargets() {
   const hoods = getAllLondonNeighbourhoods();
-  const targets = [];
+  const targets = [
+    {
+      path: '/',
+      expectedCanonical: `${SITE_ORIGIN}/`,
+      kind: 'home',
+      expectIsBasedOn: false,
+      mustContain: [
+        '<h1',
+        'Step into the vibe before you book',
+        '/destinations/london/south-bank',
+        '/destinations/london/richmond',
+        '/vibe-match/south-bank',
+        '/marketplace',
+        '/partner',
+        'application/ld+json'
+      ]
+    }
+  ];
 
   for (const h of hoods) {
     const storySnippets = Object.values(h.storyBeats || {}).flatMap((b) => [b.left?.whisper, b.right?.whisper]).filter(Boolean);
@@ -296,17 +313,22 @@ function verifyStaticParity(targets) {
   }
 
   for (const t of targets) {
-    const rwIdx = rewrites.findIndex((r) => r.source === t.path && r.destination === `${t.path}/index.html`);
-    if (rwIdx === -1 || (catchAllIdx !== -1 && rwIdx > catchAllIdx)) {
-      console.error(`PARITY FAIL [vercel.json]: missing or misplaced rewrite for ${t.path}`);
-      parityFailed = true;
+    if (t.path !== '/') {
+      const rwIdx = rewrites.findIndex((r) => r.source === t.path && r.destination === `${t.path}/index.html`);
+      if (rwIdx === -1 || (catchAllIdx !== -1 && rwIdx > catchAllIdx)) {
+        console.error(`PARITY FAIL [vercel.json]: missing or misplaced rewrite for ${t.path}`);
+        parityFailed = true;
+      }
     }
     if (!sitemapXml.includes(`<loc>${t.expectedCanonical}</loc>`)) {
       console.error(`PARITY FAIL [sitemap.xml]: missing <loc>${t.expectedCanonical}</loc>`);
       parityFailed = true;
     }
-    if (t.kind !== 'vibe-match' && !llmsTxt.includes(t.expectedCanonical)) {
+    if (t.kind !== 'vibe-match' && t.path !== '/' && !llmsTxt.includes(t.expectedCanonical)) {
       console.error(`PARITY FAIL [llms.txt]: missing ${t.expectedCanonical}`);
+      parityFailed = true;
+    } else if (t.path === '/' && !llmsTxt.includes(SITE_ORIGIN)) {
+      console.error(`PARITY FAIL [llms.txt]: missing ${SITE_ORIGIN}`);
       parityFailed = true;
     }
   }
@@ -430,7 +452,7 @@ for (const target of TARGETS) {
     ['No X-Robots-Tag noindex', !/noindex/i.test(xRobots)],
     ['HTML robots index,follow', /<meta\s+(?:data-rh=["']true["']\s+)?name=["']robots["']\s+content=["']index,\s*follow["']/i.test(html)],
     ['Exactly 1 <title>', titleCount === 1],
-    [`Title <= 70 chars (got ${titleText.length})`, titleText.length > 0 && titleText.length <= 70],
+    [`Title < 70 chars (got ${titleText.length})`, titleText.length > 0 && titleText.length < 70],
     [`Description <= 165 chars (got ${descText.length})`, descText.length > 0 && descText.length <= 165],
     ...(target.kind === 'hub'
       ? [

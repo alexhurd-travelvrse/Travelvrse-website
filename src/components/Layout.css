@@ -23,7 +23,7 @@
 .header-right-group {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
 }
 
 .nav-logo {
@@ -36,7 +36,7 @@
         height: 44px;
     }
     .header-right-group {
-        gap: 6px;
+        gap: 10px;
     }
 }
 
@@ -65,6 +65,9 @@
 }
 
 .nav-link {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
     color: rgba(248, 247, 244, 0.78);
     text-decoration: none;
     font-family: var(--font-main);
@@ -81,12 +84,16 @@
 }
 
 .mobile-menu-btn {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
     background: none;
     border: none;
     color: white;
     cursor: pointer;
-    padding: 5px;
+    padding: 0;
     z-index: 1100;
 }
 
@@ -96,6 +103,10 @@
         display: none;
     }
 
+    .header-right-group {
+        gap: 28px;
+    }
+
     .header-nav {
         position: static;
         width: auto;
@@ -103,7 +114,8 @@
         background: transparent;
         backdrop-filter: none;
         flex-direction: row;
-        gap: 30px;
+        align-items: center;
+        gap: 28px;
         padding: 0;
         z-index: auto;
         transition: none;
@@ -111,5 +123,6 @@
 
     .nav-link {
         font-size: 13px;
+        height: 36px;
     }
 }

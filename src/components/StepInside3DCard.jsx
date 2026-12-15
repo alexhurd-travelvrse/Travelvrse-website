@@ -98,7 +98,7 @@ export default function StepInside3DCard({
                 padding: '3px 10px'
               }}
             >
-              <Box size={11} /> Atmospheric 3D Edition · Zero Bedrooms
+              <Box size={11} /> Atmospheric 3D Edition
             </span>
             <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#059669' }}>
               Verified On-Foot · {activeScene.scoutHandle || '@AlexCulture'}

@@ -510,7 +510,7 @@ export default function ConsumerHomeSections() {
             </h2>
 
             <p style={{ fontSize: '14.5px', color: 'rgba(255, 255, 255, 0.88)', lineHeight: 1.6, margin: 0, maxWidth: '640px' }}>
-              Step inside the <strong style={{ color: '#ffffff', fontWeight: 700 }}>South Bank neighbourhood</strong> and actually see what’s trending — explore <strong style={{ color: '#ffffff', fontWeight: 700 }}>Sea Containers London’s public spaces</strong> and 4 real stops along the river before you book (Atmospheric 3D Editions — no hotel bedrooms).
+              Step inside the <strong style={{ color: '#ffffff', fontWeight: 700 }}>South Bank neighbourhood</strong> and actually see what’s trending — explore <strong style={{ color: '#ffffff', fontWeight: 700 }}>Sea Containers London’s public spaces</strong> and 4 real stops along the river before you book.
             </p>
           </div>
 

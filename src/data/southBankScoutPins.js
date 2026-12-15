@@ -226,7 +226,7 @@ export function getScout3DForStay(hoodSlug, stayId) {
   return {
     context: 'stay',
     heading: 'Step Inside Sea Containers Social Spaces',
-    subheading: 'Public Nautical Lobby & subterranean Agua Spa (no bedroom scenes) · Observed on-foot with verified room & timing notes.',
+    subheading: 'Public Nautical Lobby & subterranean Agua Spa · Observed on-foot with verified room & timing notes.',
     scenes,
     primaryScene: scenes[0],
     tacticalFaqs: TACTICAL_STAY_FAQS['south-bank:sea-containers'] || []
@@ -271,7 +271,7 @@ export function getScout3DForHub(hoodSlug) {
   return {
     context: 'hub',
     heading: 'Step Inside South Bank 3D Social & Street Previews',
-    subheading: 'Public hotel lobby, spa, Turbine Hall & street arches (zero hotel bedrooms) — every 3D Scout Tip also works right on this page.',
+    subheading: 'Public hotel lobby, spa, Turbine Hall & street arches — every 3D Scout Tip also works right on this page.',
     scenes,
     primaryScene: scenes[0],
     tacticalFaqs: [

@@ -127,7 +127,7 @@
 - [Soho 20-Second Vibe Match](https://www.travelvrse.com/vibe-match/soho): Interactive 4-beat visual neighbourhood matcher for Soho, London.
 - [Shoreditch 20-Second Vibe Match](https://www.travelvrse.com/vibe-match/shoreditch): Interactive 4-beat visual neighbourhood matcher for Shoreditch, London.
 - [Copenhagen Indre By 20-Second Vibe Match](https://www.travelvrse.com/pull/copenhagen): Interactive 4-beat Nordic visual neighbourhood matcher.
-- [South Bank & Sea Containers 3D Vibe Walk](https://www.travelvrse.com/destinations/london/south-bank#step-inside-3d): 4-stop Atmospheric 3D street and social-space preview along the Thames (Sea Containers Nautical Lobby, Agua Spa, Tate Modern Turbine Hall and Leake Street Arches — no hotel bedrooms).
+- [South Bank & Sea Containers 3D Vibe Walk](https://www.travelvrse.com/destinations/london/south-bank#step-inside-3d): 4-stop Atmospheric 3D street and social-space preview along the Thames (Sea Containers Nautical Lobby, Agua Spa, Tate Modern Turbine Hall and Leake Street Arches).
 
 ## For Creators, Travel Brands, DMOs & About Travelvrse
 

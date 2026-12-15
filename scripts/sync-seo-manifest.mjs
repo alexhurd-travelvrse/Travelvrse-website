@@ -240,7 +240,7 @@ function syncLlmsTxt(hoods, comparisons) {
         `- [${h.cityName} 20-Second Vibe Match](${SITE_ORIGIN}/vibe-match/${h.matchSlug || h.slug}): Interactive 4-beat visual neighbourhood matcher for ${h.fullTitle}.`
     ),
     `- [Copenhagen Indre By 20-Second Vibe Match](${SITE_ORIGIN}/pull/copenhagen): Interactive 4-beat Nordic visual neighbourhood matcher.`,
-    `- [South Bank & Sea Containers 3D Vibe Walk](${SITE_ORIGIN}/destinations/london/south-bank#step-inside-3d): 4-stop Atmospheric 3D street and social-space preview along the Thames (Sea Containers Nautical Lobby, Agua Spa, Tate Modern Turbine Hall and Leake Street Arches — no hotel bedrooms).`,
+    `- [South Bank & Sea Containers 3D Vibe Walk](${SITE_ORIGIN}/destinations/london/south-bank#step-inside-3d): 4-stop Atmospheric 3D street and social-space preview along the Thames (Sea Containers Nautical Lobby, Agua Spa, Tate Modern Turbine Hall and Leake Street Arches).`,
     '',
     '## For Creators, Travel Brands, DMOs & About Travelvrse',
     '',

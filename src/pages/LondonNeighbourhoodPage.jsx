@@ -505,137 +505,7 @@ export default function LondonNeighbourhoodPage() {
 
         {/* BELOW-THE-FOLD SEO & GEO AUTHORITY SECTIONS (100% IN DOM FOR SEARCH & AI CRAWLERS) */}
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 20px 104px 20px', display: 'flex', flexDirection: 'column', gap: '18px' }}>
-          {/* 1. UNIFIED DAY TIMING & FREE WALK PLANNER */}
-          <VibeChecklistCard
-            neighbourhoodId={hood.id}
-            neighbourhoodName={hood.cityName}
-            hubSlug={hood.slug}
-            bestTimeOfDay={hood.destinationVibeSignature?.bestTimeOfDay || null}
-            timeOfDayShift={hood.destinationVibeSignature?.timeOfDayShift || null}
-            tone="light"
-          />
-
-          {/* 2. LAYERED NATIVE <details> LOCAL GEMS DIRECTORY (100% IN DOM FOR SEO/GEO) */}
-          {hood.gems?.length > 0 && (
-            <details
-              id="local-gems-directory"
-              open
-              style={{
-                background: '#FFFFFF',
-                border: '1px solid rgba(17, 19, 24, 0.08)',
-                borderRadius: '20px',
-                padding: '20px 24px',
-                boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)'
-              }}
-            >
-              <summary
-                style={{
-                  cursor: 'pointer',
-                  listStyle: 'none',
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '10px'
-                }}
-              >
-                <div>
-                  <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.12em', color: '#059669', fontWeight: 700, marginBottom: '3px' }}>
-                    Field-Checked Local Gems · 5-Pillar Vibe Signatures
-                  </div>
-                  <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 600, margin: 0, color: '#111318' }}>
-                    All {hood.gems.length} Independent {hood.cityName} Local Gems
-                  </h2>
-                </div>
-                <span style={{ fontSize: '12px', color: '#4B5563', fontWeight: 600 }}>
-                  {hood.gems.length} local spots{activeMoodObj ? ` · Ranked for ${activeMoodObj.label}` : ''} ▾
-                </span>
-              </summary>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '12px', marginTop: '16px' }}>
-                {displayedGems.map((gem) => {
-                  const gemUrl = `/destinations/london/${hood.slug}/places/${gem.id}`;
-                  const isGemMoodMatch = Boolean(activeMoodObj && Array.isArray(gem.moodTags) && gem.moodTags.includes(activeMoodObj.id));
-                  return (
-                    <article
-                      key={gem.id || gem.name}
-                      style={{
-                        background: isGemMoodMatch ? activeAccent.soft : '#FAF9F6',
-                        border: isGemMoodMatch ? `1px solid ${activeAccent.border}` : '1px solid rgba(17, 19, 24, 0.07)',
-                        borderRadius: '14px',
-                        padding: '16px',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'space-between',
-                        gap: '10px'
-                      }}
-                    >
-                      <div>
-                        {isGemMoodMatch && (
-                          <div style={{ marginBottom: '6px' }}>
-                            <span
-                              style={{
-                                display: 'inline-block',
-                                fontSize: '10px',
-                                fontWeight: 700,
-                                letterSpacing: '0.08em',
-                                textTransform: 'uppercase',
-                                color: activeAccent.text,
-                                background: '#FFFFFF',
-                                border: `1px solid ${activeAccent.border}`,
-                                borderRadius: '999px',
-                                padding: '2px 9px'
-                              }}
-                            >
-                              {activeMoodObj.label} Fit
-                            </span>
-                          </div>
-                        )}
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px', marginBottom: '6px' }}>
-                          <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '18px', fontWeight: 600, margin: 0, color: '#111318' }}>
-                            <Link to={gemUrl} style={{ color: '#111318', textDecoration: 'none' }}>
-                              {gem.name}
-                            </Link>
-                          </h3>
-                          {(gem.walkTime || gem.badge) && (
-                            <span style={{ fontSize: '11px', color: '#059669', fontWeight: 700, whiteSpace: 'nowrap' }}>
-                              {gem.walkTime || gem.badge}
-                            </span>
-                          )}
-                        </div>
-                        <p style={{ margin: '0 0 8px 0', fontSize: '12.5px', color: '#374151', lineHeight: 1.55 }}>
-                          {gem.desc || gem.why || gem.tagline}
-                        </p>
-                        {gem.bestWindow && (
-                          <div style={{ fontSize: '12px', color: '#059669', fontWeight: 600 }}>
-                            Best window: {gem.bestWindow}
-                          </div>
-                        )}
-                      </div>
-                      <Link
-                        to={gemUrl}
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '5px',
-                          fontSize: '12px',
-                          fontWeight: 700,
-                          color: '#4F46E5',
-                          textDecoration: 'none',
-                          marginTop: '4px'
-                        }}
-                      >
-                        <span>Read full {gem.name} Vibe Signature</span>
-                        <ArrowRight size={13} />
-                      </Link>
-                    </article>
-                  );
-                })}
-              </div>
-            </details>
-          )}
-
-          {/* 3. LAYERED NATIVE <details> HOTEL COMPARISON & 5-PILLAR STAY SIGNATURES */}
+          {/* 1. LAYERED NATIVE <details> HOTEL COMPARISON & 5-PILLAR STAY SIGNATURES */}
           {hood.stays?.length > 0 && (
             <details
               id="hotel-compare-table"
@@ -664,11 +534,11 @@ export default function LondonNeighbourhoodPage() {
                     Quick Comparison · 5-Pillar Hotel Signatures
                   </div>
                   <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 600, margin: 0, color: '#111318' }}>
-                    Compare {hood.cityName} Stays Side-by-Side
+                    Compare {hood.slug === 'south-bank' ? 'South Bank (Southbank)' : hood.cityName} Hotels Side-by-Side
                   </h2>
                 </div>
                 <span style={{ fontSize: '12px', color: '#4B5563', fontWeight: 600 }}>
-                  {hood.stays.length} verified stays{activeMoodObj ? ` · Ranked for ${activeMoodObj.label}` : ''} ▾
+                  {hood.stays.length} verified hotels{activeMoodObj ? ` · Ranked for ${activeMoodObj.label}` : ''} ▾
                 </span>
               </summary>
 
@@ -785,7 +655,7 @@ export default function LondonNeighbourhoodPage() {
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', textAlign: 'left' }}>
                   <thead>
                     <tr style={{ borderBottom: '1px solid rgba(17, 19, 24, 0.12)', color: '#6B7280', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                      <th style={{ padding: '10px 12px 10px 0' }}>Stay</th>
+                      <th style={{ padding: '10px 12px 10px 0' }}>Hotel</th>
                       <th style={{ padding: '10px 12px' }}>Vibe Match</th>
                       <th style={{ padding: '10px 12px' }}>Best For</th>
                       <th style={{ padding: '10px 12px' }}>Walkability</th>
@@ -851,7 +721,7 @@ export default function LondonNeighbourhoodPage() {
                           <td style={{ padding: '12px', textAlign: 'right', fontWeight: 700, color: '#111318', whiteSpace: 'nowrap' }}>£{rate}/nt</td>
                           <td style={{ padding: '12px 0 12px 12px', textAlign: 'right', whiteSpace: 'nowrap' }}>
                             <Link to={stayUrl} style={{ color: '#4F46E5', fontWeight: 700, fontSize: '12px', textDecoration: 'none' }}>
-                              Read Full Stay Signature →
+                              Read Full Hotel Signature →
                             </Link>
                           </td>
                         </tr>
@@ -859,6 +729,136 @@ export default function LondonNeighbourhoodPage() {
                     })}
                   </tbody>
                 </table>
+              </div>
+            </details>
+          )}
+
+          {/* 2. UNIFIED DAY TIMING & FREE WALK PLANNER */}
+          <VibeChecklistCard
+            neighbourhoodId={hood.id}
+            neighbourhoodName={hood.cityName}
+            hubSlug={hood.slug}
+            bestTimeOfDay={hood.destinationVibeSignature?.bestTimeOfDay || null}
+            timeOfDayShift={hood.destinationVibeSignature?.timeOfDayShift || null}
+            tone="light"
+          />
+
+          {/* 3. LAYERED NATIVE <details> LOCAL GEMS DIRECTORY (100% IN DOM FOR SEO/GEO) */}
+          {hood.gems?.length > 0 && (
+            <details
+              id="local-gems-directory"
+              open
+              style={{
+                background: '#FFFFFF',
+                border: '1px solid rgba(17, 19, 24, 0.08)',
+                borderRadius: '20px',
+                padding: '20px 24px',
+                boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)'
+              }}
+            >
+              <summary
+                style={{
+                  cursor: 'pointer',
+                  listStyle: 'none',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '10px'
+                }}
+              >
+                <div>
+                  <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.12em', color: '#059669', fontWeight: 700, marginBottom: '3px' }}>
+                    Field-Checked Local Gems · 5-Pillar Vibe Signatures
+                  </div>
+                  <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 600, margin: 0, color: '#111318' }}>
+                    All {hood.gems.length} Independent {hood.cityName} Local Gems
+                  </h2>
+                </div>
+                <span style={{ fontSize: '12px', color: '#4B5563', fontWeight: 600 }}>
+                  {hood.gems.length} local spots{activeMoodObj ? ` · Ranked for ${activeMoodObj.label}` : ''} ▾
+                </span>
+              </summary>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '12px', marginTop: '16px' }}>
+                {displayedGems.map((gem) => {
+                  const gemUrl = `/destinations/london/${hood.slug}/places/${gem.id}`;
+                  const isGemMoodMatch = Boolean(activeMoodObj && Array.isArray(gem.moodTags) && gem.moodTags.includes(activeMoodObj.id));
+                  return (
+                    <article
+                      key={gem.id || gem.name}
+                      style={{
+                        background: isGemMoodMatch ? activeAccent.soft : '#FAF9F6',
+                        border: isGemMoodMatch ? `1px solid ${activeAccent.border}` : '1px solid rgba(17, 19, 24, 0.07)',
+                        borderRadius: '14px',
+                        padding: '16px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'space-between',
+                        gap: '10px'
+                      }}
+                    >
+                      <div>
+                        {isGemMoodMatch && (
+                          <div style={{ marginBottom: '6px' }}>
+                            <span
+                              style={{
+                                display: 'inline-block',
+                                fontSize: '10px',
+                                fontWeight: 700,
+                                letterSpacing: '0.08em',
+                                textTransform: 'uppercase',
+                                color: activeAccent.text,
+                                background: '#FFFFFF',
+                                border: `1px solid ${activeAccent.border}`,
+                                borderRadius: '999px',
+                                padding: '2px 9px'
+                              }}
+                            >
+                              {activeMoodObj.label} Fit
+                            </span>
+                          </div>
+                        )}
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px', marginBottom: '6px' }}>
+                          <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '18px', fontWeight: 600, margin: 0, color: '#111318' }}>
+                            <Link to={gemUrl} style={{ color: '#111318', textDecoration: 'none' }}>
+                              {gem.name}
+                            </Link>
+                          </h3>
+                          {(gem.walkTime || gem.badge) && (
+                            <span style={{ fontSize: '11px', color: '#059669', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                              {gem.walkTime || gem.badge}
+                            </span>
+                          )}
+                        </div>
+                        <p style={{ margin: '0 0 8px 0', fontSize: '12.5px', color: '#374151', lineHeight: 1.55 }}>
+                          {gem.desc || gem.why || gem.tagline}
+                        </p>
+                        {gem.bestWindow && (
+                          <div style={{ fontSize: '12px', color: '#059669', fontWeight: 600 }}>
+                            Best window: {gem.bestWindow}
+                          </div>
+                        )}
+                      </div>
+                      <Link
+                        to={gemUrl}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '5px',
+                          fontSize: '12px',
+                          fontWeight: 700,
+                          color: '#4F46E5',
+                          textDecoration: 'none',
+                          marginTop: '4px'
+                        }}
+                      >
+                        <span>Read full {gem.name} Vibe Signature</span>
+                        <ArrowRight size={13} />
+                      </Link>
+                    </article>
+                  );
+                })}
               </div>
             </details>
           )}

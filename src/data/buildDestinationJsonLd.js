@@ -22,8 +22,8 @@ export function toAbsoluteImageUrl(img) {
 }
 
 export function buildHubH1(hood) {
-  if (!hood) return 'London Neighbourhood Guide';
-  return `${hood.fullTitle} — Insider Guide`;
+  if (!hood) return 'London Hotels & Neighbourhood Guide';
+  return `${hood.fullTitle} — Hotels & Insider Guide`;
 }
 
 export function buildVibeMatchH1(hood) {
@@ -99,17 +99,23 @@ export function truncateMeta(str = '', maxLen = 158) {
 export function buildHubMeta(hood) {
   if (!hood) return { title: 'Travelvrse', description: '' };
   const areaCode = hood.shortCode || hood.postcode;
-  let title = `${hood.cityName} (${areaCode}) — Gems, Stays & Vibes | Travelvrse`;
+  let title = `${hood.cityName} Hotels, London (${areaCode}) — Gems & Guide | Travelvrse`;
   if (title.length > 68) {
-    title = `${hood.cityName} (${areaCode}) Insider Guide | Travelvrse`;
+    title = `${hood.cityName} Hotels, London (${areaCode}) — Guide | Travelvrse`;
   }
   if (title.length > 68) {
-    title = truncateMeta(`${hood.cityName} Insider Guide | Travelvrse`, 68);
+    title = truncateMeta(`${hood.cityName} Hotels, London | Travelvrse`, 68);
   }
-  const description = truncateMeta(
-    `${hood.cityName}, London (${hood.postcode}): ${hood.tagline} Field-checked stays, zero-chain gems & walks.`,
-    158
-  );
+  const stays = hood.stays || [];
+  const stayCount = stays.length;
+  const rates = stays.map((s) => Number(s.indicativeRate)).filter((n) => Number.isFinite(n) && n > 0);
+  const minRate = rates.length ? Math.min(...rates) : null;
+  const rateClause = minRate ? ` from £${minRate}/nt` : '';
+  const rawDescription =
+    hood.slug === 'south-bank'
+      ? `Compare ${stayCount} field-checked South Bank (Southbank) hotels in London ${hood.postcode}${rateClause} — honest noise, design & vibe signatures plus zero-chain local gems.`
+      : `Compare ${stayCount} field-checked ${hood.cityName} hotels in London (${hood.postcode})${rateClause} — honest noise, design & vibe signatures plus zero-chain gems.`;
+  const description = truncateMeta(rawDescription, 158);
   return { title, description };
 }
 

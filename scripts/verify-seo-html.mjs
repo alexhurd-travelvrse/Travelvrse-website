@@ -432,6 +432,14 @@ for (const target of TARGETS) {
     ['Exactly 1 <title>', titleCount === 1],
     [`Title <= 70 chars (got ${titleText.length})`, titleText.length > 0 && titleText.length <= 70],
     [`Description <= 165 chars (got ${descText.length})`, descText.length > 0 && descText.length <= 165],
+    ...(target.kind === 'hub'
+      ? [
+          ['Hub title contains Hotels & London', titleText.includes('Hotels') && titleText.includes('London')],
+          ...(target.path === '/destinations/london/south-bank'
+            ? [['South Bank meta & DOM include Southbank', descText.includes('Southbank') && decodedShell.includes('South Bank (Southbank) Hotels')]]
+            : [])
+        ]
+      : []),
     ['Exactly 1 canonical', canonicalCount === 1],
     ['Exactly 1 JSON-LD block', jsonLdCount === 1],
     ['Zero @type: Dataset leak', !hasDatasetLeak],

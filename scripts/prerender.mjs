@@ -202,7 +202,7 @@ function renderLondonHubBody(hood) {
         <td>${s.vibeMatchBase}%</td>
         <td>${esc(s.bestFor)}</td>
         <td>${esc(s.walkability)}</td>
-        <td>Indicative from &pound;${s.indicativeRate}/nt &middot; <a href="${hubPath}/stays/${esc(s.id)}">Read Full Stay Signature &rarr;</a></td>
+        <td>Indicative from &pound;${s.indicativeRate}/nt &middot; <a href="${hubPath}/stays/${esc(s.id)}">Read Full Hotel Signature &rarr;</a></td>
       </tr>`
     )
     .join('');
@@ -269,7 +269,7 @@ function renderLondonHubBody(hood) {
       ${renderStoryBeatsHtml(hood)}
       ${checklistHtml ? `<section><h2>${esc(hood.cityName)} Local Rituals &amp; Vibe Checklist</h2><ul>${checklistHtml}</ul></section>` : ''}
       <section>
-        <h2>Compare All ${hood.stays.length} ${esc(hood.cityName)} Stays Side-by-Side (${esc(hood.postcode)})</h2>
+        <h2>Compare All ${hood.stays.length} ${esc(hood.slug === 'south-bank' ? 'South Bank (Southbank)' : hood.cityName)} Hotels Side-by-Side (${esc(hood.postcode)})</h2>
         ${comparison ? `<p><a href="/compare/${esc(comparison.slug)}">Read full side-by-side comparison: ${esc(comparison.headline)} &rarr;</a></p>` : ''}
         <table>
           <thead>

@@ -469,66 +469,163 @@ export default function ConsumerHomeSections() {
         </div>
       </section>
 
-      {/* SECTION 2: VIBE WALK SPOTLIGHT */}
-      <section style={{ padding: '12px 20px 68px 20px', maxWidth: '1160px', margin: '0 auto' }}>
+      {/* SECTION 2: VIBE WALK SPOTLIGHT (BRIGHT EDITORIAL SHELL + CRISP PHOTO CARDS) */}
+      <section aria-label="South Bank Vibe Walk Stylized 3D Spotlight" style={{ padding: '12px 20px 68px 20px', maxWidth: '1160px', margin: '0 auto' }}>
         <div
           style={{
-            position: 'relative',
             borderRadius: '24px',
-            overflow: 'hidden',
-            border: '1px solid rgba(17, 19, 24, 0.12)',
-            backgroundImage: 'linear-gradient(95deg, rgba(17, 19, 24, 0.9) 0%, rgba(17, 19, 24, 0.72) 52%, rgba(17, 19, 24, 0.34) 100%), url(/media/southbank/queens-walk.jpg)',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            padding: 'clamp(28px, 4.5vw, 44px)',
-            boxShadow: '0 18px 42px rgba(17, 19, 24, 0.14)'
+            background: 'linear-gradient(145deg, #FFFFFF 0%, #FFF9F7 56%, #F5F3FF 100%)',
+            border: '1px solid rgba(17, 19, 24, 0.10)',
+            padding: 'clamp(22px, 3.8vw, 38px)',
+            boxShadow: '0 12px 32px rgba(17, 19, 24, 0.05)'
           }}
         >
-          <div style={{ marginBottom: '26px' }}>
-            <span style={{
-              display: 'inline-block',
-              fontSize: '11px',
-              fontWeight: 700,
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-              color: '#FDBA74',
-              marginBottom: '12px'
-            }}>
-              South Bank Vibe Walk · Stylized 3D
-            </span>
+          {/* Top Split Editorial Header + Sunlit South Bank Frame */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+              gap: '24px',
+              alignItems: 'center',
+              marginBottom: '24px'
+            }}
+          >
+            <div>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  fontSize: '10.5px',
+                  fontWeight: 800,
+                  letterSpacing: '0.12em',
+                  textTransform: 'uppercase',
+                  color: '#4F46E5',
+                  background: '#EEF2FF',
+                  border: '1px solid #C7D2FE',
+                  borderRadius: '999px',
+                  padding: '4px 12px',
+                  marginBottom: '12px'
+                }}
+              >
+                South Bank Vibe Walk · Stylized 3D
+              </span>
 
-            <h2 style={{
-              fontFamily: "'Playfair Display', Georgia, serif",
-              fontSize: 'clamp(26px, 3.4vw, 38px)',
-              fontWeight: 600,
-              lineHeight: 1.1,
-              margin: '0 0 12px 0',
-              letterSpacing: '-0.02em',
-              color: '#ffffff'
-            }}>
-              Don’t just scroll photos. <em style={{ fontStyle: 'italic' }}>Walk the hotel &amp; street</em>
-            </h2>
+              <h2
+                style={{
+                  fontFamily: "'Playfair Display', Georgia, serif",
+                  fontSize: 'clamp(26px, 3.3vw, 38px)',
+                  fontWeight: 600,
+                  lineHeight: 1.12,
+                  margin: '0 0 12px 0',
+                  letterSpacing: '-0.02em',
+                  color: '#111318'
+                }}
+              >
+                Don’t just scroll photos. <em style={{ fontStyle: 'italic', color: '#E11D74' }}>Walk the hotel &amp; street</em>
+              </h2>
 
-            <p style={{ fontSize: '14.5px', color: 'rgba(255, 255, 255, 0.88)', lineHeight: 1.6, margin: 0, maxWidth: '640px' }}>
-              Step inside the <strong style={{ color: '#ffffff', fontWeight: 700 }}>South Bank neighbourhood</strong> and actually see what’s trending — explore <strong style={{ color: '#ffffff', fontWeight: 700 }}>Sea Containers London’s public spaces</strong> and 4 real stops along the river before you book.
-            </p>
+              <p style={{ fontSize: '14.5px', color: '#4B5563', lineHeight: 1.6, margin: '0 0 20px 0', maxWidth: '560px' }}>
+                Step inside the <strong style={{ color: '#111318', fontWeight: 700 }}>South Bank neighbourhood</strong> and actually see what’s trending — explore <strong style={{ color: '#111318', fontWeight: 700 }}>Sea Containers London’s public spaces</strong> and 4 real stops along the river before you book.
+              </p>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+                <button
+                  type="button"
+                  onClick={() => openHome3DScene('sea-containers-lobby', 'home_primary_cta')}
+                  style={{
+                    background: 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)',
+                    color: '#FFFFFF',
+                    padding: '11px 22px',
+                    borderRadius: '999px',
+                    fontSize: '13.5px',
+                    fontWeight: 700,
+                    border: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    boxShadow: '0 8px 20px rgba(225, 29, 116, 0.24)',
+                    cursor: 'pointer',
+                    fontFamily: 'inherit'
+                  }}
+                >
+                  <span>Step Inside South Bank 3D</span>
+                  <ArrowRight size={15} />
+                </button>
+                <Link
+                  to="/destinations/london/south-bank"
+                  style={{
+                    background: '#FFFFFF',
+                    border: '1px solid rgba(17, 19, 24, 0.14)',
+                    color: '#111318',
+                    padding: '11px 20px',
+                    borderRadius: '999px',
+                    fontSize: '13.5px',
+                    fontWeight: 700,
+                    textDecoration: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center'
+                  }}
+                >
+                  See All 4 South Bank Stays
+                </Link>
+              </div>
+            </div>
+
+            <div
+              style={{
+                position: 'relative',
+                borderRadius: '18px',
+                overflow: 'hidden',
+                border: '1px solid rgba(17, 19, 24, 0.10)',
+                aspectRatio: '16 / 10',
+                background: '#E5E7EB',
+                boxShadow: '0 8px 24px rgba(17, 19, 24, 0.08)'
+              }}
+            >
+              <img
+                src="/media/southbank/southbank-hero-sunlit.jpg"
+                alt="Sunlit South Bank riverside promenade looking towards the London Eye and Westminster"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  display: 'block'
+                }}
+              />
+              <span
+                style={{
+                  position: 'absolute',
+                  bottom: '12px',
+                  left: '12px',
+                  background: '#FFFFFF',
+                  color: '#111318',
+                  border: '1px solid rgba(17, 19, 24, 0.10)',
+                  borderRadius: '999px',
+                  padding: '4px 11px',
+                  fontSize: '11px',
+                  fontWeight: 700,
+                  boxShadow: '0 4px 12px rgba(17, 19, 24, 0.12)'
+                }}
+              >
+                Live SE1 · 4 Public 3D Stops
+              </span>
+            </div>
           </div>
 
-          {/* 4 PUBLIC & STREET SOUTH BANK 3D STOPS (NO HOTEL BEDROOMS) */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(4, minmax(190px, 1fr))',
-            overflowX: 'auto',
-            scrollSnapType: 'x mandatory',
-            gap: '12px',
-            marginBottom: '24px',
-            paddingBottom: '4px'
-          }}>
+          {/* 4 CRISP WHITE EDITORIAL 3D STOP CARDS (NO HOTEL BEDROOMS, NO FUZZY BORDERS) */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))',
+              gap: '14px'
+            }}
+          >
             {[
               { num: '01', name: 'Nautical Lobby', note: 'Tom Dixon hull & bar', sceneKey: 'sea-containers-lobby', img: '/media/southbank/teleport/sea-containers_experience_2_preview.jpg' },
               { num: '02', name: 'Agua Spa', note: 'Subterranean calm sanctuary', sceneKey: 'sea-containers-agua-spa', img: '/media/southbank/teleport/sea-containers_experience_4_preview.jpg' },
-              { num: '03', name: 'Tate Modern', note: 'Turbine Hall & river', sceneKey: 'tate-modern', img: '/media/southbank/teleport/sea-containers_experience_3_preview.jpg' },
-              { num: '04', name: 'Leake Street Arches', note: 'Legal street-art tunnel', sceneKey: 'leake-street', img: '/media/southbank/teleport/sea-containers_experience_5_preview.jpg' }
+              { num: '03', name: 'Tate Modern', note: 'Turbine Hall & river', sceneKey: 'tate-modern', img: '/media/southbank/tate-modern.jpg' },
+              { num: '04', name: 'Leake Street Arches', note: 'Legal street-art tunnel', sceneKey: 'leake-street', img: '/media/southbank/leake-street.jpg' }
             ].map((stop) => (
               <button
                 key={stop.num}
@@ -537,82 +634,83 @@ export default function ConsumerHomeSections() {
                 className="vibe-stop-card"
                 style={{
                   position: 'relative',
-                  height: '140px',
-                  scrollSnapAlign: 'start',
-                  borderRadius: '14px',
+                  borderRadius: '16px',
                   overflow: 'hidden',
-                  border: '1px solid rgba(255, 255, 255, 0.18)',
-                  backgroundImage: `linear-gradient(180deg, rgba(11,13,16,0.08) 0%, rgba(11,13,16,0.88) 100%), url(${stop.img})`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                  padding: '10px 12px',
+                  border: '1px solid rgba(17, 19, 24, 0.10)',
+                  background: '#FFFFFF',
+                  padding: 0,
                   display: 'flex',
                   flexDirection: 'column',
-                  justifyContent: 'space-between',
                   textDecoration: 'none',
                   textAlign: 'left',
                   cursor: 'pointer',
-                  fontFamily: 'inherit'
+                  fontFamily: 'inherit',
+                  boxShadow: '0 4px 14px rgba(17, 19, 24, 0.05)'
                 }}
               >
-                <span style={{
-                  alignSelf: 'flex-start',
-                  fontSize: '10px',
-                  fontWeight: 700,
-                  letterSpacing: '0.08em',
-                  color: '#111318',
-                  background: 'rgba(255, 255, 255, 0.92)',
-                  padding: '2px 8px',
-                  borderRadius: '999px'
-                }}>
-                  {stop.num}
-                </span>
-                <div>
-                  <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#ffffff', lineHeight: 1.25 }}>{stop.name}</div>
-                  <div style={{ fontSize: '11.5px', color: 'rgba(255, 255, 255, 0.78)', marginTop: '2px' }}>{stop.note}</div>
+                <div style={{ position: 'relative', width: '100%', height: '132px', overflow: 'hidden', background: '#F3F4F6' }}>
+                  <img
+                    src={stop.img}
+                    alt={`${stop.name} preview`}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      display: 'block'
+                    }}
+                  />
+                  <span
+                    style={{
+                      position: 'absolute',
+                      top: '10px',
+                      left: '10px',
+                      fontSize: '10px',
+                      fontWeight: 800,
+                      letterSpacing: '0.08em',
+                      color: '#111318',
+                      background: '#FFFFFF',
+                      border: '1px solid rgba(17, 19, 24, 0.10)',
+                      padding: '2px 8px',
+                      borderRadius: '999px'
+                    }}
+                  >
+                    {stop.num}
+                  </span>
+                  <span
+                    style={{
+                      position: 'absolute',
+                      top: '10px',
+                      right: '10px',
+                      fontSize: '9.5px',
+                      fontWeight: 800,
+                      letterSpacing: '0.06em',
+                      color: '#4F46E5',
+                      background: '#EEF2FF',
+                      border: '1px solid #C7D2FE',
+                      padding: '2px 7px',
+                      borderRadius: '999px'
+                    }}
+                  >
+                    3D
+                  </span>
+                </div>
+
+                <div style={{ padding: '12px 14px 14px 14px', display: 'flex', flexDirection: 'column', flex: 1, justifyContent: 'space-between', gap: '6px' }}>
+                  <div>
+                    <div style={{ fontSize: '14px', fontWeight: 700, color: '#111318', lineHeight: 1.25 }}>
+                      {stop.name}
+                    </div>
+                    <div style={{ fontSize: '12px', color: '#4B5563', marginTop: '3px', lineHeight: 1.4 }}>
+                      {stop.note}
+                    </div>
+                  </div>
+                  <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#4F46E5', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                    <span>Step Inside</span>
+                    <ArrowRight size={12} />
+                  </div>
                 </div>
               </button>
             ))}
-          </div>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-            <button
-              type="button"
-              onClick={() => openHome3DScene('sea-containers-lobby', 'home_primary_cta')}
-              style={{
-                background: 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)',
-                color: '#FFFFFF',
-                padding: '12px 22px',
-                borderRadius: '999px',
-                fontSize: '13.5px',
-                fontWeight: 700,
-                border: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 8px 20px rgba(225, 29, 116, 0.28)',
-                cursor: 'pointer',
-                fontFamily: 'inherit'
-              }}
-            >
-              <span>Step Inside South Bank 3D</span>
-              <ArrowRight size={15} />
-            </button>
-            <Link
-              to="/destinations/london/south-bank"
-              style={{
-                background: 'rgba(255, 255, 255, 0.94)',
-                border: '1px solid rgba(255, 255, 255, 0.4)',
-                color: '#111318',
-                padding: '12px 20px',
-                borderRadius: '999px',
-                fontSize: '13.5px',
-                fontWeight: 700,
-                textDecoration: 'none'
-              }}
-            >
-              See All 4 South Bank Stays
-            </Link>
           </div>
         </div>
       </section>

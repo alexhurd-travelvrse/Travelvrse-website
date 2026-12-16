@@ -494,7 +494,7 @@ export default function ConsumerHomeSections() {
               color: '#FDBA74',
               marginBottom: '12px'
             }}>
-              South Bank Vibe Walk · Live Flagship
+              South Bank Vibe Walk · Stylized 3D
             </span>
 
             <h2 style={{

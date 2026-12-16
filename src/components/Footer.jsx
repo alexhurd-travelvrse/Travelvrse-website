@@ -115,7 +115,7 @@ const Footer = () => {
                     color: '#64748b'
                 }}>
                     <span>&copy; {new Date().getFullYear()} Travelvrse. All rights reserved.</span>
-                    <span>Independent field audits &amp; Verified Vibe Signatures by Atmosvibe</span>
+                    <span>Independent field audits &amp; verified sensory data by Atmosvibe</span>
                 </div>
             </div>
         </footer>

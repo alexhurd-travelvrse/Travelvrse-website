@@ -114,8 +114,8 @@ export function buildHubMeta(hood) {
   const rateClause = minRate ? ` from £${minRate}/nt` : '';
   const rawDescription =
     hood.slug === 'south-bank'
-      ? `Compare ${stayCount} field-checked South Bank (Southbank) hotels in London ${hood.postcode}${rateClause} — honest noise, design & vibe signatures plus zero-chain local gems.`
-      : `Compare ${stayCount} field-checked ${hood.cityName} hotels in London (${hood.postcode})${rateClause} — honest noise, design & vibe signatures plus zero-chain gems.`;
+      ? `Compare ${stayCount} field-checked South Bank (Southbank) hotels in London ${hood.postcode}${rateClause} — honest noise, design & local feel plus zero-chain local gems.`
+      : `Compare ${stayCount} field-checked ${hood.cityName} hotels in London (${hood.postcode})${rateClause} — honest noise, design & local feel plus zero-chain gems.`;
   const description = truncateMeta(rawDescription, 158);
   return { title, description };
 }
@@ -124,7 +124,7 @@ export function buildStayMeta(hood, stay) {
   if (!hood || !stay) return { title: 'Travelvrse', description: '' };
   let title = `${stay.name} — ${hood.cityName} Stay | Travelvrse`;
   if (title.length > 68) {
-    title = `${stay.name} Vibe Signature | Travelvrse`;
+    title = `${stay.name} Stay Guide | Travelvrse`;
   }
   if (title.length > 68) {
     title = `${stay.name} | Travelvrse`;
@@ -143,7 +143,7 @@ export function buildPlaceMeta(hood, gem) {
   if (!hood || !gem) return { title: 'Travelvrse', description: '' };
   let title = `${gem.name} — ${hood.cityName} Guide | Travelvrse`;
   if (title.length > 68) {
-    title = `${gem.name} Signature | Travelvrse`;
+    title = `${gem.name} Guide | Travelvrse`;
   }
   if (title.length > 68) {
     title = `${gem.name} | Travelvrse`;
@@ -189,7 +189,7 @@ export function buildNonTouristyZonesMeta(hood, zoneProfile) {
   }
   const zoneNames = (zoneProfile.zones || []).map((z) => z.name).join(', ');
   const description = truncateMeta(
-    `Skip tourist crowds in ${hood.cityName} (${hood.postcode}): explore ${zoneNames} (${zoneProfile.crowdEscapeStat}) with a 5-pillar Vibe Signature.`,
+    `Skip tourist crowds in ${hood.cityName} (${hood.postcode}): explore ${zoneNames} (${zoneProfile.crowdEscapeStat}) with honest noise, light & timing tips.`,
     158
   );
   return { title, description };

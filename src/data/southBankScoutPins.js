@@ -10,7 +10,7 @@ export const SOUTH_BANK_EXPLORE_SCENES = {
     name: 'Nautical Lobby',
     tabLabel: 'Nautical Lobby',
     venueName: 'Sea Containers London',
-    editionLabel: 'Atmospheric 3D Edition',
+    editionLabel: 'Vibe Walk · Stylized 3D',
     scoutHandle: '@AlexCulture',
     previewImage: '/media/southbank/teleport/sea-containers_experience_2_preview.jpg',
     embedPath: '/play/sea-containers/experience/2?embed=1&mode=explore',
@@ -56,7 +56,7 @@ export const SOUTH_BANK_EXPLORE_SCENES = {
     name: 'Agua Spa Sanctuary',
     tabLabel: 'Agua Spa',
     venueName: 'Sea Containers London',
-    editionLabel: 'Atmospheric 3D Edition',
+    editionLabel: 'Vibe Walk · Stylized 3D',
     scoutHandle: '@AlexCulture',
     previewImage: '/media/southbank/teleport/sea-containers_experience_4_preview.jpg',
     embedPath: '/play/sea-containers/experience/4?embed=1&mode=explore',
@@ -102,7 +102,7 @@ export const SOUTH_BANK_EXPLORE_SCENES = {
     name: 'Tate Modern · Turbine Hall',
     tabLabel: 'Tate Modern',
     venueName: 'Tate Modern, Bankside',
-    editionLabel: 'Atmospheric 3D Edition',
+    editionLabel: 'Vibe Walk · Stylized 3D',
     scoutHandle: '@AlexCulture',
     previewImage: '/media/southbank/teleport/sea-containers_experience_3_preview.jpg',
     embedPath: '/play/sea-containers/experience/3?embed=1&mode=explore',
@@ -148,7 +148,7 @@ export const SOUTH_BANK_EXPLORE_SCENES = {
     name: 'Leake Street Arches',
     tabLabel: 'Leake Street',
     venueName: 'Leake Street Graffiti Tunnel',
-    editionLabel: 'Atmospheric 3D Edition',
+    editionLabel: 'Vibe Walk · Stylized 3D',
     scoutHandle: '@AlexCulture',
     previewImage: '/media/southbank/teleport/sea-containers_experience_5_preview.jpg',
     embedPath: '/play/sea-containers/experience/5?embed=1&mode=explore',
@@ -240,7 +240,7 @@ export function getScout3DForPlace(hoodSlug, gemId) {
     return {
       context: 'place',
       heading: 'Step Inside Tate Modern & Turbine Hall',
-      subheading: 'Atmospheric 3D street & hall preview · Paired with crowd-bypass entrances and zero-chain coffee stops nearby.',
+      subheading: 'Stylized 3D street & hall preview · Paired with crowd-bypass entrances and zero-chain coffee stops nearby.',
       scenes: [scene],
       primaryScene: scene,
       tacticalFaqs: TACTICAL_PLACE_FAQS['south-bank:tate-modern-winter-light'] || []
@@ -251,7 +251,7 @@ export function getScout3DForPlace(hoodSlug, gemId) {
     return {
       context: 'place',
       heading: 'Step Inside Leake Street Arches',
-      subheading: 'Atmospheric 3D tunnel preview · Timed for live mural painting and the best Lower Marsh cut-through.',
+      subheading: 'Stylized 3D tunnel preview · Timed for live mural painting and the best Lower Marsh cut-through.',
       scenes: [scene],
       primaryScene: scene,
       tacticalFaqs: TACTICAL_PLACE_FAQS['south-bank:leake-street'] || []

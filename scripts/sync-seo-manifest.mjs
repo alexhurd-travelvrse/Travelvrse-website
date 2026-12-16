@@ -212,7 +212,7 @@ function syncLlmsTxt(hoods, comparisons) {
     ...comparisons.map((c) => `- [${c.headline}](${SITE_ORIGIN}/compare/${c.slug}): ${c.verdictSummary}`),
     `- [Verified Local Scout — Alex Hurd (@AlexCulture)](${SITE_ORIGIN}/scouts/alex-hurd): Field audit methodology, zero-chain local gem standards and Atmosvibe verification notes.`,
     '',
-    '## Dedicated Hotel Vibe Signatures (22 Verified Stays)',
+    '## Dedicated London Hotel Guides (22 Verified Stays)',
     '',
     ...hoods.flatMap((h) => [
       `### ${h.fullTitle} (${h.postcode})`,
@@ -222,7 +222,7 @@ function syncLlmsTxt(hoods, comparisons) {
       ),
       ''
     ]),
-    '## Dedicated Local Gem & Attraction Signatures (35 Verified Spots)',
+    '## Dedicated Local Gems & Attractions (35 Verified Spots)',
     '',
     ...hoods.flatMap((h) => [
       `### ${h.fullTitle} (${h.postcode})`,
@@ -240,7 +240,7 @@ function syncLlmsTxt(hoods, comparisons) {
         `- [${h.cityName} 20-Second Vibe Match](${SITE_ORIGIN}/vibe-match/${h.matchSlug || h.slug}): Interactive 4-beat visual neighbourhood matcher for ${h.fullTitle}.`
     ),
     `- [Copenhagen Indre By 20-Second Vibe Match](${SITE_ORIGIN}/pull/copenhagen): Interactive 4-beat Nordic visual neighbourhood matcher.`,
-    `- [South Bank & Sea Containers 3D Vibe Walk](${SITE_ORIGIN}/destinations/london/south-bank#step-inside-3d): 4-stop Atmospheric 3D street and social-space preview along the Thames (Sea Containers Nautical Lobby, Agua Spa, Tate Modern Turbine Hall and Leake Street Arches).`,
+    `- [South Bank & Sea Containers 3D Vibe Walk](${SITE_ORIGIN}/destinations/london/south-bank#step-inside-3d): 4-stop Vibe Walk (Stylized 3D street and social-space preview along the Thames: Sea Containers Nautical Lobby, Agua Spa, Tate Modern Turbine Hall and Leake Street Arches).`,
     '',
     '## For Creators, Travel Brands, DMOs & About Travelvrse',
     '',

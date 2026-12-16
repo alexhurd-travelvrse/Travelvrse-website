@@ -52,7 +52,7 @@ export default function LondonPlacePage() {
           }}
         >
           <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '30px', marginBottom: '10px', color: '#111318' }}>
-            Local Gem Signature Not Found
+            Local Spot Guide Not Found
           </h1>
           <p style={{ color: '#4B5563', maxWidth: '480px', marginBottom: '20px', lineHeight: 1.6 }}>
             We could not find that independent spot. Explore our curated London neighbourhood guides instead.
@@ -212,7 +212,7 @@ export default function LondonPlacePage() {
                     color: '#111318'
                   }}
                 >
-                  {gem.name}: {hood.cityName} Local Gem Signature
+                  {gem.name} — {hood.cityName} Local Guide
                 </h1>
                 <p style={{ fontSize: '15px', color: '#374151', lineHeight: 1.6, margin: '0 0 8px 0' }}>
                   {gem.desc}
@@ -294,7 +294,7 @@ export default function LondonPlacePage() {
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '12px', marginBottom: '16px' }}>
               <div>
                 <div style={{ fontSize: '10.5px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.14em', color: '#059669', marginBottom: '4px' }}>
-                  Atmosvibe Local Gem Vibe Signature · {gem.postcode || hood.postcode}
+                  On-Foot Local Breakdown · {gem.postcode || hood.postcode}
                 </div>
                 <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '22px', fontWeight: 600, margin: 0, color: '#111318' }}>
                   How {gem.name} Feels on the Ground
@@ -334,7 +334,7 @@ export default function LondonPlacePage() {
               {gem.soundAndAtmosphere && (
                 <div style={{ background: '#FAF9F6', border: '1px solid rgba(17, 19, 24, 0.07)', borderRadius: '14px', padding: '16px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#059669', marginBottom: '6px' }}>
-                    <Volume2 size={14} /> Pillar 1 · Sound &amp; Atmosphere
+                    <Volume2 size={14} /> Sound &amp; Atmosphere
                   </div>
                   <h3 style={{ fontSize: '15px', fontWeight: 700, margin: '0 0 8px 0', color: '#111318' }}>{gem.soundAndAtmosphere.headline}</h3>
                   <p style={{ fontSize: '12.5px', color: '#374151', lineHeight: 1.55, margin: '0 0 6px 0' }}>
@@ -351,7 +351,7 @@ export default function LondonPlacePage() {
               {gem.designAndSetting && (
                 <div style={{ background: '#FAF9F6', border: '1px solid rgba(17, 19, 24, 0.07)', borderRadius: '14px', padding: '16px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#D97706', marginBottom: '6px' }}>
-                    <Sun size={14} /> Pillar 2 · Design &amp; Setting
+                    <Sun size={14} /> Design &amp; Setting
                   </div>
                   <h3 style={{ fontSize: '15px', fontWeight: 700, margin: '0 0 8px 0', color: '#111318' }}>{gem.designAndSetting.headline}</h3>
                   <p style={{ fontSize: '12.5px', color: '#374151', lineHeight: 1.55, margin: '0 0 6px 0' }}>
@@ -368,7 +368,7 @@ export default function LondonPlacePage() {
               {gem.timeOfDayShift && (
                 <div style={{ background: '#FAF9F6', border: '1px solid rgba(17, 19, 24, 0.07)', borderRadius: '14px', padding: '16px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#4F46E5', marginBottom: '6px' }}>
-                    <Clock size={14} /> Pillar 3 &amp; 5 · Time-of-Day Shift &amp; Best Time
+                    <Clock size={14} /> Time-of-Day Shift &amp; Best Time
                   </div>
                   {gem.bestWindow && (
                     <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#111318', marginBottom: '8px' }}>
@@ -386,7 +386,7 @@ export default function LondonPlacePage() {
               {gem.hostVibe && (
                 <div style={{ background: '#FAF9F6', border: '1px solid rgba(17, 19, 24, 0.07)', borderRadius: '14px', padding: '16px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#E11D74', marginBottom: '6px' }}>
-                    <Users size={14} /> Pillar 4 · Host Vibe
+                    <Users size={14} /> Host Vibe
                   </div>
                   <h3 style={{ fontSize: '15px', fontWeight: 700, margin: '0 0 8px 0', color: '#111318' }}>{gem.hostVibe.warmthVerdict}</h3>
                   <div style={{ fontSize: '12.5px', color: '#374151', lineHeight: 1.55, display: 'flex', flexDirection: 'column', gap: '5px' }}>
@@ -416,14 +416,6 @@ export default function LondonPlacePage() {
                 <p style={{ margin: 0, fontSize: '13.5px', color: '#78350F', lineHeight: 1.6 }}>{gem.insiderTip}</p>
               </div>
             )}
-            {gem.skipThisIf && (
-              <div style={{ background: '#FFF1F2', border: '1px solid #FDA4AF', borderRadius: '16px', padding: '18px' }}>
-                <div style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#BE123C', marginBottom: '6px' }}>
-                  Honest Trade-Off · Skip If…
-                </div>
-                <p style={{ margin: 0, fontSize: '13.5px', color: '#9F1239', lineHeight: 1.6 }}>{gem.skipThisIf}</p>
-              </div>
-            )}
           </section>
 
           {/* Closest Verified Stays */}
@@ -451,7 +443,7 @@ export default function LondonPlacePage() {
                         <div style={{ fontSize: '11.5px', color: '#6B7280' }}>{stay.walkability}</div>
                       </div>
                       <Link to={stayUrl} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '12px', fontWeight: 700, color: '#4F46E5', textDecoration: 'none' }}>
-                        <span>View Stay Signature &amp; Live Rates</span>
+                        <span>View Hotel Guide &amp; Live Rates</span>
                         <ArrowRight size={13} />
                       </Link>
                     </article>

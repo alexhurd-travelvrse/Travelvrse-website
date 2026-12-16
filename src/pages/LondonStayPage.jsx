@@ -4,7 +4,6 @@ import { Helmet } from 'react-helmet-async';
 import {
   ArrowLeft,
   ArrowRight,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Clock,
@@ -117,10 +116,10 @@ export default function LondonStayPage() {
           }}
         >
           <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '30px', marginBottom: '10px', color: '#111318' }}>
-            Hotel Vibe Signature Not Found
+            Hotel Stay Guide Not Found
           </h1>
           <p style={{ color: '#4B5563', maxWidth: '480px', marginBottom: '20px', lineHeight: 1.6 }}>
-            We could not find that property signature. Explore our verified London neighbourhood guides instead.
+            We could not find that hotel stay guide. Explore our verified London neighbourhood guides instead.
           </p>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
             <Link
@@ -282,7 +281,7 @@ export default function LondonStayPage() {
                 color: '#111318'
               }}
             >
-              {stay.name}: 5-Pillar Vibe Signature &amp; Stay Guide
+              {stay.name} — {hood.cityName} Stay Guide
             </h1>
 
             <p style={{ fontSize: '15px', color: '#374151', lineHeight: 1.55, margin: '0 0 8px 0', maxWidth: '880px' }}>
@@ -664,7 +663,7 @@ export default function LondonStayPage() {
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '12px', marginBottom: '16px' }}>
               <div>
                 <div style={{ fontSize: '10.5px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.14em', color: '#FF5733', marginBottom: '4px' }}>
-                  Atmosvibe Property Vibe Signature · {stay.postcode || hood.postcode}
+                  On-Foot Stay Breakdown · {stay.postcode || hood.postcode}
                 </div>
                 <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '22px', fontWeight: 600, margin: 0, color: '#111318' }}>
                   How {stay.name} Actually Feels
@@ -704,7 +703,7 @@ export default function LondonStayPage() {
               {stay.sleepAndSound && (
                 <div style={{ background: '#FAF9F6', border: '1px solid rgba(17, 19, 24, 0.07)', borderRadius: '14px', padding: '16px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#059669', marginBottom: '6px' }}>
-                    <Volume2 size={14} /> Pillar 1 · Sleep &amp; Sound
+                    <Volume2 size={14} /> Sleep &amp; Sound
                   </div>
                   <h3 style={{ fontSize: '15px', fontWeight: 700, margin: '0 0 8px 0', color: '#111318' }}>{stay.sleepAndSound.headline}</h3>
                   <p style={{ fontSize: '12.5px', color: '#374151', lineHeight: 1.55, margin: '0 0 6px 0' }}>{stay.sleepAndSound.bedroomQuiet}</p>
@@ -718,7 +717,7 @@ export default function LondonStayPage() {
               {stay.designAndLight && (
                 <div style={{ background: '#FAF9F6', border: '1px solid rgba(17, 19, 24, 0.07)', borderRadius: '14px', padding: '16px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#D97706', marginBottom: '6px' }}>
-                    <Sun size={14} /> Pillar 2 · Design &amp; Light
+                    <Sun size={14} /> Design &amp; Light
                   </div>
                   <h3 style={{ fontSize: '15px', fontWeight: 700, margin: '0 0 8px 0', color: '#111318' }}>{stay.designAndLight.headline}</h3>
                   <p style={{ fontSize: '12.5px', color: '#374151', lineHeight: 1.55, margin: '0 0 6px 0' }}>
@@ -733,7 +732,7 @@ export default function LondonStayPage() {
               {stay.timeOfDayShift && (
                 <div style={{ background: '#FAF9F6', border: '1px solid rgba(17, 19, 24, 0.07)', borderRadius: '14px', padding: '16px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#4F46E5', marginBottom: '6px' }}>
-                    <Clock size={14} /> Pillar 3 &amp; 5 · Time-of-Day Shift &amp; Best Time
+                    <Clock size={14} /> Time-of-Day Shift &amp; Best Time
                   </div>
                   {stay.bestWindow && (
                     <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#111318', marginBottom: '8px' }}>
@@ -751,7 +750,7 @@ export default function LondonStayPage() {
               {stay.hostVibe && (
                 <div style={{ background: '#FAF9F6', border: '1px solid rgba(17, 19, 24, 0.07)', borderRadius: '14px', padding: '16px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#E11D74', marginBottom: '6px' }}>
-                    <Users size={14} /> Pillar 4 · Host Vibe &amp; Crowd
+                    <Users size={14} /> Host Vibe &amp; Crowd
                   </div>
                   <h3 style={{ fontSize: '15px', fontWeight: 700, margin: '0 0 8px 0', color: '#111318' }}>{stay.hostVibe.warmthVerdict}</h3>
                   <div style={{ fontSize: '12.5px', color: '#374151', lineHeight: 1.55, display: 'flex', flexDirection: 'column', gap: '5px' }}>
@@ -780,24 +779,6 @@ export default function LondonStayPage() {
                 <strong>60-Metre Local Pairing:</strong> {stay.sixtyMetrePairing}
               </div>
             )}
-          </section>
-
-          {/* Honest Fit Cards */}
-          <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px' }}>
-            <div style={{ background: '#ECFDF5', border: '1px solid #6EE7B7', borderRadius: '16px', padding: '18px' }}>
-              <div style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#059669', marginBottom: '6px' }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                  <CheckCircle2 size={14} /> Love This Stay If…
-                </span>
-              </div>
-              <p style={{ margin: 0, fontSize: '13.5px', color: '#065F46', lineHeight: 1.6 }}>{stay.loveThisIf}</p>
-            </div>
-            <div style={{ background: '#FFF1F2', border: '1px solid #FDA4AF', borderRadius: '16px', padding: '18px' }}>
-              <div style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#BE123C', marginBottom: '6px' }}>
-                Honest Trade-Off · Skip If…
-              </div>
-              <p style={{ margin: 0, fontSize: '13.5px', color: '#9F1239', lineHeight: 1.6 }}>{stay.avoidThisIf}</p>
-            </div>
           </section>
 
           {/* On-Site Spaces & Dining */}
@@ -855,7 +836,7 @@ export default function LondonStayPage() {
                         <p style={{ margin: 0, fontSize: '12.5px', color: '#374151', lineHeight: 1.5 }}>{gem.desc}</p>
                       </div>
                       <Link to={gemUrl} style={{ fontSize: '12px', fontWeight: 700, color: '#4F46E5', textDecoration: 'none' }}>
-                        View Local Gem Vibe Signature →
+                        View Local Spot Guide →
                       </Link>
                     </article>
                   );

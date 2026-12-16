@@ -18,6 +18,7 @@ export const CANONICAL_MOODS = {
   unwind: {
     id: 'unwind',
     label: 'Unwind',
+    shortCue: 'Calm & Parks',
     motivation: 'restore',
     description: 'Restore energy, slow down and escape everyday pressure.',
     musicMood: 'calm',
@@ -38,6 +39,7 @@ export const CANONICAL_MOODS = {
   awe: {
     id: 'awe',
     label: 'Awe',
+    shortCue: 'Skyline & Views',
     motivation: 'wonder',
     description: 'Scale, skyline views, landmark moments and genuine emotional impact.',
     musicMood: 'buzz',
@@ -56,6 +58,7 @@ export const CANONICAL_MOODS = {
   play: {
     id: 'play',
     label: 'Play',
+    shortCue: 'Street & Buzz',
     motivation: 'participate',
     description: 'Lively markets, street culture, spontaneous fun and participatory energy.',
     musicMood: 'buzz',
@@ -74,6 +77,7 @@ export const CANONICAL_MOODS = {
   connect: {
     id: 'connect',
     label: 'Connect',
+    shortCue: 'Social & Food',
     motivation: 'belong',
     description: 'Warm neighbourhood life, sociable cafés, shared tables and human welcome.',
     musicMood: 'buzz',
@@ -93,6 +97,7 @@ export const CANONICAL_MOODS = {
   nostalgia: {
     id: 'nostalgia',
     label: 'Nostalgia',
+    shortCue: 'Heritage & Pubs',
     motivation: 'heritage',
     description: 'Patina, vintage finds, historic pubs, vinyl and enduring local character.',
     musicMood: 'calm',
@@ -111,6 +116,7 @@ export const CANONICAL_MOODS = {
   curiosity: {
     id: 'curiosity',
     label: 'Curiosity',
+    shortCue: 'Hidden Gems',
     motivation: 'discover',
     description: 'Discover something unexpected — indie makers, galleries and lesser-known streets.',
     musicMood: 'calm',
@@ -129,7 +135,8 @@ export const CANONICAL_MOODS = {
   },
   expressive: {
     id: 'expressive',
-    label: 'Style & Scene',
+    label: 'Design-Led',
+    shortCue: 'Bold & Stylish',
     motivation: 'identity_expression',
     description: 'Distinctive design, strong visual identity and places with unmistakable atmosphere.',
     musicMood: 'buzz',

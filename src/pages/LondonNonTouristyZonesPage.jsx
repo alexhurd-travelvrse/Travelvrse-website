@@ -220,7 +220,7 @@ export default function LondonNonTouristyZonesPage() {
                     color: '#111318'
                   }}
                 >
-                  Non-Touristy {hood.cityName}, London — Quiet Local Zones &amp; Vibe Signature
+                  Non-Touristy {hood.cityName}, London — Quiet Local Zones &amp; Guide
                 </h1>
                 <p style={{ fontSize: '14.5px', color: '#374151', lineHeight: 1.6, margin: '0 0 10px 0' }}>
                   <strong style={{ color: '#B45309' }}>Skip:</strong> {zoneProfile.avoidStrip}.
@@ -391,7 +391,7 @@ export default function LondonNonTouristyZonesPage() {
                           gap: '6px'
                         }}
                       >
-                        <span>Read full {z.name} Vibe Signature</span>
+                        <span>Read full {z.name} guide</span>
                         <ArrowRight size={13} />
                       </Link>
                     </div>
@@ -414,7 +414,7 @@ export default function LondonNonTouristyZonesPage() {
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '12px', marginBottom: '16px' }}>
               <div>
                 <div style={{ fontSize: '10.5px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.14em', color: '#059669', marginBottom: '4px' }}>
-                  Atmosvibe 5-Pillar Zone Vibe Signature · {hood.postcode}
+                  On-Foot Local Feel · {hood.postcode}
                 </div>
                 <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '22px', fontWeight: 600, margin: 0, color: '#111318' }}>
                   How Non-Touristy {hood.cityName} Actually Feels
@@ -525,7 +525,7 @@ export default function LondonNonTouristyZonesPage() {
                         </div>
                       </div>
                       <Link to={stayUrl} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '12px', fontWeight: 700, color: '#4F46E5', textDecoration: 'none' }}>
-                        <span>Read Full Stay Signature</span>
+                        <span>Read Full Hotel Guide</span>
                         <ArrowRight size={13} />
                       </Link>
                     </article>

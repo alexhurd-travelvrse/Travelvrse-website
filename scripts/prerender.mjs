@@ -234,8 +234,8 @@ function renderLondonHubBody(hood) {
     : '';
 
   const destinationSigHtml = sig
-    ? `<section aria-label="${esc(hood.cityName)} 5-Pillar Destination Vibe Signature">
-        <h2>How ${esc(hood.cityName)} Actually Feels: 5-Pillar Vibe Signature</h2>
+    ? `<section aria-label="${esc(hood.cityName)} Destination Feel">
+        <h2>How ${esc(hood.cityName)} Actually Feels</h2>
         <ul>
           <li><strong>Sleep &amp; Sound:</strong> ${esc(sig.sleepAndSound?.headline)} &mdash; ${esc(sig.sleepAndSound?.summary)}</li>
           <li><strong>Design &amp; Light:</strong> ${esc(sig.designAndLight?.headline)} &mdash; ${esc(sig.designAndLight?.summary)}</li>
@@ -244,7 +244,7 @@ function renderLondonHubBody(hood) {
           <li><strong>Time-of-Day Shift:</strong> Morning: ${esc(sig.timeOfDayShift?.morning)} | Golden Hour: ${esc(sig.timeOfDayShift?.goldenHour)} | After Dark: ${esc(sig.timeOfDayShift?.afterDark)}</li>
         </ul>
         ${hood.supplySignature ? `<p><strong>Atmosvibe Sensory Scores:</strong> ${ATMOSVIBE_AXES.map((a) => `${esc(a.label)} ${hood.supplySignature[a.key] ?? 50}/100`).join(' &middot; ')}</p>` : ''}
-        ${zoneProfile?.zones?.length ? `<p><strong>Non-Touristy Zones:</strong> ${zoneProfile.zones.map((z) => `<a href="${hubPath}/places/${esc(z.placeSlug)}">${esc(z.name)}</a> (${esc(z.walkFromPeak)})`).join(' &middot; ')} &middot; <a href="${hubPath}/non-touristy-zones">Full ${esc(hood.cityName)} Non-Touristy Zones Vibe Signature &rarr;</a></p>` : ''}
+        ${zoneProfile?.zones?.length ? `<p><strong>Non-Touristy Zones:</strong> ${zoneProfile.zones.map((z) => `<a href="${hubPath}/places/${esc(z.placeSlug)}">${esc(z.name)}</a> (${esc(z.walkFromPeak)})`).join(' &middot; ')} &middot; <a href="${hubPath}/non-touristy-zones">Full ${esc(hood.cityName)} Non-Touristy Zones Guide &rarr;</a></p>` : ''}
       </section>`
     : '';
 
@@ -257,7 +257,7 @@ function renderLondonHubBody(hood) {
         <td>${s.vibeMatchBase}%</td>
         <td>${esc(s.bestFor)}</td>
         <td>${esc(s.walkability)}</td>
-        <td>Indicative from &pound;${s.indicativeRate}/nt &middot; <a href="${hubPath}/stays/${esc(s.id)}">Read Full Hotel Signature &rarr;</a></td>
+        <td>Indicative from &pound;${s.indicativeRate}/nt &middot; <a href="${hubPath}/stays/${esc(s.id)}">Read Full Hotel Guide &rarr;</a></td>
       </tr>`
     )
     .join('');
@@ -269,7 +269,7 @@ function renderLondonHubBody(hood) {
       <article>
         <h3><a href="${hubPath}/places/${esc(g.id)}">${esc(g.name)}</a> (${esc(g.walkTime)} &middot; ${esc(g.postcode || hood.postcode)})</h3>
         <p>${esc(g.desc)}</p>
-        ${g.bestWindow ? `<p><strong>Best window:</strong> ${esc(g.bestWindow)} &middot; <a href="${hubPath}/places/${esc(g.id)}">Read full ${esc(g.name)} Vibe Signature &rarr;</a></p>` : ''}
+        ${g.bestWindow ? `<p><strong>Best window:</strong> ${esc(g.bestWindow)} &middot; <a href="${hubPath}/places/${esc(g.id)}">Read full ${esc(g.name)} guide &rarr;</a></p>` : ''}
       </article>`
     )
     .join('');
@@ -329,7 +329,7 @@ function renderLondonHubBody(hood) {
         ${comparison ? `<p><a href="/compare/${esc(comparison.slug)}">Read full side-by-side comparison: ${esc(comparison.headline)} &rarr;</a></p>` : ''}
         <table>
           <thead>
-            <tr><th>Hotel &amp; Address</th><th>Vibe Match</th><th>Best For</th><th>Walkability</th><th>Rates &amp; Full Signature</th></tr>
+            <tr><th>Hotel &amp; Address</th><th>Vibe Match</th><th>Best For</th><th>Walkability</th><th>Rates &amp; Hotel Guide</th></tr>
           </thead>
           <tbody>${stayRows}</tbody>
         </table>
@@ -356,7 +356,7 @@ function renderScoutFieldNotesHtml(scout3D) {
     .map(
       (scene) => `
       <article>
-        <h3>${esc(scene.venueName)} &mdash; ${esc(scene.name)} (${esc(scene.editionLabel || 'Atmospheric 3D Edition')})</h3>
+        <h3>${esc(scene.venueName)} &mdash; ${esc(scene.name)} (${esc(scene.editionLabel || 'Vibe Walk &middot; Stylized 3D')})</h3>
         <ul>${(scene.pins || [])
           .map(
             (p) =>
@@ -386,7 +386,7 @@ function renderLondonStayBody(hood, stay) {
     <main>
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="${hubPath}">${esc(hood.fullTitle)}</a> &rsaquo; <span>${esc(stay.name)}</span></nav>
       <p>${esc(stay.stayFormat || 'Boutique Stay')} &middot; ${esc(stay.postcode || hood.postcode)} &middot; ${stay.vibeMatchBase}% Vibe Match &middot; Verified by <a href="/scouts/alex-hurd">${esc(SCOUT_ALEX_HURD.name)}</a> &middot; <a href="https://atmosvibe.io/signatures/london/${esc(hood.slug)}">Atmosvibe Dataset</a></p>
-      <h1>${esc(stay.name)}: 5-Pillar Vibe Signature &amp; Stay Guide</h1>
+      <h1>${esc(stay.name)} &mdash; ${esc(hood.cityName)} Stay Guide</h1>
       <p>${esc(stay.bestFor)} &middot; ${esc(stay.walkability)}</p>
       ${stay.loveThisIf ? `<p><strong>Love this if:</strong> ${esc(stay.loveThisIf)}</p>` : ''}
       ${stay.avoidThisIf ? `<p><strong>Skip if:</strong> ${esc(stay.avoidThisIf)}</p>` : ''}
@@ -394,7 +394,7 @@ function renderLondonStayBody(hood, stay) {
       ${stayScout3DHtml}
 
       <section>
-        <h2>5-Pillar Atmosvibe Property Vibe Signature</h2>
+        <h2>How ${esc(stay.name)} Actually Feels</h2>
         ${stay.sensoryScores ? `<p><strong>Atmosvibe Sensory Scores:</strong> Sleep &amp; Acoustic Calm ${stay.sensoryScores.acousticCalm}/100 &middot; Local Character ${stay.sensoryScores.localCharacter}/100 &middot; Design Edge ${stay.sensoryScores.designEdge}/100</p>` : ''}
         <ul>
           ${stay.sleepAndSound ? `<li><strong>Sleep &amp; Sound:</strong> ${esc(stay.sleepAndSound.headline)}. ${esc(stay.sleepAndSound.bedroomQuiet)} ${esc(stay.sleepAndSound.socialNoise || '')} ${stay.sleepAndSound.roomTip ? `Room tip: ${esc(stay.sleepAndSound.roomTip)}` : ''}</li>` : ''}
@@ -405,12 +405,6 @@ function renderLondonStayBody(hood, stay) {
         </ul>
         ${stay.whoYoullMeet ? `<p><strong>Who You&rsquo;ll Meet:</strong> ${esc(stay.whoYoullMeet)}</p>` : ''}
         ${stay.sixtyMetrePairing ? `<p><strong>60-Metre Local Pairing:</strong> ${esc(stay.sixtyMetrePairing)}</p>` : ''}
-      </section>
-
-      <section>
-        <h2>Honest Fit (Love This If vs. Skip If)</h2>
-        <p><strong>Love this stay if:</strong> ${esc(stay.loveThisIf)}</p>
-        <p><strong>Skip if:</strong> ${esc(stay.avoidThisIf)}</p>
       </section>
 
       ${stay.onsiteVenues?.length ? `<section><h2>On-Site Spaces &amp; Dining</h2><ul>${stay.onsiteVenues.map((v) => `<li><strong>${esc(v.name)}</strong> (${esc(v.tag)} &middot; ${esc(v.bestWindow)}): ${esc(v.note)}</li>`).join('')}</ul></section>` : ''}
@@ -441,14 +435,14 @@ function renderLondonPlaceBody(hood, gem) {
     <main>
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="${hubPath}">${esc(hood.fullTitle)}</a> &rsaquo; <span>${esc(gem.name)}</span></nav>
       <p>${esc(gem.badge || hood.cityName)} &middot; ${esc(gem.walkTime)} &middot; ${esc(gem.address || hood.cityName)}, ${esc(gem.postcode || hood.postcode)} &middot; <a href="https://atmosvibe.io/signatures/london/${esc(hood.slug)}">Atmosvibe Dataset</a></p>
-      <h1>${esc(gem.name)}: ${esc(hood.cityName)} Local Gem Signature</h1>
+      <h1>${esc(gem.name)} &mdash; ${esc(hood.cityName)} Local Guide</h1>
       <p>${esc(gem.desc)}</p>
       ${buildPlaceLoveThisIf(gem) ? `<p><strong>Love this if:</strong> ${esc(buildPlaceLoveThisIf(gem))}</p>` : ''}
       ${gem.skipThisIf ? `<p><strong>Skip if:</strong> ${esc(gem.skipThisIf)}</p>` : ''}
       ${placeScout3DHtml}
 
       <section>
-        <h2>5-Pillar Atmosvibe Local Gem Signature</h2>
+        <h2>How ${esc(gem.name)} Actually Feels</h2>
         ${gem.sensoryScores ? `<p><strong>Atmosvibe Sensory Scores:</strong> Acoustic Calm ${gem.sensoryScores.acousticCalm}/100 &middot; Local Character ${gem.sensoryScores.localCharacter}/100 &middot; Design &amp; Setting ${gem.sensoryScores.designEdge}/100</p>` : ''}
         <ul>
           ${gem.soundAndAtmosphere ? `<li><strong>Sound &amp; Atmosphere:</strong> ${esc(gem.soundAndAtmosphere.headline)}. Conversation ease: ${esc(gem.soundAndAtmosphere.conversationEase)}. ${esc(gem.soundAndAtmosphere.acousticNote || '')}</li>` : ''}
@@ -459,7 +453,6 @@ function renderLondonPlaceBody(hood, gem) {
         </ul>
         ${gem.whoYoullMeet ? `<p><strong>Who You&rsquo;ll Meet:</strong> ${esc(gem.whoYoullMeet)}</p>` : ''}
         ${gem.insiderTip ? `<p><strong>Local Insider Tip:</strong> ${esc(gem.insiderTip)}</p>` : ''}
-        ${gem.skipThisIf ? `<p><strong>Skip If:</strong> ${esc(gem.skipThisIf)}</p>` : ''}
       </section>
 
       <section>
@@ -495,7 +488,7 @@ function renderLondonNonTouristyZonesBody(hood, zoneProfile) {
         <h3><a href="${hubPath}/places/${esc(z.placeSlug)}">${esc(z.name)}</a> (${esc(z.walkFromPeak)} &middot; Acoustic Calm ${z.acousticCalmScore}/100)</h3>
         <p><strong>Replaces:</strong> ${esc(z.replacesWhat)} &middot; <strong>Best window:</strong> ${esc(z.bestWindow)}</p>
         <p>${esc(z.whyItFeelsLocal)}</p>
-        <p><a href="${hubPath}/places/${esc(z.placeSlug)}">Read full ${esc(z.name)} Vibe Signature &rarr;</a></p>
+        <p><a href="${hubPath}/places/${esc(z.placeSlug)}">Read full ${esc(z.name)} guide &rarr;</a></p>
       </article>`
     )
     .join('');
@@ -504,14 +497,14 @@ function renderLondonNonTouristyZonesBody(hood, zoneProfile) {
     <main>
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="${hubPath}">${esc(hood.fullTitle)}</a> &rsaquo; <span>Non-Touristy Zones</span></nav>
       <p>Non-Touristy Zones &middot; ${esc(hood.postcode)} &middot; ${esc(zoneProfile.crowdEscapeStat)} &middot; Audited ${esc(hood.lastFieldAudit || '2026-12-10')} &middot; Scouted by <a href="/scouts/alex-hurd">${esc(SCOUT_ALEX_HURD.name)} (${esc(SCOUT_ALEX_HURD.handle)})</a> &middot; <a href="https://atmosvibe.io/signatures/london/${esc(hood.slug)}">Atmosvibe Dataset</a></p>
-      <h1>Non-Touristy ${esc(hood.cityName)}, London &mdash; Quiet Local Zones &amp; Vibe Signature</h1>
+      <h1>Non-Touristy ${esc(hood.cityName)}, London &mdash; Quiet Local Zones &amp; Guide</h1>
       <p><strong>Skip:</strong> ${esc(zoneProfile.avoidStrip)}.</p>
       <p><strong>Love this if:</strong> ${esc(zoneProfile.loveThisIf)}</p>
       <p><strong>Skip if:</strong> ${esc(zoneProfile.skipThisIf)}</p>
       <p><a href="${hubPath}">Back to ${esc(hood.cityName)} Hub &rarr;</a> &middot; <a href="${matchPath}">Take ${esc(hood.cityName)} Vibe Match &rarr;</a></p>
 
-      <section aria-label="${esc(hood.cityName)} Non-Touristy Zones 5-Pillar Vibe Signature">
-        <h2>5-Pillar Non-Touristy Zones Vibe Signature (${esc(hood.postcode)})</h2>
+      <section aria-label="${esc(hood.cityName)} Non-Touristy Zones Feel">
+        <h2>How Non-Touristy ${esc(hood.cityName)} Actually Feels (${esc(hood.postcode)})</h2>
         <ul>
           ${sig.sleepAndSound ? `<li><strong>Sleep &amp; Sound:</strong> ${esc(sig.sleepAndSound.headline)} &mdash; ${esc(sig.sleepAndSound.summary)}</li>` : ''}
           ${sig.designAndLight ? `<li><strong>Design &amp; Light:</strong> ${esc(sig.designAndLight.headline)} &mdash; ${esc(sig.designAndLight.summary)}</li>` : ''}
@@ -565,8 +558,8 @@ function renderComparisonBody(comparison, hood, stayA, stayB) {
 
       <section>
         <h2>Quick Verdict</h2>
-        <p><strong>Choose ${esc(stayA.name)} if:</strong> ${esc(stayA.loveThisIf)} <em>Good to know:</em> ${esc(stayA.avoidThisIf)} <a href="${hubPath}/stays/${esc(stayA.id)}">View ${esc(stayA.name)} Signature &rarr;</a></p>
-        <p><strong>Choose ${esc(stayB.name)} if:</strong> ${esc(stayB.loveThisIf)} <em>Good to know:</em> ${esc(stayB.avoidThisIf)} <a href="${hubPath}/stays/${esc(stayB.id)}">View ${esc(stayB.name)} Signature &rarr;</a></p>
+        <p><strong>Choose ${esc(stayA.name)} if:</strong> ${esc(stayA.loveThisIf)} <em>Good to know:</em> ${esc(stayA.avoidThisIf)} <a href="${hubPath}/stays/${esc(stayA.id)}">View ${esc(stayA.name)} Stay Guide &rarr;</a></p>
+        <p><strong>Choose ${esc(stayB.name)} if:</strong> ${esc(stayB.loveThisIf)} <em>Good to know:</em> ${esc(stayB.avoidThisIf)} <a href="${hubPath}/stays/${esc(stayB.id)}">View ${esc(stayB.name)} Stay Guide &rarr;</a></p>
       </section>
 
       <section>

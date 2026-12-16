@@ -3695,7 +3695,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {isMobileViewport && (
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '-6px', fontSize: '11.5px', color: '#94a3b8', fontWeight: 700 }}>
-                <span>3 South Bank vibe signatures</span>
+                <span>3 South Bank vibes</span>
                 <span style={{ color: '#7dd3fc' }}>Swipe vibes →</span>
               </div>
             )}

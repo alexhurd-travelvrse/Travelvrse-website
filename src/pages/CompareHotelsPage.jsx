@@ -290,7 +290,7 @@ export default function CompareHotelsPage() {
                 </div>
               </div>
               <Link to={stayAPath} style={{ fontSize: '13px', fontWeight: 700, color: '#4F46E5', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                <span>Explore {stayA.name} Full Vibe Signature</span>
+                <span>Explore {stayA.name} Full Stay Guide</span>
                 <ArrowRight size={13} />
               </Link>
             </div>
@@ -323,7 +323,7 @@ export default function CompareHotelsPage() {
                 </div>
               </div>
               <Link to={stayBPath} style={{ fontSize: '13px', fontWeight: 700, color: '#7C3AED', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                <span>Explore {stayB.name} Full Vibe Signature</span>
+                <span>Explore {stayB.name} Full Stay Guide</span>
                 <ArrowRight size={13} />
               </Link>
             </div>
@@ -342,7 +342,7 @@ export default function CompareHotelsPage() {
             }}
           >
             <h2 id="side-by-side-heading" style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '22px', fontWeight: 600, margin: '0 0 16px 0', color: '#111318' }}>
-              Verified Side-by-Side Comparison ({hood.postcode}) · 5-Pillar Vibe Signatures
+              Verified Side-by-Side Comparison ({hood.postcode})
             </h2>
 
             <div style={{ overflowX: 'auto' }}>

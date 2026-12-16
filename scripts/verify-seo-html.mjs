@@ -108,7 +108,8 @@ function buildTargets() {
               'Catch Live Mural Artists Painting'
             ]
           : [])
-      ]
+      ],
+      mustNotContain: ['Vibe Signature', '5-Pillar', 'Atmospheric 3D Edition']
     });
 
     const zoneProfile = getNonTouristyZonesBySlug(h.slug);
@@ -141,7 +142,8 @@ function buildTargets() {
           `Non-Touristy ${h.cityName}, London`,
           zoneProfile.avoidStrip,
           zoneProfile.loveThisIf
-        ].filter(Boolean)
+        ].filter(Boolean),
+        mustNotContain: ['Vibe Signature', '5-Pillar', 'Atmospheric 3D Edition']
       });
     }
 
@@ -165,7 +167,6 @@ function buildTargets() {
           'Host Vibe',
           'Best Time of Day',
           'Love this if:',
-          'Love this stay if:',
           'Skip if:',
           'Editorial Independence',
           'application/ld+json'
@@ -181,7 +182,8 @@ function buildTargets() {
                 'Riverside Door Shortcut'
               ]
             : [])
-        ].filter(Boolean)
+        ].filter(Boolean),
+        mustNotContain: ['Vibe Signature', '5-Pillar', 'Atmospheric 3D Edition', 'Love this stay if:']
       });
     }
 
@@ -224,7 +226,8 @@ function buildTargets() {
                 'When can you actually see street artists painting at Leake Street Arches?'
               ]
             : [])
-        ].filter(Boolean)
+        ].filter(Boolean),
+        mustNotContain: ['Vibe Signature', '5-Pillar', 'Atmospheric 3D Edition']
       });
     }
 
@@ -263,7 +266,8 @@ function buildTargets() {
         stayA?.name || '',
         stayB?.name || '',
         'application/ld+json'
-      ].filter(Boolean)
+      ].filter(Boolean),
+      mustNotContain: ['Vibe Signature', '5-Pillar', 'Atmospheric 3D Edition']
     });
   }
 

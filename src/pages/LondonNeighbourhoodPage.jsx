@@ -134,37 +134,75 @@ export default function LondonNeighbourhoodPage() {
     setDiscoveryTab('hotels');
     setPhotoIdxByStay({});
     if (!hood) return;
-    const loaded = loadPortableVibeProfile(hood.id);
-    if (loaded && loaded.city === hood.id && Array.isArray(loaded.picks) && loaded.picks.length > 0) {
+    const loaded = loadPortableVibeProfile();
+    const hasLoadedPicks = Boolean(loaded && loaded.city === hood.id && Array.isArray(loaded.picks) && loaded.picks.length > 0);
+    const derivedProfile = hasLoadedPicks
+      ? (loaded.v7Profile || deriveVibeMatchProfile(loaded.picks, surfacedMoods))
+      : null;
+
+    if (hasLoadedPicks) {
       setSavedProfile(loaded);
-      setProvisionalProfile(loaded.v7Profile || deriveVibeMatchProfile(loaded.picks, surfacedMoods));
+      setProvisionalProfile(derivedProfile);
     } else {
       setSavedProfile(null);
       setProvisionalProfile(null);
     }
+
+    const justMatched = searchParams.get('matched') === '1';
     const urlVibe = searchParams.get('vibe');
     if (urlVibe && trendSignal?.topTrendingTags?.some((t) => t.tagId === urlVibe)) {
       setActiveTrendTag(urlVibe);
     } else {
       setActiveTrendTag(null);
     }
+
     const rawUrlMood = searchParams.get('mood');
     const normUrlMood = normaliseMoodId(rawUrlMood);
     if (normUrlMood && CANONICAL_MOODS[normUrlMood]) {
       setActiveMood(normUrlMood);
       setMoodSource('user');
+    } else if (hasLoadedPicks && loaded.picks.length >= 4 && derivedProfile?.provisionalMode?.id) {
+      setActiveMood(derivedProfile.provisionalMode.id);
+      setMoodSource('vibe_match');
     } else {
       setActiveMood(null);
       setMoodSource(null);
     }
+
     const urlScene = searchParams.get('scene');
-    setScenePreference(urlScene && SCENE_PREFERENCES[urlScene] ? urlScene : 'balanced');
+    if (urlScene && SCENE_PREFERENCES[urlScene]) {
+      setScenePreference(urlScene);
+    } else if (justMatched && derivedProfile?.sceneLean && SCENE_PREFERENCES[derivedProfile.sceneLean]) {
+      setScenePreference(derivedProfile.sceneLean);
+    } else {
+      setScenePreference('balanced');
+    }
+
     const urlInterest = searchParams.get('interest');
     setDiscoveryInterest(urlInterest && DISCOVERY_INTERESTS[urlInterest] ? urlInterest : null);
+
     const urlAesthetic = searchParams.get('aesthetic');
-    setStayAesthetic(urlAesthetic && STAY_AESTHETICS[urlAesthetic] ? urlAesthetic : null);
+    if (urlAesthetic && STAY_AESTHETICS[urlAesthetic]) {
+      setStayAesthetic(urlAesthetic);
+    } else if (justMatched && derivedProfile?.stayAesthetic && STAY_AESTHETICS[derivedProfile.stayAesthetic]) {
+      setStayAesthetic(derivedProfile.stayAesthetic);
+    } else {
+      setStayAesthetic(null);
+    }
+
     setAcousticPreference(null);
     setExcludedTraits([]);
+
+    if (justMatched) {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.delete('matched');
+          return next;
+        },
+        { replace: true }
+      );
+    }
   }, [slug, hood, trendSignal, surfacedMoods]);
 
   const handleSelectTrendTag = (tagId) => {
@@ -246,6 +284,39 @@ export default function LondonNeighbourhoodPage() {
   const handleConfirmMood = (moodId) => {
     if (!moodId) return;
     handleSelectMood(moodId, 'user');
+  };
+
+  const handleApplySavedMatch = () => {
+    if (!provisionalProfile) return;
+    const nextMood = provisionalProfile.provisionalMode?.id || null;
+    const nextScene =
+      provisionalProfile.sceneLean && SCENE_PREFERENCES[provisionalProfile.sceneLean]
+        ? provisionalProfile.sceneLean
+        : 'balanced';
+    const nextAesthetic =
+      provisionalProfile.stayAesthetic && STAY_AESTHETICS[provisionalProfile.stayAesthetic]
+        ? provisionalProfile.stayAesthetic
+        : null;
+
+    if (nextMood) {
+      setActiveMood(nextMood);
+      setMoodSource('vibe_match');
+    }
+    setScenePreference(nextScene);
+    setStayAesthetic(nextAesthetic);
+
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (nextMood) next.set('mood', nextMood);
+        if (nextScene && nextScene !== 'balanced') next.set('scene', nextScene);
+        else next.delete('scene');
+        if (nextAesthetic) next.set('aesthetic', nextAesthetic);
+        else next.delete('aesthetic');
+        return next;
+      },
+      { replace: true }
+    );
   };
 
   const handleResetAllFilters = () => {
@@ -485,6 +556,7 @@ export default function LondonNeighbourhoodPage() {
           onToggleExcludedTrait={handleToggleExcludedTrait}
           hasMatched={Boolean(savedProfile?.picks?.length >= 4)}
           provisionalProfile={provisionalProfile}
+          onApplySavedMatch={handleApplySavedMatch}
           onResetAllFilters={handleResetAllFilters}
           onOpenVibeMatch={() => setRetakeMatchSignal((n) => n + 1)}
           onOpen3DScene={scout3D ? (sceneId) => setOpen3DTrigger({ ts: Date.now(), sceneId }) : undefined}
@@ -536,7 +608,7 @@ export default function LondonNeighbourhoodPage() {
               >
                 <div>
                   <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.12em', color: '#FF5733', fontWeight: 700, marginBottom: '3px' }}>
-                    Quick Comparison · 5-Pillar Hotel Signatures
+                    Quick Comparison · Verified Hotels
                   </div>
                   <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 600, margin: 0, color: '#111318' }}>
                     Compare {hood.slug === 'south-bank' ? 'South Bank (Southbank)' : hood.cityName} Hotels Side-by-Side
@@ -665,7 +737,7 @@ export default function LondonNeighbourhoodPage() {
                       <th style={{ padding: '10px 12px' }}>Best For</th>
                       <th style={{ padding: '10px 12px' }}>Walkability</th>
                       <th style={{ padding: '10px 12px', textAlign: 'right' }}>From</th>
-                      <th style={{ padding: '10px 0 10px 12px', textAlign: 'right' }}>Signature Page</th>
+                      <th style={{ padding: '10px 0 10px 12px', textAlign: 'right' }}>Hotel Guide</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -726,7 +798,7 @@ export default function LondonNeighbourhoodPage() {
                           <td style={{ padding: '12px', textAlign: 'right', fontWeight: 700, color: '#111318', whiteSpace: 'nowrap' }}>£{rate}/nt</td>
                           <td style={{ padding: '12px 0 12px 12px', textAlign: 'right', whiteSpace: 'nowrap' }}>
                             <Link to={stayUrl} style={{ color: '#4F46E5', fontWeight: 700, fontSize: '12px', textDecoration: 'none' }}>
-                              Read Full Hotel Signature →
+                              Read Full Hotel Guide →
                             </Link>
                           </td>
                         </tr>
@@ -783,7 +855,7 @@ export default function LondonNeighbourhoodPage() {
               >
                 <div>
                   <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.12em', color: '#059669', fontWeight: 700, marginBottom: '3px' }}>
-                    Field-Checked Local Gems · 5-Pillar Vibe Signatures
+                    Field-Checked Local Gems · Zero-Chain Picks
                   </div>
                   <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 600, margin: 0, color: '#111318' }}>
                     All {hood.gems.length} Independent {hood.cityName} Local Gems
@@ -867,7 +939,7 @@ export default function LondonNeighbourhoodPage() {
                           marginTop: '4px'
                         }}
                       >
-                        <span>Read full {gem.name} Vibe Signature</span>
+                        <span>Read full {gem.name} guide</span>
                         <ArrowRight size={13} />
                       </Link>
                     </article>
@@ -987,7 +1059,7 @@ export default function LondonNeighbourhoodPage() {
                       to={`/destinations/london/${hood.slug}/non-touristy-zones`}
                       style={{ fontSize: '12px', fontWeight: 700, color: '#4F46E5', textDecoration: 'underline', textUnderlineOffset: '2px', marginLeft: '4px' }}
                     >
-                      Full Non-Touristy Zones Vibe Signature →
+                      Full Non-Touristy Zones Guide →
                     </Link>
                   </div>
                 )}

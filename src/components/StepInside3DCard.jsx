@@ -98,7 +98,7 @@ export default function StepInside3DCard({
                 padding: '3px 10px'
               }}
             >
-              <Box size={11} /> Atmospheric 3D Edition
+              <Box size={11} /> Vibe Walk · Stylized 3D
             </span>
             <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#059669' }}>
               Verified On-Foot · {activeScene.scoutHandle || '@AlexCulture'}
@@ -236,7 +236,7 @@ export default function StepInside3DCard({
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '11px', color: 'rgba(255, 255, 255, 0.8)' }}>
               <ShieldCheck size={12} color="#6EE7B7" />
-              <span>Atmospheric 3D Edition · Rooms &amp; pricing always visible above</span>
+              <span>Stylized 3D feel preview · Real 2D photos &amp; pricing always visible above</span>
             </div>
           </div>
         </div>

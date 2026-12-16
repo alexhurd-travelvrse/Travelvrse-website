@@ -135,7 +135,7 @@ export default function StepInside3DModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`${scene.venueName} ${scene.name} Atmospheric 3D Edition`}
+      aria-label={`${scene.venueName} ${scene.name} Vibe Walk · Stylized 3D`}
       style={{
         position: 'fixed',
         inset: 0,
@@ -184,7 +184,7 @@ export default function StepInside3DModal({
               }}
             >
               <Sparkles size={13} />
-              <span>{scene.editionLabel || 'Atmospheric 3D Edition'} · {scene.name}</span>
+              <span>{scene.editionLabel || 'Vibe Walk · Stylized 3D'} · {scene.name}</span>
             </div>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 700, color: '#e2e8f0' }}>
               <Loader2 size={16} />

@@ -253,6 +253,7 @@ export default function VibeConfirmationBoard({
   onConfirmMood = null,
   hasMatched = false,
   provisionalProfile = null,
+  onApplySavedMatch = null,
   onResetAllFilters = null,
   onOpenVibeMatch = null,
   onOpen3DScene = null,
@@ -862,6 +863,79 @@ export default function VibeConfirmationBoard({
     () => (provisionalProfile?.secondaryModes || []).filter((m) => m.id !== normMoodId),
     [provisionalProfile, normMoodId]
   );
+
+  const matchedModeId = hasMatched ? normaliseMoodId(provisionalProfile?.provisionalMode?.id || null) : null;
+  const matchedModeObj = matchedModeId
+    ? (surfacedMoods.find((m) => m.id === matchedModeId) || CANONICAL_MOODS[matchedModeId] || null)
+    : null;
+
+  const orderedSurfacedMoods = useMemo(() => {
+    if (!Array.isArray(surfacedMoods) || surfacedMoods.length === 0) return [];
+    if (!matchedModeId) return surfacedMoods;
+    const winnerIdx = surfacedMoods.findIndex((m) => m.id === matchedModeId);
+    if (winnerIdx <= 0) return surfacedMoods;
+    return [
+      surfacedMoods[winnerIdx],
+      ...surfacedMoods.slice(0, winnerIdx),
+      ...surfacedMoods.slice(winnerIdx + 1)
+    ];
+  }, [surfacedMoods, matchedModeId]);
+
+  const moodThumbMap = useMemo(() => {
+    const map = {};
+    const usedUrls = new Set();
+    if (heroPhoto) usedUrls.add(heroPhoto);
+
+    const getGemImg = (g) => g?.photo || g?.image || null;
+    const getStayImg = (s) => {
+      const liveFirst = s?.id && liveHotelsById?.[s.id]?.photos?.[0]?.url;
+      return s?.photo || s?.image || s?.photos?.[0]?.url || liveFirst || null;
+    };
+
+    const pickUnused = (candidates = []) => {
+      const valid = candidates.filter(Boolean);
+      const fresh = valid.find((u) => !usedUrls.has(u));
+      if (fresh) {
+        usedUrls.add(fresh);
+        return fresh;
+      }
+      return valid[0] || heroPhoto;
+    };
+
+    orderedSurfacedMoods.forEach((mood, idx) => {
+      const moodDef = CANONICAL_MOODS[mood.id] || mood;
+      const gemMatches = gemItems
+        .filter((g) => Array.isArray(g?.moodTags) && g.moodTags.includes(mood.id))
+        .map(getGemImg);
+      const stayMatches = stayItems
+        .filter((s) => Array.isArray(s?.moodTags) && s.moodTags.includes(mood.id))
+        .map(getStayImg);
+      const rankedTrends = [...(trendSignal?.topTrendingTags || [])]
+        .filter((t) => t?.tilePhoto)
+        .sort(
+          (a, b) =>
+            (moodDef?.tagRelevance?.[b.tagId] || 0) -
+            (moodDef?.tagRelevance?.[a.tagId] || 0)
+        )
+        .map((t) => t.tilePhoto);
+      const onsiteMatches = onsiteItems.map((o) => o?.photo).filter(Boolean);
+      const fallbackPool = [
+        ...gemItems.map(getGemImg),
+        ...stayItems.map(getStayImg),
+        heroPhoto
+      ];
+
+      map[mood.id] = pickUnused([
+        ...gemMatches,
+        ...stayMatches,
+        ...rankedTrends,
+        ...onsiteMatches,
+        fallbackPool[idx % Math.max(1, fallbackPool.length)]
+      ]);
+    });
+
+    return map;
+  }, [orderedSurfacedMoods, gemItems, stayItems, liveHotelsById, trendSignal, onsiteItems, heroPhoto]);
 
   const handleResetAll = () => {
     triggerVibeHaptic('tap');
@@ -1611,190 +1685,295 @@ export default function VibeConfirmationBoard({
       {/* IN CLASSIC MODE: Inline Beat 01 sits right above the filter deck */}
       {!isDestinationDeck && beforeGridSlot}
 
-      {/* ROW 2: ONE UNIFIED STICKY FILTER DECK (Single Source of Truth — Mood + Scene + Filters Drawer + Active Chips) */}
-      <div
-        className={`vcb-filter-deck ${activeMoodObj ? 'has-active-mood' : ''}`}
-        role="region"
-        aria-label={`${cityName} vibe filters`}
-      >
-        <div className="vcb-filter-primary-row">
-          {surfacedMoods.length > 0 && (
-            <div className="vcb-mood-group" role="group" aria-label="Choose a mood">
-              <span className="vcb-filter-kicker">Mood</span>
-              <button
-                type="button"
-                aria-pressed={!normMoodId}
-                className={`vcb-mood-pill is-all ${!normMoodId ? 'is-active' : ''}`}
-                onClick={() => handleSelectMood(null)}
-              >
-                All
-              </button>
-              {surfacedMoods.map((mood) => {
-                const selected = normMoodId === mood.id;
-                const moodAccent = MOOD_ACCENTS[mood.id] || getMoodAccent(mood.id);
-                return (
-                  <button
-                    key={mood.id}
-                    type="button"
-                    aria-pressed={selected}
-                    className={`vcb-mood-pill ${selected ? 'is-active' : ''}`}
-                    onClick={() => handleSelectMood(mood.id)}
-                    style={
-                      selected
-                        ? {
-                            background: moodAccent.gradient,
-                            borderColor: moodAccent.hex,
-                            color: '#FFFFFF',
-                            boxShadow: `0 6px 16px ${moodAccent.glow}`
-                          }
-                        : undefined
-                    }
-                  >
-                    {selected ? (
-                      <Check size={12} strokeWidth={3} />
-                    ) : (
-                      <span
-                        className="vcb-mood-dot"
-                        aria-hidden="true"
-                        style={{ background: moodAccent.hex }}
-                      />
-                    )}
-                    <span>{mood.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
-
-          <div className="vcb-filter-controls-right">
-            <div className="vcb-scene-segment" role="group" aria-label="Scene preference">
-              {Object.values(SCENE_PREFERENCES).map((sc) => {
-                const isSceneActive = effectiveScene === sc.id;
-                return (
-                  <button
-                    key={sc.id}
-                    type="button"
-                    aria-pressed={isSceneActive}
-                    className={`vcb-scene-btn ${isSceneActive ? 'is-active' : ''}`}
-                    onClick={() => handleSelectScene(sc.id)}
-                  >
-                    {sc.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            <button
-              type="button"
-              aria-expanded={showFiltersDrawer}
-              className={`vcb-filters-trigger-btn ${drawerFilterCount > 0 ? 'has-filters' : ''}`}
-              onClick={() => {
-                triggerVibeHaptic('tap');
-                setShowFiltersDrawer(true);
-              }}
-            >
-              <SlidersHorizontal size={14} />
-              <span>Filters</span>
-              {drawerFilterCount > 0 && (
-                <span className="vcb-filters-badge">{drawerFilterCount}</span>
+      {/* ROW 2: OPTION A VISUAL MOOD SWIPE RAIL + COMPACT UTILITY ROW */}
+      {(() => {
+        const hasNonMoodFilters = Boolean(
+          (effectiveScene && effectiveScene !== 'balanced') ||
+          activeTrendObj ||
+          drawerFilterCount > 0
+        );
+        const showActiveRow = hasNonMoodFilters || (hasMatched && secondaryModes.length > 0);
+        return (
+          <div
+            className={`vcb-filter-deck ${activeMoodObj ? 'has-active-mood' : ''}`}
+            role="region"
+            aria-label={`${cityName} mood and filter controls`}
+          >
+            <div className="vcb-deck-header">
+              <span className="vcb-filter-kicker">Set Your Mood</span>
+              {hasMatched && moodSource === 'vibe_match' && activeMoodObj ? (
+                <span className="vcb-deck-status is-matched" style={{ color: activeAccent.text }}>
+                  ✨ Matched to your 4-tap vibe
+                </span>
+              ) : (
+                <span className="vcb-deck-status">
+                  {displayGemItems.length} spots · {displayStayItems.length} stays
+                </span>
               )}
-            </button>
-          </div>
-        </div>
+            </div>
 
-        {(hasAnyActiveFilter || hasMatched) && (
-          <div className="vcb-active-row">
-            <div className="vcb-active-chips-wrap">
-              {hasAnyActiveFilter ? (
-                <>
-                  <span className="vcb-filter-kicker" style={{ color: activeAccent.text }}>
-                    {hasMatched && moodSource === 'vibe_match' ? '✨ Your match:' : 'Active:'}
-                  </span>
+            {orderedSurfacedMoods.length > 0 && (
+              <div className="vcb-mood-rail-wrap">
+                <div className="vcb-mood-rail" role="group" aria-label="Choose a mood">
+                  <button
+                    type="button"
+                    aria-pressed={!normMoodId}
+                    className={`vcb-mood-card is-all ${!normMoodId ? 'is-active' : ''}`}
+                    onClick={() => handleSelectMood(null)}
+                  >
+                    <span className="vcb-mood-thumb-wrap">
+                      <img
+                        src={heroPhoto}
+                        alt=""
+                        className="vcb-mood-thumb"
+                        decoding="async"
+                      />
+                      {!normMoodId && (
+                        <span className="vcb-mood-thumb-check" aria-hidden="true">
+                          <Check size={13} strokeWidth={3} />
+                        </span>
+                      )}
+                    </span>
+                    <span className="vcb-mood-card-text">
+                      <span className="vcb-mood-card-title">All</span>
+                      <span className="vcb-mood-card-cue">Full Guide</span>
+                    </span>
+                  </button>
 
-                  {activeMoodObj && (
-                    <button
-                      type="button"
-                      className="vcb-active-chip is-mood"
-                      aria-label={`Remove Mood: ${activeMoodObj.label}`}
-                      onClick={() => handleSelectMood(null)}
-                    >
-                      <span>Mood: {activeMoodObj.label}</span>
-                      <X size={12} />
-                    </button>
+                  {orderedSurfacedMoods.map((mood) => {
+                    const selected = normMoodId === mood.id;
+                    const isMatchedWinner = Boolean(hasMatched && matchedModeId === mood.id);
+                    const moodAccent = MOOD_ACCENTS[mood.id] || getMoodAccent(mood.id);
+                    const cue = mood.shortCue || CANONICAL_MOODS[mood.id]?.shortCue || '';
+                    const thumbSrc = moodThumbMap[mood.id] || heroPhoto;
+                    return (
+                      <button
+                        key={mood.id}
+                        type="button"
+                        aria-pressed={selected}
+                        data-mood-id={mood.id}
+                        className={`vcb-mood-card ${selected ? 'is-active' : ''} ${isMatchedWinner ? 'is-matched-winner' : ''}`}
+                        onClick={() => handleSelectMood(mood.id)}
+                        style={
+                          selected
+                            ? {
+                                background: moodAccent.gradient,
+                                borderColor: moodAccent.hex,
+                                color: '#FFFFFF',
+                                boxShadow: `0 8px 20px ${moodAccent.glow}`
+                              }
+                            : isMatchedWinner
+                              ? { borderColor: moodAccent.border }
+                              : undefined
+                        }
+                      >
+                        <span
+                          className="vcb-mood-thumb-wrap"
+                          style={{
+                            borderColor: selected ? 'rgba(255, 255, 255, 0.85)' : moodAccent.hex
+                          }}
+                        >
+                          <img
+                            src={thumbSrc}
+                            alt=""
+                            className="vcb-mood-thumb"
+                            decoding="async"
+                            onError={(e) => {
+                              if (heroPhoto && !e.currentTarget.dataset.fb) {
+                                e.currentTarget.dataset.fb = '1';
+                                e.currentTarget.src = heroPhoto;
+                              }
+                            }}
+                          />
+                          {selected && (
+                            <span className="vcb-mood-thumb-check" aria-hidden="true">
+                              <Check size={13} strokeWidth={3} />
+                            </span>
+                          )}
+                        </span>
+                        <span className="vcb-mood-card-text">
+                          <span className="vcb-mood-card-title">
+                            <span>{mood.label}</span>
+                            {isMatchedWinner && (
+                              <span
+                                className={`vcb-mood-match-tag ${selected ? 'is-on-active' : ''}`}
+                                style={!selected ? { background: moodAccent.soft, color: moodAccent.text } : undefined}
+                              >
+                                ✨ Match
+                              </span>
+                            )}
+                          </span>
+                          {cue && <span className="vcb-mood-card-cue">{cue}</span>}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            <div className="vcb-utility-row">
+              <div className="vcb-scene-group">
+                <span className="vcb-filter-kicker">Scene</span>
+                <div className="vcb-scene-segment" role="group" aria-label="Scene preference">
+                  {Object.values(SCENE_PREFERENCES).map((sc) => {
+                    const isSceneActive = effectiveScene === sc.id;
+                    return (
+                      <button
+                        key={sc.id}
+                        type="button"
+                        aria-pressed={isSceneActive}
+                        className={`vcb-scene-btn ${isSceneActive ? 'is-active' : ''}`}
+                        onClick={() => handleSelectScene(sc.id)}
+                      >
+                        {sc.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="vcb-utility-actions">
+                <button
+                  type="button"
+                  aria-expanded={showFiltersDrawer}
+                  className={`vcb-filters-trigger-btn ${drawerFilterCount > 0 ? 'has-filters' : ''}`}
+                  onClick={() => {
+                    triggerVibeHaptic('tap');
+                    setShowFiltersDrawer(true);
+                  }}
+                >
+                  <SlidersHorizontal size={14} />
+                  <span>Filters</span>
+                  {drawerFilterCount > 0 && (
+                    <span className="vcb-filters-badge">{drawerFilterCount}</span>
                   )}
+                </button>
 
-                  {effectiveScene && effectiveScene !== 'balanced' && (
-                    <button
-                      type="button"
-                      className="vcb-active-chip"
-                      aria-label={`Remove Scene: ${SCENE_PREFERENCES[effectiveScene]?.label || effectiveScene}`}
-                      onClick={() => handleSelectScene('balanced')}
-                    >
-                      <span>Scene: {SCENE_PREFERENCES[effectiveScene]?.label || effectiveScene}</span>
-                      <X size={12} />
-                    </button>
+                {hasMatched && !activeMoodObj && matchedModeObj && (
+                  <button
+                    type="button"
+                    className="vcb-apply-match-btn"
+                    onClick={() => {
+                      triggerVibeHaptic('tap');
+                      if (onApplySavedMatch) {
+                        onApplySavedMatch();
+                      } else {
+                        handleSelectMood(matchedModeObj.id, { forceConfirm: true });
+                      }
+                    }}
+                  >
+                    <Sparkles size={12} />
+                    <span>Apply {matchedModeObj.label} match</span>
+                  </button>
+                )}
+
+                {hasMatched && onOpenVibeMatch && (
+                  <button
+                    type="button"
+                    className="vcb-link-action-btn"
+                    onClick={onOpenVibeMatch}
+                  >
+                    <RefreshCw size={11} />
+                    <span>Retake</span>
+                  </button>
+                )}
+
+                {hasAnyActiveFilter && (
+                  <button
+                    type="button"
+                    className="vcb-reset-btn"
+                    onClick={handleResetAll}
+                  >
+                    Reset
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {showActiveRow && (
+              <div className="vcb-active-row">
+                <div className="vcb-active-chips-wrap">
+                  {hasNonMoodFilters && (
+                    <>
+                      <span className="vcb-filter-kicker" style={{ color: activeAccent.text }}>
+                        Refined:
+                      </span>
+
+                      {effectiveScene && effectiveScene !== 'balanced' && (
+                        <button
+                          type="button"
+                          className="vcb-active-chip"
+                          aria-label={`Remove Scene: ${SCENE_PREFERENCES[effectiveScene]?.label || effectiveScene}`}
+                          onClick={() => handleSelectScene('balanced')}
+                        >
+                          <span>Scene: {SCENE_PREFERENCES[effectiveScene]?.label || effectiveScene}</span>
+                          <X size={12} />
+                        </button>
+                      )}
+
+                      {activeTrendObj && (
+                        <button
+                          type="button"
+                          className="vcb-active-chip"
+                          aria-label={`Remove Trend: ${activeTrendObj.tag?.label || activeTrendObj.tagId}`}
+                          onClick={() => handleSelectTrendPill(null)}
+                        >
+                          <span>Trend: {activeTrendObj.tag?.label || activeTrendObj.tagId}</span>
+                          <X size={12} />
+                        </button>
+                      )}
+
+                      {effectiveInterest && (
+                        <button
+                          type="button"
+                          className="vcb-active-chip"
+                          aria-label={`Remove Interest: ${DISCOVERY_INTERESTS[effectiveInterest]?.label || effectiveInterest}`}
+                          onClick={() => handleSelectInterest(effectiveInterest)}
+                        >
+                          <span>Interest: {DISCOVERY_INTERESTS[effectiveInterest]?.label || effectiveInterest}</span>
+                          <X size={12} />
+                        </button>
+                      )}
+
+                      {effectiveAesthetic && (
+                        <button
+                          type="button"
+                          className="vcb-active-chip"
+                          aria-label={`Remove Stay: ${STAY_AESTHETICS[effectiveAesthetic]?.shortLabel || effectiveAesthetic}`}
+                          onClick={() => handleSelectAesthetic(effectiveAesthetic)}
+                        >
+                          <span>Stay: {STAY_AESTHETICS[effectiveAesthetic]?.shortLabel || effectiveAesthetic}</span>
+                          <X size={12} />
+                        </button>
+                      )}
+
+                      {effectiveAcoustic && (
+                        <button
+                          type="button"
+                          className="vcb-active-chip"
+                          aria-label={`Remove Sound: ${ACOUSTIC_PREFERENCES[effectiveAcoustic]?.label || effectiveAcoustic}`}
+                          onClick={() => handleSelectAcoustic(effectiveAcoustic)}
+                        >
+                          <span>Sound: {ACOUSTIC_PREFERENCES[effectiveAcoustic]?.label || effectiveAcoustic}</span>
+                          <X size={12} />
+                        </button>
+                      )}
+
+                      {effectiveExcluded.map((exId) => (
+                        <button
+                          key={exId}
+                          type="button"
+                          className="vcb-active-chip is-dealbreaker"
+                          aria-label={`Remove Skip: ${STAY_EXCLUSION_TRAITS[exId]?.label || exId}`}
+                          onClick={() => handleToggleExclusion(exId)}
+                        >
+                          <span>Skip: {STAY_EXCLUSION_TRAITS[exId]?.label || exId}</span>
+                          <X size={12} />
+                        </button>
+                      ))}
+                    </>
                   )}
-
-                  {activeTrendObj && (
-                    <button
-                      type="button"
-                      className="vcb-active-chip"
-                      aria-label={`Remove Trend: ${activeTrendObj.tag?.label || activeTrendObj.tagId}`}
-                      onClick={() => handleSelectTrendPill(null)}
-                    >
-                      <span>Trend: {activeTrendObj.tag?.label || activeTrendObj.tagId}</span>
-                      <X size={12} />
-                    </button>
-                  )}
-
-                  {effectiveInterest && (
-                    <button
-                      type="button"
-                      className="vcb-active-chip"
-                      aria-label={`Remove Interest: ${DISCOVERY_INTERESTS[effectiveInterest]?.label || effectiveInterest}`}
-                      onClick={() => handleSelectInterest(effectiveInterest)}
-                    >
-                      <span>Interest: {DISCOVERY_INTERESTS[effectiveInterest]?.label || effectiveInterest}</span>
-                      <X size={12} />
-                    </button>
-                  )}
-
-                  {effectiveAesthetic && (
-                    <button
-                      type="button"
-                      className="vcb-active-chip"
-                      aria-label={`Remove Stay: ${STAY_AESTHETICS[effectiveAesthetic]?.shortLabel || effectiveAesthetic}`}
-                      onClick={() => handleSelectAesthetic(effectiveAesthetic)}
-                    >
-                      <span>Stay: {STAY_AESTHETICS[effectiveAesthetic]?.shortLabel || effectiveAesthetic}</span>
-                      <X size={12} />
-                    </button>
-                  )}
-
-                  {effectiveAcoustic && (
-                    <button
-                      type="button"
-                      className="vcb-active-chip"
-                      aria-label={`Remove Sound: ${ACOUSTIC_PREFERENCES[effectiveAcoustic]?.label || effectiveAcoustic}`}
-                      onClick={() => handleSelectAcoustic(effectiveAcoustic)}
-                    >
-                      <span>Sound: {ACOUSTIC_PREFERENCES[effectiveAcoustic]?.label || effectiveAcoustic}</span>
-                      <X size={12} />
-                    </button>
-                  )}
-
-                  {effectiveExcluded.map((exId) => (
-                    <button
-                      key={exId}
-                      type="button"
-                      className="vcb-active-chip is-dealbreaker"
-                      aria-label={`Remove Skip: ${STAY_EXCLUSION_TRAITS[exId]?.label || exId}`}
-                      onClick={() => handleToggleExclusion(exId)}
-                    >
-                      <span>Skip: {STAY_EXCLUSION_TRAITS[exId]?.label || exId}</span>
-                      <X size={12} />
-                    </button>
-                  ))}
 
                   {hasMatched && secondaryModes.length > 0 && (
                     <span className="vcb-also-close-wrap">
@@ -1811,38 +1990,12 @@ export default function VibeConfirmationBoard({
                       ))}
                     </span>
                   )}
-                </>
-              ) : (
-                <span style={{ fontSize: '12px', color: '#4B5563', fontWeight: 600 }}>
-                  Showing full {cityName} deck · 4-tap match saved
-                </span>
-              )}
-            </div>
-
-            <div className="vcb-active-actions">
-              {hasMatched && onOpenVibeMatch && (
-                <button
-                  type="button"
-                  className="vcb-link-action-btn"
-                  onClick={onOpenVibeMatch}
-                >
-                  <RefreshCw size={11} />
-                  <span>Retake match</span>
-                </button>
-              )}
-              {hasAnyActiveFilter && (
-                <button
-                  type="button"
-                  className="vcb-reset-btn"
-                  onClick={handleResetAll}
-                >
-                  Reset all
-                </button>
-              )}
-            </div>
+                </div>
+              </div>
+            )}
           </div>
-        )}
-      </div>
+        );
+      })()}
 
       {/* LIVE RESULT SUMMARY LINE */}
       <p className="vcb-results-summary">
@@ -2002,7 +2155,7 @@ export default function VibeConfirmationBoard({
                     }}
                   >
                     <Sparkles size={13} />
-                    <span>Step Inside · Vibe Signature &amp; Insider Tip →</span>
+                    <span>Quick Preview &amp; Insider Tip →</span>
                   </button>
                 )}
               </div>
@@ -2218,7 +2371,7 @@ export default function VibeConfirmationBoard({
                   }}
                 >
                   <Sparkles size={13} />
-                  <span>Step Inside · Tour Vibe Signature →</span>
+                  <span>Step Inside · Tour Guide &amp; Tips →</span>
                 </button>
               )}
             </div>
@@ -2931,13 +3084,13 @@ export default function VibeConfirmationBoard({
               <div style={{ background: '#F8FAFC', border: '1px solid rgba(17,19,24,0.09)', borderRadius: '14px', padding: '16px', marginBottom: '18px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '10px', flexWrap: 'wrap' }}>
                   <div style={{ fontSize: '10.5px', fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: activeAccent.hex }}>
-                    Atmosvibe Property Signature
+                    On-Foot Stay Breakdown
                   </div>
                   <Link
                     to={`/destinations/london/${slug}/stays/${drawerStay.id}`}
                     style={{ fontSize: '12px', fontWeight: 700, color: '#4F46E5', textDecoration: 'underline', textUnderlineOffset: '2px' }}
                   >
-                    Full Hotel Signature Page →
+                    Full Hotel Guide →
                   </Link>
                 </div>
 
@@ -3082,14 +3235,14 @@ export default function VibeConfirmationBoard({
           className="vcb-overlay vcb-overlay-drawer"
           role="dialog"
           aria-modal="true"
-          aria-label={`${gemDrawer.name} Vibe Signature`}
+          aria-label={`${gemDrawer.name} Local Guide`}
           onClick={() => setGemDrawer(null)}
         >
           <div className="vcb-sheet" onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
               <div>
                 <div style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#059669' }}>
-                  Atmosvibe Local Gem Signature · {gemDrawer.badge || cityName}
+                  On-Foot Local Guide · {gemDrawer.badge || cityName}
                 </div>
                 <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '23px', fontWeight: 600, margin: '2px 0 0 0', color: '#111318' }}>
                   {gemDrawer.name}
@@ -3231,7 +3384,7 @@ export default function VibeConfirmationBoard({
                   justifyContent: 'center'
                 }}
               >
-                Full Place Signature →
+                Full Local Guide →
               </Link>
             </div>
           </div>
@@ -3244,14 +3397,14 @@ export default function VibeConfirmationBoard({
           className="vcb-overlay vcb-overlay-drawer"
           role="dialog"
           aria-modal="true"
-          aria-label={`${tourDrawer.name} Tour Vibe Signature`}
+          aria-label={`${tourDrawer.name} Tour Guide`}
           onClick={() => setTourDrawer(null)}
         >
           <div className="vcb-sheet" onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
               <div>
                 <div style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4F46E5' }}>
-                  Atmosvibe Tour Signature · {tourDrawer.category}
+                  Curated Tour Breakdown · {tourDrawer.category}
                 </div>
                 <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '22px', fontWeight: 600, margin: '2px 0 0 0', color: '#111318' }}>
                   {tourDrawer.name}

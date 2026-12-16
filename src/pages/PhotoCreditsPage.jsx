@@ -37,7 +37,7 @@ export default function PhotoCreditsPage() {
         <title>Photo Credits &amp; Open Licences | Travelvrse</title>
         <meta
           name="description"
-          content="Creative Commons photography credits, Unsplash and partner hotel disclosures, and transparent labelling for AI-assisted mood visuals across Travelvrse."
+          content="Creative Commons photography credits, Unsplash and Nuitée partner hotel disclosures, and stylized 3D Vibe Walk preview information across Travelvrse."
         />
         <link rel="canonical" href="https://www.travelvrse.com/credits" />
       </Helmet>
@@ -67,18 +67,20 @@ export default function PhotoCreditsPage() {
             </h1>
 
             <p className="edp-lead" style={{ marginBottom: '4px' }}>
-              Travelvrse pairs real licensed neighbourhood photography (Wikimedia Commons under Creative Commons and Unsplash editorial licences) with clearly labelled AI-assisted mood visuals and stylized 3D previews. Every image is attributed below.
+              All neighbourhood and editorial photography across Travelvrse is real licensed photography (Wikimedia Commons under Creative Commons / public domain, Unsplash editorial, and Nuitée hotel partners), with interactive stylized 3D Vibe Walk previews clearly labelled as 3D walkthroughs.
             </p>
 
             <nav aria-label="Credits sections" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '4px' }}>
               <a href="#licensed-photography" style={pillLinkStyle}>
                 Licensed Photography ({photoEntries.length})
               </a>
-              <a href="#ai-3d-disclosure" style={pillLinkStyle}>
-                AI-Assisted &amp; 3D Visuals ({aiEntries.length})
-              </a>
+              {aiEntries.length > 0 && (
+                <a href="#ai-3d-disclosure" style={pillLinkStyle}>
+                  Editorial &amp; 3D Visuals ({aiEntries.length})
+                </a>
+              )}
               <a href="#partner-disclosures" style={pillLinkStyle}>
-                Partner Disclosures
+                Partner &amp; 3D Disclosures
               </a>
             </nav>
           </header>
@@ -168,59 +170,61 @@ export default function PhotoCreditsPage() {
             </div>
           </section>
 
-          <section id="ai-3d-disclosure" className="edp-section" style={{ minWidth: 0 }}>
-            <div>
-              <h2 className="edp-h2">Travelvrse Original AI-Assisted Visuals &amp; Stylized 3D Previews ({aiEntries.length})</h2>
-              <p style={{ margin: '6px 0 0 0', fontSize: '13.5px', color: '#4B5563', lineHeight: 1.55, maxWidth: '820px' }}>
-                These visuals are original AI-assisted neighbourhood mood artworks and stylized 3D Vibe Walk previews created to evoke atmosphere, light, and setting — not documentary photographs of hotel bedrooms or exact architectural replicas.
-              </p>
-            </div>
+          {aiEntries.length > 0 && (
+            <section id="ai-3d-disclosure" className="edp-section" style={{ minWidth: 0 }}>
+              <div>
+                <h2 className="edp-h2">Travelvrse Editorial &amp; Stylized 3D Previews ({aiEntries.length})</h2>
+                <p style={{ margin: '6px 0 0 0', fontSize: '13.5px', color: '#4B5563', lineHeight: 1.55, maxWidth: '820px' }}>
+                  Stylized 3D Vibe Walk previews created to evoke atmosphere, light, and setting — not documentary photographs of hotel bedrooms or exact architectural replicas.
+                </p>
+              </div>
 
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
-                gap: '12px',
-                minWidth: 0,
-              }}
-            >
-              {aiEntries.map(([imgPath, meta]) => (
-                <article key={imgPath} className="edp-item-card" style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-                  <img
-                    src={imgPath}
-                    alt={`${meta.area || 'Travelvrse'} AI-assisted editorial visual`}
-                    loading="lazy"
-                    style={{
-                      width: '100%',
-                      aspectRatio: '16 / 10',
-                      objectFit: 'cover',
-                      display: 'block',
-                      background: '#F3F4F6',
-                    }}
-                  />
-                  <div style={{ padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                    <span
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
+                  gap: '12px',
+                  minWidth: 0,
+                }}
+              >
+                {aiEntries.map(([imgPath, meta]) => (
+                  <article key={imgPath} className="edp-item-card" style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+                    <img
+                      src={imgPath}
+                      alt={`${meta.area || 'Travelvrse'} stylized preview`}
+                      loading="lazy"
                       style={{
-                        fontSize: '10.5px',
-                        fontWeight: 800,
-                        letterSpacing: '0.5px',
-                        textTransform: 'uppercase',
-                        color: '#E11D74',
+                        width: '100%',
+                        aspectRatio: '16 / 10',
+                        objectFit: 'cover',
+                        display: 'block',
+                        background: '#F3F4F6',
                       }}
-                    >
-                      {(meta.area || '').replace(/-/g, ' ')}
-                    </span>
-                    <div style={{ fontSize: '12.5px', fontWeight: 700, color: '#111318', wordBreak: 'break-word' }}>
-                      {formatFileLabel(imgPath)}
+                    />
+                    <div style={{ padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                      <span
+                        style={{
+                          fontSize: '10.5px',
+                          fontWeight: 800,
+                          letterSpacing: '0.5px',
+                          textTransform: 'uppercase',
+                          color: '#E11D74',
+                        }}
+                      >
+                        {(meta.area || '').replace(/-/g, ' ')}
+                      </span>
+                      <div style={{ fontSize: '12.5px', fontWeight: 700, color: '#111318', wordBreak: 'break-word' }}>
+                        {formatFileLabel(imgPath)}
+                      </div>
+                      <div style={{ fontSize: '11.5px', color: '#4B5563', fontWeight: 600 }}>
+                        {meta.license}
+                      </div>
                     </div>
-                    <div style={{ fontSize: '11.5px', color: '#4B5563', fontWeight: 600 }}>
-                      {meta.license}
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
 
           <section id="partner-disclosures" className="edp-section" style={{ minWidth: 0 }}>
             <h2 className="edp-h2">Partner Imagery, Licences &amp; Audio Disclosures</h2>
@@ -240,10 +244,10 @@ export default function PhotoCreditsPage() {
 
               <div className="edp-sensory-item" style={{ borderLeftColor: '#E11D74' }}>
                 <div style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.7px', textTransform: 'uppercase', color: '#E11D74', marginBottom: '5px' }}>
-                  AI-Assisted Editorial &amp; Stylized 3D Visuals
+                  Stylized 3D Vibe Walk Previews
                 </div>
                 <p style={{ margin: 0, fontSize: '13px', color: '#374151', lineHeight: 1.55 }}>
-                  AI-assisted editorial visuals and interactive Gaussian Splat Vibe Walk previews are clearly labelled stylized atmosphere previews crafted to convey light, street feel, and mood rather than literal architectural surveys or hotel bedroom photographs.
+                  Interactive Gaussian Splat Vibe Walk previews are clearly labelled stylized 3D atmosphere walkthroughs crafted to convey layout, light, and street feel rather than literal architectural surveys — separate from the real licensed photography used across editorial cards, stays, and local gems.
                 </p>
               </div>
 

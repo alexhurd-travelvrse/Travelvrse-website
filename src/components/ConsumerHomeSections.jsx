@@ -32,7 +32,7 @@ const LONDON_DROPS = [
     postcode: 'London SE1',
     badge: 'LIVE · WINTER 2026',
     isLive: true,
-    photo: '/media/southbank/southbank-hero-sunlit.jpg',
+    photo: '/media/southbank/southbank-hero-sunlit.jpg?v=2',
     moods: ['Riverside', 'Culture & Art'],
     tagline: 'Misty Tate mornings, Gabriel’s Wharf makers & golden-hour Thames views.',
     scout: 'Atmosvibe Verified',
@@ -738,7 +738,7 @@ export default function ConsumerHomeSections() {
               }}
             >
               <img
-                src="/media/southbank/southbank-hero-sunlit.jpg"
+                src="/media/southbank/southbank-hero-sunlit.jpg?v=2"
                 alt="Sunlit South Bank riverside promenade looking towards the London Eye and Westminster"
                 style={{
                   width: '100%',

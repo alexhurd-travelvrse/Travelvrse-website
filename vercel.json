@@ -30,13 +30,18 @@
           "value": "noindex, nofollow, noarchive"
         }
       ]
+    },
+    {
+      "source": "/media/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
     }
   ],
   "rewrites": [
-    {
-      "source": "/media/:path*",
-      "destination": "https://pub-f19beae111f64b1cbb56703962ddb18e.r2.dev/media/:path*"
-    },
     {
       "source": "/play/:path*",
       "destination": "https://ted-lasso-vibe-challenge.vercel.app/play/:path*"

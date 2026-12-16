@@ -319,7 +319,7 @@ const Hero = () => {
                                         style={{
                                             position: 'absolute',
                                             inset: 0,
-                                            backgroundImage: 'url(/media/southbank/southbank-hero-sunlit.jpg)',
+                                            backgroundImage: 'url(/media/southbank/southbank-hero-sunlit.jpg?v=2)',
                                             backgroundSize: 'cover',
                                             backgroundPosition: 'center'
                                         }}
@@ -789,7 +789,7 @@ const Hero = () => {
                                         }}>
                                             <div style={{ position: 'relative', height: '196px', flexShrink: 0 }}>
                                                 <img
-                                                    src="/media/southbank/pull-hidden-lanes.jpg"
+                                                    src="/media/southbank/pull-hidden-lanes.jpg?v=2"
                                                     alt="Gabriel's Wharf Makers Courtyard"
                                                     style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                                                 />
@@ -930,7 +930,7 @@ const Hero = () => {
                                             flexDirection: 'column',
                                             opacity: 0.82
                                         }}>
-                                            <div style={{ position: 'relative', height: '196px', backgroundImage: 'url(/media/southbank/pull-rooftop-buzz.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+                                            <div style={{ position: 'relative', height: '196px', backgroundImage: 'url(/media/southbank/pull-rooftop-buzz.jpg?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
                                                 <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(5,11,20,0.45) 0%, transparent 50%, rgba(11,19,34,0.85) 100%)' }} />
                                                 <span style={{
                                                     position: 'absolute',

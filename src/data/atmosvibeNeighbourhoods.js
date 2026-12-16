@@ -71,7 +71,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
     seasonLabel: 'Winter 2026 Edition',
     lastFieldAudit: '2026-12-10',
     geo: { latitude: 51.5055, longitude: -0.1047 },
-    heroPhoto: '/media/southbank/southbank-hero-sunlit.jpg',
+    heroPhoto: '/media/southbank/southbank-hero-sunlit.jpg?v=2',
     tagline: 'Brutalist riverfront culture, independent maker courtyards, archival cinema and golden-hour terraces.',
     loveThisIf: 'You want world-class modern art (Tate Modern, BFI Southbank), Thames skyline walks and design-led riverfront hotels within 5 minutes of hidden maker courtyards like Gabriel’s Wharf.',
     skipThisIf: 'You want sleepy residential village streets at midday — Queen’s Walk gets busy between 12:00 and 18:00, especially on weekends and summer afternoons.',
@@ -163,7 +163,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
           label: 'STILL & SPACIOUS',
           subLabel: 'Quiet walks & room to breathe',
           whisper: 'Open riverside benches, calm archive spaces and unhurried pacing.',
-          photo: '/media/southbank/pull-misty-morning.jpg',
+          photo: '/media/southbank/pull-misty-morning.jpg?v=2',
           subCategory: 'morning_river_calm',
           dispersionType: 'temporal_dispersion',
           arousalPref: 'low',
@@ -175,7 +175,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
           label: 'LIVELY & STIMULATING',
           subLabel: 'Skyline buzz & vibrant streets',
           whisper: 'Electric gallery footfall, dusk river reflections and animated atmosphere.',
-          photo: '/media/southbank/pull-rooftop-buzz.jpg',
+          photo: '/media/southbank/pull-rooftop-buzz.jpg?v=2',
           subCategory: 'twilight_waterfront',
           dispersionType: 'temporal_dispersion',
           arousalPref: 'high',
@@ -192,7 +192,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
           label: 'EXPLORE AT YOUR PACE',
           subLabel: "Gabriel's Wharf & BFI Archives",
           whisper: 'Independent craft studios, open-air antique books and free film booths.',
-          photo: '/media/southbank/pull-hidden-lanes.jpg',
+          photo: '/media/southbank/pull-hidden-lanes.jpg?v=2',
           subCategory: 'zero_chain_courtyard',
           dispersionType: 'spatial_dispersion',
           experienceStyle: 'explore',
@@ -258,7 +258,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
         bestFor: 'Tom Dixon Design & 12th Knot Rooftop Sunsets',
         indicativeRate: 247,
         vibeMatchBase: 97,
-        image: '/media/southbank/pull-rooftop-buzz.jpg',
+        image: '/media/southbank/pull-rooftop-buzz.jpg?v=2',
         loveThisIf: 'You want iconic riverfront design, sunset cocktails at 12th Knot rooftop, Lyaness mixology and an on-site Curzon cinema.',
         avoidThisIf: 'You want a whisper-quiet residential lane — weekend evenings in the lobby and rooftop bar are lively.',
         moodTags: ['expressive', 'awe', 'play', 'connect'],
@@ -300,7 +300,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
             tag: 'Rooftop & Views',
             bestWindow: '17:00–21:00 · Golden Hour & Vinyl',
             note: '12th-floor wrap-around Thames terrace with unobstructed St Paul’s views and late-evening vinyl sets.',
-            photo: '/media/southbank/pull-rooftop-buzz.jpg'
+            photo: '/media/southbank/pull-rooftop-buzz.jpg?v=2'
           },
           {
             id: 'sea-containers-lobby-bar',
@@ -420,7 +420,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
         bestFor: 'Creative Lobby Buzz & Seabird Rooftop Views',
         indicativeRate: 218,
         vibeMatchBase: 93,
-        image: '/media/southbank/southbank-hero-sunlit.jpg',
+        image: '/media/southbank/southbank-hero-sunlit.jpg?v=2',
         loveThisIf: 'You want an industrial-chic neighbourhood hangout with Seabird rooftop seafood and quick walks to both South Bank and Borough.',
         avoidThisIf: 'You prefer oversized luxury suites over smart compact boutique rooms.',
         moodTags: ['connect', 'play', 'expressive', 'awe'],
@@ -462,7 +462,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
             tag: 'Skyline Seafood & Cocktails',
             bestWindow: '17:00–22:00 · Panorama & Oysters',
             note: 'Portuguese-Spanish seafood bar on the 14th floor with one of South London’s widest rooftop terraces.',
-            photo: '/media/southbank/pull-rooftop-buzz.jpg'
+            photo: '/media/southbank/pull-rooftop-buzz.jpg?v=2'
           },
           {
             id: 'albie-lobby-bar',
@@ -470,7 +470,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
             tag: 'Neighbourhood Living Room',
             bestWindow: '08:30–11:30 · Coffee & Workspace',
             note: 'French-Italian Riviera inspired ground-floor hangout buzzing with Southwark locals all day.',
-            photo: '/media/southbank/southbank-hero-sunlit.jpg'
+            photo: '/media/southbank/southbank-hero-sunlit.jpg?v=2'
           }
         ],
         faqs: [
@@ -894,7 +894,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
             a: 'It sits just a 5-minute walk (400m) inland behind Waterloo Station and steps from Leake Street Arches.'
           }
         ],
-        image: '/media/southbank/pull-hidden-lanes.jpg'
+        image: '/media/southbank/pull-hidden-lanes.jpg?v=2'
       },
       {
         id: 'tate-modern-winter-light',

@@ -18,7 +18,7 @@ export const LONDON_COMPARISONS = [
     anchorA: { label: 'Walk to Tate Modern', valA: '4 min walk (320m)', valB: '3 min walk (240m)' },
     anchorB: { label: 'Walk to Gabriel’s Wharf', valA: '2 min walk (120m)', valB: '5 min walk (380m)' },
     auditedLabel: 'Nov 2026',
-    ogImage: 'https://www.travelvrse.com/media/southbank/pull-rooftop-buzz.jpg',
+    ogImage: 'https://www.travelvrse.com/media/southbank/pull-rooftop-buzz.jpg?v=2',
     verdictSummary:
       'Choose Sea Containers London for Thames sunset views, 12th Knot rooftop cocktails and Tom Dixon copper theatre; choose Bankside Hotel for quiet residential-mews sleep and a calmer art-filled boutique stay.',
     faqs: [
@@ -178,7 +178,7 @@ export const LONDON_COMPARISONS = [
     anchorA: { label: 'Walk to Redchurch Street', valA: 'Direct on Redchurch / Whitby St', valB: '2 min walk' },
     anchorB: { label: 'Walk to Arnold Circus & Overground', valA: '3 min Arnold Circus • 3 min High St', valB: '3 min Arnold Circus • 3 min High St' },
     auditedLabel: 'Dec 2026',
-    ogImage: 'https://www.travelvrse.com/media/london/shoreditch/b1-right.jpg',
+    ogImage: 'https://www.travelvrse.com/media/london/shoreditch/b1-right.jpg?v=2',
     verdictSummary:
       'Choose Redchurch Townhouse for warm Soho House-style intimacy and late pasta at Cecconi’s; choose Boundary Shoreditch for bold designer loft individuality and panoramic winter sunset drinks in the heated rooftop orangery.',
     faqs: [

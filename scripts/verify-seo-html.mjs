@@ -388,9 +388,10 @@ function verifyStaticParity(targets) {
     ].filter((p) => typeof p === 'string' && (p.startsWith('/media/') || p.startsWith('/seasonal/') || p.startsWith('/assets/vibe-match/')));
 
     for (const rel of mediaPaths) {
-      if (checkedPaths.has(rel)) continue;
-      checkedPaths.add(rel);
-      const absPath = path.join(ROOT_DIR, 'public', rel.replace(/^\//, ''));
+      const cleanRel = rel.split('?')[0];
+      if (checkedPaths.has(cleanRel)) continue;
+      checkedPaths.add(cleanRel);
+      const absPath = path.join(ROOT_DIR, 'public', cleanRel.replace(/^\//, ''));
       if (!fs.existsSync(absPath)) {
         console.error(`MEDIA FAIL: referenced local asset missing at ${absPath}`);
         parityFailed = true;

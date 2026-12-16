@@ -149,7 +149,7 @@ const AboutPage = () => {
               <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: '3px', height: '280px', background: '#FAF9F6' }}>
                 <div style={{ position: 'relative', overflow: 'hidden' }}>
                   <img
-                    src="/media/southbank/southbank-hero-sunlit.jpg"
+                    src="/media/southbank/southbank-hero-sunlit.jpg?v=2"
                     alt="South Bank, London SE1"
                     style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                   />

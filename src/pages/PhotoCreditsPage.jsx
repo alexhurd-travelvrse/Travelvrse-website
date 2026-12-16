@@ -120,7 +120,7 @@ export default function PhotoCreditsPage() {
                       <tr key={imgPath} style={{ borderBottom: '1px solid rgba(17, 19, 24, 0.07)' }}>
                         <td style={{ padding: '9px 14px', width: '92px' }}>
                           <img
-                            src={imgPath}
+                            src={imgPath.startsWith('/media/') ? `${imgPath}?v=2` : imgPath}
                             alt={`${meta.area || 'Neighbourhood'} credit preview`}
                             loading="lazy"
                             style={{
@@ -190,7 +190,7 @@ export default function PhotoCreditsPage() {
                 {aiEntries.map(([imgPath, meta]) => (
                   <article key={imgPath} className="edp-item-card" style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
                     <img
-                      src={imgPath}
+                      src={imgPath.startsWith('/media/') ? `${imgPath}?v=2` : imgPath}
                       alt={`${meta.area || 'Travelvrse'} stylized preview`}
                       loading="lazy"
                       style={{

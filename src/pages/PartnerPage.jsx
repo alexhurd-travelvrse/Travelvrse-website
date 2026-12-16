@@ -416,7 +416,7 @@ const PartnerPage = () => {
                   {/* Mobile Split Duel Screen */}
                   <div style={{ position: 'relative', flex: 1, display: 'grid', gridTemplateRows: '1fr 1fr', gap: '3px', padding: '0 8px' }}>
                     <div style={{ position: 'relative', borderRadius: '14px', overflow: 'hidden' }}>
-                      <img src="/media/southbank/pull-misty-morning.jpg" alt="White-label Vibe Match morning option" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                      <img src="/media/southbank/pull-misty-morning.jpg?v=2" alt="White-label Vibe Match morning option" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                       <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,13,16,0.12) 0%, rgba(11,13,16,0.78) 100%)' }} />
                       <span style={{ position: 'absolute', bottom: '10px', left: '12px', fontSize: '12px', fontWeight: 600, color: '#ffffff' }}>
                         Quiet 8:30am Riverside
@@ -424,7 +424,7 @@ const PartnerPage = () => {
                     </div>
 
                     <div style={{ position: 'relative', borderRadius: '14px', overflow: 'hidden' }}>
-                      <img src="/media/southbank/pull-rooftop-buzz.jpg" alt="White-label Vibe Match rooftop dusk option" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                      <img src="/media/southbank/pull-rooftop-buzz.jpg?v=2" alt="White-label Vibe Match rooftop dusk option" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                       <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,13,16,0.15) 0%, rgba(11,13,16,0.82) 100%)' }} />
                       <span style={{ position: 'absolute', bottom: '10px', left: '12px', fontSize: '12px', fontWeight: 600, color: '#ffffff' }}>
                         Golden Hour Rooftop
@@ -761,7 +761,7 @@ const PartnerPage = () => {
                 >
                   <div style={{ position: 'relative', overflow: 'hidden' }}>
                     <img
-                      src="/media/southbank/pull-misty-morning.jpg"
+                      src="/media/southbank/pull-misty-morning.jpg?v=2"
                       alt="Vibe Match Option A: Quiet sunlit riverside morning"
                       style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                     />
@@ -806,7 +806,7 @@ const PartnerPage = () => {
 
                   <div style={{ position: 'relative', overflow: 'hidden' }}>
                     <img
-                      src="/media/southbank/pull-rooftop-buzz.jpg"
+                      src="/media/southbank/pull-rooftop-buzz.jpg?v=2"
                       alt="Vibe Match Option B: Candlelit rooftop dusk"
                       style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                     />

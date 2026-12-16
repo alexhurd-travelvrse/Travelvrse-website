@@ -825,7 +825,7 @@ const ROUTES = [
     title: 'All London Guides & 3D Vibe Walks | Travelvrse',
     description: 'Explore Vibe Matches, interactive 3D Vibe Walks and Atmosvibe-verified local guides across London neighbourhoods, Copenhagen and beyond.',
     canonicalUrl: `${SITE_ORIGIN}/marketplace`,
-    ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg`,
+    ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg?v=2`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -873,7 +873,7 @@ const ROUTES = [
     title: 'For Local Scouts & Creators | Travelvrse',
     description: 'Turn your neighbourhood taste into live Vibe Matches on Travelvrse, curate local stays and independent gems, and earn as a Verified Scout.',
     canonicalUrl: `${SITE_ORIGIN}/creator`,
-    ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg`,
+    ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg?v=2`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -905,7 +905,7 @@ const ROUTES = [
     title: 'White-Label Discovery for Travel Brands & DMOs | Travelvrse',
     description: 'Lift mobile booking conversion, personalisation and AI search visibility (GEO) for hotels, cruise, tour brands & DMOs on a simple licence fee.',
     canonicalUrl: `${SITE_ORIGIN}/partner`,
-    ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg`,
+    ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg?v=2`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -988,7 +988,7 @@ const ROUTES = [
     title: 'About Us & Journal | Travelvrse',
     description: 'Meet the team behind Travelvrse and Atmosvibe, and read our Vibe Insights journal on neighbourhood discovery and mobile travel conversion.',
     canonicalUrl: `${SITE_ORIGIN}/about`,
-    ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg`,
+    ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg?v=2`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [

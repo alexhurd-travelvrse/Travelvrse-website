@@ -25,13 +25,11 @@ export function getLiteApiKey() {
 }
 
 function shouldUseServerProxy() {
-    if (typeof window === 'undefined') return false;
-    const host = window.location.hostname;
-    return host !== 'localhost' && host !== '127.0.0.1';
+    return typeof window !== 'undefined';
 }
 
 async function callNuiteeApi(endpoint, { method = 'GET', query = {}, body = null } = {}) {
-    // 1. Production: call our server-side Vercel proxy (/api/nuitee) so NUITEE_API_KEY stays secret
+    // 1. Production (/api/nuitee Vercel function) & local Vite dev/preview middleware
     if (shouldUseServerProxy()) {
         try {
             const params = new URLSearchParams({ endpoint, ...query });
@@ -45,10 +43,14 @@ async function callNuiteeApi(endpoint, { method = 'GET', query = {}, body = null
             });
             const json = await res.json().catch(() => null);
             const publicKeyMode = res.headers.get('x-nuitee-mode') || 'live';
-            if (res.ok) {
+            if (res.ok && json) {
                 return { ok: true, json, mode: 'live-proxy', publicKeyMode };
             }
-            return { ok: false, json, mode: 'live-proxy', publicKeyMode, status: res.status };
+            const host = window.location.hostname;
+            const isLocalhost = host === 'localhost' || host === '127.0.0.1';
+            if (!(isLocalhost && (res.status === 404 || !json))) {
+                return { ok: false, json, mode: 'live-proxy', publicKeyMode, status: res.status };
+            }
         } catch (_) {
             // Fall back to sandbox below if proxy unavailable
         }
@@ -555,7 +557,70 @@ export async function completeSouthBankLiveBooking({
  */
 const LONDON_HOTEL_CLUTTER_RE = /(pool|bath|toilet|sink|shower|meeting|conference|boardroom|banquet|ballroom|fitness|gym|corridor|hallway|parking|elevator)/i;
 
-export async function fetchLiveLondonNuiteeFeeds(stays = [], { checkin, checkout, adults = 2 } = {}) {
+const hotelSummaryCache = new Map();
+const hotelDetailCache = new Map();
+const hotelDetailInFlight = new Map();
+const londonFeedInFlight = new Map();
+
+function curateHotelImages(hotelData, fallbackMainPhoto) {
+    const rawImgs = Array.isArray(hotelData?.hotelImages) ? hotelData.hotelImages : [];
+    const seen = new Set();
+    const curated = [];
+    for (const img of rawImgs) {
+        const url = img.urlHd || img.url;
+        if (!url || seen.has(url)) continue;
+        const cap = (img.caption || '').trim();
+        if (LONDON_HOTEL_CLUTTER_RE.test(cap)) continue;
+        seen.add(url);
+        curated.push({ url, caption: cap || hotelData?.name || 'Hotel View' });
+        if (curated.length >= 8) break;
+    }
+    const primaryPhoto = hotelData?.main_photo || fallbackMainPhoto;
+    if (curated.length === 0 && primaryPhoto) {
+        curated.push({ url: primaryPhoto, caption: hotelData?.name || 'Hotel Exterior' });
+    }
+    return curated;
+}
+
+async function fetchHotelDetailWithRetry(nuiteeId) {
+    if (hotelDetailCache.has(nuiteeId)) return hotelDetailCache.get(nuiteeId);
+    if (hotelDetailInFlight.has(nuiteeId)) return hotelDetailInFlight.get(nuiteeId);
+
+    const job = (async () => {
+        let res = await callNuiteeApi('data/hotel', { query: { hotelId: nuiteeId } }).catch(() => ({ ok: false, json: null }));
+        if (!res?.ok || !res?.json?.data) {
+            await new Promise((r) => setTimeout(r, 650));
+            res = await callNuiteeApi('data/hotel', { query: { hotelId: nuiteeId } }).catch(() => ({ ok: false, json: null }));
+        }
+        const data = res?.ok ? res.json?.data : null;
+        if (!data) return null;
+        const summary = hotelSummaryCache.get(nuiteeId);
+        const entry = {
+            photos: curateHotelImages(data, summary?.main_photo || null),
+            address: data.address || summary?.address || null,
+            starRating: data.stars || summary?.stars || null
+        };
+        hotelDetailCache.set(nuiteeId, entry);
+        return entry;
+    })();
+
+    hotelDetailInFlight.set(nuiteeId, job);
+    try {
+        return await job;
+    } finally {
+        hotelDetailInFlight.delete(nuiteeId);
+    }
+}
+
+function cloneHotelsMap(map) {
+    const out = {};
+    for (const [k, v] of Object.entries(map)) {
+        out[k] = { ...v, photos: Array.isArray(v?.photos) ? [...v.photos] : [] };
+    }
+    return out;
+}
+
+export async function fetchLiveLondonNuiteeFeeds(stays = [], { checkin, checkout, adults = 2, onPreliminary = null } = {}) {
     const validStays = (stays || []).filter((s) => Boolean(s?.nuiteeHotelId));
     if (validStays.length === 0) return { hotelsById: {}, isLive: false };
 
@@ -568,93 +633,149 @@ export async function fetchLiveLondonNuiteeFeeds(stays = [], { checkin, checkout
     );
 
     const hotelIds = validStays.map((s) => s.nuiteeHotelId);
+    const cacheKey = `${hotelIds.join(',')}|${activeCheckin}|${activeCheckout}|${Number(adults) || 2}`;
+
+    const existing = londonFeedInFlight.get(cacheKey);
+    if (existing) {
+        if (typeof onPreliminary === 'function') {
+            if (existing.preliminaryResult) {
+                onPreliminary(existing.preliminaryResult);
+            } else {
+                existing.listeners.push(onPreliminary);
+            }
+        }
+        return existing.promise;
+    }
+
     const idToStay = {};
     validStays.forEach((s) => { idToStay[s.nuiteeHotelId] = s; });
 
-    // Fetch real hotel images + live GBP rates in parallel
-    const [detailResults, ratesRes] = await Promise.all([
-        Promise.all(
-            validStays.map(async (stay) => {
-                try {
-                    const res = await callNuiteeApi('data/hotel', { query: { hotelId: stay.nuiteeHotelId } });
-                    return { stayId: stay.id, nuiteeId: stay.nuiteeHotelId, data: res.ok ? res.json?.data : null };
-                } catch {
-                    return { stayId: stay.id, nuiteeId: stay.nuiteeHotelId, data: null };
-                }
-            })
-        ),
-        callNuiteeApi('hotels/rates', {
-            method: 'POST',
-            body: {
-                hotelIds,
-                checkin: activeCheckin,
-                checkout: activeCheckout,
-                currency: 'GBP',
-                guestNationality: 'GB',
-                occupancies: [{ adults: Number(adults) || 2 }]
-            }
-        }).catch(() => ({ ok: false, json: null }))
-    ]);
-
-    const hotelsById = {};
-
-    // 1. Curate clutter-filtered real hotel photos for each stay
-    for (const det of detailResults) {
-        const rawImgs = Array.isArray(det.data?.hotelImages) ? det.data.hotelImages : [];
-        const seen = new Set();
-        const curated = [];
-        for (const img of rawImgs) {
-            const url = img.urlHd || img.url;
-            if (!url || seen.has(url)) continue;
-            const cap = (img.caption || '').trim();
-            if (LONDON_HOTEL_CLUTTER_RE.test(cap)) continue;
-            seen.add(url);
-            curated.push({ url, caption: cap || det.data?.name || 'Hotel View' });
-            if (curated.length >= 8) break;
-        }
-        // Fallback to main_photo if filter removed everything
-        if (curated.length === 0 && det.data?.main_photo) {
-            curated.push({ url: det.data.main_photo, caption: det.data?.name || 'Hotel Exterior' });
-        }
-        hotelsById[det.stayId] = {
-            nuiteeHotelId: det.nuiteeId,
-            photos: curated,
-            address: det.data?.address || null,
-            starRating: det.data?.stars || null,
-            liveRate: null,
-            roomName: null,
-            isLiveRate: false
-        };
-    }
-
-    // 2. Attach live GBP nightly rates from Nuitée
-    const rateList = Array.isArray(ratesRes?.json?.data) ? ratesRes.json.data : [];
-    for (const hRate of rateList) {
-        const stay = idToStay[hRate.hotelId];
-        if (!stay || !hotelsById[stay.id]) continue;
-        let bestTotal = Infinity;
-        let bestRoom = null;
-        for (const rt of (hRate.roomTypes || [])) {
-            const offerTotal = Number(rt?.offerRetailRate?.amount ?? rt?.rates?.[0]?.retailRate?.total?.[0]?.amount ?? Infinity);
-            if (Number.isFinite(offerTotal) && offerTotal > 0 && offerTotal < bestTotal) {
-                bestTotal = offerTotal;
-                bestRoom = rt?.rates?.[0]?.name || rt?.name || 'Curated Room';
-            }
-        }
-        if (Number.isFinite(bestTotal) && bestTotal < Infinity) {
-            hotelsById[stay.id].liveRate = Math.round(bestTotal / nights);
-            hotelsById[stay.id].roomName = bestRoom;
-            hotelsById[stay.id].isLiveRate = true;
-        }
-    }
-
-    return {
-        hotelsById,
-        checkin: activeCheckin,
-        checkout: activeCheckout,
-        nights,
-        isLive: Object.values(hotelsById).some((h) => h.photos.length > 0 || h.isLiveRate)
+    const tracker = {
+        listeners: typeof onPreliminary === 'function' ? [onPreliminary] : [],
+        preliminaryResult: null,
+        promise: null
     };
+
+    tracker.promise = (async () => {
+        // Phase 1: Single bulk hotel summary call + single rates call in parallel (zero 429 bursts)
+        const uncachedSummaryIds = hotelIds.filter((id) => !hotelSummaryCache.has(id) && !hotelDetailCache.has(id));
+        const [summaryRes, ratesRes] = await Promise.all([
+            uncachedSummaryIds.length > 0
+                ? callNuiteeApi('data/hotels', { query: { hotelIds: uncachedSummaryIds.join(',') } }).catch(() => ({ ok: false, json: null }))
+                : Promise.resolve(null),
+            callNuiteeApi('hotels/rates', {
+                method: 'POST',
+                body: {
+                    hotelIds,
+                    checkin: activeCheckin,
+                    checkout: activeCheckout,
+                    currency: 'GBP',
+                    guestNationality: 'GB',
+                    occupancies: [{ adults: Number(adults) || 2 }]
+                }
+            }).catch(() => ({ ok: false, json: null }))
+        ]);
+
+        if (summaryRes?.ok && Array.isArray(summaryRes?.json?.data)) {
+            for (const item of summaryRes.json.data) {
+                if (!item?.id) continue;
+                hotelSummaryCache.set(item.id, {
+                    main_photo: item.main_photo || null,
+                    address: item.address || null,
+                    stars: item.stars || null,
+                    name: item.name || null
+                });
+            }
+        }
+
+        const hotelsById = {};
+        for (const stay of validStays) {
+            const detail = hotelDetailCache.get(stay.nuiteeHotelId);
+            const summary = hotelSummaryCache.get(stay.nuiteeHotelId);
+            const photos = detail?.photos?.length
+                ? detail.photos
+                : (summary?.main_photo ? [{ url: summary.main_photo, caption: summary.name || stay.name }] : []);
+            hotelsById[stay.id] = {
+                nuiteeHotelId: stay.nuiteeHotelId,
+                photos,
+                address: detail?.address || summary?.address || null,
+                starRating: detail?.starRating || summary?.stars || null,
+                liveRate: null,
+                roomName: null,
+                isLiveRate: false
+            };
+        }
+
+        // Attach live GBP nightly rates from Nuitée
+        const rateList = Array.isArray(ratesRes?.json?.data) ? ratesRes.json.data : [];
+        for (const hRate of rateList) {
+            const stay = idToStay[hRate.hotelId];
+            if (!stay || !hotelsById[stay.id]) continue;
+            let bestTotal = Infinity;
+            let bestRoom = null;
+            for (const rt of (hRate.roomTypes || [])) {
+                const offerTotal = Number(rt?.offerRetailRate?.amount ?? rt?.rates?.[0]?.retailRate?.total?.[0]?.amount ?? Infinity);
+                if (Number.isFinite(offerTotal) && offerTotal > 0 && offerTotal < bestTotal) {
+                    bestTotal = offerTotal;
+                    bestRoom = rt?.rates?.[0]?.name || rt?.name || 'Curated Room';
+                }
+            }
+            if (Number.isFinite(bestTotal) && bestTotal < Infinity) {
+                hotelsById[stay.id].liveRate = Math.round(bestTotal / nights);
+                hotelsById[stay.id].roomName = bestRoom;
+                hotelsById[stay.id].isLiveRate = true;
+            }
+        }
+
+        const preliminary = {
+            hotelsById: cloneHotelsMap(hotelsById),
+            checkin: activeCheckin,
+            checkout: activeCheckout,
+            nights,
+            isLive: Object.values(hotelsById).some((h) => h.photos.length > 0 || h.isLiveRate)
+        };
+        tracker.preliminaryResult = preliminary;
+        for (const cb of tracker.listeners) {
+            try { cb(preliminary); } catch {}
+        }
+
+        // Phase 2: Paced multi-photo gallery hydration (avoids LiteAPI concurrent /data/hotel 429 bursts)
+        const missingDetailStays = validStays.filter((stay) => !hotelDetailCache.has(stay.nuiteeHotelId));
+        for (let i = 0; i < missingDetailStays.length; i++) {
+            const stay = missingDetailStays[i];
+            if (i > 0 && validStays.length > 1) {
+                await new Promise((r) => setTimeout(r, 180));
+            }
+            const detail = await fetchHotelDetailWithRetry(stay.nuiteeHotelId);
+            if (detail && hotelsById[stay.id]) {
+                const summary = hotelSummaryCache.get(stay.nuiteeHotelId);
+                const mergedPhotos = detail.photos.length > 0
+                    ? detail.photos
+                    : (summary?.main_photo ? [{ url: summary.main_photo, caption: summary.name || stay.name }] : hotelsById[stay.id].photos);
+                hotelsById[stay.id] = {
+                    ...hotelsById[stay.id],
+                    photos: mergedPhotos,
+                    address: detail.address || hotelsById[stay.id].address,
+                    starRating: detail.starRating || hotelsById[stay.id].starRating
+                };
+            }
+        }
+
+        return {
+            hotelsById: cloneHotelsMap(hotelsById),
+            checkin: activeCheckin,
+            checkout: activeCheckout,
+            nights,
+            isLive: Object.values(hotelsById).some((h) => h.photos.length > 0 || h.isLiveRate)
+        };
+    })();
+
+    londonFeedInFlight.set(cacheKey, tracker);
+    try {
+        return await tracker.promise;
+    } finally {
+        londonFeedInFlight.delete(cacheKey);
+    }
 }
 
 const VIBE_CLUTTER_RE = /\b(bath(room)?|shower|toilet|wc|sink|vanity|corridor|hallway|elevator|lift|gym|fitness|workout|meeting|conference|boardroom|banquet|parking|garage|laundry)\b/i;

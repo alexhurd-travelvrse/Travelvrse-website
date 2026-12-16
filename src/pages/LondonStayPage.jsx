@@ -4,22 +4,23 @@ import { Helmet } from 'react-helmet-async';
 import {
   ArrowLeft,
   ArrowRight,
-  Backpack,
-  Check,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Clock,
   ExternalLink,
-  MapPin,
+  Grid,
+  Heart,
   Sparkles,
+  Star,
   Sun,
   Users,
-  Volume2
+  Volume2,
+  X
 } from 'lucide-react';
 import Layout from '../components/Layout';
 import Footer from '../components/Footer';
 import FieldVerificationPanel from '../components/FieldVerificationPanel';
-import QuickAnswerFitStrip from '../components/QuickAnswerFitStrip';
 import StepInside3DCard from '../components/StepInside3DCard';
 import { useTripBackpack } from '../context/TripBackpackContext';
 import { getScout3DForStay } from '../data/southBankScoutPins';
@@ -47,6 +48,7 @@ export default function LondonStayPage() {
   const fetchKey = `${routeKey}:${tripContext.checkin}:${tripContext.checkout}:${tripContext.guests}`;
   const [liveState, setLiveState] = useState({ key: '', hotel: null });
   const [photoState, setPhotoState] = useState({ key: '', idx: 0 });
+  const [lightboxIdx, setLightboxIdx] = useState(null);
 
   const photoIdx = photoState.key === routeKey ? photoState.idx : 0;
   const setPhotoIdx = (updater) =>
@@ -58,7 +60,17 @@ export default function LondonStayPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    setLightboxIdx(null);
   }, [slug, stayId]);
+
+  useEffect(() => {
+    if (lightboxIdx === null || typeof window === 'undefined') return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxIdx(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxIdx]);
 
   useEffect(() => {
     if (!stay) return;
@@ -108,54 +120,16 @@ export default function LondonStayPage() {
           <title>Stay Not Found | Travelvrse</title>
           <meta name="robots" content="noindex" />
         </Helmet>
-        <div
-          style={{
-            minHeight: '70vh',
-            background: '#FAF9F6',
-            color: '#111318',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '48px 20px',
-            textAlign: 'center'
-          }}
-        >
-          <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '30px', marginBottom: '10px', color: '#111318' }}>
-            Hotel Stay Guide Not Found
-          </h1>
-          <p style={{ color: '#4B5563', maxWidth: '480px', marginBottom: '20px', lineHeight: 1.6 }}>
+        <div className="abnb-page" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '64px 20px', textAlign: 'center' }}>
+          <h1 className="abnb-h1" style={{ marginBottom: '10px' }}>Hotel Stay Guide Not Found</h1>
+          <p className="abnb-lead" style={{ maxWidth: '480px', marginBottom: '22px' }}>
             We could not find that hotel stay guide. Explore our verified London neighbourhood guides instead.
           </p>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
-            <Link
-              to="/destinations/london/south-bank"
-              style={{
-                padding: '11px 18px',
-                borderRadius: '999px',
-                background: 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)',
-                color: '#FFFFFF',
-                fontWeight: 700,
-                fontSize: '13px',
-                textDecoration: 'none',
-                boxShadow: '0 8px 20px rgba(225, 29, 116, 0.25)'
-              }}
-            >
+            <Link to="/destinations/london/south-bank" className="abnb-rose-btn">
               Explore South Bank (SE1)
             </Link>
-            <Link
-              to="/"
-              style={{
-                padding: '11px 18px',
-                borderRadius: '999px',
-                background: '#FFFFFF',
-                border: '1px solid #D1D5DB',
-                color: '#111318',
-                fontWeight: 600,
-                fontSize: '13px',
-                textDecoration: 'none'
-              }}
-            >
+            <Link to="/" className="abnb-outline-btn">
               Travelvrse Home
             </Link>
           </div>
@@ -170,11 +144,26 @@ export default function LondonStayPage() {
   const { title: pageTitle, description: pageDesc } = buildStayMeta(hood, stay);
   const ogImage = toAbsoluteImageUrl(stay.image);
 
-  const rawPhotos = liveHotel?.photos?.length
+  const rawLivePhotos = liveHotel?.photos?.length
     ? rankPhotosByVibe(liveHotel.photos, [])
     : [{ url: stay.image, caption: stay.name }];
-  const photos = rawPhotos.length > 0 ? rawPhotos : [{ url: stay.image, caption: stay.name }];
-  const safePhotoIdx = photoIdx % photos.length;
+  const supplementalPhotos = [
+    { url: stay.image, caption: stay.name },
+    ...(stay.onsiteVenues || []).map((v) => ({ url: v.photo, caption: `${v.name} · ${v.tag}` })),
+    ...(scout3D?.scenes || []).map((sc) => ({ url: sc.previewImage, caption: `${sc.name} · 3D Preview` }))
+  ].filter((p) => Boolean(p?.url));
+
+  const seenUrls = new Set();
+  const photos = [...rawLivePhotos, ...supplementalPhotos].filter((p) => {
+    if (!p?.url || seenUrls.has(p.url)) return false;
+    seenUrls.add(p.url);
+    return true;
+  });
+  const mosaicCount = photos.length >= 5 ? 5 : photos.length >= 3 ? 3 : photos.length === 2 ? 2 : 1;
+  const mosaicPhotos = photos.slice(0, mosaicCount);
+  const mosaicClass = `is-${mosaicCount}`;
+
+  const safePhotoIdx = photoIdx % Math.max(1, photos.length);
   const activePhoto = photos[safePhotoIdx] || { url: stay.image, caption: stay.name };
 
   const nightlyRate = liveHotel?.liveRate || liveHotel?.retailRate || stay.indicativeRate || 245;
@@ -246,585 +235,483 @@ export default function LondonStayPage() {
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
-      <div className="edp-page">
-        <div className="edp-container">
-          {/* Breadcrumbs (desktop & crawlers; mobile uses hero floating back pill so photos fill fold 1) */}
-          <nav aria-label="Breadcrumb" className="edp-breadcrumb">
-            <Link to="/" style={{ color: '#6B7280', textDecoration: 'none', fontWeight: 500 }}>Home</Link>
+      <div className="abnb-page">
+        <div className="abnb-container is-detail">
+          {/* Minimal Breadcrumb (desktop & crawlers) */}
+          <nav aria-label="Breadcrumb" className="abnb-breadcrumb">
+            <Link to="/" style={{ color: '#6A6A6A', textDecoration: 'none', fontWeight: 500 }}>Home</Link>
             <span>›</span>
-            <Link to={hubUrl} style={{ color: '#4B5563', textDecoration: 'none', fontWeight: 500 }}>{hood.fullTitle}</Link>
+            <Link to={hubUrl} style={{ color: '#6A6A6A', textDecoration: 'none', fontWeight: 500 }}>{hood.fullTitle}</Link>
             <span>›</span>
-            <span style={{ color: '#FF5733', fontWeight: 700 }}>{stay.name}</span>
+            <span style={{ color: '#222222', fontWeight: 600 }}>{stay.name}</span>
           </nav>
 
-          {/* Un-boxed Hero: Full-Bleed Swipeable Media First on Mobile + Sticky Booking Card */}
-          <header className="edp-stay-hero">
-            <div className="edp-stay-header">
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', marginBottom: '10px' }}>
-                <span
-                  style={{
-                    fontSize: '11px',
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.1em',
-                    padding: '4px 10px',
-                    borderRadius: '999px',
-                    background: '#FFF1EE',
-                    border: '1px solid #FDBA74',
-                    color: '#C2410C'
-                  }}
-                >
-                  {stay.stayFormat || 'Curated Stay'}
-                </span>
-                <span
-                  style={{
-                    fontSize: '11px',
-                    fontWeight: 700,
-                    padding: '4px 10px',
-                    borderRadius: '999px',
-                    background: '#ECFDF5',
-                    border: '1px solid #6EE7B7',
-                    color: '#065F46'
-                  }}
-                >
-                  {stay.vibeMatchBase}% {hood.cityName} Vibe Match
-                </span>
-                <Link
-                  to={matchPath}
-                  style={{
-                    fontSize: '11.5px',
-                    fontWeight: 800,
-                    padding: '4px 11px',
-                    borderRadius: '999px',
-                    background: 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)',
-                    color: '#FFFFFF',
-                    textDecoration: 'none',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px'
-                  }}
-                >
-                  <Sparkles size={11} />
-                  <span>20s Vibe Match →</span>
-                </Link>
-                <span style={{ fontSize: '12px', color: '#4B5563', fontWeight: 500, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                  <MapPin size={13} color="#4F46E5" />
-                  {stay.address || hood.cityName}, {stay.postcode || hood.postcode}
-                </span>
-              </div>
-
-              <h1 className="edp-h1">
+          {/* Airbnb + Tablet Hotels Minimal Title Row */}
+          <header className="abnb-detail-header">
+            <div className="abnb-detail-title-row">
+              <h1 className="abnb-h1">
                 {stay.name} — {hood.cityName} Stay Guide
               </h1>
 
-              <p className="edp-lead">
-                {stay.bestFor} · {stay.walkability}
-              </p>
-              <QuickAnswerFitStrip loveThisIf={stay.loveThisIf} skipThisIf={stay.avoidThisIf} variant="editorial" />
-            </div>
-
-            {/* Full-Bleed Swipeable Photo Carousel + Integrated 3D & Backpack Pills */}
-            <div className="edp-stay-media" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <div
-                className="edp-hero-media"
-                onTouchStart={handleMediaTouchStart}
-                onTouchEnd={handleMediaTouchEnd}
-              >
-                <img
-                  src={activePhoto.url}
-                  alt={activePhoto.caption || stay.name}
-                  onError={(e) => {
-                    if (e.currentTarget.src !== `${window.location.origin}${stay.image}`) {
-                      e.currentTarget.src = stay.image;
-                    }
-                  }}
-                />
-                <div className="edp-media-scrim-top" />
-                <div className="edp-media-scrim-bottom" />
-
-                {/* Top Overlay Bar: Mobile Back + Save to Backpack */}
-                <div style={{ position: 'absolute', top: '12px', left: '12px', right: '12px', zIndex: 3, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                  <Link to={hubUrl} className="edp-glass-pill edp-mobile-only-pill">
-                    <ArrowLeft size={13} />
-                    <span>{hood.cityName}</span>
-                  </Link>
-                  <span className="edp-mobile-hide-spacer" />
+              <div className="abnb-detail-actions">
+                {scout3D && (
                   <button
                     type="button"
-                    onClick={handleToggleStayBackpack}
-                    className={`edp-glass-pill ${stayPacked ? 'is-packed' : ''}`}
-                    style={{ marginLeft: 'auto', minHeight: '36px' }}
+                    className="abnb-ghost-btn"
+                    onClick={() => setOpen3DTrigger({ ts: Date.now(), sceneId: scout3D.primaryScene.id })}
                   >
-                    {stayPacked ? <Check size={13} /> : <Backpack size={13} />}
-                    <span>{stayPacked ? 'In My Backpack' : '+ Backpack'}</span>
+                    <Sparkles size={14} color="#FF385C" />
+                    <span>Step Inside 3D</span>
                   </button>
-                </div>
+                )}
+                <button
+                  type="button"
+                  className="abnb-ghost-btn"
+                  aria-label={stayPacked ? `Remove ${stay.name} from My Backpack` : `Save ${stay.name} to My Backpack`}
+                  onClick={handleToggleStayBackpack}
+                >
+                  <Heart
+                    size={15}
+                    fill={stayPacked ? '#FF385C' : 'none'}
+                    stroke={stayPacked ? '#FF385C' : '#222222'}
+                    strokeWidth={2}
+                  />
+                  <span>{stayPacked ? 'In My Backpack' : 'Save'}</span>
+                </button>
+              </div>
+            </div>
 
-                {photos.length > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      aria-label="Previous photo"
-                      onClick={() => setPhotoIdx((prev) => (prev - 1 + photos.length) % photos.length)}
-                      className="edp-carousel-arrow"
-                      style={{ left: '10px' }}
-                    >
-                      <ChevronLeft size={16} />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Next photo"
-                      onClick={() => setPhotoIdx((prev) => (prev + 1) % photos.length)}
-                      className="edp-carousel-arrow"
-                      style={{ right: '10px' }}
-                    >
-                      <ChevronRight size={16} />
-                    </button>
-                  </>
+            <div className="abnb-detail-subline">
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 700, color: '#222222' }}>
+                <Star size={13} fill="#222222" /> {stay.vibeMatchBase}% Match
+              </span>
+              <span>·</span>
+              <span>{stay.stayFormat || 'Curated Stay'}</span>
+              <span>·</span>
+              <span>{stay.address || hood.cityName}, {stay.postcode || hood.postcode}</span>
+            </div>
+          </header>
+
+          {/* Desktop Airbnb Mosaic + Lightbox | Mobile Full-Bleed Swipe Gallery */}
+          <div style={{ minWidth: 0 }}>
+            <div className={`abnb-mosaic-desktop ${mosaicClass}`}>
+              {mosaicPhotos.map((p, idx) => (
+                <button
+                  key={`${p.url}-${idx}`}
+                  type="button"
+                  onClick={() => setLightboxIdx(idx)}
+                  aria-label={`View photo ${idx + 1} of ${stay.name}`}
+                  className={`abnb-mosaic-tile abnb-mosaic-tile-${idx}`}
+                >
+                  <img
+                    src={p.url}
+                    alt={p.caption || stay.name}
+                    onError={(e) => {
+                      if (e.currentTarget.src !== `${window.location.origin}${stay.image}`) {
+                        e.currentTarget.src = stay.image;
+                      }
+                    }}
+                  />
+                </button>
+              ))}
+
+              <div className="abnb-mosaic-bottom-bar">
+                {scout3D ? (
+                  <button
+                    type="button"
+                    onClick={() => setOpen3DTrigger({ ts: Date.now(), sceneId: scout3D.primaryScene.id })}
+                    className="abnb-3d-pill"
+                  >
+                    <Sparkles size={13} />
+                    <span>Step Inside 3D</span>
+                  </button>
+                ) : (
+                  <span />
                 )}
 
-                {/* Bottom Overlay Bar: Step Inside 3D Hero Trigger + Photo Counter */}
-                <div style={{ position: 'absolute', bottom: '12px', left: '12px', right: '12px', zIndex: 3, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                  {scout3D ? (
-                    <button
-                      type="button"
-                      onClick={() => setOpen3DTrigger({ ts: Date.now(), sceneId: scout3D.primaryScene.id })}
-                      className="edp-3d-hero-pill"
-                      style={{ minHeight: '38px' }}
-                    >
-                      <Sparkles size={13} />
-                      <span>Step Inside 3D</span>
-                    </button>
-                  ) : <span />}
+                {photos.length > 1 && (
+                  <button type="button" className="abnb-show-photos-btn" onClick={() => setLightboxIdx(0)}>
+                    <Grid size={13} />
+                    <span>Show all {photos.length} photos</span>
+                  </button>
+                )}
+              </div>
+            </div>
 
-                  {photos.length > 1 && (
-                    <div
-                      style={{
-                        padding: '4px 10px',
-                        borderRadius: '999px',
-                        background: 'rgba(255, 255, 255, 0.92)',
-                        border: '1px solid rgba(17, 19, 24, 0.1)',
-                        fontSize: '11px',
-                        fontWeight: 700,
-                        color: '#111318'
-                      }}
-                    >
-                      {safePhotoIdx + 1} / {photos.length}
-                    </div>
-                  )}
-                </div>
+            <div
+              className="abnb-gallery-mobile"
+              onTouchStart={handleMediaTouchStart}
+              onTouchEnd={handleMediaTouchEnd}
+            >
+              <img
+                src={activePhoto.url}
+                alt={activePhoto.caption || stay.name}
+                onError={(e) => {
+                  if (e.currentTarget.src !== `${window.location.origin}${stay.image}`) {
+                    e.currentTarget.src = stay.image;
+                  }
+                }}
+              />
+
+              <div style={{ position: 'absolute', top: '12px', left: '14px', right: '14px', zIndex: 3, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <Link to={hubUrl} className="abnb-glass-circle" aria-label={`Back to ${hood.cityName} guide`}>
+                  <ArrowLeft size={16} />
+                </Link>
+                <button
+                  type="button"
+                  onClick={handleToggleStayBackpack}
+                  className={`abnb-heart-btn ${stayPacked ? 'is-liked' : ''}`}
+                  aria-label={stayPacked ? 'In My Backpack' : 'Add to Backpack'}
+                >
+                  <Heart
+                    size={22}
+                    fill={stayPacked ? '#FF385C' : 'rgba(0, 0, 0, 0.48)'}
+                    stroke="#FFFFFF"
+                    strokeWidth={2}
+                  />
+                </button>
               </div>
 
               {photos.length > 1 && (
-                <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '2px' }}>
-                  {photos.slice(0, 6).map((p, idx) => (
-                    <button
-                      key={`${p.url}-${idx}`}
-                      type="button"
-                      onClick={() => setPhotoIdx(idx)}
-                      style={{
-                        padding: 0,
-                        minHeight: 0,
-                        width: '68px',
-                        height: '46px',
-                        borderRadius: '8px',
-                        overflow: 'hidden',
-                        border: idx === safePhotoIdx ? '2px solid #FF5733' : '1px solid rgba(17, 19, 24, 0.14)',
-                        background: '#E5E7EB',
-                        cursor: 'pointer',
-                        flexShrink: 0
-                      }}
-                    >
-                      <img src={p.url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                    </button>
-                  ))}
+                <>
+                  <button
+                    type="button"
+                    aria-label="Previous photo"
+                    onClick={() => setPhotoIdx((prev) => (prev - 1 + photos.length) % photos.length)}
+                    className="abnb-glass-circle"
+                    style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', zIndex: 3 }}
+                  >
+                    <ChevronLeft size={16} />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next photo"
+                    onClick={() => setPhotoIdx((prev) => (prev + 1) % photos.length)}
+                    className="abnb-glass-circle"
+                    style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', zIndex: 3 }}
+                  >
+                    <ChevronRight size={16} />
+                  </button>
+                </>
+              )}
+
+              <div className="abnb-mosaic-bottom-bar" style={{ bottom: '12px', left: '14px', right: '14px' }}>
+                {scout3D ? (
+                  <button
+                    type="button"
+                    onClick={() => setOpen3DTrigger({ ts: Date.now(), sceneId: scout3D.primaryScene.id })}
+                    className="abnb-3d-pill"
+                  >
+                    <Sparkles size={13} />
+                    <span>Step Inside 3D</span>
+                  </button>
+                ) : (
+                  <span />
+                )}
+
+                {photos.length > 1 && (
+                  <span style={{ padding: '4px 10px', borderRadius: '999px', background: 'rgba(0, 0, 0, 0.65)', color: '#FFFFFF', fontSize: '11.5px', fontWeight: 600 }}>
+                    {safePhotoIdx + 1} / {photos.length}
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Airbnb Two-Column Detail Split: Restraint Left + Sticky Booking Widget Right */}
+          <div className="abnb-detail-split">
+            <div className="abnb-detail-main">
+              <div>
+                <h2 style={{ fontSize: '20px', fontWeight: 700, color: '#222222', margin: '0 0 4px 0', letterSpacing: '-0.015em' }}>
+                  {stay.bestFor}
+                </h2>
+                <p style={{ margin: 0, fontSize: '14px', color: '#6A6A6A' }}>
+                  {stay.walkability}
+                </p>
+              </div>
+
+              {/* 3 Concise Tablet/Airbnb Highlight Rows */}
+              <div className="abnb-highlight-list">
+                <div className="abnb-highlight-row">
+                  <Sparkles size={20} className="abnb-highlight-icon" />
+                  <div>
+                    <div className="abnb-highlight-title">
+                      Love this if: {stay.loveThisIf}
+                    </div>
+                    {stay.avoidThisIf && (
+                      <div className="abnb-highlight-sub">
+                        Skip if: {stay.avoidThisIf}
+                      </div>
+                    )}
+                  </div>
                 </div>
+
+                {stay.sleepAndSound && (
+                  <div className="abnb-highlight-row">
+                    <Volume2 size={20} className="abnb-highlight-icon" />
+                    <div>
+                      <div className="abnb-highlight-title">
+                        {stay.sleepAndSound.headline}
+                        {stay.sensoryScores?.acousticCalm ? ` · ${stay.sensoryScores.acousticCalm}/100 quiet score` : ''}
+                      </div>
+                      <div className="abnb-highlight-sub">
+                        {stay.sleepAndSound.roomTip || stay.sleepAndSound.bedroomQuiet}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                <div className="abnb-highlight-row">
+                  <Clock size={20} className="abnb-highlight-icon" />
+                  <div>
+                    <div className="abnb-highlight-title">
+                      {stay.bestWindow ? `Best timing: ${stay.bestWindow}` : '60-metre neighbourhood sweet spot'}
+                    </div>
+                    <div className="abnb-highlight-sub">
+                      {stay.sixtyMetrePairing || stay.timeOfDayShift?.goldenHour || stay.designAndLight?.headline}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Expandable Progressive Disclosure (100% in prerendered HTML for SEO/GEO) */}
+              <details className="abnb-disclosure" style={{ borderTop: 'none', paddingTop: '2px' }}>
+                <summary>
+                  <span>
+                    Show full sensory guide
+                    {stay.sensoryScores ? ` (${stay.sensoryScores.acousticCalm}/100 acoustic · ${stay.sensoryScores.designEdge}/100 design)` : ''}
+                  </span>
+                  <ChevronDown size={18} className="abnb-disclosure-chevron" />
+                </summary>
+
+                <div className="abnb-disclosure-body" style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+                  {stay.sensoryScores && (
+                    <div className="edp-score-strip" style={{ background: '#F7F7F7', border: 'none' }}>
+                      {[
+                        { label: 'Sleep & Acoustic Calm', val: stay.sensoryScores.acousticCalm, color: '#059669' },
+                        { label: 'Local Character', val: stay.sensoryScores.localCharacter, color: '#4F46E5' },
+                        { label: 'Design Edge', val: stay.sensoryScores.designEdge, color: '#D97706' }
+                      ].map((bar) => (
+                        <div key={bar.label}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', fontWeight: 600, marginBottom: '6px', color: '#222222' }}>
+                            <span>{bar.label}</span>
+                            <span style={{ color: bar.color, fontWeight: 700 }}>{bar.val}/100</span>
+                          </div>
+                          <div style={{ height: '6px', borderRadius: '999px', background: 'rgba(0, 0, 0, 0.08)', overflow: 'hidden' }}>
+                            <div style={{ width: `${Math.min(100, bar.val)}%`, height: '100%', background: bar.color, borderRadius: '999px' }} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="edp-sensory-grid">
+                    {stay.sleepAndSound && (
+                      <div className="edp-sensory-item" style={{ borderLeftColor: '#10B981' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#059669', marginBottom: '5px' }}>
+                          <Volume2 size={13} /> Sleep &amp; Sound
+                        </div>
+                        <h3 style={{ fontSize: '15px', fontWeight: 700, margin: '0 0 6px 0', color: '#222222' }}>{stay.sleepAndSound.headline}</h3>
+                        <p style={{ fontSize: '13px', color: '#484848', lineHeight: 1.55, margin: '0 0 5px 0' }}>{stay.sleepAndSound.bedroomQuiet}</p>
+                        <p style={{ fontSize: '13px', color: '#6A6A6A', lineHeight: 1.55, margin: '0 0 5px 0' }}>{stay.sleepAndSound.socialNoise}</p>
+                        {stay.sleepAndSound.roomTip && (
+                          <div style={{ fontSize: '12.5px', color: '#222222', lineHeight: 1.5 }}><strong>Room Tip:</strong> {stay.sleepAndSound.roomTip}</div>
+                        )}
+                      </div>
+                    )}
+
+                    {stay.designAndLight && (
+                      <div className="edp-sensory-item" style={{ borderLeftColor: '#D97706' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#D97706', marginBottom: '5px' }}>
+                          <Sun size={13} /> Design &amp; Light
+                        </div>
+                        <h3 style={{ fontSize: '15px', fontWeight: 700, margin: '0 0 6px 0', color: '#222222' }}>{stay.designAndLight.headline}</h3>
+                        <p style={{ fontSize: '13px', color: '#484848', lineHeight: 1.55, margin: '0 0 5px 0' }}>
+                          <strong style={{ color: '#222222' }}>Materials:</strong> {stay.designAndLight.materials}
+                        </p>
+                        <p style={{ fontSize: '13px', color: '#6A6A6A', lineHeight: 1.55, margin: 0 }}>
+                          <strong style={{ color: '#222222' }}>Light Mood:</strong> {stay.designAndLight.lightingMood}
+                        </p>
+                      </div>
+                    )}
+
+                    {stay.timeOfDayShift && (
+                      <div className="edp-sensory-item" style={{ borderLeftColor: '#4F46E5' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#4F46E5', marginBottom: '5px' }}>
+                          <Clock size={13} /> Time-of-Day Shift &amp; Best Time
+                        </div>
+                        {stay.bestWindow && (
+                          <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#222222', marginBottom: '6px' }}>
+                            Best Window: {stay.bestWindow}
+                          </div>
+                        )}
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', fontSize: '13px', color: '#484848', lineHeight: 1.5 }}>
+                          <div><strong style={{ color: '#222222' }}>Morning:</strong> {stay.timeOfDayShift.morning}</div>
+                          <div><strong style={{ color: '#222222' }}>Golden Hour:</strong> {stay.timeOfDayShift.goldenHour}</div>
+                          <div><strong style={{ color: '#222222' }}>After Dark:</strong> {stay.timeOfDayShift.afterDark}</div>
+                        </div>
+                      </div>
+                    )}
+
+                    {stay.hostVibe && (
+                      <div className="edp-sensory-item" style={{ borderLeftColor: '#FF385C' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#FF385C', marginBottom: '5px' }}>
+                          <Users size={13} /> Host Vibe &amp; Crowd
+                        </div>
+                        <h3 style={{ fontSize: '15px', fontWeight: 700, margin: '0 0 6px 0', color: '#222222' }}>{stay.hostVibe.warmthVerdict}</h3>
+                        <div style={{ fontSize: '13px', color: '#484848', lineHeight: 1.55, display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                          <div><strong style={{ color: '#222222' }}>Archetype:</strong> {stay.hostVibe.archetype}</div>
+                          <div><strong style={{ color: '#222222' }}>Service Pacing:</strong> {stay.hostVibe.servicePacing}</div>
+                          {stay.whoYoullMeet && <div><strong style={{ color: '#222222' }}>Who You’ll Meet:</strong> {stay.whoYoullMeet}</div>}
+                          {stay.hostVibe.arrivalTip && <div style={{ color: '#222222', fontWeight: 600 }}><strong>Arrival Tip:</strong> {stay.hostVibe.arrivalTip}</div>}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <a
+                    href={`https://atmosvibe.io/signatures/london/${hood.slug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ fontSize: '12.5px', color: '#222222', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '2px' }}
+                  >
+                    Canonical {hood.cityName} sensory dataset on Atmosvibe ↗
+                  </a>
+                </div>
+              </details>
+
+              {scout3D && (
+                <StepInside3DCard
+                  scout3D={scout3D}
+                  hoodSlug={hood.slug}
+                  hoodName={hood.cityName}
+                  openTrigger={open3DTrigger}
+                />
               )}
             </div>
 
-            {/* Sticky Desktop / Clean Mobile Booking Card */}
-            <div className="edp-booking-panel">
+            {/* Right Sticky Airbnb Booking Widget */}
+            <aside aria-label="Book or check stay availability" className="abnb-booking-card">
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '10px', marginBottom: '6px' }}>
-                  <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#059669' }}>
-                    {loadingRates ? 'Checking Live Nuitée Rate…' : liveHotel?.isLiveRate ? 'Live Nuitée Member Rate' : 'Verified Indicative Rate'}
-                  </span>
-                  <span style={{ fontSize: '26px', fontWeight: 700, color: '#111318' }}>
-                    £{nightlyRate}
-                    <span style={{ fontSize: '13px', fontWeight: 500, color: '#6B7280' }}>/nt</span>
+                <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '8px' }}>
+                  <div>
+                    <span style={{ fontSize: '24px', fontWeight: 700, color: '#222222' }}>
+                      £{nightlyRate}
+                    </span>{' '}
+                    <span style={{ fontSize: '14px', color: '#484848' }}>night</span>
+                  </div>
+                  <span style={{ fontSize: '12px', fontWeight: 600, color: '#059669' }}>
+                    {loadingRates ? 'Checking rate…' : liveHotel?.isLiveRate ? 'Live Member Rate' : 'Indicative Rate'}
                   </span>
                 </div>
-                <div style={{ fontSize: '12.5px', color: '#4B5563', marginBottom: '12px' }}>
-                  Est. £{totalRate} total for {tripContext.nights} nights · {tripContext.guests} guests
-                  {liveHotel?.roomName ? ` · ${liveHotel.roomName}` : ''}
-                </div>
+                {liveHotel?.roomName && (
+                  <div style={{ fontSize: '12.5px', color: '#6A6A6A', marginTop: '3px' }}>
+                    {liveHotel.roomName}
+                  </div>
+                )}
+              </div>
 
-                {/* Trip Controls */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr 1fr', gap: '8px', marginBottom: '12px' }}>
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '11px', fontWeight: 600, color: '#4B5563' }}>
-                    Check-in
+              <div className="abnb-picker-box">
+                <div className="abnb-picker-row">
+                  <div className="abnb-picker-cell">
+                    <label htmlFor="stay-checkin">Check-in</label>
                     <input
+                      id="stay-checkin"
                       type="date"
                       value={tripContext.checkin}
                       onChange={(e) => updateTrip({ checkin: e.target.value })}
-                      style={{
-                        background: '#FAF9F6',
-                        border: '1px solid #D1D5DB',
-                        borderRadius: '8px',
-                        color: '#111318',
-                        padding: '7px 8px',
-                        fontSize: '12px',
-                        width: '100%'
-                      }}
                     />
-                  </label>
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '11px', fontWeight: 600, color: '#4B5563' }}>
-                    Nights
+                  </div>
+                  <div className="abnb-picker-cell">
+                    <label htmlFor="stay-nights">Nights</label>
                     <select
+                      id="stay-nights"
                       value={tripContext.nights}
                       onChange={(e) => updateTrip({ nights: Number(e.target.value) })}
-                      style={{
-                        background: '#FAF9F6',
-                        border: '1px solid #D1D5DB',
-                        borderRadius: '8px',
-                        color: '#111318',
-                        padding: '7px 8px',
-                        fontSize: '12px',
-                        width: '100%'
-                      }}
                     >
                       {[1, 2, 3, 4, 5, 6, 7].map((n) => (
                         <option key={n} value={n}>{n} {n === 1 ? 'night' : 'nights'}</option>
                       ))}
                     </select>
-                  </label>
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '11px', fontWeight: 600, color: '#4B5563' }}>
-                    Guests
-                    <select
-                      value={tripContext.guests}
-                      onChange={(e) => updateTrip({ guests: Number(e.target.value) })}
-                      style={{
-                        background: '#FAF9F6',
-                        border: '1px solid #D1D5DB',
-                        borderRadius: '8px',
-                        color: '#111318',
-                        padding: '7px 8px',
-                        fontSize: '12px',
-                        width: '100%'
-                      }}
-                    >
-                      {[1, 2, 3, 4].map((g) => (
-                        <option key={g} value={g}>{g} {g === 1 ? 'guest' : 'guests'}</option>
-                      ))}
-                    </select>
-                  </label>
+                  </div>
                 </div>
-
-                <div style={{ fontSize: '12px', color: '#374151', lineHeight: 1.5 }}>
-                  <div><strong style={{ color: '#111318' }}>Walkability:</strong> {stay.walkability}</div>
-                  {stay.officialUrl && (
-                    <div style={{ marginTop: '4px' }}>
-                      <a
-                        href={stay.officialUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{ color: '#4F46E5', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '2px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
-                      >
-                        Official Property Website <ExternalLink size={12} />
-                      </a>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '9px' }}>
-                <Link
-                  to={bookingHref}
-                  onClick={trackBookingClick}
-                  style={{
-                    minHeight: '44px',
-                    borderRadius: '999px',
-                    background: 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)',
-                    color: '#FFFFFF',
-                    fontSize: '13.5px',
-                    fontWeight: 700,
-                    textDecoration: 'none',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '6px',
-                    boxShadow: '0 8px 20px rgba(225, 29, 116, 0.25)'
-                  }}
-                >
-                  <span>Continue to Book</span>
-                  <ArrowRight size={15} />
-                </Link>
-
-                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                  <Link
-                    to={hubUrl}
-                    style={{
-                      flex: 1,
-                      minHeight: '40px',
-                      borderRadius: '999px',
-                      background: '#FAF9F6',
-                      border: '1px solid rgba(17, 19, 24, 0.12)',
-                      color: '#111318',
-                      fontSize: '12.5px',
-                      fontWeight: 600,
-                      textDecoration: 'none',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '5px',
-                      padding: '0 12px'
-                    }}
+                <div className="abnb-picker-cell">
+                  <label htmlFor="stay-guests">Guests</label>
+                  <select
+                    id="stay-guests"
+                    value={tripContext.guests}
+                    onChange={(e) => updateTrip({ guests: Number(e.target.value) })}
                   >
-                    <ArrowLeft size={13} />
-                    <span>Back to {hood.cityName} Guide</span>
+                    {[1, 2, 3, 4].map((g) => (
+                      <option key={g} value={g}>{g} {g === 1 ? 'guest' : 'guests'}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <Link to={bookingHref} onClick={trackBookingClick} className="abnb-rose-btn">
+                <span>Continue to Book</span>
+                <ArrowRight size={15} />
+              </Link>
+
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13.5px', color: '#484848', borderTop: '1px solid #EBEBEB', paddingTop: '12px' }}>
+                <span>£{nightlyRate} × {tripContext.nights} nights</span>
+                <strong style={{ color: '#222222' }}>£{totalRate} est. total</strong>
+              </div>
+
+              {stay.vibeWalk?.enabled && vibeWalkUrl && !scout3D && (
+                isExternalWalk ? (
+                  <a href={vibeWalkUrl} target="_blank" rel="noopener noreferrer" className="abnb-outline-btn">
+                    <Sparkles size={14} color="#FF385C" />
+                    <span>{stay.vibeWalk.ctaLabel || 'Step Inside Vibe Walk'}</span>
+                  </a>
+                ) : (
+                  <Link to={vibeWalkUrl} className="abnb-outline-btn">
+                    <Sparkles size={14} color="#FF385C" />
+                    <span>{stay.vibeWalk.ctaLabel || 'Step Inside Vibe Walk'}</span>
                   </Link>
-
-                  {scout3D ? (
-                    <button
-                      type="button"
-                      onClick={() => setOpen3DTrigger({ ts: Date.now(), sceneId: scout3D.primaryScene.id })}
-                      style={{
-                        flex: 1,
-                        minHeight: '40px',
-                        borderRadius: '999px',
-                        background: '#FFF1EE',
-                        border: '1px solid #FDBA74',
-                        color: '#C2410C',
-                        fontSize: '12.5px',
-                        fontWeight: 700,
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '5px',
-                        padding: '0 12px',
-                        cursor: 'pointer',
-                        fontFamily: 'inherit'
-                      }}
-                    >
-                      <Sparkles size={13} />
-                      <span>Step Inside 3D</span>
-                    </button>
-                  ) : (
-                    stay.vibeWalk?.enabled &&
-                    vibeWalkUrl &&
-                    (isExternalWalk ? (
-                      <a
-                        href={vibeWalkUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{
-                          flex: 1,
-                          minHeight: '40px',
-                          borderRadius: '999px',
-                          background: '#FFF1EE',
-                          border: '1px solid #FDBA74',
-                          color: '#C2410C',
-                          fontSize: '12.5px',
-                          fontWeight: 700,
-                          textDecoration: 'none',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          gap: '5px',
-                          padding: '0 12px'
-                        }}
-                      >
-                        <Sparkles size={13} />
-                        <span>{stay.vibeWalk.ctaLabel || 'Step Inside Vibe Walk'}</span>
-                      </a>
-                    ) : (
-                      <Link
-                        to={vibeWalkUrl}
-                        style={{
-                          flex: 1,
-                          minHeight: '40px',
-                          borderRadius: '999px',
-                          background: '#FFF1EE',
-                          border: '1px solid #FDBA74',
-                          color: '#C2410C',
-                          fontSize: '12.5px',
-                          fontWeight: 700,
-                          textDecoration: 'none',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          gap: '5px',
-                          padding: '0 12px'
-                        }}
-                      >
-                        <Sparkles size={13} />
-                        <span>{stay.vibeWalk.ctaLabel || 'Step Inside Vibe Walk'}</span>
-                      </Link>
-                    ))
-                  )}
-                </div>
-              </div>
-            </div>
-          </header>
-
-          {scout3D && (
-            <StepInside3DCard
-              scout3D={scout3D}
-              hoodSlug={hood.slug}
-              hoodName={hood.cityName}
-              openTrigger={open3DTrigger}
-            />
-          )}
-
-          {/* Un-boxed Sensory Field Breakdown */}
-          <section className="edp-section">
-            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '12px' }}>
-              <div>
-                <div style={{ fontSize: '10.5px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.14em', color: '#FF5733', marginBottom: '4px' }}>
-                  On-Foot Stay Breakdown · {stay.postcode || hood.postcode}
-                </div>
-                <h2 className="edp-h2">
-                  How {stay.name} Actually Feels
-                </h2>
-              </div>
-              <a
-                href={`https://atmosvibe.io/signatures/london/${hood.slug}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ fontSize: '12px', color: '#4F46E5', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: '2px' }}
-              >
-                Canonical {hood.cityName} sensory dataset on Atmosvibe ↗
-              </a>
-            </div>
-
-            {stay.sensoryScores && (
-              <div className="edp-score-strip">
-                {[
-                  { label: 'Sleep & Acoustic Calm', val: stay.sensoryScores.acousticCalm, color: '#059669' },
-                  { label: 'Local Character', val: stay.sensoryScores.localCharacter, color: '#4F46E5' },
-                  { label: 'Design Edge', val: stay.sensoryScores.designEdge, color: '#D97706' }
-                ].map((bar) => (
-                  <div key={bar.label}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', fontWeight: 600, marginBottom: '6px', color: '#111318' }}>
-                      <span>{bar.label}</span>
-                      <span style={{ color: bar.color, fontWeight: 700 }}>{bar.val}/100</span>
-                    </div>
-                    <div style={{ height: '6px', borderRadius: '999px', background: 'rgba(17, 19, 24, 0.08)', overflow: 'hidden' }}>
-                      <div style={{ width: `${Math.min(100, bar.val)}%`, height: '100%', background: bar.color, borderRadius: '999px' }} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            <div className="edp-sensory-grid">
-              {stay.sleepAndSound && (
-                <div className="edp-sensory-item" style={{ borderLeftColor: '#10B981' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#059669', marginBottom: '6px' }}>
-                    <Volume2 size={14} /> Sleep &amp; Sound
-                  </div>
-                  <h3 style={{ fontSize: '15px', fontWeight: 700, margin: '0 0 8px 0', color: '#111318' }}>{stay.sleepAndSound.headline}</h3>
-                  <p style={{ fontSize: '13px', color: '#374151', lineHeight: 1.55, margin: '0 0 6px 0' }}>{stay.sleepAndSound.bedroomQuiet}</p>
-                  <p style={{ fontSize: '13px', color: '#4B5563', lineHeight: 1.55, margin: '0 0 6px 0' }}>{stay.sleepAndSound.socialNoise}</p>
-                  {stay.sleepAndSound.roomTip && (
-                    <div style={{ fontSize: '12.5px', color: '#065F46', lineHeight: 1.5 }}><strong>Room Tip:</strong> {stay.sleepAndSound.roomTip}</div>
-                  )}
-                </div>
+                )
               )}
 
-              {stay.designAndLight && (
-                <div className="edp-sensory-item" style={{ borderLeftColor: '#D97706' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#D97706', marginBottom: '6px' }}>
-                    <Sun size={14} /> Design &amp; Light
-                  </div>
-                  <h3 style={{ fontSize: '15px', fontWeight: 700, margin: '0 0 8px 0', color: '#111318' }}>{stay.designAndLight.headline}</h3>
-                  <p style={{ fontSize: '13px', color: '#374151', lineHeight: 1.55, margin: '0 0 6px 0' }}>
-                    <strong style={{ color: '#111318' }}>Materials:</strong> {stay.designAndLight.materials}
-                  </p>
-                  <p style={{ fontSize: '13px', color: '#4B5563', lineHeight: 1.55, margin: 0 }}>
-                    <strong style={{ color: '#111318' }}>Light Mood:</strong> {stay.designAndLight.lightingMood}
-                  </p>
-                </div>
-              )}
-
-              {stay.timeOfDayShift && (
-                <div className="edp-sensory-item" style={{ borderLeftColor: '#4F46E5' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#4F46E5', marginBottom: '6px' }}>
-                    <Clock size={14} /> Time-of-Day Shift &amp; Best Time
-                  </div>
-                  {stay.bestWindow && (
-                    <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#111318', marginBottom: '8px' }}>
-                      Best Window: {stay.bestWindow}
-                    </div>
-                  )}
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '13px', color: '#374151', lineHeight: 1.5 }}>
-                    <div><strong style={{ color: '#111318' }}>Morning:</strong> {stay.timeOfDayShift.morning}</div>
-                    <div><strong style={{ color: '#111318' }}>Golden Hour:</strong> {stay.timeOfDayShift.goldenHour}</div>
-                    <div><strong style={{ color: '#111318' }}>After Dark:</strong> {stay.timeOfDayShift.afterDark}</div>
-                  </div>
-                </div>
-              )}
-
-              {stay.hostVibe && (
-                <div className="edp-sensory-item" style={{ borderLeftColor: '#E11D74' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#E11D74', marginBottom: '6px' }}>
-                    <Users size={14} /> Host Vibe &amp; Crowd
-                  </div>
-                  <h3 style={{ fontSize: '15px', fontWeight: 700, margin: '0 0 8px 0', color: '#111318' }}>{stay.hostVibe.warmthVerdict}</h3>
-                  <div style={{ fontSize: '13px', color: '#374151', lineHeight: 1.55, display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                    <div><strong style={{ color: '#111318' }}>Archetype:</strong> {stay.hostVibe.archetype}</div>
-                    <div><strong style={{ color: '#111318' }}>Service Pacing:</strong> {stay.hostVibe.servicePacing}</div>
-                    {stay.whoYoullMeet && <div><strong style={{ color: '#111318' }}>Who You’ll Meet:</strong> {stay.whoYoullMeet}</div>}
-                    {stay.hostVibe.arrivalTip && <div style={{ color: '#4F46E5', fontWeight: 500 }}><strong>Arrival Tip:</strong> {stay.hostVibe.arrivalTip}</div>}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {stay.sixtyMetrePairing && (
-              <div
-                style={{
-                  padding: '11px 14px',
-                  borderRadius: '12px',
-                  background: 'rgba(255, 255, 255, 0.85)',
-                  border: '1px solid rgba(17, 19, 24, 0.08)',
-                  borderLeft: '3px solid #10B981',
-                  fontSize: '13px',
-                  color: '#065F46',
-                  lineHeight: 1.55
-                }}
-              >
-                <strong>60-Metre Local Pairing:</strong> {stay.sixtyMetrePairing}
+              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px', fontSize: '12.5px' }}>
+                {stay.officialUrl ? (
+                  <a
+                    href={stay.officialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: '#222222', fontWeight: 600, textDecoration: 'underline', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                  >
+                    Official Website <ExternalLink size={11} />
+                  </a>
+                ) : (
+                  <span />
+                )}
+                <Link to={matchPath} style={{ color: '#222222', fontWeight: 600, textDecoration: 'underline' }}>
+                  20s Vibe Match →
+                </Link>
               </div>
-            )}
-          </section>
+            </aside>
+          </div>
 
-          {/* On-Site Spaces & Dining */}
+          {/* BORDERLESS PHOTO RAIL 1: ON-SITE SPACES & DINING */}
           {stay.onsiteVenues?.length > 0 && (
-            <section className="edp-section">
-              <div>
-                <div style={{ fontSize: '10.5px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.14em', color: '#D97706', marginBottom: '4px' }}>
-                  On-Site Spaces &amp; Drinking / Dining
-                </div>
-                <h2 className="edp-h2">
-                  Inside {stay.name}
-                </h2>
+            <section className="abnb-rail-section" style={{ borderTop: '1px solid #EBEBEB', paddingTop: '28px' }}>
+              <div className="abnb-rail-head">
+                <h2 className="abnb-h2">Inside {stay.name}</h2>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
-                {stay.onsiteVenues.map((v) => (
-                  <article key={v.id} className="edp-item-card">
-                    {v.photo && (
-                      <div style={{ aspectRatio: '16 / 9', overflow: 'hidden', background: '#E5E7EB' }}>
-                        <img src={v.photo} alt={v.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+              <div className="abnb-rail-track">
+                {stay.onsiteVenues.map((v, idx) => (
+                  <article key={v.id} className="abnb-card" style={{ animationDelay: `${idx * 45}ms` }}>
+                    <div className="abnb-card-media">
+                      <img src={v.photo || stay.image} alt={v.name} loading="lazy" />
+                      <span className="abnb-badge">{v.tag}</span>
+                    </div>
+                    <div className="abnb-card-meta">
+                      <div className="abnb-card-row1">
+                        <span className="abnb-card-title">{v.name}</span>
+                        {v.bestWindow && <span className="abnb-card-metric">{v.bestWindow}</span>}
                       </div>
-                    )}
-                    <div style={{ padding: '14px' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '5px' }}>
-                        <span style={{ fontSize: '10.5px', fontWeight: 700, textTransform: 'uppercase', color: '#C2410C' }}>{v.tag}</span>
-                        {v.bestWindow && <span style={{ fontSize: '11px', fontWeight: 600, color: '#059669' }}>{v.bestWindow}</span>}
-                      </div>
-                      <h3 style={{ fontSize: '16px', fontWeight: 700, margin: '0 0 6px 0', color: '#111318' }}>{v.name}</h3>
-                      <p style={{ margin: 0, fontSize: '12.5px', color: '#374151', lineHeight: 1.55 }}>{v.note}</p>
+                      <div className="abnb-card-sub">{v.note}</div>
                     </div>
                   </article>
                 ))}
@@ -832,34 +719,60 @@ export default function LondonStayPage() {
             </section>
           )}
 
-          {/* Walkable Local Gems */}
+          {/* BORDERLESS PHOTO RAIL 2: WALKABLE LOCAL GEMS */}
           {walkableGems.length > 0 && (
-            <section className="edp-section">
-              <div>
-                <div style={{ fontSize: '10.5px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.14em', color: '#059669', marginBottom: '4px' }}>
-                  Step Out the Door · {hood.cityName}
-                </div>
-                <h2 className="edp-h2">
-                  Walkable Independent Local Gems Around {stay.name}
-                </h2>
+            <section className="abnb-rail-section" style={{ borderTop: '1px solid #EBEBEB', paddingTop: '28px' }}>
+              <div className="abnb-rail-head">
+                <h2 className="abnb-h2">Walkable local gems around {stay.name}</h2>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
-                {walkableGems.map((gem) => {
+              <div className="abnb-rail-track">
+                {walkableGems.map((gem, idx) => {
                   const gemUrl = `${hubUrl}/places/${gem.id}`;
+                  const gemPackId = `gem:${hood.slug}:${gem.id}`;
+                  const gemSaved = Boolean(backpack?.isPacked(gemPackId));
                   return (
-                    <article key={gem.id} className="edp-item-card" style={{ padding: '14px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '8px' }}>
-                      <div>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px', marginBottom: '4px' }}>
-                          <h3 style={{ fontSize: '16px', fontWeight: 700, margin: 0 }}>
-                            <Link to={gemUrl} style={{ color: '#111318', textDecoration: 'none' }}>{gem.name}</Link>
-                          </h3>
-                          <span style={{ fontSize: '11px', color: '#059669', fontWeight: 700, whiteSpace: 'nowrap' }}>{gem.walkTime}</span>
-                        </div>
-                        <p style={{ margin: 0, fontSize: '12.5px', color: '#374151', lineHeight: 1.5 }}>{gem.desc}</p>
+                    <article key={gem.id} className="abnb-card" style={{ animationDelay: `${idx * 45}ms` }}>
+                      <div className="abnb-card-media">
+                        <Link to={gemUrl} style={{ display: 'block', width: '100%', height: '100%' }}>
+                          <img src={gem.photo || gem.image || hood.heroPhoto} alt={gem.name} loading="lazy" />
+                        </Link>
+                        {gem.badge && <span className="abnb-badge">{gem.badge}</span>}
+                        <button
+                          type="button"
+                          className={`abnb-heart-btn ${gemSaved ? 'is-liked' : ''}`}
+                          aria-label={gemSaved ? `Remove ${gem.name} from My Backpack` : `Save ${gem.name} to My Backpack`}
+                          onClick={(e) =>
+                            backpack?.togglePackItem(
+                              {
+                                id: gemPackId,
+                                type: 'gem',
+                                shortLabel: gem.name,
+                                title: gem.name,
+                                subtitle: gem.walkTime || gem.bestWindow || hood.cityName,
+                                hoodSlug: hood.slug,
+                                hoodName: hood.cityName,
+                                href: gemUrl,
+                                emoji: '📍'
+                              },
+                              e
+                            )
+                          }
+                        >
+                          <Heart
+                            size={20}
+                            fill={gemSaved ? '#FF385C' : 'rgba(0, 0, 0, 0.45)'}
+                            stroke="#FFFFFF"
+                            strokeWidth={2}
+                          />
+                        </button>
                       </div>
-                      <Link to={gemUrl} style={{ fontSize: '12px', fontWeight: 700, color: '#4F46E5', textDecoration: 'none' }}>
-                        View Local Spot Guide →
-                      </Link>
+                      <div className="abnb-card-meta">
+                        <div className="abnb-card-row1">
+                          <Link to={gemUrl} className="abnb-card-title">{gem.name}</Link>
+                          {gem.walkTime && <span className="abnb-card-metric">{gem.walkTime}</span>}
+                        </div>
+                        <div className="abnb-card-sub">{gem.desc}</div>
+                      </div>
                     </article>
                   );
                 })}
@@ -867,87 +780,101 @@ export default function LondonStayPage() {
             </section>
           )}
 
-          {/* Comparison Callout + Sibling Stays */}
-          {(comparison || otherStays.length > 0) && (
-            <section className="edp-section">
-              {comparison && (
-                <div
-                  style={{
-                    padding: '14px 16px',
-                    borderRadius: '12px',
-                    background: 'rgba(255, 255, 255, 0.85)',
-                    border: '1px solid rgba(17, 19, 24, 0.08)',
-                    borderLeft: '3px solid #4F46E5',
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '10px'
-                  }}
-                >
-                  <div>
-                    <div style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', color: '#4F46E5', marginBottom: '3px' }}>
-                      Head-to-Head Comparison
-                    </div>
-                    <div style={{ fontSize: '14px', fontWeight: 700, color: '#111318' }}>{comparison.headline}</div>
-                  </div>
+          {/* BORDERLESS PHOTO RAIL 3: OTHER STAYS + COMPARISON STRIP */}
+          {(otherStays.length > 0 || comparison) && (
+            <section className="abnb-rail-section" style={{ borderTop: '1px solid #EBEBEB', paddingTop: '28px' }}>
+              <div className="abnb-rail-head">
+                <h2 className="abnb-h2">Other verified stays in {hood.cityName}</h2>
+                {comparison && (
                   <Link
                     to={`/compare/${comparison.slug}`}
-                    style={{ fontSize: '12.5px', fontWeight: 700, color: '#4F46E5', textDecoration: 'none' }}
+                    style={{ fontSize: '13px', fontWeight: 700, color: '#222222', textDecoration: 'underline', whiteSpace: 'nowrap' }}
                   >
-                    Compare Side-by-Side →
+                    Compare side-by-side →
                   </Link>
-                </div>
-              )}
-
+                )}
+              </div>
               {otherStays.length > 0 && (
-                <>
-                  <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '19px', fontWeight: 600, margin: 0, color: '#111318' }}>
-                    Other Verified Stays in {hood.cityName}
-                  </h2>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px' }}>
-                    {otherStays.map((other) => (
-                      <Link
-                        key={other.id}
-                        to={`${hubUrl}/stays/${other.id}`}
-                        className="edp-item-card"
-                        style={{
-                          padding: '12px 14px',
-                          textDecoration: 'none',
-                          color: '#111318',
-                          display: 'block'
-                        }}
-                      >
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px', marginBottom: '4px' }}>
-                          <strong style={{ fontSize: '14.5px', color: '#111318' }}>{other.name}</strong>
-                          <span style={{ fontSize: '12px', color: '#059669', fontWeight: 700 }}>£{other.indicativeRate}/nt</span>
+                <div className="abnb-rail-track">
+                  {otherStays.map((other, idx) => {
+                    const otherHref = `${hubUrl}/stays/${other.id}`;
+                    const otherPackId = `stay:${hood.slug}:${other.id}`;
+                    const otherSaved = Boolean(backpack?.isPacked(otherPackId));
+                    return (
+                      <article key={other.id} className="abnb-card" style={{ animationDelay: `${idx * 45}ms` }}>
+                        <div className="abnb-card-media">
+                          <Link to={otherHref} style={{ display: 'block', width: '100%', height: '100%' }}>
+                            <img src={other.image || hood.heroPhoto} alt={other.name} loading="lazy" />
+                          </Link>
+                          <button
+                            type="button"
+                            className={`abnb-heart-btn ${otherSaved ? 'is-liked' : ''}`}
+                            aria-label={otherSaved ? `Remove ${other.name} from My Backpack` : `Save ${other.name} to My Backpack`}
+                            onClick={(e) =>
+                              backpack?.togglePackItem(
+                                {
+                                  id: otherPackId,
+                                  type: 'stay',
+                                  shortLabel: other.name,
+                                  title: other.name,
+                                  subtitle: other.bestFor || hood.cityName,
+                                  hoodSlug: hood.slug,
+                                  hoodName: hood.cityName,
+                                  href: otherHref,
+                                  rate: other.indicativeRate,
+                                  emoji: '🏨'
+                                },
+                                e
+                              )
+                            }
+                          >
+                            <Heart
+                              size={20}
+                              fill={otherSaved ? '#FF385C' : 'rgba(0, 0, 0, 0.45)'}
+                              stroke="#FFFFFF"
+                              strokeWidth={2}
+                            />
+                          </button>
                         </div>
-                        <div style={{ fontSize: '12px', color: '#6B7280' }}>{other.bestFor}</div>
-                      </Link>
-                    ))}
-                  </div>
-                </>
+                        <div className="abnb-card-meta">
+                          <div className="abnb-card-row1">
+                            <Link to={otherHref} className="abnb-card-title">{other.name}</Link>
+                            <span className="abnb-card-metric">
+                              <Star size={11} fill="#222222" /> {other.vibeMatchBase}%
+                            </span>
+                          </div>
+                          <div className="abnb-card-sub">{other.bestFor}</div>
+                          <div className="abnb-card-row3">
+                            <span><strong>£{other.indicativeRate}</strong> <span style={{ color: '#6A6A6A' }}>night</span></span>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
               )}
             </section>
           )}
 
           {/* Stay FAQs */}
           {stayFaqs.length > 0 && (
-            <section className="edp-section">
-              <h2 className="edp-h2">
+            <section style={{ borderTop: '1px solid #EBEBEB', paddingTop: '28px' }}>
+              <h2 className="abnb-h2" style={{ marginBottom: '10px' }}>
                 Frequently asked questions about {stay.name}
               </h2>
-              <div className="edp-faq-list">
+              <div style={{ display: 'flex', flexDirection: 'column' }}>
                 {stayFaqs.map((f, idx) => (
                   <details
                     key={idx}
                     open={idx === 0}
-                    className="edp-faq-item"
+                    className="abnb-disclosure"
+                    style={{ borderTop: idx === 0 ? '1px solid #EBEBEB' : 'none', borderBottom: '1px solid #EBEBEB', padding: '14px 0' }}
                   >
-                    <summary style={{ cursor: 'pointer', fontSize: '14px', fontWeight: 700, color: '#111318' }}>
-                      {f.q}
+                    <summary style={{ fontSize: '14.5px', fontWeight: 600 }}>
+                      <span>{f.q}</span>
+                      <ChevronDown size={16} className="abnb-disclosure-chevron" />
                     </summary>
-                    <p style={{ margin: '8px 0 0 0', fontSize: '13.5px', color: '#374151', lineHeight: 1.6 }}>{f.a}</p>
+                    <p style={{ margin: '10px 0 0 0', fontSize: '13.5px', color: '#484848', lineHeight: 1.6 }}>{f.a}</p>
                   </details>
                 ))}
               </div>
@@ -963,15 +890,66 @@ export default function LondonStayPage() {
         </div>
       </div>
 
-      {/* Fixed Thumb-Zone Bottom CTA Bar (Mobile < 768px only) */}
-      <div className="edp-mobile-bar" role="region" aria-label="Quick stay booking actions">
-        <div style={{ minWidth: 0 }}>
-          <div style={{ fontSize: '18px', fontWeight: 800, color: '#111318', lineHeight: 1.1 }}>
-            £{nightlyRate}
-            <span style={{ fontSize: '12px', fontWeight: 500, color: '#6B7280' }}>/nt</span>
+      {/* Pure White Lightbox Gallery Modal */}
+      {lightboxIdx !== null && photos.length > 0 && (
+        <div
+          className="abnb-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${stay.name} photo gallery`}
+        >
+          <div className="abnb-lightbox-top">
+            <button type="button" className="abnb-ghost-btn" onClick={() => setLightboxIdx(null)}>
+              <X size={16} />
+              <span>Close</span>
+            </button>
+            <span style={{ fontSize: '13px', fontWeight: 700, color: '#222222' }}>
+              {(lightboxIdx % photos.length) + 1} / {photos.length} · {stay.name}
+            </span>
+            <button type="button" className="abnb-ghost-btn" onClick={handleToggleStayBackpack}>
+              <Heart size={15} fill={stayPacked ? '#FF385C' : 'none'} stroke={stayPacked ? '#FF385C' : '#222222'} />
+              <span>{stayPacked ? 'Saved' : 'Save'}</span>
+            </button>
           </div>
-          <div style={{ fontSize: '11px', color: '#4B5563', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            {tripContext.nights} nts · {liveHotel?.isLiveRate ? 'Live Member Rate' : 'Indicative Rate'}
+          <div className="abnb-lightbox-stage">
+            <img
+              src={photos[lightboxIdx % photos.length]?.url || stay.image}
+              alt={photos[lightboxIdx % photos.length]?.caption || stay.name}
+            />
+            {photos.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  aria-label="Previous gallery photo"
+                  className="abnb-glass-circle"
+                  onClick={() => setLightboxIdx((prev) => (prev - 1 + photos.length) % photos.length)}
+                  style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)' }}
+                >
+                  <ChevronLeft size={18} />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next gallery photo"
+                  className="abnb-glass-circle"
+                  onClick={() => setLightboxIdx((prev) => (prev + 1) % photos.length)}
+                  style={{ position: 'absolute', right: '16px', top: '50%', transform: 'translateY(-50%)' }}
+                >
+                  <ChevronRight size={18} />
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Fixed Pure-White Thumb-Zone Bottom CTA Bar (Mobile < 768px only) */}
+      <div className="abnb-mobile-bar" role="region" aria-label="Quick stay booking actions">
+        <div style={{ minWidth: 0 }}>
+          <div style={{ fontSize: '18px', fontWeight: 700, color: '#222222', lineHeight: 1.15 }}>
+            £{nightlyRate} <span style={{ fontSize: '13px', fontWeight: 400, color: '#6A6A6A' }}>night</span>
+          </div>
+          <div style={{ fontSize: '11.5px', color: '#6A6A6A', fontWeight: 500, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            {tripContext.nights} nights · {liveHotel?.isLiveRate ? 'Member Rate' : 'Indicative Rate'}
           </div>
         </div>
 
@@ -980,44 +958,14 @@ export default function LondonStayPage() {
             <button
               type="button"
               onClick={() => setOpen3DTrigger({ ts: Date.now(), sceneId: scout3D.primaryScene.id })}
-              style={{
-                minHeight: '40px',
-                padding: '0 13px',
-                borderRadius: '999px',
-                background: '#FFF1EE',
-                border: '1px solid #FDBA74',
-                color: '#C2410C',
-                fontSize: '12px',
-                fontWeight: 800,
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                cursor: 'pointer'
-              }}
+              className="abnb-outline-btn"
+              style={{ minHeight: '42px', padding: '0 13px', fontSize: '12.5px', borderColor: '#DDDDDD' }}
             >
-              <Sparkles size={13} />
+              <Sparkles size={13} color="#FF385C" />
               <span>3D</span>
             </button>
           )}
-          <Link
-            to={bookingHref}
-            onClick={trackBookingClick}
-            style={{
-              minHeight: '40px',
-              padding: '0 16px',
-              borderRadius: '999px',
-              background: 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)',
-              color: '#FFFFFF',
-              fontSize: '13px',
-              fontWeight: 800,
-              textDecoration: 'none',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '5px',
-              whiteSpace: 'nowrap',
-              boxShadow: '0 6px 16px rgba(225, 29, 116, 0.28)'
-            }}
-          >
+          <Link to={bookingHref} onClick={trackBookingClick} className="abnb-rose-btn" style={{ minHeight: '42px', padding: '0 18px', fontSize: '13.5px' }}>
             <span>Book</span>
             <ArrowRight size={14} />
           </Link>

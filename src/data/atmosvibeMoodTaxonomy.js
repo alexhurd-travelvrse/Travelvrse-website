@@ -541,10 +541,10 @@ export function deriveMoodFromVibeMatchPicks(picks = [], surfacedMoods = []) {
 }
 
 /**
- * Dynamically surfaces the strongest 4–5 Canonical Vibe Modes for a given neighbourhood
- * using sensory signature, active trending tags and verified destination inventory depth.
+ * Scores all 7 Canonical Vibe Modes against a neighbourhood's sensory signature,
+ * active trending tags, and verified inventory depth.
  */
-export function getSurfacedMoodsForNeighbourhood(hood, trendSignal) {
+export function scoreAllMoodsForNeighbourhood(hood, trendSignal) {
   const sig = hood?.supplySignature || {};
   const topTags = trendSignal?.topTrendingTags || [];
   const stays = hood?.stays || [];
@@ -627,11 +627,19 @@ export function getSurfacedMoodsForNeighbourhood(hood, trendSignal) {
     };
   });
 
-  const sorted = scored.sort(
+  return scored.sort(
     (a, b) =>
       Number(b.hasDestinationSupport) - Number(a.hasDestinationSupport) ||
       b.moodFitScore - a.moodFitScore
   );
+}
+
+/**
+ * Dynamically surfaces the strongest 4–5 Canonical Vibe Modes for a given neighbourhood
+ * using sensory signature, active trending tags and verified destination inventory depth.
+ */
+export function getSurfacedMoodsForNeighbourhood(hood, trendSignal) {
+  const sorted = scoreAllMoodsForNeighbourhood(hood, trendSignal);
 
   const supportedEligible = sorted.filter(
     (m) => m.hasDestinationSupport && m.moodFitScore >= MOOD_SURFACING.minEvidenceScore
@@ -766,13 +774,16 @@ export function scoreItemForMood(
 
 /**
  * Deterministically rank an inventory array for the active V7 preference lenses
- * while preserving exact original order when all lenses are at default.
+ * (supports single or multi-select moods and trending vibes) while preserving
+ * exact original order when all lenses are at default.
  */
 export function rankItemsForLens(
   items = [],
   {
     mood = null,
+    moods = null,
     preferredTrendId = null,
+    preferredTrendIds = null,
     scenePreference = 'balanced',
     interestTag = null,
     stayAesthetic = null,
@@ -785,15 +796,34 @@ export function rankItemsForLens(
     return { items: [], matchedCount: 0, flaggedIds: [] };
   }
 
-  const resolvedMood =
-    typeof mood === 'string'
-      ? CANONICAL_MOODS[normaliseMoodId(mood)] || null
-      : mood?.id
-        ? CANONICAL_MOODS[normaliseMoodId(mood.id)] || mood
+  const resolveSingleMood = (m) =>
+    typeof m === 'string'
+      ? CANONICAL_MOODS[normaliseMoodId(m)] || null
+      : m?.id
+        ? CANONICAL_MOODS[normaliseMoodId(m.id)] || m
         : null;
 
+  const resolvedMoods = [];
+  const seenMoodIds = new Set();
+  const rawMoodList = Array.isArray(moods) && moods.length > 0 ? moods : (mood ? [mood] : []);
+  rawMoodList.forEach((entry) => {
+    const res = resolveSingleMood(entry);
+    if (res && !seenMoodIds.has(res.id)) {
+      seenMoodIds.add(res.id);
+      resolvedMoods.push(res);
+    }
+  });
+
+  const resolvedTrendIds = Array.from(
+    new Set([
+      ...(Array.isArray(preferredTrendIds) ? preferredTrendIds.filter(Boolean) : []),
+      ...(preferredTrendId ? [preferredTrendId] : [])
+    ])
+  );
+
   const hasActiveFilter =
-    Boolean(resolvedMood) ||
+    resolvedMoods.length > 0 ||
+    resolvedTrendIds.length > 0 ||
     (Boolean(scenePreference) && scenePreference !== 'balanced') ||
     Boolean(interestTag) ||
     Boolean(stayAesthetic && slotType === 'stay') ||
@@ -804,26 +834,59 @@ export function rankItemsForLens(
     return { items, matchedCount: 0, flaggedIds: [] };
   }
 
-  const scored = items.map((item, origIdx) => ({
-    item,
-    origIdx,
-    ...scoreItemForMood(item, resolvedMood, {
-      preferredTrendId,
-      scenePreference,
-      interestTag,
-      stayAesthetic,
-      acousticPreference,
-      excludedTraits,
-      slotType
-    })
-  }));
+  const scored = items.map((item, origIdx) => {
+    const trendHitCount = resolvedTrendIds.filter((id) => id === item?.id).length;
+    const trendBoost = trendHitCount * 24;
+
+    if (resolvedMoods.length <= 1) {
+      const singleScore = scoreItemForMood(item, resolvedMoods[0] || null, {
+        preferredTrendId: null,
+        scenePreference,
+        interestTag,
+        stayAesthetic,
+        acousticPreference,
+        excludedTraits,
+        slotType
+      });
+      return {
+        item,
+        origIdx,
+        ...singleScore,
+        score: Number((singleScore.score + trendBoost).toFixed(3))
+      };
+    }
+
+    const perMood = resolvedMoods.map((m) =>
+      scoreItemForMood(item, m, {
+        preferredTrendId: null,
+        scenePreference,
+        interestTag,
+        stayAesthetic,
+        acousticPreference,
+        excludedTraits,
+        slotType
+      })
+    );
+    const matchedMoodCount = perMood.filter((r) => r.isMoodMatch).length;
+    const avgScore = perMood.reduce((acc, r) => acc + r.score, 0) / perMood.length;
+    const multiMoodOverlapBonus = matchedMoodCount > 1 ? (matchedMoodCount - 1) * 14 : 0;
+
+    return {
+      item,
+      origIdx,
+      isMoodMatch: matchedMoodCount > 0,
+      isFlagged: perMood[0].isFlagged,
+      matchedExclusions: perMood[0].matchedExclusions,
+      score: Number((avgScore + multiMoodOverlapBonus + trendBoost).toFixed(3))
+    };
+  });
 
   const sorted = [...scored].sort(
     (a, b) => Number(a.isFlagged) - Number(b.isFlagged) || b.score - a.score || a.origIdx - b.origIdx
   );
   return {
     items: sorted.map((x) => x.item),
-    matchedCount: resolvedMood ? sorted.filter((x) => x.isMoodMatch).length : 0,
+    matchedCount: resolvedMoods.length > 0 ? sorted.filter((x) => x.isMoodMatch).length : 0,
     flaggedIds: sorted.filter((x) => x.isFlagged).map((x) => x.item?.id || x.item?.name)
   };
 }

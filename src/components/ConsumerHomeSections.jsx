@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -6,13 +6,22 @@ import {
   Building2,
   CheckCircle2,
   Compass,
+  Eye,
+  Flame,
   Heart,
+  Leaf,
   MapPin,
+  Palette,
+  RotateCcw,
   Sparkles,
   Users,
   X
 } from 'lucide-react';
+import '../pages/AirbnbEditorial.css';
 import { SOUTH_BANK_EXPLORE_SCENES } from '../data/southBankScoutPins';
+import { ALL_CANONICAL_MOODS, scoreAllMoodsForNeighbourhood } from '../data/atmosvibeMoodTaxonomy';
+import { getLondonNeighbourhoodBySlug } from '../data/buildDestinationJsonLd';
+import { getDestinationTrendSignal } from '../data/atmosvibeTrendSignals';
 import StepInside3DModal from './StepInside3DModal';
 import { trackStepInside3DEvent } from '../services/vibeIntentTelemetry';
 
@@ -139,10 +148,29 @@ const LONDON_DROPS = [
   }
 ];
 
-const MOOD_FILTERS = ['All London (6)', 'Riverside', 'Culture & Art', 'Food & Markets', 'Late Night', 'Village & Green'];
+function getHomeMoodIcon(moodId) {
+  switch (moodId) {
+    case 'unwind':
+      return Leaf;
+    case 'awe':
+      return Eye;
+    case 'play':
+      return Flame;
+    case 'connect':
+      return Users;
+    case 'nostalgia':
+      return Compass;
+    case 'curiosity':
+      return MapPin;
+    case 'expressive':
+      return Palette;
+    default:
+      return Sparkles;
+  }
+}
 
 export default function ConsumerHomeSections() {
-  const [selectedMood, setSelectedMood] = useState('All London (6)');
+  const [selectedVibeMoods, setSelectedVibeMoods] = useState([]);
   const [savedIds, setSavedIds] = useState(() => {
     if (typeof window === 'undefined') return [];
     try {
@@ -168,9 +196,76 @@ export default function ConsumerHomeSections() {
     setHome3DModal({ isOpen: true, scene });
   };
 
-  const visibleDrops = selectedMood === 'All London (6)'
-    ? LONDON_DROPS
-    : LONDON_DROPS.filter((drop) => drop.moods.includes(selectedMood));
+  const moodScoresBySlug = useMemo(() => {
+    const map = {};
+    LONDON_DROPS.forEach((drop) => {
+      const hood = getLondonNeighbourhoodBySlug(drop.id);
+      const trend = getDestinationTrendSignal(drop.id);
+      const scored = scoreAllMoodsForNeighbourhood(hood, trend);
+      map[drop.id] = {};
+      scored.forEach((m) => {
+        map[drop.id][m.id] = {
+          score: m.moodFitScore,
+          supported: Boolean(m.hasDestinationSupport),
+          label: m.label
+        };
+      });
+    });
+    return map;
+  }, []);
+
+  const hasSelections = selectedVibeMoods.length > 0;
+
+  const toggleVibeMood = (moodId) => {
+    setSelectedVibeMoods((prev) =>
+      prev.includes(moodId) ? prev.filter((id) => id !== moodId) : [...prev, moodId]
+    );
+  };
+
+  const resetDirectorySelections = () => {
+    setSelectedVibeMoods([]);
+  };
+
+  const rankedDrops = useMemo(() => {
+    if (!hasSelections) {
+      return LONDON_DROPS.map((drop, idx) => ({
+        drop,
+        idx,
+        rankScore: 0,
+        matchedMoodLabels: []
+      }));
+    }
+
+    return LONDON_DROPS.map((drop, idx) => {
+      const dropScores = moodScoresBySlug[drop.id] || {};
+      const matchedMoodEntries = [];
+      const moodSum = selectedVibeMoods.reduce((acc, mId) => {
+        const entry = dropScores[mId];
+        const val = entry ? entry.score + (entry.supported ? 0.08 : 0) : 0;
+        if (entry && (entry.supported || entry.score >= 0.6)) {
+          matchedMoodEntries.push({ id: mId, label: entry.label, val });
+        }
+        return acc + val;
+      }, 0);
+      const rankScore = moodSum / selectedVibeMoods.length;
+      matchedMoodEntries.sort((a, b) => b.val - a.val);
+
+      return {
+        drop,
+        idx,
+        rankScore,
+        matchedMoodLabels: matchedMoodEntries.map((m) => m.label).slice(0, 3)
+      };
+    }).sort((a, b) => b.rankScore - a.rankScore || a.idx - b.idx);
+  }, [hasSelections, moodScoresBySlug, selectedVibeMoods]);
+
+  const activeSummaryParts = useMemo(
+    () =>
+      ALL_CANONICAL_MOODS
+        .filter((m) => selectedVibeMoods.includes(m.id))
+        .map((m) => m.label),
+    [selectedVibeMoods]
+  );
 
   const toggleSave = (id) => {
     setSavedIds((prev) => {
@@ -235,42 +330,70 @@ export default function ConsumerHomeSections() {
           </Link>
         </div>
 
-        {/* BRIGHT MOOD FILTER RAIL */}
-        <div
-          style={{
-            display: 'flex',
-            gap: '8px',
-            overflowX: 'auto',
-            paddingBottom: '14px',
-            marginBottom: '16px',
-            scrollbarWidth: 'none'
-          }}
-        >
-          {MOOD_FILTERS.map((mood) => {
-            const active = selectedMood === mood;
-            return (
-              <button
-                key={mood}
-                type="button"
-                onClick={() => setSelectedMood(mood)}
-                style={{
-                  flexShrink: 0,
-                  padding: '8px 16px',
-                  borderRadius: '999px',
-                  border: active ? '1px solid transparent' : '1px solid rgba(17, 19, 24, 0.12)',
-                  background: active ? 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)' : '#FFFFFF',
-                  color: active ? '#FFFFFF' : '#374151',
-                  fontSize: '12.5px',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  boxShadow: active ? '0 6px 16px rgba(225, 29, 116, 0.24)' : '0 2px 6px rgba(17, 19, 24, 0.04)',
-                  transition: 'all 0.2s ease'
-                }}
-              >
-                {mood}
-              </button>
-            );
-          })}
+        {/* MULTI-SELECT VIBE MOOD ICON RAIL (REORDERS ALL 6 DESTINATIONS LIVE) */}
+        <div className="abnb-home-mood-wrap">
+          <div className="abnb-home-mood-head">
+            <span className="abnb-icon-eyebrow">
+              Vibe Moods · Choose one or more to reorder
+            </span>
+            {hasSelections && (
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                <span style={{ fontSize: '12px', fontWeight: 600, color: '#222222' }}>
+                  Ranked for {activeSummaryParts.join(' + ')}
+                </span>
+                <button
+                  type="button"
+                  className="abnb-inline-action"
+                  onClick={resetDirectorySelections}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '2px 4px' }}
+                >
+                  <RotateCcw size={12} />
+                  <span>Reset</span>
+                </button>
+              </div>
+            )}
+          </div>
+
+          <div
+            className="abnb-home-mood-bar"
+            role="group"
+            aria-label="Choose one or more vibe moods to reorder London neighbourhoods"
+          >
+            <button
+              type="button"
+              aria-pressed={!hasSelections}
+              className={`abnb-icon-tab ${!hasSelections ? 'is-active' : ''}`}
+              onClick={resetDirectorySelections}
+            >
+              <span className="abnb-icon-tab-glyph">
+                <Sparkles size={20} strokeWidth={!hasSelections ? 2.2 : 1.75} />
+              </span>
+              <span className="abnb-icon-tab-label">All</span>
+            </button>
+
+            <span className="abnb-icon-sep" aria-hidden="true" />
+
+            {ALL_CANONICAL_MOODS.map((mood) => {
+              const isSelected = selectedVibeMoods.includes(mood.id);
+              const MoodGlyph = getHomeMoodIcon(mood.id);
+              return (
+                <button
+                  key={mood.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  data-home-mood={mood.id}
+                  className={`abnb-icon-tab ${isSelected ? 'is-active' : ''}`}
+                  onClick={() => toggleVibeMood(mood.id)}
+                >
+                  <span className="abnb-icon-tab-glyph">
+                    <MoodGlyph size={20} strokeWidth={isSelected ? 2.2 : 1.75} />
+                    {isSelected && <span className="abnb-icon-match-dot" aria-hidden="true" />}
+                  </span>
+                  <span className="abnb-icon-tab-label">{mood.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* 6 SLEEK EDITORIAL NEIGHBOURHOOD CARDS (UNOBSTRUCTED PHOTO + CLEAN LIGHT BODY) */}
@@ -281,21 +404,35 @@ export default function ConsumerHomeSections() {
             gap: '22px'
           }}
         >
-          {visibleDrops.map((drop) => {
+          {rankedDrops.map((entry, displayIdx) => {
+            const { drop, matchedMoodLabels } = entry;
             const isSaved = savedIds.includes(drop.id);
+            const guideHref = hasSelections
+              ? `${drop.guideUrl}?mood=${selectedVibeMoods.join(',')}`
+              : drop.guideUrl;
+            const rankBadgeLabel = displayIdx === 0
+              ? '#1 Best Match'
+              : displayIdx === 1
+                ? '#2 Strong Match'
+                : `#${displayIdx + 1} Match`;
             return (
               <article
                 key={drop.id}
+                data-hood-id={drop.id}
                 className="london-drop-card"
                 style={{
                   position: 'relative',
                   borderRadius: '20px',
                   overflow: 'hidden',
                   background: '#FFFFFF',
-                  border: '1px solid rgba(17, 19, 24, 0.08)',
+                  border: hasSelections && displayIdx === 0
+                    ? '1.5px solid rgba(255, 56, 92, 0.45)'
+                    : '1px solid rgba(17, 19, 24, 0.08)',
                   display: 'flex',
                   flexDirection: 'column',
-                  boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)',
+                  boxShadow: hasSelections && displayIdx === 0
+                    ? '0 14px 34px rgba(225, 29, 116, 0.12)'
+                    : '0 10px 30px rgba(17, 19, 24, 0.05)',
                   transition: 'transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease'
                 }}
               >
@@ -349,6 +486,12 @@ export default function ConsumerHomeSections() {
                   }}>
                     {drop.postcode}
                   </span>
+
+                  {hasSelections && (
+                    <span className={`abnb-home-rank-badge ${displayIdx === 0 ? 'is-top' : ''}`}>
+                      {rankBadgeLabel}
+                    </span>
+                  )}
                 </Link>
 
                 {/* Crisp White Frosted Heart Save */}
@@ -406,6 +549,17 @@ export default function ConsumerHomeSections() {
                       </span>
                     </div>
 
+                    {hasSelections && matchedMoodLabels.length > 0 && (
+                      <div style={{
+                        fontSize: '11.5px',
+                        fontWeight: 700,
+                        color: displayIdx === 0 ? '#E11D74' : '#4F46E5',
+                        marginBottom: '6px'
+                      }}>
+                        Matches: {matchedMoodLabels.join(' · ')}
+                      </div>
+                    )}
+
                     <p style={{
                       fontSize: '13.5px',
                       color: '#4B5563',
@@ -447,7 +601,7 @@ export default function ConsumerHomeSections() {
                     </Link>
 
                     <Link
-                      to={drop.guideUrl}
+                      to={guideHref}
                       style={{
                         color: '#4F46E5',
                         fontSize: '12.5px',

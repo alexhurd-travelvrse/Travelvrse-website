@@ -1,0 +1,1491 @@
+/* src/pages/AirbnbEditorial.css
+   Airbnb (2026) + Tablet Hotels / Apple Maps Guides Design System
+   Applied to Destination Hubs, Stay Detail Pages, and Local Gem Pages:
+   - Pure #FFFFFF canvas, generous whitespace, hairline #EBEBEB dividers
+   - Borderless animated icon-only Mood & Trending bar (zero photos, zero boxes)
+   - Borderless photo-first listing rails with gentle hover zoom & bouncy Heart saves
+   - Desktop photo mosaics + lightbox + sticky Airbnb booking/action cards
+*/
+
+@keyframes abnbIconPop {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-3px) scale(1.16);
+  }
+  100% {
+    transform: translateY(-1px) scale(1.06);
+  }
+}
+
+@keyframes abnbHeartPop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.32);
+  }
+  72% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes abnbFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes abnbSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes abnbPulseDot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.55;
+  }
+}
+
+/* ==========================================================================
+   PURE WHITE PAGE CANVAS & CONTAINER
+   ========================================================================== */
+.abnb-page {
+  background: #FFFFFF;
+  color: #222222;
+  min-height: 100vh;
+  padding: 12px 16px 104px 16px;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .abnb-page {
+    padding: 20px 28px 80px 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .abnb-page {
+    padding: 24px 40px 88px 40px;
+  }
+}
+
+.abnb-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  min-width: 0;
+}
+
+.abnb-container.is-detail {
+  max-width: 1120px;
+  gap: 24px;
+}
+
+@media (min-width: 1024px) {
+  .abnb-container {
+    gap: 36px;
+  }
+  .abnb-container.is-detail {
+    gap: 30px;
+  }
+}
+
+.abnb-breadcrumb {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: #6A6A6A;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 768px) {
+  .abnb-breadcrumb {
+    display: flex;
+  }
+}
+
+.abnb-h1 {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: clamp(23px, 2.8vw, 31px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #222222;
+  margin: 0;
+}
+
+.abnb-h2 {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #222222;
+  margin: 0;
+}
+
+.abnb-lead {
+  font-size: 15px;
+  color: #484848;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ==========================================================================
+   FLOATING AIRBNB SEARCH / TRIP PILL (DESTINATION HUB TOP)
+   ========================================================================== */
+.abnb-hub-header {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .abnb-hub-header {
+    gap: 32px;
+  }
+}
+
+.abnb-search-pill-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.abnb-search-pill {
+  width: 100%;
+  max-width: 580px;
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border: 1px solid #DDDDDD;
+  border-radius: 999px;
+  padding: 6px 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+  gap: 0;
+}
+
+.abnb-search-pill:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  border-color: #C8C8C8;
+}
+
+.abnb-search-seg {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 40px;
+  padding: 4px 14px;
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: background-color 0.16s ease;
+  font-family: inherit;
+}
+
+.abnb-search-seg:hover {
+  background: #F7F7F7;
+}
+
+.abnb-search-seg-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #222222;
+  line-height: 1.2;
+}
+
+.abnb-search-seg-val {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #6A6A6A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.abnb-search-divider {
+  width: 1px;
+  height: 26px;
+  background: #EBEBEB;
+  flex-shrink: 0;
+}
+
+.abnb-search-cta {
+  height: 42px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #FF385C 0%, #E61E4D 55%, #D70466 100%);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-left: 6px;
+  box-shadow: 0 4px 12px rgba(255, 56, 92, 0.28);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.abnb-search-cta:hover {
+  transform: scale(1.04);
+  box-shadow: 0 6px 18px rgba(255, 56, 92, 0.36);
+}
+
+@media (max-width: 639px) {
+  .abnb-search-pill {
+    padding: 5px 8px;
+  }
+  .abnb-search-seg {
+    padding: 3px 8px;
+  }
+  .abnb-search-seg-val {
+    font-size: 11.5px;
+  }
+  .abnb-search-seg-hide-sm {
+    display: none;
+  }
+  .abnb-search-cta {
+    padding: 0 12px;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================================================
+   BORDERLESS ANIMATED ICON BAR (ZERO PHOTOS, ZERO BOXES FOR MOODS & VIBES)
+   ========================================================================== */
+.abnb-icon-bar-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  border-bottom: 1px solid #EBEBEB;
+  padding-bottom: 0;
+  width: 100%;
+  min-width: 0;
+}
+
+.abnb-icon-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 20px 0 2px;
+  -webkit-mask-image: linear-gradient(to right, #000000 0%, #000000 calc(100% - 24px), transparent 100%);
+  mask-image: linear-gradient(to right, #000000 0%, #000000 calc(100% - 24px), transparent 100%);
+}
+
+@media (min-width: 1024px) {
+  .abnb-icon-bar {
+    padding-right: 2px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+.abnb-icon-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.abnb-icon-section {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.abnb-icon-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #717171;
+  line-height: 1;
+  padding-left: 2px;
+  white-space: nowrap;
+}
+
+.abnb-icon-eyebrow.is-trending {
+  color: #484848;
+}
+
+.abnb-icon-group {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 13px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1200px) {
+  .abnb-icon-bar {
+    gap: 18px;
+  }
+  .abnb-icon-group {
+    gap: 16px;
+  }
+}
+
+.abnb-icon-sep {
+  width: 1px;
+  height: 30px;
+  background: #EBEBEB;
+  align-self: flex-end;
+  margin-bottom: 11px;
+  flex-shrink: 0;
+}
+
+.abnb-icon-tab {
+  position: relative;
+  flex: 0 0 auto;
+  min-height: 48px;
+  padding: 4px 2px 9px 2px;
+  background: transparent;
+  border: none;
+  color: #6A6A6A;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+  transition: color 0.18s ease, opacity 0.18s ease;
+}
+
+.abnb-icon-tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: #222222;
+  transform: scaleX(0);
+  transform-origin: center;
+  opacity: 0;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+}
+
+.abnb-icon-tab-glyph {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.18s ease;
+}
+
+.abnb-icon-tab-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.abnb-icon-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FF385C;
+  animation: abnbPulseDot 1.8s ease-in-out infinite;
+  display: inline-block;
+}
+
+.abnb-icon-tab:hover {
+  color: #222222;
+}
+
+.abnb-icon-tab:hover::after {
+  transform: scaleX(0.72);
+  opacity: 0.24;
+}
+
+.abnb-icon-tab:hover .abnb-icon-tab-glyph {
+  animation: abnbIconPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.abnb-icon-tab.is-active {
+  color: #222222;
+}
+
+.abnb-icon-tab.is-active::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.abnb-icon-tab.is-active .abnb-icon-tab-glyph {
+  color: #222222;
+  transform: translateY(-1px) scale(1.06);
+  animation: abnbIconPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.abnb-icon-tab.is-active .abnb-icon-tab-label {
+  font-weight: 700;
+}
+
+.abnb-icon-match-dot {
+  position: absolute;
+  top: -1px;
+  right: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FF385C;
+  border: 1.5px solid #FFFFFF;
+}
+
+.abnb-icon-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding-bottom: 8px;
+}
+
+.abnb-filters-pill {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid #DDDDDD;
+  color: #222222;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.abnb-filters-pill:hover {
+  border-color: #222222;
+  background: #F7F7F7;
+}
+
+.abnb-filters-pill.has-filters {
+  border-color: #222222;
+  border-width: 1.5px;
+}
+
+/* ==========================================================================
+   SLEEK HORIZONTAL FEATURE STRIPS (AIRBNB BOTTOM PROMO STRIP STYLE)
+   ========================================================================== */
+.abnb-promo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .abnb-promo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .abnb-promo-grid.is-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.abnb-promo-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid #EBEBEB;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+  min-width: 0;
+}
+
+.abnb-promo-strip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+  border-color: #D4D4D4;
+}
+
+.abnb-promo-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.abnb-promo-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #F7F7F7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.abnb-promo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.abnb-promo-text {
+  min-width: 0;
+}
+
+.abnb-promo-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #222222;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.abnb-promo-sub {
+  font-size: 12px;
+  color: #6A6A6A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.abnb-promo-btn {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #F7F7F7;
+  border: 1px solid #EBEBEB;
+  color: #222222;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.abnb-promo-btn:hover {
+  background: #EBEBEB;
+  border-color: #D4D4D4;
+}
+
+/* ==========================================================================
+   BORDERLESS PHOTO-FIRST HORIZONTAL RAILS (AIRBNB CARD GRID / CAROUSEL)
+   ========================================================================== */
+.abnb-rail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.abnb-rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.abnb-rail-title-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #222222;
+  text-decoration: none;
+}
+
+.abnb-rail-chev {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #F7F7F7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #222222;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.abnb-rail-title-link:hover .abnb-rail-chev {
+  transform: translateX(2px);
+  background: #EBEBEB;
+}
+
+.abnb-rail-arrows {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .abnb-rail-arrows {
+    display: inline-flex;
+  }
+}
+
+.abnb-rail-arrow {
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  min-width: 32px;
+  padding: 0;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid #DDDDDD;
+  color: #222222;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.abnb-rail-arrow:hover {
+  transform: scale(1.06);
+  border-color: #222222;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.abnb-rail-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(78% - 8px);
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 0 4px 0;
+}
+
+.abnb-rail-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .abnb-rail-track {
+    grid-auto-columns: calc((100% - 16px) / 2);
+  }
+}
+
+@media (min-width: 900px) {
+  .abnb-rail-track {
+    grid-auto-columns: calc((100% - 32px) / 3);
+  }
+}
+
+@media (min-width: 1080px) {
+  .abnb-rail-track {
+    grid-auto-columns: calc((100% - 54px) / 4);
+    gap: 18px;
+  }
+}
+
+/* Borderless Airbnb Photo Card */
+.abnb-card {
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  min-width: 0;
+  animation: abnbFadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.abnb-card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #F3F4F6;
+  width: 100%;
+  display: block;
+}
+
+.abnb-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.abnb-card:hover .abnb-card-media img {
+  transform: scale(1.045);
+}
+
+.abnb-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #222222;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  max-width: calc(100% - 56px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.abnb-heart-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  min-width: 34px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.28));
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.abnb-heart-btn:hover {
+  transform: scale(1.1);
+}
+
+.abnb-heart-btn.is-liked svg {
+  animation: abnbHeartPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.abnb-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 2px;
+  min-width: 0;
+}
+
+.abnb-card-row1 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.abnb-card-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #222222;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.abnb-card-title:hover {
+  text-decoration: underline;
+}
+
+.abnb-card-metric {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #222222;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.abnb-card-sub {
+  font-size: 13px;
+  color: #6A6A6A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.35;
+}
+
+.abnb-card-row3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: 13.5px;
+  color: #222222;
+}
+
+.abnb-inline-action {
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+  min-height: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #484848;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.abnb-inline-action:hover {
+  color: #222222;
+}
+
+/* ==========================================================================
+   DETAIL PAGES: HEADER, PHOTO MOSAIC, SPLIT COLUMNS & BOOKING CARD
+   ========================================================================== */
+.abnb-detail-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.abnb-detail-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.abnb-detail-actions {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .abnb-detail-actions {
+    display: inline-flex;
+  }
+}
+
+.abnb-ghost-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #222222;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-family: inherit;
+  transition: background-color 0.16s ease;
+}
+
+.abnb-ghost-btn:hover {
+  background: #F7F7F7;
+}
+
+.abnb-detail-subline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #484848;
+  font-weight: 500;
+}
+
+/* Photo Mosaic (Desktop) + Full-Bleed Swipe Gallery (Mobile) */
+.abnb-mosaic-desktop {
+  display: none;
+}
+
+.abnb-gallery-mobile {
+  display: block;
+  position: relative;
+  margin: 0 -16px;
+  aspect-ratio: 4 / 3;
+  max-height: 340px;
+  overflow: hidden;
+  background: #F3F4F6;
+  touch-action: pan-y;
+}
+
+.abnb-gallery-mobile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .abnb-gallery-mobile {
+    display: none;
+  }
+
+  .abnb-mosaic-desktop {
+    display: grid;
+    position: relative;
+    height: 400px;
+    border-radius: 16px;
+    overflow: hidden;
+    gap: 8px;
+    background: #F3F4F6;
+  }
+
+  .abnb-mosaic-desktop.is-5 {
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .abnb-mosaic-desktop.is-5 .abnb-mosaic-tile-0 {
+    grid-row: 1 / 3;
+    grid-column: 1 / 2;
+  }
+
+  .abnb-mosaic-desktop.is-3 {
+    grid-template-columns: 1.55fr 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .abnb-mosaic-desktop.is-3 .abnb-mosaic-tile-0 {
+    grid-row: 1 / 3;
+  }
+
+  .abnb-mosaic-desktop.is-2 {
+    grid-template-columns: 1.35fr 1fr;
+    grid-template-rows: 1fr;
+  }
+
+  .abnb-mosaic-desktop.is-1 {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+  }
+}
+
+.abnb-mosaic-tile {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: #F3F4F6;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.abnb-mosaic-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+}
+
+.abnb-mosaic-tile:hover img {
+  transform: scale(1.03);
+  filter: brightness(0.95);
+}
+
+.abnb-mosaic-bottom-bar {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.abnb-mosaic-bottom-bar > * {
+  pointer-events: auto;
+}
+
+.abnb-show-photos-btn {
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #222222;
+  color: #222222;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+  font-family: inherit;
+}
+
+.abnb-3d-pill {
+  min-height: 38px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FF385C 0%, #E61E4D 55%, #D70466 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(230, 30, 77, 0.34);
+  font-family: inherit;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.abnb-3d-pill:hover {
+  transform: scale(1.04);
+}
+
+.abnb-glass-circle {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #222222;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+}
+
+/* Two-Column Airbnb Detail Split */
+.abnb-detail-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .abnb-detail-split {
+    grid-template-columns: minmax(0, 1fr) 365px;
+    gap: 56px;
+  }
+}
+
+.abnb-detail-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* 3 Minimal Tablet/Airbnb Highlight Rows */
+.abnb-highlight-list {
+  border-top: 1px solid #EBEBEB;
+  border-bottom: 1px solid #EBEBEB;
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.abnb-highlight-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.abnb-highlight-icon {
+  color: #222222;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.abnb-highlight-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #222222;
+  line-height: 1.35;
+}
+
+.abnb-highlight-sub {
+  font-size: 13.5px;
+  color: #6A6A6A;
+  line-height: 1.5;
+  margin-top: 2px;
+}
+
+/* Sticky Right Booking / Action Card */
+.abnb-booking-card {
+  background: #FFFFFF;
+  border: 1px solid #DDDDDD;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 960px) {
+  .abnb-booking-card {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.abnb-picker-box {
+  border: 1px solid #B0B0B0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.abnb-picker-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  border-bottom: 1px solid #B0B0B0;
+}
+
+.abnb-picker-cell {
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.abnb-picker-cell + .abnb-picker-cell {
+  border-left: 1px solid #B0B0B0;
+}
+
+.abnb-picker-cell label {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #222222;
+}
+
+.abnb-picker-cell input,
+.abnb-picker-cell select {
+  min-height: 0;
+  border: none;
+  background: transparent;
+  padding: 2px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #222222;
+  width: 100%;
+  outline: none;
+  font-family: inherit;
+}
+
+.abnb-rose-btn {
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #FF385C 0%, #E61E4D 55%, #D70466 100%);
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.abnb-rose-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(230, 30, 77, 0.28);
+}
+
+.abnb-outline-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid #222222;
+  background: #FFFFFF;
+  color: #222222;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.16s ease;
+}
+
+.abnb-outline-btn:hover {
+  background: #F7F7F7;
+}
+
+/* ==========================================================================
+   HAIRLINE DISCLOSURES & EXPANDABLE SENSORY DETAILS
+   ========================================================================== */
+.abnb-disclosure {
+  border-top: 1px solid #EBEBEB;
+  padding: 18px 0;
+}
+
+.abnb-disclosure > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #222222;
+}
+
+.abnb-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.abnb-disclosure-chevron {
+  color: #222222;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.abnb-disclosure[open] > summary .abnb-disclosure-chevron {
+  transform: rotate(180deg);
+}
+
+.abnb-disclosure-body {
+  padding-top: 16px;
+  animation: abnbSlideDown 0.22s ease-out;
+}
+
+/* Pure White Mobile Thumb-Zone Bottom Bar (< 768px) */
+.abnb-mobile-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #FFFFFF;
+  border-top: 1px solid #EBEBEB;
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.06);
+  padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px)) 18px;
+}
+
+@media (min-width: 768px) {
+  .abnb-mobile-bar {
+    display: none;
+  }
+}
+
+/* Pure White Lightbox Modal for Stay Mosaic */
+.abnb-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px 24px 20px;
+}
+
+.abnb-lightbox-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto 16px auto;
+}
+
+.abnb-lightbox-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-width: 1040px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F7F7F7;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.abnb-lightbox-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abnb-card,
+  .abnb-icon-tab:hover .abnb-icon-tab-glyph,
+  .abnb-icon-tab.is-active .abnb-icon-tab-glyph,
+  .abnb-heart-btn.is-liked svg,
+  .abnb-icon-pulse,
+  .abnb-disclosure-body {
+    animation: none !important;
+  }
+  .abnb-card-media img,
+  .abnb-mosaic-tile img,
+  .abnb-icon-tab::after,
+  .abnb-promo-strip {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   HOME DIRECTORY MULTI-SELECT VIBE MOOD BAR & RANK BADGE
+   ========================================================================== */
+.abnb-home-mood-wrap {
+  border-bottom: 1px solid #EBEBEB;
+  margin-bottom: 24px;
+}
+
+.abnb-home-mood-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.abnb-home-mood-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 4px 0 2px;
+}
+
+.abnb-home-mood-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.abnb-home-rank-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(17, 19, 24, 0.86);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.abnb-home-rank-badge.is-top {
+  background: #FF385C;
+  box-shadow: 0 4px 12px rgba(255, 56, 92, 0.34);
+}

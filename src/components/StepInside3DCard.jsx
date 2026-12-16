@@ -69,46 +69,40 @@ export default function StepInside3DCard({
       aria-label={scout3D.heading}
       style={{
         background: '#FFFFFF',
-        border: '1px solid rgba(17, 19, 24, 0.08)',
-        borderRadius: '20px',
-        padding: '22px 24px',
-        boxShadow: '0 12px 34px rgba(17, 19, 24, 0.06)',
+        borderTop: '1px solid #EBEBEB',
+        padding: '26px 0 4px 0',
         display: 'flex',
         flexDirection: 'column',
-        gap: '16px'
+        gap: '18px'
       }}
     >
       {/* Top Header + Scene Switcher Tabs */}
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '12px' }}>
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '5px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '4px' }}>
             <span
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '5px',
-                fontSize: '10.5px',
-                fontWeight: 800,
+                fontSize: '11px',
+                fontWeight: 700,
+                letterSpacing: '0.06em',
                 textTransform: 'uppercase',
-                letterSpacing: '0.1em',
-                color: '#4F46E5',
-                background: '#EEF2FF',
-                border: '1px solid #C7D2FE',
-                borderRadius: '999px',
-                padding: '3px 10px'
+                color: '#FF385C'
               }}
             >
-              <Box size={11} /> Vibe Walk · Stylized 3D
+              <Box size={12} /> Vibe Walk · Stylized 3D
             </span>
-            <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#059669' }}>
-              Verified On-Foot · {activeScene.scoutHandle || '@AlexCulture'}
+            <span style={{ fontSize: '12px', fontWeight: 500, color: '#6A6A6A' }}>
+              · Verified On-Foot · {activeScene.scoutHandle || '@AlexCulture'}
             </span>
           </div>
-          <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '22px', fontWeight: 600, margin: 0, color: '#111318' }}>
+          <h2 style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif", fontSize: '20px', fontWeight: 700, letterSpacing: '-0.02em', margin: 0, color: '#222222' }}>
             {scout3D.heading}
           </h2>
           {scout3D.subheading && (
-            <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#4B5563', lineHeight: 1.5 }}>
+            <p style={{ margin: '4px 0 0 0', fontSize: '13.5px', color: '#6A6A6A', lineHeight: 1.5 }}>
               {scout3D.subheading}
             </p>
           )}
@@ -126,14 +120,14 @@ export default function StepInside3DCard({
                   aria-selected={isSelected}
                   onClick={() => setSelectedSceneIdx(idx)}
                   style={{
-                    minHeight: '36px',
-                    padding: '6px 12px',
+                    minHeight: '34px',
+                    padding: '5px 13px',
                     borderRadius: '999px',
                     fontSize: '12px',
-                    fontWeight: 700,
-                    background: isSelected ? '#111318' : '#F3F4F6',
-                    border: isSelected ? '1px solid #111318' : '1px solid #E5E7EB',
-                    color: isSelected ? '#FFFFFF' : '#374151',
+                    fontWeight: 600,
+                    background: isSelected ? '#222222' : '#FFFFFF',
+                    border: isSelected ? '1px solid #222222' : '1px solid #DDDDDD',
+                    color: isSelected ? '#FFFFFF' : '#222222',
                     cursor: 'pointer'
                   }}
                 >
@@ -145,17 +139,16 @@ export default function StepInside3DCard({
         )}
       </div>
 
-      {/* Preview Stage + 3 Outside-the-Splat Field-Note Chips */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px', alignItems: 'stretch' }}>
+      {/* Preview Stage + 3 Outside-the-Splat Open Hairline Field-Note Rows */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '20px', alignItems: 'stretch' }}>
         {/* Left: Instant 2D Preview Launcher */}
         <div
           style={{
             position: 'relative',
             borderRadius: '16px',
             overflow: 'hidden',
-            minHeight: '240px',
-            background: '#111318',
-            border: '1px solid rgba(17, 19, 24, 0.1)',
+            minHeight: '260px',
+            background: '#F3F4F6',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'flex-end'
@@ -170,7 +163,7 @@ export default function StepInside3DCard({
             style={{
               position: 'absolute',
               inset: 0,
-              background: 'linear-gradient(180deg, rgba(17,19,24,0.18) 0%, rgba(17,19,24,0.38) 52%, rgba(17,19,24,0.88) 100%)'
+              background: 'linear-gradient(180deg, rgba(17,19,24,0.08) 0%, rgba(17,19,24,0.28) 54%, rgba(17,19,24,0.84) 100%)'
             }}
           />
 
@@ -178,7 +171,7 @@ export default function StepInside3DCard({
             style={{
               position: 'relative',
               zIndex: 2,
-              padding: '16px',
+              padding: '18px',
               display: 'flex',
               flexDirection: 'column',
               gap: '8px',
@@ -188,21 +181,20 @@ export default function StepInside3DCard({
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
               <span
                 style={{
-                  fontSize: '10px',
-                  fontWeight: 800,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.09em',
+                  fontSize: '10.5px',
+                  fontWeight: 700,
+                  letterSpacing: '0.03em',
                   background: 'rgba(255, 255, 255, 0.94)',
-                  color: '#111318',
+                  color: '#222222',
                   borderRadius: '999px',
-                  padding: '3px 9px'
+                  padding: '3px 10px'
                 }}
               >
                 {activeScene.venueName}
               </span>
             </div>
 
-            <div style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 600, lineHeight: 1.2 }}>
+            <div style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif", fontSize: '20px', fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.2 }}>
               {activeScene.name}
             </div>
 
@@ -210,78 +202,53 @@ export default function StepInside3DCard({
               <button
                 type="button"
                 onClick={() => open3D(null, 'preview_card')}
-                style={{
-                  minHeight: '42px',
-                  padding: '9px 18px',
-                  borderRadius: '999px',
-                  border: 'none',
-                  background: 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)',
-                  color: '#FFFFFF',
-                  fontSize: '13px',
-                  fontWeight: 800,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '7px',
-                  cursor: 'pointer',
-                  boxShadow: '0 8px 22px rgba(225, 29, 116, 0.35)'
-                }}
+                className="abnb-3d-pill"
+                style={{ minHeight: '42px', padding: '9px 18px', fontSize: '13px' }}
               >
                 <Sparkles size={14} />
                 <span>Step Inside 3D ({activeScene.name}) →</span>
               </button>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '11px', color: 'rgba(255, 255, 255, 0.8)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '11px', color: 'rgba(255, 255, 255, 0.86)' }}>
               <ShieldCheck size={12} color="#6EE7B7" />
               <span>Stylized 3D feel preview · Real 2D photos &amp; pricing always visible above</span>
             </div>
           </div>
         </div>
 
-        {/* Right: 3 Clickable Outside-the-Splat Tactical Field-Note Chips */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', justifyContent: 'space-between' }}>
-          {(activeScene.pins || []).map((pin) => {
+        {/* Right: 3 Clean Open Hairline Scout Field-Note Items */}
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+          {(activeScene.pins || []).map((pin, pIdx) => {
             const packId = pin.backpackId || `pin:${activeScene.id}:${pin.id}`;
             const packed = backpack?.isPacked(packId);
             return (
               <article
                 key={pin.id}
                 style={{
-                  background: '#FAF9F6',
-                  border: packed ? '1px solid #6EE7B7' : '1px solid rgba(17, 19, 24, 0.08)',
-                  borderRadius: '14px',
-                  padding: '13px 15px',
+                  background: '#FFFFFF',
+                  borderTop: pIdx === 0 ? '1px solid #EBEBEB' : 'none',
+                  borderBottom: '1px solid #EBEBEB',
+                  padding: '13px 2px',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '7px'
+                  gap: '6px'
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                  <span
-                    style={{
-                      fontSize: '10px',
-                      fontWeight: 800,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.08em',
-                      color: '#4F46E5',
-                      background: '#EEF2FF',
-                      border: '1px solid #C7D2FE',
-                      borderRadius: '999px',
-                      padding: '2px 8px'
-                    }}
-                  >
+                  <span style={{ fontSize: '11px', fontWeight: 700, color: '#6A6A6A' }}>
                     {pin.emoji} {pin.category}
                   </span>
-                  <span style={{ fontSize: '11px', fontWeight: 600, color: '#6B7280' }}>
+                  <span style={{ fontSize: '11px', fontWeight: 500, color: '#6A6A6A' }}>
                     {activeScene.scoutHandle || '@AlexCulture'}
                   </span>
                 </div>
 
-                <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 700, color: '#111318' }}>
+                <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 700, color: '#222222' }}>
                   {pin.title}
                 </h3>
 
-                <p style={{ margin: 0, fontSize: '12.5px', color: '#374151', lineHeight: 1.5 }}>
+                <p style={{ margin: 0, fontSize: '13px', color: '#484848', lineHeight: 1.5 }}>
                   {pin.summary}
                 </p>
 
@@ -293,7 +260,7 @@ export default function StepInside3DCard({
                       minHeight: '34px',
                       padding: '5px 12px',
                       borderRadius: '999px',
-                      background: '#111318',
+                      background: '#222222',
                       border: 'none',
                       color: '#FFFFFF',
                       fontSize: '11.5px',
@@ -339,9 +306,9 @@ export default function StepInside3DCard({
                       minHeight: '34px',
                       padding: '5px 12px',
                       borderRadius: '999px',
-                      background: packed ? '#ECFDF5' : '#FFFFFF',
-                      border: packed ? '1px solid #6EE7B7' : '1px solid #D1D5DB',
-                      color: packed ? '#065F46' : '#111318',
+                      background: packed ? '#222222' : '#FFFFFF',
+                      border: packed ? '1px solid #222222' : '1px solid #DDDDDD',
+                      color: packed ? '#FFFFFF' : '#222222',
                       fontSize: '11.5px',
                       fontWeight: 700,
                       display: 'inline-flex',

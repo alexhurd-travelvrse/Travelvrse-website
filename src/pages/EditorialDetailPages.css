@@ -1,3 +1,5 @@
+@import './AirbnbEditorial.css';
+
 /* src/pages/EditorialDetailPages.css
    Open sunlit editorial layout for Stay & Place detail pages:
    - Mobile (< 768px): Full-bleed swipeable/hero photo first above the fold + floating pills + thumb-zone bottom bar

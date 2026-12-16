@@ -17,6 +17,7 @@ import {
   getLondonNeighbourhoodBySlug
 } from '../data/buildDestinationJsonLd';
 import {
+  ArrowLeft,
   ArrowRight,
   CalendarCheck,
   ChevronRight,
@@ -26,6 +27,7 @@ import {
   Users,
   Volume2
 } from 'lucide-react';
+import './EditorialDetailPages.css';
 
 export default function CompareHotelsPage() {
   const { comparisonSlug } = useParams();
@@ -153,29 +155,10 @@ export default function CompareHotelsPage() {
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
-      <div
-        style={{
-          background: '#FAF9F6',
-          color: '#111318',
-          minHeight: '100vh',
-          padding: '24px 20px 80px 20px',
-          fontFamily: "'Plus Jakarta Sans', Inter, system-ui, sans-serif"
-        }}
-      >
-        <div style={{ maxWidth: '1040px', margin: '0 auto' }}>
+      <div className="edp-page">
+        <div className="edp-container" style={{ maxWidth: '1040px' }}>
           {/* Breadcrumbs */}
-          <nav
-            aria-label="Breadcrumb"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              fontSize: '12.5px',
-              color: '#6B7280',
-              marginBottom: '14px',
-              flexWrap: 'wrap'
-            }}
-          >
+          <nav aria-label="Breadcrumb" className="edp-breadcrumb">
             <Link to="/" style={{ color: '#6B7280', textDecoration: 'none', fontWeight: 500 }}>Home</Link>
             <ChevronRight size={13} color="#9CA3AF" />
             <Link to={hubPath} style={{ color: '#4B5563', textDecoration: 'none', fontWeight: 500 }}>
@@ -186,8 +169,12 @@ export default function CompareHotelsPage() {
           </nav>
 
           {/* Header */}
-          <header style={{ marginBottom: '28px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '10px' }}>
+          <header style={{ paddingTop: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '10px' }}>
+              <Link to={hubPath} className="edp-mobile-only-pill" style={{ alignItems: 'center', gap: '4px', padding: '4px 10px', borderRadius: '999px', background: '#FFFFFF', border: '1px solid rgba(17, 19, 24, 0.12)', color: '#111318', fontSize: '11.5px', fontWeight: 700, textDecoration: 'none' }}>
+                <ArrowLeft size={12} />
+                <span>{hood.cityName}</span>
+              </Link>
               <span
                 style={{
                   display: 'inline-flex',
@@ -220,32 +207,25 @@ export default function CompareHotelsPage() {
               </a>
             </div>
 
-            <h1
-              style={{
-                fontFamily: "'Playfair Display', Georgia, serif",
-                fontSize: 'clamp(28px, 3.8vw, 40px)',
-                fontWeight: 600,
-                lineHeight: 1.14,
-                margin: '0 0 12px 0',
-                color: '#111318'
-              }}
-            >
+            <h1 className="edp-h1">
               {comparison.headline}
             </h1>
 
-            <p style={{ fontSize: '15.5px', color: '#374151', lineHeight: 1.65, maxWidth: '840px', margin: '0 0 12px 0' }}>
+            <p className="edp-lead">
               {comparison.subtitle}
             </p>
             <div
               style={{
-                background: '#EEF2FF',
-                border: '1px solid #C7D2FE',
-                borderRadius: '14px',
-                padding: '12px 16px',
+                background: 'rgba(255, 255, 255, 0.85)',
+                border: '1px solid rgba(17, 19, 24, 0.08)',
+                borderLeft: '3px solid #4F46E5',
+                borderRadius: '12px',
+                padding: '12px 15px',
                 fontSize: '13.5px',
                 color: '#1E1B4B',
                 lineHeight: 1.55,
-                maxWidth: '840px'
+                maxWidth: '840px',
+                marginTop: '10px'
               }}
             >
               <strong style={{ color: '#4F46E5' }}>Verdict Summary:</strong> {comparison.verdictSummary}
@@ -258,21 +238,18 @@ export default function CompareHotelsPage() {
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
-              gap: '16px',
-              marginBottom: '28px'
+              gap: '16px'
             }}
           >
             <div
+              className="edp-item-card"
               style={{
-                background: '#FFFFFF',
-                border: '1px solid #C7D2FE',
-                borderRadius: '20px',
-                padding: '22px',
+                borderTop: '3px solid #4F46E5',
+                padding: '20px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                gap: '12px',
-                boxShadow: '0 10px 30px rgba(79, 70, 229, 0.06)'
+                gap: '12px'
               }}
             >
               <div>
@@ -285,7 +262,7 @@ export default function CompareHotelsPage() {
                 <p style={{ fontSize: '13.5px', color: '#374151', lineHeight: 1.55, margin: '0 0 12px 0' }}>
                   {stayA.loveThisIf}
                 </p>
-                <div style={{ fontSize: '12.5px', color: '#92400E', background: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: '10px', padding: '10px 12px', lineHeight: 1.45 }}>
+                <div style={{ fontSize: '12.5px', color: '#92400E', background: '#FAF9F6', border: '1px solid rgba(17, 19, 24, 0.07)', borderLeft: '3px solid #F59E0B', borderRadius: '10px', padding: '9px 12px', lineHeight: 1.45 }}>
                   <strong>Good to know:</strong> {stayA.avoidThisIf}
                 </div>
               </div>
@@ -296,16 +273,14 @@ export default function CompareHotelsPage() {
             </div>
 
             <div
+              className="edp-item-card"
               style={{
-                background: '#FFFFFF',
-                border: '1px solid #DDD6FE',
-                borderRadius: '20px',
-                padding: '22px',
+                borderTop: '3px solid #7C3AED',
+                padding: '20px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                gap: '12px',
-                boxShadow: '0 10px 30px rgba(124, 58, 237, 0.06)'
+                gap: '12px'
               }}
             >
               <div>
@@ -318,7 +293,7 @@ export default function CompareHotelsPage() {
                 <p style={{ fontSize: '13.5px', color: '#374151', lineHeight: 1.55, margin: '0 0 12px 0' }}>
                   {stayB.loveThisIf}
                 </p>
-                <div style={{ fontSize: '12.5px', color: '#92400E', background: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: '10px', padding: '10px 12px', lineHeight: 1.45 }}>
+                <div style={{ fontSize: '12.5px', color: '#92400E', background: '#FAF9F6', border: '1px solid rgba(17, 19, 24, 0.07)', borderLeft: '3px solid #F59E0B', borderRadius: '10px', padding: '9px 12px', lineHeight: 1.45 }}>
                   <strong>Good to know:</strong> {stayB.avoidThisIf}
                 </div>
               </div>
@@ -329,23 +304,13 @@ export default function CompareHotelsPage() {
             </div>
           </section>
 
-          {/* Side-by-Side Comparison Table (All 5 Vibe Signature Pillars) */}
-          <section
-            aria-labelledby="side-by-side-heading"
-            style={{
-              background: '#FFFFFF',
-              border: '1px solid rgba(17, 19, 24, 0.08)',
-              borderRadius: '20px',
-              padding: '24px',
-              marginBottom: '28px',
-              boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)'
-            }}
-          >
-            <h2 id="side-by-side-heading" style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '22px', fontWeight: 600, margin: '0 0 16px 0', color: '#111318' }}>
+          {/* Un-boxed Side-by-Side Comparison Table */}
+          <section aria-labelledby="side-by-side-heading" className="edp-section">
+            <h2 id="side-by-side-heading" className="edp-h2">
               Verified Side-by-Side Comparison ({hood.postcode})
             </h2>
 
-            <div style={{ overflowX: 'auto' }}>
+            <div style={{ overflowX: 'auto', background: '#FFFFFF', border: '1px solid rgba(17, 19, 24, 0.08)', borderRadius: '16px', padding: '4px 12px' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13.5px', textAlign: 'left', minWidth: '640px' }}>
                 <thead>
                   <tr style={{ background: '#F8FAFC', borderBottom: '1px solid #E5E7EB', color: '#6B7280', fontSize: '11.5px', textTransform: 'uppercase' }}>
@@ -453,11 +418,10 @@ export default function CompareHotelsPage() {
           {/* Interactive CTA Banner */}
           <section
             style={{
-              background: 'linear-gradient(135deg, #FFF5F2 0%, #EEF2FF 100%)',
-              border: '1px solid #C7D2FE',
-              borderRadius: '20px',
-              padding: '24px',
-              marginBottom: '28px',
+              background: 'linear-gradient(135deg, rgba(255, 245, 242, 0.9) 0%, rgba(238, 242, 255, 0.9) 100%)',
+              border: '1px solid rgba(79, 70, 229, 0.16)',
+              borderRadius: '18px',
+              padding: '22px',
               display: 'flex',
               flexWrap: 'wrap',
               alignItems: 'center',
@@ -516,35 +480,21 @@ export default function CompareHotelsPage() {
 
           {/* Comparison FAQ (Matches FAQPage JSON-LD 1:1) */}
           {comparisonFaqs.length > 0 && (
-            <section
-              style={{
-                background: '#FFFFFF',
-                border: '1px solid rgba(17, 19, 24, 0.08)',
-                borderRadius: '20px',
-                padding: '24px',
-                marginBottom: '24px',
-                boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)'
-              }}
-            >
-              <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '20px', fontWeight: 600, margin: '0 0 12px 0', color: '#111318' }}>
+            <section className="edp-section">
+              <h2 className="edp-h2">
                 Frequently Asked Questions: {stayA.name} vs. {stayB.name}
               </h2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div className="edp-faq-list">
                 {comparisonFaqs.map((item, idx) => (
                   <details
                     key={idx}
                     open={idx === 0}
-                    style={{
-                      background: '#FAF9F6',
-                      border: '1px solid rgba(17, 19, 24, 0.07)',
-                      borderRadius: '12px',
-                      padding: '12px 14px'
-                    }}
+                    className="edp-faq-item"
                   >
-                    <summary style={{ cursor: 'pointer', fontSize: '13.5px', fontWeight: 700, color: '#111318' }}>
+                    <summary style={{ cursor: 'pointer', fontSize: '14px', fontWeight: 700, color: '#111318' }}>
                       {item.q}
                     </summary>
-                    <p style={{ margin: '8px 0 0 0', fontSize: '13px', color: '#374151', lineHeight: 1.6 }}>
+                    <p style={{ margin: '8px 0 0 0', fontSize: '13.5px', color: '#374151', lineHeight: 1.6 }}>
                       {item.a}
                     </p>
                   </details>
@@ -555,17 +505,8 @@ export default function CompareHotelsPage() {
 
           {/* More London Hotel Comparisons */}
           {otherComparisons.length > 0 && (
-            <section
-              style={{
-                background: '#FFFFFF',
-                border: '1px solid rgba(17, 19, 24, 0.08)',
-                borderRadius: '20px',
-                padding: '24px',
-                marginBottom: '24px',
-                boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)'
-              }}
-            >
-              <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '19px', fontWeight: 600, margin: '0 0 12px 0', color: '#111318' }}>
+            <section className="edp-section">
+              <h2 className="edp-h2">
                 More Verified London Hotel Comparisons
               </h2>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px' }}>
@@ -573,15 +514,14 @@ export default function CompareHotelsPage() {
                   <Link
                     key={c.slug}
                     to={`/compare/${c.slug}`}
+                    className="edp-item-card"
                     style={{
-                      background: '#FAF9F6',
-                      border: '1px solid rgba(17, 19, 24, 0.07)',
-                      borderRadius: '12px',
                       padding: '12px 14px',
                       textDecoration: 'none',
                       color: '#111318',
                       fontSize: '13px',
-                      fontWeight: 700
+                      fontWeight: 700,
+                      display: 'block'
                     }}
                   >
                     {c.headline}
@@ -600,6 +540,55 @@ export default function CompareHotelsPage() {
           />
         </div>
       </div>
+
+      {/* Fixed Thumb-Zone Bottom Bar (Mobile < 768px) */}
+      <div className="edp-mobile-bar" role="region" aria-label="Quick comparison actions">
+        <Link
+          to={hubPath}
+          style={{
+            flex: 1,
+            minHeight: '40px',
+            padding: '0 14px',
+            borderRadius: '999px',
+            background: '#FFFFFF',
+            border: '1px solid rgba(17, 19, 24, 0.14)',
+            color: '#111318',
+            fontSize: '12.5px',
+            fontWeight: 800,
+            textDecoration: 'none',
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '5px'
+          }}
+        >
+          <span>{hood.cityName} Hub</span>
+          <ArrowRight size={13} />
+        </Link>
+        <Link
+          to={`/vibe-match/${hood.matchSlug || hood.slug}`}
+          style={{
+            flex: 1,
+            minHeight: '40px',
+            padding: '0 14px',
+            borderRadius: '999px',
+            background: 'linear-gradient(135deg, #FF5733 0%, #E11D74 52%, #4F46E5 100%)',
+            color: '#FFFFFF',
+            fontSize: '12.5px',
+            fontWeight: 800,
+            textDecoration: 'none',
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '5px',
+            boxShadow: '0 6px 16px rgba(225, 29, 116, 0.28)'
+          }}
+        >
+          <Sparkles size={13} />
+          <span>20s Vibe Match</span>
+        </Link>
+      </div>
+
       <Footer />
     </Layout>
   );

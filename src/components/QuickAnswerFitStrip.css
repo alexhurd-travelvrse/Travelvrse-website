@@ -1,0 +1,54 @@
+/* src/components/QuickAnswerFitStrip.css
+   Responsive fit strip:
+   - Mobile (< 768px) when .is-mobile-swipe is active: smooth horizontal snap-swipe carousel so fold 1 stays open
+   - Tablet / Desktop (>= 768px): crisp multi-column grid
+*/
+
+.qafs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.qafs-grid.has-zones {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.qafs-grid.is-mobile-swipe {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.qafs-grid.is-mobile-swipe::-webkit-scrollbar {
+  display: none;
+}
+
+.qafs-grid.is-mobile-swipe > .qafs-card {
+  flex: 0 0 83%;
+  min-width: 250px;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .qafs-grid.is-mobile-swipe {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+
+  .qafs-grid.is-mobile-swipe.has-zones {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .qafs-grid.is-mobile-swipe > .qafs-card {
+    flex: initial;
+    min-width: 0;
+  }
+}

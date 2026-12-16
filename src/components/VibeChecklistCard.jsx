@@ -87,24 +87,27 @@ export default function VibeChecklistCard({
           key: 'morning',
           label: 'Morning',
           text: timeOfDayShift.morning,
-          bg: isLight ? '#ECFDF5' : 'rgba(16, 185, 129, 0.1)',
-          border: isLight ? '#A7F3D0' : 'rgba(52, 211, 153, 0.35)',
+          accentColor: '#10B981',
+          bg: isLight ? 'rgba(255, 255, 255, 0.85)' : 'rgba(16, 185, 129, 0.1)',
+          border: isLight ? 'rgba(17, 19, 24, 0.08)' : 'rgba(52, 211, 153, 0.35)',
           labelColor: isLight ? '#065F46' : '#6EE7B7'
         },
         timeOfDayShift.goldenHour && {
           key: 'goldenHour',
           label: 'Golden Hour',
           text: timeOfDayShift.goldenHour,
-          bg: isLight ? '#FFFBEB' : 'rgba(245, 158, 11, 0.1)',
-          border: isLight ? '#FDE68A' : 'rgba(251, 191, 36, 0.35)',
+          accentColor: '#F59E0B',
+          bg: isLight ? 'rgba(255, 255, 255, 0.85)' : 'rgba(245, 158, 11, 0.1)',
+          border: isLight ? 'rgba(17, 19, 24, 0.08)' : 'rgba(251, 191, 36, 0.35)',
           labelColor: isLight ? '#B45309' : '#FCD34D'
         },
         timeOfDayShift.afterDark && {
           key: 'afterDark',
           label: 'After Dark',
           text: timeOfDayShift.afterDark,
-          bg: isLight ? '#EEF2FF' : 'rgba(99, 102, 241, 0.14)',
-          border: isLight ? '#C7D2FE' : 'rgba(129, 140, 248, 0.35)',
+          accentColor: '#4F46E5',
+          bg: isLight ? 'rgba(255, 255, 255, 0.85)' : 'rgba(99, 102, 241, 0.14)',
+          border: isLight ? 'rgba(17, 19, 24, 0.08)' : 'rgba(129, 140, 248, 0.35)',
           labelColor: isLight ? '#3730A3' : '#A5B4FC'
         }
       ].filter(Boolean)
@@ -114,12 +117,12 @@ export default function VibeChecklistCard({
     <section
       aria-label={`${neighbourhoodName} Local Rituals & Vibe Checklist`}
       style={{
-        background: isLight ? '#FFFFFF' : 'linear-gradient(145deg, rgba(11, 19, 36, 0.96) 0%, rgba(7, 17, 32, 0.96) 100%)',
-        border: isLight ? '1px solid rgba(16, 185, 129, 0.25)' : '1px solid rgba(52, 211, 153, 0.28)',
-        borderRadius: '20px',
-        padding: '22px 24px',
-        marginBottom: isLight ? '0px' : '26px',
-        boxShadow: isLight ? '0 10px 30px rgba(17, 19, 24, 0.05)' : 'none'
+        background: isLight ? 'transparent' : 'linear-gradient(145deg, rgba(11, 19, 36, 0.96) 0%, rgba(7, 17, 32, 0.96) 100%)',
+        border: isLight ? 'none' : '1px solid rgba(52, 211, 153, 0.28)',
+        borderTop: isLight ? '1px solid rgba(17, 19, 24, 0.09)' : undefined,
+        borderRadius: isLight ? '0px' : '20px',
+        padding: isLight ? '24px 0 0 0' : '22px 24px',
+        marginBottom: isLight ? '0px' : '26px'
       }}
     >
       <div style={{
@@ -242,8 +245,9 @@ export default function VibeChecklistCard({
               style={{
                 background: slot.bg,
                 border: `1px solid ${slot.border}`,
+                borderLeft: isLight ? `3px solid ${slot.accentColor}` : `1px solid ${slot.border}`,
                 borderRadius: '12px',
-                padding: '11px 13px'
+                padding: '10px 13px'
               }}
             >
               <div
@@ -288,11 +292,11 @@ export default function VibeChecklistCard({
                 alignItems: 'flex-start',
                 gap: '11px',
                 background: isChecked
-                  ? (isLight ? '#ECFDF5' : 'rgba(16, 185, 129, 0.1)')
-                  : (isLight ? '#FAF9F6' : 'rgba(255, 255, 255, 0.03)'),
+                  ? (isLight ? 'rgba(236, 253, 245, 0.72)' : 'rgba(16, 185, 129, 0.1)')
+                  : (isLight ? '#FFFFFF' : 'rgba(255, 255, 255, 0.03)'),
                 border: isChecked
                   ? (isLight ? '1px solid #6EE7B7' : '1px solid rgba(52, 211, 153, 0.45)')
-                  : (isLight ? '1px solid rgba(17, 19, 24, 0.07)' : '1px solid rgba(255, 255, 255, 0.08)'),
+                  : (isLight ? '1px solid rgba(17, 19, 24, 0.08)' : '1px solid rgba(255, 255, 255, 0.08)'),
                 borderRadius: '14px',
                 padding: '12px 14px',
                 cursor: 'pointer',

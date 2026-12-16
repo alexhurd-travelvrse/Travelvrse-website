@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import './QuickAnswerFitStrip.css';
 
 export default function QuickAnswerFitStrip({
   loveThisIf = '',
@@ -7,7 +8,8 @@ export default function QuickAnswerFitStrip({
   nonTouristyZones = null,
   compact = false,
   tone = 'light',
-  variant = 'editorial'
+  variant = 'editorial',
+  swipeOnMobile = false
 }) {
   const hasZones = Boolean(nonTouristyZones?.items?.length);
   if (!loveThisIf && !skipThisIf && !hasZones) return null;
@@ -16,19 +18,17 @@ export default function QuickAnswerFitStrip({
 
   return (
     <div
+      className={`qafs-grid ${hasZones ? 'has-zones' : ''} ${swipeOnMobile ? 'is-mobile-swipe' : ''}`}
       style={{
-        display: 'grid',
-        gridTemplateColumns: hasZones
-          ? 'repeat(auto-fit, minmax(260px, 1fr))'
-          : 'repeat(auto-fit, minmax(240px, 1fr))',
         gap: isEditorial ? '8px' : '10px',
         marginTop: compact ? (isEditorial ? '6px' : '10px') : '12px',
         marginBottom: compact ? '0px' : '16px',
-        maxWidth: hasZones ? '100%' : (compact ? '780px' : '880px')
+        maxWidth: hasZones || swipeOnMobile ? '100%' : (compact ? '780px' : '880px')
       }}
     >
       {loveThisIf && (
         <div
+          className="qafs-card"
           style={{
             background: isEditorial
               ? 'rgba(255, 255, 255, 0.82)'
@@ -53,6 +53,7 @@ export default function QuickAnswerFitStrip({
       )}
       {skipThisIf && (
         <div
+          className="qafs-card"
           style={{
             background: isEditorial
               ? 'rgba(255, 255, 255, 0.82)'
@@ -77,6 +78,7 @@ export default function QuickAnswerFitStrip({
       )}
       {hasZones && (
         <div
+          className="qafs-card"
           style={{
             background: isEditorial
               ? 'rgba(255, 255, 255, 0.82)'

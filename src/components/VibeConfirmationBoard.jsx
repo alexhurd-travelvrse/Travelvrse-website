@@ -59,6 +59,7 @@ import {
   normaliseMoodId,
   rankItemsForLens
 } from '../data/atmosvibeMoodTaxonomy';
+import { getMoodPersonaQuiz, getPersonaRankLabel } from '../data/moodPersonaQuizzes';
 import './VibeConfirmationBoard.css';
 
 // Authentic Hotel Onsite Attractions catalog per London neighbourhood (Slot d)
@@ -957,7 +958,11 @@ export default function VibeConfirmationBoard({
     if (onSelectAcousticPreference) onSelectAcousticPreference(null);
   };
 
-  // Active item for each of the slots (a -> f + tribes + quiz)
+  useEffect(() => {
+    setSlotIdx((prev) => (prev.quiz === 0 ? prev : { ...prev, quiz: 0 }));
+  }, [slug, normMoodId]);
+
+  // Active item for each of the slots (a -> f + tribes + mood-specific persona quiz)
   const activeGem = displayGemItems[slotIdx.vibe_gem % displayGemItems.length];
   const activeUpgradedStay = resolveStayCard(displayStayItems[slotIdx.upgraded_stay % Math.max(1, displayStayItems.length)], 'upgraded');
   const activeNormalStay = resolveStayCard(displayStayItems[slotIdx.normal_stay % Math.max(1, displayStayItems.length)], 'normal');
@@ -965,10 +970,17 @@ export default function VibeConfirmationBoard({
   const activeTour = displayTourItems[slotIdx.tour % displayTourItems.length];
   const activeMusic = displayMusicItems[slotIdx.music % displayMusicItems.length];
   const activeTribe = tribes.length > 0 ? tribes[slotIdx.tribe % tribes.length] : null;
-  const activeQuizIdx = quiz.length > 0 ? (slotIdx.quiz % quiz.length) : 0;
-  const activeQuiz = quiz.length > 0 ? quiz[activeQuizIdx] : null;
-  const quizAnsweredCount = Object.keys(quizAnswers).length;
-  const quizCorrectCount = quiz.filter((q) => quizAnswers[q.id] === q.correctIndex).length;
+  const activeQuizBundle = useMemo(
+    () => getMoodPersonaQuiz(slug, normMoodId, quiz),
+    [slug, normMoodId, quiz]
+  );
+  const displayQuiz = activeQuizBundle.questions;
+  const quizPersona = activeQuizBundle.persona;
+  const activeQuizIdx = displayQuiz.length > 0 ? (slotIdx.quiz % displayQuiz.length) : 0;
+  const activeQuiz = displayQuiz.length > 0 ? displayQuiz[activeQuizIdx] : null;
+  const quizAnsweredCount = displayQuiz.filter((q) => typeof quizAnswers[q.id] === 'number').length;
+  const quizCorrectCount = displayQuiz.filter((q) => quizAnswers[q.id] === q.correctIndex).length;
+  const quizRankLabel = getPersonaRankLabel(quizCorrectCount, displayQuiz.length, quizPersona);
 
   const getCardMatchBadge = (item, slotKey) => {
     if (!item) return null;
@@ -1019,7 +1031,7 @@ export default function VibeConfirmationBoard({
       tour: displayTourItems,
       music: displayMusicItems,
       tribe: tribes,
-      quiz
+      quiz: displayQuiz
     };
     const list = slotListMap[slot] || [];
     const fromItem = list[prevIndex % Math.max(1, list.length)];
@@ -1355,6 +1367,21 @@ export default function VibeConfirmationBoard({
                   Best window: {stay.bestWindow}
                 </div>
               )}
+              {isDestinationDeck && onOpen3DScene && stay.id === 'sea-containers' && (
+                <div style={{ marginTop: '2px' }}>
+                  <button
+                    type="button"
+                    className="vcb-card-3d-btn"
+                    onClick={() => {
+                      triggerVibeHaptic('tap');
+                      onOpen3DScene('sea-containers-lobby');
+                    }}
+                  >
+                    <Sparkles size={11} />
+                    <span>Step Inside 3D · Lobby &amp; Spa</span>
+                  </button>
+                </div>
+              )}
             </div>
 
             <div>
@@ -1525,6 +1552,38 @@ export default function VibeConfirmationBoard({
           </div>
 
           <div className="vcb-header-actions">
+            {isDestinationDeck && onOpenVibeMatch && (
+              <button
+                type="button"
+                className={`vcb-match-hero-pill ${hasMatched ? 'is-matched' : ''}`}
+                onClick={() => {
+                  triggerVibeHaptic('tap');
+                  onOpenVibeMatch();
+                }}
+              >
+                <Sparkles size={12} />
+                <span>
+                  {hasMatched && provisionalProfile?.provisionalMode?.label
+                    ? `Matched: ${provisionalProfile.provisionalMode.label}`
+                    : '20s Vibe Match'}
+                </span>
+              </button>
+            )}
+
+            {isDestinationDeck && onOpen3DScene && (
+              <button
+                type="button"
+                className="vcb-3d-hero-pill"
+                onClick={() => {
+                  triggerVibeHaptic('tap');
+                  onOpen3DScene(null);
+                }}
+              >
+                <Box size={12} />
+                <span>3D Walk</span>
+              </button>
+            )}
+
             {isDestinationDeck && heroStayCount > 0 && (
               <button
                 type="button"
@@ -1570,7 +1629,76 @@ export default function VibeConfirmationBoard({
             nonTouristyZones={nonTouristyZones}
             compact
             tone="light"
+            variant="editorial"
           />
+        )}
+
+        {isDestinationDeck && (
+          <nav className="vcb-jump-nav" aria-label={`Jump to sections in ${cityName}`}>
+            <button
+              type="button"
+              className="vcb-jump-pill is-primary"
+              onClick={() => {
+                triggerVibeHaptic('tap');
+                document.getElementById('vcb-board-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+            >
+              <span>Vibe Deck</span>
+            </button>
+            {onOpen3DScene && (
+              <button
+                type="button"
+                className="vcb-jump-pill is-accent"
+                onClick={() => {
+                  triggerVibeHaptic('tap');
+                  onOpen3DScene(null);
+                }}
+              >
+                <Sparkles size={11} />
+                <span>Step Inside 3D</span>
+              </button>
+            )}
+            <button
+              type="button"
+              className="vcb-jump-pill"
+              onClick={() => {
+                triggerVibeHaptic('tap');
+                document.getElementById('hotel-compare-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+            >
+              <span>Compare Hotels</span>
+            </button>
+            <button
+              type="button"
+              className="vcb-jump-pill"
+              onClick={() => {
+                triggerVibeHaptic('tap');
+                document.getElementById('local-gems-directory')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+            >
+              <span>Local Gems</span>
+            </button>
+            <button
+              type="button"
+              className="vcb-jump-pill"
+              onClick={() => {
+                triggerVibeHaptic('tap');
+                document.querySelector('article[aria-label="Local Insider Persona Quiz"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }}
+            >
+              <span>Insider Quiz</span>
+            </button>
+            <button
+              type="button"
+              className="vcb-jump-pill"
+              onClick={() => {
+                triggerVibeHaptic('tap');
+                document.querySelector('section[aria-label*="Vibe Checklist"]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+            >
+              <span>Checklist</span>
+            </button>
+          </nav>
         )}
       </div>
 
@@ -2080,6 +2208,21 @@ export default function VibeConfirmationBoard({
                       Best window: {activeGem.bestWindow}
                     </div>
                   )}
+                  {isDestinationDeck && onOpen3DScene && (activeGem.id === 'tate-modern-winter-light' || activeGem.id === 'leake-street') && (
+                    <div style={{ marginTop: '2px' }}>
+                      <button
+                        type="button"
+                        className="vcb-card-3d-btn"
+                        onClick={() => {
+                          triggerVibeHaptic('tap');
+                          onOpen3DScene(activeGem.id === 'tate-modern-winter-light' ? 'tate-modern' : 'leake-street');
+                        }}
+                      >
+                        <Sparkles size={11} />
+                        <span>Step Inside 3D</span>
+                      </button>
+                    </div>
+                  )}
                 </div>
 
                 {isDestinationDeck && activeGem.id ? (
@@ -2527,28 +2670,41 @@ export default function VibeConfirmationBoard({
           </article>
         )}
 
-        {/* 06) LOCAL INSIDER QUIZ (SWAPPABLE 1-QUESTION-AT-A-TIME INTERACTIVE CARD) */}
+        {/* 06) LOCAL INSIDER QUIZ (MOOD-PERSONA TAILORED, SWAPPABLE 1-QUESTION-AT-A-TIME) */}
         {isDestinationDeck && activeQuiz && (() => {
           const pickedOptIdx = quizAnswers[activeQuiz.id];
           const isQuizAnswered = typeof pickedOptIdx === 'number';
           const isQuizRight = pickedOptIdx === activeQuiz.correctIndex;
+          const allQuizDone = quizAnsweredCount === displayQuiz.length && displayQuiz.length > 0;
           return (
-            <article className="vcb-card" {...makeSwipeHandlers('quiz', quiz.length)}>
+            <article className="vcb-card" aria-label="Local Insider Persona Quiz" {...makeSwipeHandlers('quiz', displayQuiz.length)}>
               <div className="vcb-card-top">
-                <div className="vcb-quiz-stage">
+                <div className="vcb-quiz-stage" style={{ background: quizPersona.stageGradient }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
-                    <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.09em', textTransform: 'uppercase', background: 'rgba(255, 255, 255, 0.94)', color: '#3730A3', padding: '4px 10px', borderRadius: '999px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                      <HelpCircle size={10} /> 06 · Insider Quiz
-                    </span>
-                    <span style={{ fontSize: '10.5px', fontWeight: 700, padding: '4px 10px', borderRadius: '999px', background: quizAnsweredCount === quiz.length ? '#ECFDF5' : 'rgba(255, 255, 255, 0.14)', color: quizAnsweredCount === quiz.length ? '#065F46' : '#E0E7FF', border: quizAnsweredCount === quiz.length ? '1px solid #6EE7B7' : '1px solid rgba(255, 255, 255, 0.22)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                      <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.09em', textTransform: 'uppercase', background: 'rgba(255, 255, 255, 0.94)', color: '#111318', padding: '4px 10px', borderRadius: '999px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                        <HelpCircle size={10} /> 06 · Insider Quiz
+                      </span>
+                      {activeQuizBundle.isMoodSpecific && (
+                        <span style={{ fontSize: '10.5px', fontWeight: 700, padding: '4px 10px', borderRadius: '999px', background: 'rgba(255, 255, 255, 0.16)', color: '#FFFFFF', border: '1px solid rgba(255, 255, 255, 0.28)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                          <span>{quizPersona.emoji}</span>
+                          <span>{quizPersona.title}</span>
+                        </span>
+                      )}
+                    </div>
+                    <span style={{ fontSize: '10.5px', fontWeight: 700, padding: '4px 10px', borderRadius: '999px', background: allQuizDone ? '#ECFDF5' : 'rgba(255, 255, 255, 0.14)', color: allQuizDone ? '#065F46' : '#E0E7FF', border: allQuizDone ? '1px solid #6EE7B7' : '1px solid rgba(255, 255, 255, 0.22)' }}>
                       {quizAnsweredCount === 0
-                        ? `Question 0${activeQuizIdx + 1} / 0${quiz.length}`
-                        : `Score ${quizCorrectCount}/${quiz.length}`}
+                        ? `Question 0${activeQuizIdx + 1} / 0${displayQuiz.length}`
+                        : allQuizDone
+                          ? `${quizCorrectCount}/${displayQuiz.length} · ${quizRankLabel}`
+                          : `Score ${quizCorrectCount}/${displayQuiz.length}`}
                     </span>
                   </div>
                   <div>
-                    <div style={{ fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#A5B4FC', marginBottom: '4px' }}>
-                      {cityName} Insider Check · Q0{activeQuizIdx + 1}
+                    <div style={{ fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#E0E7FF', marginBottom: '4px' }}>
+                      {activeQuizBundle.isMoodSpecific && activeMoodObj
+                        ? `${cityName} · ${activeMoodObj.label} Persona · Q0${activeQuizIdx + 1}`
+                        : `${cityName} Insider Check · Q0${activeQuizIdx + 1}`}
                     </div>
                     <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '18px', fontWeight: 600, color: '#FFFFFF', margin: 0, lineHeight: 1.25 }}>
                       {activeQuiz.question}
@@ -2582,29 +2738,47 @@ export default function VibeConfirmationBoard({
                   </div>
 
                   {isQuizAnswered ? (
-                    <div style={{
-                      padding: '10px 12px',
-                      borderRadius: '12px',
-                      background: isQuizRight ? '#ECFDF5' : '#FFFBEB',
-                      border: isQuizRight ? '1px solid #6EE7B7' : '1px solid #FCD34D',
-                      fontSize: '12px',
-                      color: '#1F2937',
-                      lineHeight: 1.45,
-                      display: 'flex',
-                      gap: '7px',
-                      alignItems: 'flex-start'
-                    }}>
-                      <Sparkles size={13} style={{ color: isQuizRight ? '#059669' : '#D97706', flexShrink: 0, marginTop: '2px' }} />
-                      <span>{activeQuiz.insiderReveal}</span>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                      <div style={{
+                        padding: '10px 12px',
+                        borderRadius: '12px',
+                        background: isQuizRight ? '#ECFDF5' : '#FFFBEB',
+                        border: isQuizRight ? '1px solid #6EE7B7' : '1px solid #FCD34D',
+                        fontSize: '12px',
+                        color: '#1F2937',
+                        lineHeight: 1.45,
+                        display: 'flex',
+                        gap: '7px',
+                        alignItems: 'flex-start'
+                      }}>
+                        <Sparkles size={13} style={{ color: isQuizRight ? '#059669' : '#D97706', flexShrink: 0, marginTop: '2px' }} />
+                        <span>{activeQuiz.insiderReveal}</span>
+                      </div>
+                      {allQuizDone && (
+                        <div style={{
+                          padding: '8px 11px',
+                          borderRadius: '10px',
+                          background: '#EEF2FF',
+                          border: '1px solid #C7D2FE',
+                          fontSize: '11.5px',
+                          fontWeight: 700,
+                          color: '#3730A3',
+                          lineHeight: 1.4
+                        }}>
+                          {quizPersona.emoji} {quizRankLabel} ({quizCorrectCount}/{displayQuiz.length}) · {quizPersona.tagline}
+                        </div>
+                      )}
                     </div>
                   ) : (
                     <div style={{ fontSize: '11.5px', color: '#6B7280', fontWeight: 600 }}>
-                      Tap an option to unlock the scout’s insider note.
+                      {activeQuizBundle.isMoodSpecific
+                        ? `Playing as ${quizPersona.title} — tap an option to unlock your scout note.`
+                        : 'Tap an option to unlock the scout’s insider note — or pick a mood above for a persona quiz.'}
                     </div>
                   )}
                 </div>
               </div>
-              {renderSwapBar('quiz', slotIdx.quiz, quiz.length, 'Next question')}
+              {renderSwapBar('quiz', slotIdx.quiz, displayQuiz.length, 'Next question')}
             </article>
           );
         })()}

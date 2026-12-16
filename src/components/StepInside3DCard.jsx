@@ -200,9 +200,6 @@ export default function StepInside3DCard({
               >
                 {activeScene.venueName}
               </span>
-              <span style={{ fontSize: '11px', color: '#A5B4FC', fontWeight: 700 }}>
-                Loads 3D only on tap
-              </span>
             </div>
 
             <div style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 600, lineHeight: 1.2 }}>

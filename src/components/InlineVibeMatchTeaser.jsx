@@ -26,6 +26,7 @@ export default function InlineVibeMatchTeaser({
   surfacedMoods = null,
   provisionalProfile = null,
   hidePostMatchCard = false,
+  hideInlineLauncher = false,
   openSignal = 0,
   onMatchComplete
 }) {
@@ -83,7 +84,7 @@ export default function InlineVibeMatchTeaser({
 
   // Observe when compact launcher scrolls out of view
   useEffect(() => {
-    if (typeof window === 'undefined' || !teaserRef.current || hasMatched) {
+    if (typeof window === 'undefined' || hideInlineLauncher || !teaserRef.current || hasMatched) {
       setShowStickyPill(false);
       return;
     }
@@ -95,7 +96,7 @@ export default function InlineVibeMatchTeaser({
     );
     observer.observe(teaserRef.current);
     return () => observer.disconnect();
-  }, [hasMatched, hood?.slug]);
+  }, [hasMatched, hideInlineLauncher, hood?.slug]);
 
   const effectiveProfile = useMemo(() => {
     if (provisionalProfile?.provisionalMode) return provisionalProfile;
@@ -235,7 +236,7 @@ export default function InlineVibeMatchTeaser({
   }, [openSignal]);
 
   const provisionalMode = effectiveProfile?.provisionalMode || null;
-  const shouldRenderInlineSection = !hasMatched || !hidePostMatchCard;
+  const shouldRenderInlineSection = !hideInlineLauncher && (!hasMatched || !hidePostMatchCard);
 
   return (
     <>
@@ -293,7 +294,7 @@ export default function InlineVibeMatchTeaser({
       )}
 
       {/* Scroll-triggered sticky bottom CTA pill */}
-      {showStickyPill && !hasMatched && !modalOpen && (
+      {showStickyPill && !hideInlineLauncher && !hasMatched && !modalOpen && (
         <div className="vcb-sticky-match-dock" role="region" aria-label="Quick Vibe Match shortcut">
           <span className="vcb-sticky-match-copy">Not sure which {hood.cityName} stay fits?</span>
           <button type="button" className="vcb-sticky-match-btn" onClick={openFromStickyOrRetake}>

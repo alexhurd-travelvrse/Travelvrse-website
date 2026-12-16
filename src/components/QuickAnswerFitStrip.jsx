@@ -6,11 +6,13 @@ export default function QuickAnswerFitStrip({
   skipThisIf = '',
   nonTouristyZones = null,
   compact = false,
-  tone = 'light'
+  tone = 'light',
+  variant = 'editorial'
 }) {
   const hasZones = Boolean(nonTouristyZones?.items?.length);
   if (!loveThisIf && !skipThisIf && !hasZones) return null;
   const isLight = tone === 'light';
+  const isEditorial = isLight && variant === 'editorial';
 
   return (
     <div
@@ -19,8 +21,8 @@ export default function QuickAnswerFitStrip({
         gridTemplateColumns: hasZones
           ? 'repeat(auto-fit, minmax(260px, 1fr))'
           : 'repeat(auto-fit, minmax(240px, 1fr))',
-        gap: '10px',
-        marginTop: compact ? '10px' : '12px',
+        gap: isEditorial ? '8px' : '10px',
+        marginTop: compact ? (isEditorial ? '6px' : '10px') : '12px',
         marginBottom: compact ? '0px' : '16px',
         maxWidth: hasZones ? '100%' : (compact ? '780px' : '880px')
       }}
@@ -28,13 +30,22 @@ export default function QuickAnswerFitStrip({
       {loveThisIf && (
         <div
           style={{
-            background: isLight ? '#ECFDF5' : 'rgba(16, 185, 129, 0.07)',
-            border: isLight ? '1px solid #6EE7B7' : '1px solid rgba(110, 231, 183, 0.22)',
+            background: isEditorial
+              ? 'rgba(255, 255, 255, 0.82)'
+              : isLight
+                ? '#ECFDF5'
+                : 'rgba(16, 185, 129, 0.07)',
+            border: isEditorial
+              ? '1px solid rgba(17, 19, 24, 0.07)'
+              : isLight
+                ? '1px solid #6EE7B7'
+                : '1px solid rgba(110, 231, 183, 0.22)',
+            borderLeft: isEditorial ? '3px solid #10B981' : undefined,
             borderRadius: '12px',
-            padding: '10px 13px',
+            padding: isEditorial ? '8px 12px' : '10px 13px',
             fontSize: '12.5px',
             color: isLight ? '#1F2937' : 'rgba(248, 247, 244, 0.86)',
-            lineHeight: 1.5
+            lineHeight: 1.48
           }}
         >
           <strong style={{ color: isLight ? '#065F46' : '#6ee7b7' }}>Love this if:</strong> {loveThisIf}
@@ -43,13 +54,22 @@ export default function QuickAnswerFitStrip({
       {skipThisIf && (
         <div
           style={{
-            background: isLight ? '#FFFBEB' : 'rgba(245, 158, 11, 0.07)',
-            border: isLight ? '1px solid #FCD34D' : '1px solid rgba(251, 191, 36, 0.22)',
+            background: isEditorial
+              ? 'rgba(255, 255, 255, 0.82)'
+              : isLight
+                ? '#FFFBEB'
+                : 'rgba(245, 158, 11, 0.07)',
+            border: isEditorial
+              ? '1px solid rgba(17, 19, 24, 0.07)'
+              : isLight
+                ? '1px solid #FCD34D'
+                : '1px solid rgba(251, 191, 36, 0.22)',
+            borderLeft: isEditorial ? '3px solid #F59E0B' : undefined,
             borderRadius: '12px',
-            padding: '10px 13px',
+            padding: isEditorial ? '8px 12px' : '10px 13px',
             fontSize: '12.5px',
             color: isLight ? '#1F2937' : 'rgba(248, 247, 244, 0.84)',
-            lineHeight: 1.5
+            lineHeight: 1.48
           }}
         >
           <strong style={{ color: isLight ? '#92400E' : '#fbbf24' }}>Skip if:</strong> {skipThisIf}
@@ -58,16 +78,25 @@ export default function QuickAnswerFitStrip({
       {hasZones && (
         <div
           style={{
-            background: isLight ? '#EEF2FF' : 'rgba(79, 70, 229, 0.14)',
-            border: isLight ? '1px solid #C7D2FE' : '1px solid rgba(129, 140, 248, 0.3)',
+            background: isEditorial
+              ? 'rgba(255, 255, 255, 0.82)'
+              : isLight
+                ? '#EEF2FF'
+                : 'rgba(79, 70, 229, 0.14)',
+            border: isEditorial
+              ? '1px solid rgba(17, 19, 24, 0.07)'
+              : isLight
+                ? '1px solid #C7D2FE'
+                : '1px solid rgba(129, 140, 248, 0.3)',
+            borderLeft: isEditorial ? '3px solid #4F46E5' : undefined,
             borderRadius: '12px',
-            padding: '10px 13px',
+            padding: isEditorial ? '8px 12px' : '10px 13px',
             fontSize: '12.5px',
             color: isLight ? '#1F2937' : 'rgba(248, 247, 244, 0.88)',
-            lineHeight: 1.45,
+            lineHeight: 1.42,
             display: 'flex',
             flexDirection: 'column',
-            gap: '6px'
+            gap: '5px'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>

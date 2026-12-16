@@ -46,7 +46,7 @@ export default function LondonStayPage() {
   const routeKey = `${slug || ''}:${stayId || ''}`;
   const [tripContext, setTripContext] = useState(() => getDefaultTripContext());
   const fetchKey = `${routeKey}:${tripContext.checkin}:${tripContext.checkout}:${tripContext.guests}`;
-  const [liveState, setLiveState] = useState({ key: '', hotel: null });
+  const [liveState, setLiveState] = useState({ key: '', hotelsById: {}, done: false });
   const [photoState, setPhotoState] = useState({ key: '', idx: 0 });
   const [lightboxIdx, setLightboxIdx] = useState(null);
 
@@ -75,28 +75,38 @@ export default function LondonStayPage() {
   useEffect(() => {
     if (!stay) return;
     let cancelled = false;
-    fetchLiveLondonNuiteeFeeds([stay], {
+    fetchLiveLondonNuiteeFeeds(hood?.stays || [stay], {
       checkin: tripContext.checkin,
       checkout: tripContext.checkout,
-      adults: tripContext.guests || 2
+      adults: tripContext.guests || 2,
+      onPreliminary: (partial) => {
+        if (!cancelled && partial?.hotelsById) {
+          setLiveState((prev) => ({
+            key: fetchKey,
+            hotelsById: partial.hotelsById,
+            done: prev.key === fetchKey ? prev.done : false
+          }));
+        }
+      }
     })
       .then((res) => {
         if (!cancelled) {
-          setLiveState({ key: fetchKey, hotel: res?.hotelsById?.[stay.id] || null });
+          setLiveState({ key: fetchKey, hotelsById: res?.hotelsById || {}, done: true });
         }
       })
       .catch(() => {
         if (!cancelled) {
-          setLiveState({ key: fetchKey, hotel: null });
+          setLiveState({ key: fetchKey, hotelsById: {}, done: true });
         }
       });
     return () => {
       cancelled = true;
     };
-  }, [stay, fetchKey, tripContext.checkin, tripContext.checkout, tripContext.guests]);
+  }, [hood, stay, fetchKey, tripContext.checkin, tripContext.checkout, tripContext.guests]);
 
-  const liveHotel = liveState.key === fetchKey ? liveState.hotel : null;
-  const loadingRates = Boolean(stay) && liveState.key !== fetchKey;
+  const liveHotelsById = liveState.key === fetchKey ? liveState.hotelsById : {};
+  const liveHotel = liveHotelsById[stay?.id] || null;
+  const loadingRates = Boolean(stay) && !(liveState.key === fetchKey && liveState.done);
 
   const updateTrip = (patch) => {
     const nextNights = patch.nights ?? tripContext.nights;
@@ -307,8 +317,9 @@ export default function LondonStayPage() {
                     src={p.url}
                     alt={p.caption || stay.name}
                     onError={(e) => {
-                      if (e.currentTarget.src !== `${window.location.origin}${stay.image}`) {
-                        e.currentTarget.src = stay.image;
+                      if (!e.currentTarget.dataset.fb) {
+                        e.currentTarget.dataset.fb = '1';
+                        e.currentTarget.src = hood.heroPhoto;
                       }
                     }}
                   />
@@ -347,8 +358,9 @@ export default function LondonStayPage() {
                 src={activePhoto.url}
                 alt={activePhoto.caption || stay.name}
                 onError={(e) => {
-                  if (e.currentTarget.src !== `${window.location.origin}${stay.image}`) {
-                    e.currentTarget.src = stay.image;
+                  if (!e.currentTarget.dataset.fb) {
+                    e.currentTarget.dataset.fb = '1';
+                    e.currentTarget.src = hood.heroPhoto;
                   }
                 }}
               />
@@ -800,11 +812,24 @@ export default function LondonStayPage() {
                     const otherHref = `${hubUrl}/stays/${other.id}`;
                     const otherPackId = `stay:${hood.slug}:${other.id}`;
                     const otherSaved = Boolean(backpack?.isPacked(otherPackId));
+                    const otherLive = liveHotelsById[other.id];
+                    const otherPhoto = otherLive?.photos?.[0]?.url || other.image || hood.heroPhoto;
+                    const otherRate = otherLive?.liveRate || otherLive?.retailRate || other.indicativeRate;
                     return (
                       <article key={other.id} className="abnb-card" style={{ animationDelay: `${idx * 45}ms` }}>
                         <div className="abnb-card-media">
                           <Link to={otherHref} style={{ display: 'block', width: '100%', height: '100%' }}>
-                            <img src={other.image || hood.heroPhoto} alt={other.name} loading="lazy" />
+                            <img
+                              src={otherPhoto}
+                              alt={other.name}
+                              loading="lazy"
+                              onError={(e) => {
+                                if (!e.currentTarget.dataset.fb) {
+                                  e.currentTarget.dataset.fb = '1';
+                                  e.currentTarget.src = hood.heroPhoto;
+                                }
+                              }}
+                            />
                           </Link>
                           <button
                             type="button"
@@ -821,7 +846,7 @@ export default function LondonStayPage() {
                                   hoodSlug: hood.slug,
                                   hoodName: hood.cityName,
                                   href: otherHref,
-                                  rate: other.indicativeRate,
+                                  rate: otherRate,
                                   emoji: '🏨'
                                 },
                                 e
@@ -845,7 +870,7 @@ export default function LondonStayPage() {
                           </div>
                           <div className="abnb-card-sub">{other.bestFor}</div>
                           <div className="abnb-card-row3">
-                            <span><strong>£{other.indicativeRate}</strong> <span style={{ color: '#6A6A6A' }}>night</span></span>
+                            <span><strong>£{otherRate}</strong> <span style={{ color: '#6A6A6A' }}>night</span></span>
                           </div>
                         </div>
                       </article>

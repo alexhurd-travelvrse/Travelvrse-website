@@ -1485,7 +1485,7 @@ export default function VibeConfirmationBoard({
               src={stay.heroImg}
               alt={`${stay.name} — ${stay.roomTitle}`}
               onError={(e) => {
-                const fb = stay.image || stay.photo || heroPhoto;
+                const fb = (stay.image && e.currentTarget.src !== stay.image) ? stay.image : heroPhoto;
                 if (fb && !e.currentTarget.dataset.fb) {
                   e.currentTarget.dataset.fb = '1';
                   e.currentTarget.src = fb;
@@ -2070,7 +2070,7 @@ export default function VibeConfirmationBoard({
                             alt={s.name}
                             loading="lazy"
                             onError={(e) => {
-                              const fb = s.image || s.photo || heroPhoto;
+                              const fb = (s.image && e.currentTarget.src !== s.image) ? s.image : heroPhoto;
                               if (fb && !e.currentTarget.dataset.fb) {
                                 e.currentTarget.dataset.fb = '1';
                                 e.currentTarget.src = fb;

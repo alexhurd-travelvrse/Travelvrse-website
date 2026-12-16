@@ -20,12 +20,15 @@ import { useTripBackpack } from '../context/TripBackpackContext';
 import { getScout3DForPlace } from '../data/southBankScoutPins';
 import { buildPlaceFaqsList, buildPlaceJsonLd, buildPlaceLoveThisIf, buildPlaceMeta, getPlaceBySlug, toAbsoluteImageUrl } from '../data/buildDestinationJsonLd';
 import { SITE_ORIGIN } from '../data/southBankCanonicalData';
+import { getDefaultTripContext } from '../services/vibeProfileStore';
+import { fetchLiveLondonNuiteeFeeds } from '../services/nuiteeLiveFeedService';
 import './EditorialDetailPages.css';
 
 export default function LondonPlacePage() {
   const { slug, gemId } = useParams();
   const backpack = useTripBackpack();
   const [open3DTrigger, setOpen3DTrigger] = useState(null);
+  const [liveHotelsById, setLiveHotelsById] = useState({});
   const { hood, gem } = useMemo(() => getPlaceBySlug(slug, gemId), [slug, gemId]);
   const scout3D = useMemo(() => getScout3DForPlace(hood?.slug, gem?.id), [hood?.slug, gem?.id]);
   const placeFaqs = useMemo(() => buildPlaceFaqsList(hood, gem), [hood, gem]);
@@ -34,6 +37,35 @@ export default function LondonPlacePage() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [slug, gemId]);
+
+  useEffect(() => {
+    if (!hood?.stays?.length) {
+      setLiveHotelsById({});
+      return undefined;
+    }
+    let cancelled = false;
+    setLiveHotelsById({});
+    const trip = getDefaultTripContext();
+    fetchLiveLondonNuiteeFeeds(hood.stays, {
+      checkin: trip.checkin,
+      checkout: trip.checkout,
+      adults: trip.guests || 2,
+      onPreliminary: (partial) => {
+        if (!cancelled && partial?.hotelsById) {
+          setLiveHotelsById(partial.hotelsById);
+        }
+      }
+    })
+      .then((res) => {
+        if (!cancelled && res?.hotelsById) {
+          setLiveHotelsById(res.hotelsById);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [hood]);
 
   if (!hood || !gem) {
     return (
@@ -487,11 +519,24 @@ export default function LondonPlacePage() {
                   const stayUrl = `${hubUrl}/stays/${stay.id}`;
                   const stayPackId = `stay:${hood.slug}:${stay.id}`;
                   const staySaved = Boolean(backpack?.isPacked(stayPackId));
+                  const live = liveHotelsById[stay.id];
+                  const stayPhoto = live?.photos?.[0]?.url || stay.image || hood.heroPhoto;
+                  const stayRate = live?.liveRate || live?.retailRate || stay.indicativeRate;
                   return (
                     <article key={stay.id} className="abnb-card" style={{ animationDelay: `${idx * 45}ms` }}>
                       <div className="abnb-card-media">
                         <Link to={stayUrl} style={{ display: 'block', width: '100%', height: '100%' }}>
-                          <img src={stay.image || hood.heroPhoto} alt={stay.name} loading="lazy" />
+                          <img
+                            src={stayPhoto}
+                            alt={stay.name}
+                            loading="lazy"
+                            onError={(e) => {
+                              if (!e.currentTarget.dataset.fb) {
+                                e.currentTarget.dataset.fb = '1';
+                                e.currentTarget.src = hood.heroPhoto;
+                              }
+                            }}
+                          />
                         </Link>
                         {stay.stayFormat && <span className="abnb-badge">{stay.stayFormat}</span>}
                         <button
@@ -509,7 +554,7 @@ export default function LondonPlacePage() {
                                 hoodSlug: hood.slug,
                                 hoodName: hood.cityName,
                                 href: stayUrl,
-                                rate: stay.indicativeRate,
+                                rate: stayRate,
                                 emoji: '🏨'
                               },
                               e
@@ -533,7 +578,7 @@ export default function LondonPlacePage() {
                         </div>
                         <div className="abnb-card-sub">{stay.bestFor || stay.walkability}</div>
                         <div className="abnb-card-row3">
-                          <span><strong>£{stay.indicativeRate}</strong> <span style={{ color: '#6A6A6A' }}>night</span></span>
+                          <span><strong>£{stayRate}</strong> <span style={{ color: '#6A6A6A' }}>night</span></span>
                         </div>
                       </div>
                     </article>

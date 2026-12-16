@@ -4,97 +4,279 @@ import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
 import Footer from '../components/Footer';
 import mediaCredits from '../data/mediaCredits.json';
+import './EditorialDetailPages.css';
+
+const pillLinkStyle = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '6px',
+  padding: '7px 13px',
+  borderRadius: '999px',
+  background: '#FFFFFF',
+  border: '1px solid rgba(17, 19, 24, 0.12)',
+  color: '#111318',
+  fontSize: '12.5px',
+  fontWeight: 700,
+  textDecoration: 'none',
+  whiteSpace: 'nowrap',
+};
+
+const formatFileLabel = (imgPath) => {
+  const parts = String(imgPath || '').split('/');
+  return parts[parts.length - 1] || imgPath;
+};
 
 export default function PhotoCreditsPage() {
   const entries = Object.entries(mediaCredits);
+  const photoEntries = entries.filter(([, meta]) => meta.category !== 'ai');
+  const aiEntries = entries.filter(([, meta]) => meta.category === 'ai');
 
   return (
     <Layout>
       <Helmet>
         <title>Photo Credits &amp; Open Licences | Travelvrse</title>
-        <meta name="description" content="Creative Commons and editorial photography attribution for Travelvrse London neighbourhood guides and Vibe Match experiences." />
+        <meta
+          name="description"
+          content="Creative Commons photography credits, Unsplash and partner hotel disclosures, and transparent labelling for AI-assisted mood visuals across Travelvrse."
+        />
         <link rel="canonical" href="https://www.travelvrse.com/credits" />
       </Helmet>
 
-      <div style={{ background: '#FAF9F6', color: '#111318', minHeight: '100vh', padding: '32px 20px 80px 20px', fontFamily: "'Plus Jakarta Sans', Inter, system-ui, sans-serif" }}>
-        <div style={{ maxWidth: '1040px', margin: '0 auto' }}>
-          <div style={{ marginBottom: '24px' }}>
-            <Link to="/" style={{ fontSize: '12.5px', fontWeight: 700, color: '#4F46E5', textDecoration: 'none' }}>← Back to Travelvrse</Link>
-            <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(26px, 3.4vw, 36px)', fontWeight: 600, margin: '10px 0 8px 0', color: '#111318' }}>
+      <div className="edp-page" style={{ paddingTop: '24px', paddingBottom: '72px' }}>
+        <div className="edp-container" style={{ maxWidth: '1080px', width: '100%' }}>
+          <header style={{ display: 'flex', flexDirection: 'column', gap: '10px', minWidth: 0 }}>
+            <div>
+              <Link
+                to="/"
+                style={{
+                  fontSize: '12.5px',
+                  fontWeight: 700,
+                  color: '#4F46E5',
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                }}
+              >
+                ← Back to Travelvrse
+              </Link>
+            </div>
+
+            <h1 className="edp-h1" style={{ marginBottom: '2px' }}>
               Photo Credits &amp; Open Licences
             </h1>
-            <p style={{ margin: 0, fontSize: '14px', color: '#4B5563', lineHeight: 1.6, maxWidth: '720px' }}>
-              Travelvrse uses real neighbourhood photography licensed under Creative Commons (via Wikimedia Commons / Geograph) and Unsplash editorial licences. All photographers and source licences are credited below.
-            </p>
-          </div>
 
-          <div style={{
-            background: '#FFFFFF',
-            border: '1px solid rgba(17, 19, 24, 0.08)',
-            borderRadius: '20px',
-            overflow: 'hidden',
-            boxShadow: '0 10px 30px rgba(17, 19, 24, 0.05)'
-          }}>
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12.5px', textAlign: 'left' }}>
-                <thead>
-                  <tr style={{ background: '#F8FAFC', borderBottom: '1px solid #E5E7EB', color: '#4F46E5' }}>
-                    <th style={{ padding: '12px 14px' }}>Preview</th>
-                    <th style={{ padding: '12px 14px' }}>Area</th>
-                    <th style={{ padding: '12px 14px' }}>Author / Source</th>
-                    <th style={{ padding: '12px 14px' }}>Licence</th>
-                    <th style={{ padding: '12px 14px' }}>Original</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {entries.map(([imgPath, meta]) => (
-                    <tr key={imgPath} style={{ borderBottom: '1px solid rgba(17, 19, 24, 0.07)' }}>
-                      <td style={{ padding: '8px 14px' }}>
-                        <img
-                          src={imgPath}
-                          alt={meta.area || 'London neighbourhood'}
-                          loading="lazy"
-                          style={{ width: '64px', height: '42px', objectFit: 'cover', borderRadius: '6px', border: '1px solid rgba(17, 19, 24, 0.12)' }}
-                        />
-                      </td>
-                      <td style={{ padding: '8px 14px', color: '#111318', fontWeight: 700, textTransform: 'capitalize' }}>
-                        {(meta.area || '').replace('-', ' ')}
-                      </td>
-                      <td style={{ padding: '8px 14px', color: '#374151' }}>{meta.author}</td>
-                      <td style={{ padding: '8px 14px', color: '#059669', fontWeight: 700 }}>{meta.license}</td>
-                      <td style={{ padding: '8px 14px' }}>
-                        <a
-                          href={meta.sourceUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{ color: '#4F46E5', textDecoration: 'underline', fontWeight: 700 }}
-                        >
-                          Source ↗
-                        </a>
-                      </td>
+            <p className="edp-lead" style={{ marginBottom: '4px' }}>
+              Travelvrse pairs real licensed neighbourhood photography (Wikimedia Commons under Creative Commons and Unsplash editorial licences) with clearly labelled AI-assisted mood visuals and stylized 3D previews. Every image is attributed below.
+            </p>
+
+            <nav aria-label="Credits sections" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '4px' }}>
+              <a href="#licensed-photography" style={pillLinkStyle}>
+                Licensed Photography ({photoEntries.length})
+              </a>
+              <a href="#ai-3d-disclosure" style={pillLinkStyle}>
+                AI-Assisted &amp; 3D Visuals ({aiEntries.length})
+              </a>
+              <a href="#partner-disclosures" style={pillLinkStyle}>
+                Partner Disclosures
+              </a>
+            </nav>
+          </header>
+
+          <section id="licensed-photography" className="edp-section" style={{ minWidth: 0 }}>
+            <div>
+              <h2 className="edp-h2">Licensed Neighbourhood Photography ({photoEntries.length})</h2>
+              <p style={{ margin: '6px 0 0 0', fontSize: '13.5px', color: '#4B5563', lineHeight: 1.55 }}>
+                Documentary neighbourhood photographs credited under Creative Commons (TASL), public domain, and editorial licences. Click any licence badge to inspect its terms.
+              </p>
+            </div>
+
+            <div
+              style={{
+                background: '#FFFFFF',
+                border: '1px solid rgba(17, 19, 24, 0.08)',
+                borderRadius: '16px',
+                overflow: 'hidden',
+                boxShadow: '0 10px 28px rgba(17, 19, 24, 0.04)',
+                width: '100%',
+                minWidth: 0,
+              }}
+            >
+              <div style={{ width: '100%', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12.5px', textAlign: 'left', minWidth: '620px' }}>
+                  <thead>
+                    <tr style={{ background: '#F8FAFC', borderBottom: '1px solid #E5E7EB', color: '#4F46E5' }}>
+                      <th style={{ padding: '12px 14px' }}>Preview</th>
+                      <th style={{ padding: '12px 14px' }}>Area</th>
+                      <th style={{ padding: '12px 14px' }}>Author / Source</th>
+                      <th style={{ padding: '12px 14px' }}>Licence</th>
+                      <th style={{ padding: '12px 14px' }}>Original</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {photoEntries.map(([imgPath, meta]) => (
+                      <tr key={imgPath} style={{ borderBottom: '1px solid rgba(17, 19, 24, 0.07)' }}>
+                        <td style={{ padding: '9px 14px', width: '92px' }}>
+                          <img
+                            src={imgPath}
+                            alt={`${meta.area || 'Neighbourhood'} credit preview`}
+                            loading="lazy"
+                            style={{
+                              width: '64px',
+                              height: '42px',
+                              objectFit: 'cover',
+                              borderRadius: '6px',
+                              border: '1px solid rgba(17, 19, 24, 0.12)',
+                              display: 'block',
+                              background: '#F3F4F6',
+                            }}
+                          />
+                        </td>
+                        <td style={{ padding: '9px 14px', color: '#111318', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                          {(meta.area || '').replace(/-/g, ' ')}
+                        </td>
+                        <td style={{ padding: '9px 14px', color: '#374151' }}>{meta.author}</td>
+                        <td style={{ padding: '9px 14px' }}>
+                          {meta.licenseUrl ? (
+                            <a
+                              href={meta.licenseUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              style={{ color: '#059669', fontWeight: 700, textDecoration: 'underline', whiteSpace: 'nowrap' }}
+                            >
+                              {meta.license} ↗
+                            </a>
+                          ) : (
+                            <span style={{ color: '#059669', fontWeight: 700, whiteSpace: 'nowrap' }}>{meta.license}</span>
+                          )}
+                        </td>
+                        <td style={{ padding: '9px 14px' }}>
+                          <a
+                            href={meta.sourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{ color: '#4F46E5', textDecoration: 'underline', fontWeight: 700, whiteSpace: 'nowrap' }}
+                          >
+                            Source ↗
+                          </a>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
-          </div>
+          </section>
 
-          <div style={{
-            marginTop: '20px',
-            background: '#ECFDF5',
-            border: '1px solid #6EE7B7',
-            borderRadius: '16px',
-            padding: '16px 20px'
-          }}>
-            <div style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.8px', textTransform: 'uppercase', color: '#059669', marginBottom: '6px' }}>
-              Music &amp; Neighbourhood Soundtracks
+          <section id="ai-3d-disclosure" className="edp-section" style={{ minWidth: 0 }}>
+            <div>
+              <h2 className="edp-h2">Travelvrse Original AI-Assisted Visuals &amp; Stylized 3D Previews ({aiEntries.length})</h2>
+              <p style={{ margin: '6px 0 0 0', fontSize: '13.5px', color: '#4B5563', lineHeight: 1.55, maxWidth: '820px' }}>
+                These visuals are original AI-assisted neighbourhood mood artworks and stylized 3D Vibe Walk previews created to evoke atmosphere, light, and setting — not documentary photographs of hotel bedrooms or exact architectural replicas.
+              </p>
             </div>
-            <p style={{ margin: 0, fontSize: '12.5px', color: '#065F46', lineHeight: 1.55 }}>
-              Neighbourhood soundtracks in Travelvrse are streamed via official Spotify Embeds. All track and playlist rights remain with their respective artists, labels, and Spotify. Travelvrse is not affiliated with, sponsored by, or endorsed by Spotify.
-            </p>
-          </div>
+
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
+                gap: '12px',
+                minWidth: 0,
+              }}
+            >
+              {aiEntries.map(([imgPath, meta]) => (
+                <article key={imgPath} className="edp-item-card" style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+                  <img
+                    src={imgPath}
+                    alt={`${meta.area || 'Travelvrse'} AI-assisted editorial visual`}
+                    loading="lazy"
+                    style={{
+                      width: '100%',
+                      aspectRatio: '16 / 10',
+                      objectFit: 'cover',
+                      display: 'block',
+                      background: '#F3F4F6',
+                    }}
+                  />
+                  <div style={{ padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                    <span
+                      style={{
+                        fontSize: '10.5px',
+                        fontWeight: 800,
+                        letterSpacing: '0.5px',
+                        textTransform: 'uppercase',
+                        color: '#E11D74',
+                      }}
+                    >
+                      {(meta.area || '').replace(/-/g, ' ')}
+                    </span>
+                    <div style={{ fontSize: '12.5px', fontWeight: 700, color: '#111318', wordBreak: 'break-word' }}>
+                      {formatFileLabel(imgPath)}
+                    </div>
+                    <div style={{ fontSize: '11.5px', color: '#4B5563', fontWeight: 600 }}>
+                      {meta.license}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section id="partner-disclosures" className="edp-section" style={{ minWidth: 0 }}>
+            <h2 className="edp-h2">Partner Imagery, Licences &amp; Audio Disclosures</h2>
+
+            <div
+              className="edp-sensory-grid"
+              style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))' }}
+            >
+              <div className="edp-sensory-item" style={{ borderLeftColor: '#4F46E5' }}>
+                <div style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.7px', textTransform: 'uppercase', color: '#4F46E5', marginBottom: '5px' }}>
+                  Nuitée / Hotel Partner Imagery
+                </div>
+                <p style={{ margin: 0, fontSize: '13px', color: '#374151', lineHeight: 1.55 }}>
+                  Hotel accommodation photographs and property galleries displayed on Stay pages and booking cards are supplied via our hospitality connectivity partner Nuitée and respective hotel partners. All copyright remains with the hotels and respective image owners.
+                </p>
+              </div>
+
+              <div className="edp-sensory-item" style={{ borderLeftColor: '#E11D74' }}>
+                <div style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.7px', textTransform: 'uppercase', color: '#E11D74', marginBottom: '5px' }}>
+                  AI-Assisted Editorial &amp; Stylized 3D Visuals
+                </div>
+                <p style={{ margin: 0, fontSize: '13px', color: '#374151', lineHeight: 1.55 }}>
+                  AI-assisted editorial visuals and interactive Gaussian Splat Vibe Walk previews are clearly labelled stylized atmosphere previews crafted to convey light, street feel, and mood rather than literal architectural surveys or hotel bedroom photographs.
+                </p>
+              </div>
+
+              <div className="edp-sensory-item" style={{ borderLeftColor: '#D97706' }}>
+                <div style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.7px', textTransform: 'uppercase', color: '#B45309', marginBottom: '5px' }}>
+                  Unsplash &amp; Pexels Editorial Photography
+                </div>
+                <p style={{ margin: 0, fontSize: '13px', color: '#374151', lineHeight: 1.55 }}>
+                  Selected mood-deck visuals are sourced under open editorial terms from{' '}
+                  <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer" style={{ color: '#4F46E5', fontWeight: 700, textDecoration: 'underline' }}>
+                    Unsplash License ↗
+                  </a>{' '}
+                  and{' '}
+                  <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer" style={{ color: '#4F46E5', fontWeight: 700, textDecoration: 'underline' }}>
+                    Pexels License ↗
+                  </a>
+                  . Attribution is maintained in our registry alongside Creative Commons records.
+                </p>
+              </div>
+
+              <div className="edp-sensory-item" style={{ borderLeftColor: '#059669' }}>
+                <div style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.7px', textTransform: 'uppercase', color: '#059669', marginBottom: '5px' }}>
+                  Music &amp; Neighbourhood Soundtracks (Spotify)
+                </div>
+                <p style={{ margin: 0, fontSize: '13px', color: '#374151', lineHeight: 1.55 }}>
+                  Neighbourhood soundtracks in Travelvrse are streamed via official Spotify Embeds. All track and playlist rights remain with their respective artists, labels, and Spotify. Travelvrse is not affiliated with, sponsored by, or endorsed by Spotify.
+                </p>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
+
       <Footer />
     </Layout>
   );

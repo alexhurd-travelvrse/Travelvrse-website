@@ -1,370 +1,522 @@
 {
-  "/media/southbank/tate-modern.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/Tate_Modern",
-    "area": "South Bank"
-  },
-  "/media/southbank/pull-hidden-walls.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/Leake_Street",
-    "area": "South Bank"
-  },
-  "/media/southbank/pull-misty-morning.jpg": {
-    "author": "Unsplash Editorial",
-    "license": "Unsplash License",
-    "sourceUrl": "https://unsplash.com",
-    "area": "South Bank"
-  },
-  "/media/southbank/pull-hidden-lanes.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/Gabriel%27s_Wharf",
-    "area": "South Bank"
-  },
-  "/media/southbank/pull-river-buzz.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/Southbank_Centre",
-    "area": "South Bank"
-  },
-  "/media/southbank/pull-deep-quiet.jpg": {
-    "author": "Unsplash Editorial",
-    "license": "Unsplash License",
-    "sourceUrl": "https://unsplash.com",
-    "area": "South Bank"
-  },
-  "/media/southbank/pull-rooftop-buzz.jpg": {
-    "author": "Unsplash Editorial",
-    "license": "Unsplash License",
-    "sourceUrl": "https://unsplash.com",
-    "area": "South Bank"
-  },
   "/media/london/richmond.jpg": {
-    "author": "Wikimedia Commons Contributor",
+    "category": "photo",
+    "author": "Jim Linwood",
     "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Richmond_Railway_Bridge_over_the_Thames..jpg",
     "area": "Richmond"
   },
   "/media/london/fulham-putney.jpg": {
-    "author": "Geograph / Wikimedia Commons",
+    "category": "photo",
+    "author": "Steve Daniels",
     "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_River_Thames_by_Putney_Bridge_-_geograph.org.uk_-_2336461.jpg",
     "area": "Fulham Pier & Putney"
   },
   "/media/london/borough-bermondsey.jpg": {
-    "author": "Wikimedia Commons Contributor",
+    "category": "photo",
+    "author": "Jeremy Keith",
     "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Borough_Market_(4701274756).jpg",
     "area": "Borough & Bermondsey"
   },
   "/media/london/soho.jpg": {
-    "author": "Wikimedia Commons Contributor",
+    "category": "photo",
+    "author": "Ewan Munro",
     "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Admiral_Duncan,_Soho,_W1_(7295077022).jpg",
     "area": "Soho"
   },
   "/media/london/shoreditch.jpg": {
-    "author": "Wikimedia Commons Contributor",
+    "category": "photo",
+    "author": "KylaBorg",
     "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bird_(13784784194).jpg",
     "area": "Shoreditch"
   },
-  "/media/london/richmond/b2-left.jpg": {
-    "author": "Philip Halling",
+  "/media/southbank/southbank-hero-sunlit.jpg": {
+    "category": "ai",
+    "author": "Travelvrse Editorial (AI-Assisted Visual)",
+    "license": "Travelvrse Original (AI-Assisted)",
+    "licenseUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "sourceUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "area": "South Bank"
+  },
+  "/media/southbank/tate-modern.jpg": {
+    "category": "photo",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tate_Modern,_Londres,_Inglaterra,_2014-08-11,_DD_116-117_HDR.JPG",
+    "area": "South Bank"
+  },
+  "/media/southbank/leake-street.jpg": {
+    "category": "photo",
+    "author": "Wikimedia Commons Contributor",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Thames_Path_at_Richmond_-_geograph.org.uk_-_2593221.jpg",
-    "area": "richmond"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Leake_Street,_London",
+    "area": "South Bank"
+  },
+  "/media/southbank/bfi-southbank.jpg": {
+    "category": "photo",
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Category:South_Bank,_London",
+    "area": "South Bank"
+  },
+  "/media/southbank/gabriels-wharf.jpg": {
+    "category": "photo",
+    "author": "Shazz",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gabriel%27s_Wharf_on_the_South_Bank_-_geograph.org.uk_-_3450204.jpg",
+    "area": "South Bank"
+  },
+  "/media/southbank/waterloo-books.jpg": {
+    "category": "photo",
+    "author": "Ashley Van Haeften",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Endless_second-hand_books_outside_the_BFI_cinema.jpg",
+    "area": "South Bank"
+  },
+  "/media/southbank/millennium-bridge.jpg": {
+    "category": "photo",
+    "author": "Telemaque MySon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Millennium_Bridge_London.jpg",
+    "area": "South Bank"
+  },
+  "/media/southbank/queens-walk.jpg": {
+    "category": "photo",
+    "author": "Robin Stott",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Queen%27s_Walk,_Southbank_Centre_-_geograph-5028362.jpg",
+    "area": "South Bank"
+  },
+  "/media/southbank/pull-hidden-lanes.jpg": {
+    "category": "ai",
+    "author": "Travelvrse Editorial (AI-Assisted Visual)",
+    "license": "Travelvrse Original (AI-Assisted)",
+    "licenseUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "sourceUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "area": "South Bank"
+  },
+  "/media/southbank/pull-hidden-walls.jpg": {
+    "category": "photo",
+    "author": "Unsplash Editorial",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceUrl": "https://unsplash.com",
+    "area": "South Bank"
+  },
+  "/media/southbank/pull-misty-morning.jpg": {
+    "category": "ai",
+    "author": "Travelvrse Editorial (AI-Assisted Visual)",
+    "license": "Travelvrse Original (AI-Assisted)",
+    "licenseUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "sourceUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "area": "South Bank"
+  },
+  "/media/southbank/pull-river-buzz.jpg": {
+    "category": "photo",
+    "author": "Tony Hisgett",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Southbank_Christmas_Market_(6481403701).jpg",
+    "area": "South Bank"
+  },
+  "/media/southbank/pull-rooftop-buzz.jpg": {
+    "category": "ai",
+    "author": "Travelvrse Editorial (AI-Assisted Visual)",
+    "license": "Travelvrse Original (AI-Assisted)",
+    "licenseUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "sourceUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "area": "South Bank"
+  },
+  "/seasonal/richmond/richmond-park-deer.jpg": {
+    "category": "photo",
+    "author": "Julian Herzog",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_Deer_Cervus_Elaphus_in_Richmond_Park_2025_01.jpg",
+    "area": "Richmond"
+  },
+  "/seasonal/richmond/kew-winter-lights.jpg": {
+    "category": "photo",
+    "author": "m.shattock",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Christmas_at_Kew_Gardens_2016.jpg",
+    "area": "Richmond"
+  },
+  "/media/london/richmond/b1-right.jpg": {
+    "category": "ai",
+    "author": "Travelvrse Editorial (AI-Assisted Visual)",
+    "license": "Travelvrse Original (AI-Assisted)",
+    "licenseUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "sourceUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "area": "Richmond"
+  },
+  "/media/london/richmond/b2-left.jpg": {
+    "category": "ai",
+    "author": "Travelvrse Editorial (AI-Assisted Visual)",
+    "license": "Travelvrse Original (AI-Assisted)",
+    "licenseUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "sourceUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "area": "Richmond"
+  },
+  "/media/london/richmond/b2-right.jpg": {
+    "category": "photo",
+    "author": "Alexander Kachkaev",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_from_Richmond_hill_(2013)_-_panoramio.jpg",
+    "area": "Richmond"
   },
   "/media/london/richmond/b3-left.jpg": {
+    "category": "photo",
     "author": "Jim Linwood from London",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paved_Court,_Richmond,_London._(4504252235).jpg",
-    "area": "richmond"
+    "area": "Richmond"
   },
-  "/media/london/richmond/b4-left.jpg": {
-    "author": "Amandajm",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Richmond_044_the_meadows,_Petersham_Hotel,_the_Star_and_Garter_TT.JPG",
-    "area": "richmond"
+  "/media/london/richmond/b4-right.jpg": {
+    "category": "photo",
+    "author": "Colin Smith",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_White_Cross_-_geograph.org.uk_-_508132.jpg",
+    "area": "Richmond"
+  },
+  "/media/london/fulham-putney/b1-left.jpg": {
+    "category": "ai",
+    "author": "Travelvrse Editorial (AI-Assisted Visual)",
+    "license": "Travelvrse Original (AI-Assisted)",
+    "licenseUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "sourceUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "area": "Fulham Pier & Putney"
+  },
+  "/media/london/fulham-putney/b1-right.jpg": {
+    "category": "ai",
+    "author": "Travelvrse Editorial (AI-Assisted Visual)",
+    "license": "Travelvrse Original (AI-Assisted)",
+    "licenseUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "sourceUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "area": "Fulham Pier & Putney"
   },
   "/media/london/fulham-putney/b2-left.jpg": {
+    "category": "photo",
     "author": "Peter Trimming",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Along_the_Thames_Path,_Fulham,_London_-_geograph.org.uk_-_3171915.jpg",
-    "area": "fulham-putney"
+    "area": "Fulham Pier & Putney"
   },
-  "/media/london/fulham-putney/b3-right.jpg": {
-    "author": "No machine-readable author provided. Nichtbesserwisser assum",
-    "license": "Public domain",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Putney_Bridge.jpg",
-    "area": "fulham-putney"
-  },
-  "/media/london/fulham-putney/b4-left.jpg": {
-    "author": "Lewis Clarke",
+  "/media/london/fulham-putney/b3-left.jpg": {
+    "category": "photo",
+    "author": "Wikimedia Commons Contributor",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fulham_,_Bishops_Park_-_geograph.org.uk_-_7368049.jpg",
-    "area": "fulham-putney"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Fulham_Palace",
+    "area": "Fulham Pier & Putney"
   },
   "/media/london/fulham-putney/b4-right.jpg": {
+    "category": "photo",
     "author": "Ewan Munro from London, UK",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Star_and_Garter,_Putney,_SW15.jpg",
-    "area": "fulham-putney"
+    "area": "Fulham Pier & Putney"
+  },
+  "/media/london/borough-bermondsey/b1-left.jpg": {
+    "category": "photo",
+    "author": "Edward (Wikimedia Commons)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stalls_at_Borough_Market_1.jpg",
+    "area": "Borough & Bermondsey"
+  },
+  "/media/london/borough-bermondsey/b1-right.jpg": {
+    "category": "photo",
+    "author": "Epha3 Lab",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:White_Cube_Bermondsey_(6969207087).jpg",
+    "area": "Borough & Bermondsey"
+  },
+  "/media/london/borough-bermondsey/b2-left.jpg": {
+    "category": "ai",
+    "author": "Travelvrse Editorial (AI-Assisted Visual)",
+    "license": "Travelvrse Original (AI-Assisted)",
+    "licenseUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "sourceUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "area": "Borough & Bermondsey"
+  },
+  "/media/london/borough-bermondsey/b2-right.jpg": {
+    "category": "ai",
+    "author": "Travelvrse Editorial (AI-Assisted Visual)",
+    "license": "Travelvrse Original (AI-Assisted)",
+    "licenseUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "sourceUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "area": "Borough & Bermondsey"
   },
   "/media/london/borough-bermondsey/b3-left.jpg": {
+    "category": "photo",
     "author": "William Harold Amos",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maltby_Street_Market_trading_on_a_Saturday_afternoon.jpg",
-    "area": "borough-bermondsey"
+    "area": "Borough & Bermondsey"
   },
   "/media/london/borough-bermondsey/b3-right.jpg": {
+    "category": "photo",
     "author": "Fred Romero from Paris, France",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:London_-_Borough_Market.jpg",
-    "area": "borough-bermondsey"
+    "area": "Borough & Bermondsey"
   },
   "/media/london/borough-bermondsey/b4-left.jpg": {
+    "category": "photo",
     "author": "barryloa",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cathedral_Church_of_St_Saviour_and_St_Mary_Overie_(Southwark_Cathedral)_2013-09-25_19-23-03.jpg",
-    "area": "borough-bermondsey"
+    "area": "Borough & Bermondsey"
+  },
+  "/media/london/borough-bermondsey/b4-right.jpg": {
+    "category": "photo",
+    "author": "Ewan Munro (Ewan-M)",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anspach_and_Hobday_Brewery_Taproom,_Bermondsey,_SE1.jpg",
+    "area": "Borough & Bermondsey"
   },
   "/media/london/soho/b1-left.jpg": {
-    "author": "Philafrenzy",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berwick_Street,_Soho.JPG",
-    "area": "soho"
+    "category": "ai",
+    "author": "Travelvrse Editorial (AI-Assisted Visual)",
+    "license": "Travelvrse Original (AI-Assisted)",
+    "licenseUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "sourceUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "area": "Soho"
+  },
+  "/media/london/soho/b1-right.jpg": {
+    "category": "photo",
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Piccadilly_Circus",
+    "area": "Soho"
   },
   "/media/london/soho/b2-left.jpg": {
-    "author": "Prioryman",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Statue_of_Charles_II,_Soho_Square.jpg",
-    "area": "soho"
+    "category": "ai",
+    "author": "Travelvrse Editorial (AI-Assisted Visual)",
+    "license": "Travelvrse Original (AI-Assisted)",
+    "licenseUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "sourceUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "area": "Soho"
+  },
+  "/media/london/soho/b2-right.jpg": {
+    "category": "photo",
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Carnaby_Street",
+    "area": "Soho"
   },
   "/media/london/soho/b3-left.jpg": {
+    "category": "photo",
     "author": "Philafrenzy",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kingly_Court_Beak_Street_London.JPG",
-    "area": "soho"
-  },
-  "/media/london/shoreditch/b4-right.jpg": {
-    "author": "Ewan Munro from London, UK",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bar_Music_Hall,_Shoreditch,_EC2_(2624554493).jpg",
-    "area": "shoreditch"
-  },
-  "/media/london/richmond/b1-left.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "richmond"
-  },
-  "/media/london/richmond/b1-right.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "richmond"
-  },
-  "/media/london/richmond/b2-right.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "richmond"
-  },
-  "/media/london/richmond/b3-right.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "richmond"
-  },
-  "/media/london/richmond/b4-right.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "richmond"
-  },
-  "/media/london/fulham-putney/b1-left.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "fulham-putney"
-  },
-  "/media/london/fulham-putney/b1-right.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "fulham-putney"
-  },
-  "/media/london/fulham-putney/b2-right.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "fulham-putney"
-  },
-  "/media/london/fulham-putney/b3-left.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "fulham-putney"
-  },
-  "/media/london/borough-bermondsey/b1-left.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "borough-bermondsey"
-  },
-  "/media/london/borough-bermondsey/b1-right.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "borough-bermondsey"
-  },
-  "/media/london/borough-bermondsey/b2-left.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "borough-bermondsey"
-  },
-  "/media/london/borough-bermondsey/b2-right.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "borough-bermondsey"
-  },
-  "/media/london/borough-bermondsey/b4-right.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "borough-bermondsey"
-  },
-  "/media/london/soho/b1-right.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "soho"
-  },
-  "/media/london/soho/b2-right.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "soho"
+    "area": "Soho"
   },
   "/media/london/soho/b3-right.jpg": {
+    "category": "photo",
     "author": "Wikimedia Commons Contributor",
     "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "soho"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Chinatown,_London",
+    "area": "Soho"
   },
   "/media/london/soho/b4-left.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "soho"
-  },
-  "/media/london/soho/b4-right.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "soho"
+    "category": "photo",
+    "author": "Arpingstone",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ronnie.scott.london.arp.jpg",
+    "area": "Soho"
   },
   "/media/london/shoreditch/b1-left.jpg": {
+    "category": "photo",
     "author": "Wikimedia Commons Contributor",
     "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "shoreditch"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Street_art_in_London",
+    "area": "Shoreditch"
   },
   "/media/london/shoreditch/b1-right.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "shoreditch"
+    "category": "ai",
+    "author": "Travelvrse Editorial (AI-Assisted Visual)",
+    "license": "Travelvrse Original (AI-Assisted)",
+    "licenseUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "sourceUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "area": "Shoreditch"
   },
   "/media/london/shoreditch/b2-left.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "shoreditch"
+    "category": "photo",
+    "author": "Jorge Royan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:London_-_Columbia_Flower_Market_-_2164.jpg",
+    "area": "Shoreditch"
   },
   "/media/london/shoreditch/b2-right.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "shoreditch"
+    "category": "ai",
+    "author": "Travelvrse Editorial (AI-Assisted Visual)",
+    "license": "Travelvrse Original (AI-Assisted)",
+    "licenseUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "sourceUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "area": "Shoreditch"
   },
   "/media/london/shoreditch/b3-right.jpg": {
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "shoreditch"
+    "category": "photo",
+    "author": "Tony Hisgett (ahisgett)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brick_Lane.JPG",
+    "area": "Shoreditch"
   },
   "/media/london/shoreditch/b4-left.jpg": {
+    "category": "photo",
     "author": "Wikimedia Commons Contributor",
     "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "area": "shoreditch"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Arnold_Circus",
+    "area": "Shoreditch"
   },
-  "/seasonal/richmond/richmond-park-deer.jpg": {
-    "author": "Julian Herzog",
+  "/media/copenhagen/nyhavn-dawn.jpg": {
+    "category": "photo",
+    "author": "Ciara Ní Riain",
     "license": "CC BY 4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_Deer_Cervus_Elaphus_in_Richmond_Park_2025_01.jpg",
-    "area": "richmond"
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Copenhagen_K%C3%B8benhavn_Denmark_2023_10.jpg",
+    "area": "Copenhagen"
+  },
+  "/media/copenhagen/glyptotek.jpg": {
+    "category": "photo",
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Ny_Carlsberg_Glyptotek",
+    "area": "Copenhagen"
+  },
+  "/media/copenhagen/torvehallerne.jpg": {
+    "category": "photo",
+    "author": "Jorge Franganillo",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Torvehallerne",
+    "area": "Copenhagen"
+  },
+  "/media/copenhagen/nyhavn-dusk.jpg": {
+    "category": "photo",
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Nyhavn",
+    "area": "Copenhagen"
+  },
+  "/media/copenhagen/latin-quarter.jpg": {
+    "category": "photo",
+    "author": "Guillaume Baviere",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Copenhagen_2018-01-14_(38849074285).jpg",
+    "area": "Copenhagen"
+  },
+  "/media/copenhagen/courtyard.jpg": {
+    "category": "photo",
+    "author": "Moahim",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018_-_Magstr%C3%A6de_street_in_evening.jpg",
+    "area": "Copenhagen"
   },
   "/assets/vibe-match/richmond-dusk-terraces.jpg": {
+    "category": "photo",
     "author": "Amandajm",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Richmond_124_Richmond_Bridge_at_dusk_May.JPG",
-    "area": "richmond"
+    "area": "Richmond"
   },
   "/assets/vibe-match/richmond-market-tables.jpg": {
+    "category": "photo",
     "author": "AndyScott",
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Richmond,_Heron_Square,_looking_towards_Palm_Court.jpg",
-    "area": "richmond"
+    "area": "Richmond"
   },
   "/assets/vibe-match/fulham-pier-sunset.jpg": {
+    "category": "photo",
     "author": "Diliff",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Putney_Bridge_at_Dusk,_London,_UK_-_Diliff.jpg",
-    "area": "fulham-putney"
+    "area": "Fulham Pier & Putney"
   },
   "/assets/vibe-match/fulham-pier-dining.jpg": {
+    "category": "photo",
     "author": "Ewan Munro from London, UK",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eight_Bells,_Fulham,_SW6_(3361587534).jpg",
-    "area": "fulham-putney"
+    "area": "Fulham Pier & Putney"
   },
   "/assets/vibe-match/shoreditch-arnold-circus-calm.jpg": {
+    "category": "photo",
     "author": "Jwslubbock",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bandstand_At_Boundary_Street_Garden.jpg",
-    "area": "shoreditch"
+    "area": "Shoreditch"
   },
   "/assets/vibe-match/shoreditch-huguenot-lanes.jpg": {
+    "category": "photo",
     "author": "Stevekeiretsu",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elder_Street,_Spitalfields.jpg",
-    "area": "shoreditch"
+    "area": "Shoreditch"
+  },
+  "/assets/putney_riverside.jpg": {
+    "category": "ai",
+    "author": "Travelvrse Editorial (AI-Assisted Visual)",
+    "license": "Travelvrse Original (AI-Assisted)",
+    "licenseUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "sourceUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "area": "Fulham Pier & Putney"
+  },
+  "/assets/richmond_ted_lasso.jpg": {
+    "category": "ai",
+    "author": "Travelvrse Editorial (AI-Assisted Visual)",
+    "license": "Travelvrse Original (AI-Assisted)",
+    "licenseUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "sourceUrl": "https://www.travelvrse.com/credits#ai-3d-disclosure",
+    "area": "Richmond"
   }
 }

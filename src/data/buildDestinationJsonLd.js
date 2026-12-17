@@ -560,7 +560,7 @@ export function buildStayJsonLd(hood, stay) {
     ...(getScout3DForStay(hood.slug, stay.id)?.scenes || []).flatMap((scene) =>
       (scene.pins || []).map((p) => ({
         '@type': 'PropertyValue',
-        name: `Scout Field Note — ${p.title}`,
+        name: `${p.badge || p.spotLabel || 'Scout Field Note'} — ${p.title}`,
         value: p.summary
       }))
     )
@@ -688,7 +688,7 @@ export function buildPlaceJsonLd(hood, gem) {
     ...(getScout3DForPlace(hood.slug, gem.id)?.scenes || []).flatMap((scene) =>
       (scene.pins || []).map((p) => ({
         '@type': 'PropertyValue',
-        name: `Scout Field Note — ${p.title}`,
+        name: `${p.badge || p.spotLabel || 'Scout Field Note'} — ${p.title}`,
         value: p.summary
       }))
     )

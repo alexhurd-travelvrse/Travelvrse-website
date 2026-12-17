@@ -158,6 +158,26 @@ export const LONDON_NON_TOURISTY_ZONES = {
         whyItFeelsLocal: 'A traffic-free 3.5-metre Georgian passageway anchored purely by independent bookshops, vintage watches, florists and small cafés.',
         bestWindow: '09:15–10:45',
         acousticCalmScore: 80
+      },
+      {
+        id: 'brewers-lane',
+        name: 'Brewers Lane Flagstone Shortcut',
+        walkFromPeak: '1 min off George Street',
+        placeSlug: 'brewers-lane-richmond-tw9',
+        replacesWhat: 'Main-road junctions and packed pavement terraces on George Street',
+        whyItFeelsLocal: 'Traffic-free Yorkstone cut-through lined with independent chocolatiers, Heritage cottages and local pub doors opening onto the quiet turf of Richmond Green.',
+        bestWindow: '09:30–11:15',
+        acousticCalmScore: 82
+      },
+      {
+        id: 'richmond-green-tw9',
+        name: 'Richmond Green & Maids of Honour Row',
+        walkFromPeak: '2 min west of George Street',
+        placeSlug: 'richmond-green-tw9',
+        replacesWhat: 'The congested photo bottleneck beside Richmond Bridge',
+        whyItFeelsLocal: 'Twelve open acres framed by listed Georgian brick terraces and Old Palace Yard, leading quietly onto Old Palace Lane and the Thames.',
+        bestWindow: '08:30–10:30',
+        acousticCalmScore: 87
       }
     ],
     faqs: [

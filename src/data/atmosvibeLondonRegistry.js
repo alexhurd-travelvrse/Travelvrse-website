@@ -792,6 +792,96 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           }
         ],
         image: '/assets/vibe-match/richmond-dusk-terraces.jpg'
+      },
+      {
+        id: 'richmond-green-tw9',
+        name: 'Richmond Green & Maids of Honour Row',
+        category: 'Historic Green & Georgian Rows',
+        walkTime: '2 min off George Street · Steps to Old Palace Lane',
+        badge: 'Historic Green & Terraces',
+        moodTags: ['unwind', 'nostalgia', 'connect'],
+        iconicFit: 82,
+        localCharacterFit: 94,
+        interestTags: ['parks_water', 'art_culture'],
+        nostalgiaDiscoveryFit: 93,
+        desc: 'Twelve flat acres of conservation turf framed by listed 18th-century townhouses, Old Palace Yard gateway arches and shaded lime-tree perimeter paths.',
+        whoYoullMeet: 'Weekday dog walkers cutting away from George Street buses, bookshop browsers resting on perimeter benches and locals lingering across the grass after work.',
+        bestWindow: '08:30–10:30 or 17:00–19:00 · Golden Brick Facades & Open Lawn',
+        insiderTip: 'Enter along the south-west corner past Old Palace Yard rather than queueing near Paved Court — you get uninterrupted Georgian facades and a flat shortcut down Old Palace Lane straight to the Thames towpath.',
+        skipThisIf: 'You want indoor high-street retail — this is an open lawn and residential heritage perimeter designed for slow walking.',
+        sensoryScores: { acousticCalm: 87, localCharacter: 96, designEdge: 91 },
+        soundAndAtmosphere: {
+          headline: 'Open lawn acoustics & muted distant high-street hum',
+          conversationEase: 'Generous grass expanse keeps footsteps and weekend chat naturally dispersed.',
+          acousticNote: 'Significantly quieter than George Street two minutes east.'
+        },
+        designAndSetting: {
+          headline: 'Early Georgian red-brick terraces & surviving Tudor palace gateway',
+          character: 'Maids of Honour Row (1724) and Old Palace Yard give Richmond Green rare architectural continuity.',
+          lightingMood: 'Low late-afternoon sun lighting the warm brick terraces along the western edge.'
+        },
+        timeOfDayShift: {
+          morning: '08:00–10:30 · Dew on the grass, dog walkers and quiet coffee carry-outs on perimeter benches.',
+          midday: '12:00–15:30 · Sunny lawn picnics and walkers cutting toward Old Palace Lane.',
+          evening: '17:00–19:30 · Soft amber facade light and unhurried neighbourhood strolls before pub suppers.'
+        },
+        hostVibe: {
+          welcomeStyle: 'Open civic green woven into everyday TW9 neighbourhood life',
+          warmthVerdict: 'Open, residentially grounded & effortlessly calm',
+          localTip: 'From the south-west gatehouse corner, follow Old Palace Lane 4 minutes south to hit the Thames Path without passing the busy bridge.'
+        },
+        faqs: [
+          {
+            q: 'Is Richmond Green free to visit and close to the river?',
+            a: 'Yes — Richmond Green is open 24/7 with no entry fee, and Old Palace Lane leads directly from its south-west corner down to the Thames towpath in under four minutes.'
+          }
+        ],
+        image: '/assets/richmond_ted_lasso.jpg'
+      },
+      {
+        id: 'brewers-lane-richmond-tw9',
+        name: 'Brewers Lane Independent Passage',
+        category: 'Flagstone Micro-Alley',
+        walkTime: '1 min between George Street & The Green',
+        badge: 'Non-Touristy Indie Passage',
+        moodTags: ['curiosity', 'nostalgia', 'connect'],
+        iconicFit: 46,
+        localCharacterFit: 97,
+        interestTags: ['indie_shops', 'food_drink'],
+        nostalgiaDiscoveryFit: 94,
+        desc: 'Narrow Yorkstone pedestrian cut-through threading historic whitewashed cottages, artisan chocolatiers and neighbourhood pub doors directly onto Richmond Green.',
+        whoYoullMeet: 'Morning commuters grabbing espresso away from main-road buses, weekend browse-walkers and locals cutting straight toward North Green pubs.',
+        bestWindow: '09:30–11:15 · Morning Shutters & Empty Flagstones',
+        insiderTip: 'Use Brewers Lane as your quiet pedestrian bridge from George Street onto Richmond Green — you skip the busy kebab-corner junction and emerge straight opposite Old Deer Park and The Coach & Horses.',
+        skipThisIf: 'You prefer wide shopping boulevards with big high-street anchor chains.',
+        sensoryScores: { acousticCalm: 82, localCharacter: 97, designEdge: 88 },
+        soundAndAtmosphere: {
+          headline: 'Footsteps on flagstone paving between sheltered 18th-century walls',
+          conversationEase: 'Traffic-free corridor screens out George Street delivery vans within twenty paces.',
+          acousticNote: 'Crisp pedestrian alley acoustics opening into open green air.'
+        },
+        designAndSetting: {
+          headline: 'Bow-fronted heritage shop windows & hanging cottage lanterns',
+          character: 'White-painted brickwork, slate shop bays and string lights linking retail TW9 with residential TW9.',
+          lightingMood: 'Soft diffused alley shade opening suddenly into bright sky over Richmond Green.'
+        },
+        timeOfDayShift: {
+          morning: '09:15–11:15 · Clean sightlines, fresh pastry aromas and zero tour groups.',
+          midday: '12:30–15:30 · Gentle two-way flow of locals crossing between errands and pub tables.',
+          evening: '17:30–21:00 · Overhead string lights glow above diners and evening pub traffic.'
+        },
+        hostVibe: {
+          welcomeStyle: 'Independent shopkeepers & heritage village pub doors off the main road',
+          warmthVerdict: 'Intimate, unhurried & fiercely independent',
+          localTip: 'Walk south-to-north so the sudden reveal of green trees at the end of the narrow stonework frames your arrival onto Richmond Green.'
+        },
+        faqs: [
+          {
+            q: 'Where does Brewers Lane in Richmond lead?',
+            a: 'Brewers Lane connects George Street directly to the eastern side of Richmond Green in under two minutes on foot, giving a traffic-free shortcut away from main-road crowds.'
+          }
+        ],
+        image: '/media/london/richmond/brewers-lane-tw9.jpg'
       }
     ],
     whoYoullMeetTribes: [

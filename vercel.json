@@ -267,6 +267,14 @@
       "destination": "/destinations/london/richmond/places/terrace-gardens-richmond-hill/index.html"
     },
     {
+      "source": "/destinations/london/richmond/places/richmond-green-tw9",
+      "destination": "/destinations/london/richmond/places/richmond-green-tw9/index.html"
+    },
+    {
+      "source": "/destinations/london/richmond/places/brewers-lane-richmond-tw9",
+      "destination": "/destinations/london/richmond/places/brewers-lane-richmond-tw9/index.html"
+    },
+    {
       "source": "/destinations/london/fulham-putney/places/fulham-palace-gardens",
       "destination": "/destinations/london/fulham-putney/places/fulham-palace-gardens/index.html"
     },

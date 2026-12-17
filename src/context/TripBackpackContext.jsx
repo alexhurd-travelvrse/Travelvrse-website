@@ -51,7 +51,10 @@ export function TripBackpackProvider({ children }) {
 
   const launchFlightAnimation = useCallback((item, coords) => {
     if (typeof window === 'undefined') return;
-    const btnRect = document.getElementById('travelvrse-backpack-btn')?.getBoundingClientRect();
+    const btnRect = (
+      document.getElementById('vibe-walk-backpack-btn') ||
+      document.getElementById('travelvrse-backpack-btn')
+    )?.getBoundingClientRect();
     const startX = typeof coords?.x === 'number' ? coords.x : window.innerWidth * 0.5;
     const startY = typeof coords?.y === 'number' ? coords.y : window.innerHeight * 0.65;
     const endX = btnRect ? btnRect.left + btnRect.width / 2 : Math.max(window.innerWidth - 72, 40);

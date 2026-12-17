@@ -1,11 +1,19 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { SparkRenderer, SplatMesh } from '@sparkjsdev/spark';
+import { SPZ_CACHE_NAME, preloadSplatAsset } from '../utils/splatPreloader';
 
-const SPZ_CACHE_NAME = 'travelvrse-vibe-walk-spz-v1';
+export { preloadSplatAsset };
+
+const MAX_SPEED = 3.6;
+const ACCELERATION = 14.0;
+const FRICTION = 8.5;
 const LOOK_SPEED = 0.0036;
+const TURN_SPEED = 2.2;
 const MAX_PITCH = Math.PI / 3.15; // Cap vertical pitch to avoid 360 zenith/nadir pinch
-const MAX_SAFE_STEP_M = 0.2;
+const SWEET_SPOT_RADIUS = 0.65;
+const MAX_LEASH_RADIUS = 0.9;
+const PIN_GLIDE_STEP_M = 0.45;
 
 function toStartPos(sceneConfig) {
   return Array.isArray(sceneConfig?.startPos) && sceneConfig.startPos.length === 3
@@ -21,18 +29,26 @@ function toStartRotRad(sceneConfig) {
   return [deg[0] * factor, deg[1] * factor, deg[2] * factor];
 }
 
+function isInteractiveTarget(target) {
+  return Boolean(
+    target?.closest?.('button, a, input, select, textarea, .no-camera-drag, .joystick-container')
+  );
+}
+
 export default function VibeWalk3DCanvas({
   sceneConfig,
   activePin = null,
   resetNonce = 0,
+  disabled = false,
   onProgress,
   onLoaded,
   onError
 }) {
   const containerRef = useRef(null);
-  const canvasRef = useRef(null);
   const engineRef = useRef(null);
   const activePinRef = useRef(activePin);
+  const sceneConfigRef = useRef(sceneConfig);
+  const disabledRef = useRef(disabled);
   const splatReadyRef = useRef(false);
 
   const onProgressRef = useRef(onProgress);
@@ -55,6 +71,27 @@ export default function VibeWalk3DCanvas({
     activePinRef.current = activePin;
   }, [activePin]);
 
+  useEffect(() => {
+    sceneConfigRef.current = sceneConfig;
+  }, [sceneConfig]);
+
+  useEffect(() => {
+    disabledRef.current = disabled;
+    if (disabled && engineRef.current) {
+      engineRef.current.moveState = {
+        forward: false,
+        backward: false,
+        left: false,
+        right: false,
+        turnLeft: false,
+        turnRight: false,
+        intensity: 1.0
+      };
+      engineRef.current.isDragging = false;
+      engineRef.current.activePointerId = null;
+    }
+  }, [disabled]);
+
   const schedulePinGlide = (pin, cfg) => {
     const engine = engineRef.current;
     if (!engine || !pin?.cameraPos || !Array.isArray(pin.cameraPos)) return;
@@ -63,8 +100,8 @@ export default function VibeWalk3DCanvas({
     const rawTarget = new THREE.Vector3(pin.cameraPos[0], pin.cameraPos[1], pin.cameraPos[2]);
 
     const offsetXZ = new THREE.Vector2(rawTarget.x - anchor.x, rawTarget.z - anchor.z);
-    if (offsetXZ.length() > MAX_SAFE_STEP_M) {
-      offsetXZ.normalize().multiplyScalar(MAX_SAFE_STEP_M);
+    if (offsetXZ.length() > PIN_GLIDE_STEP_M) {
+      offsetXZ.normalize().multiplyScalar(PIN_GLIDE_STEP_M);
     }
     const safePos = new THREE.Vector3(anchor.x + offsetXZ.x, anchor.y, anchor.z + offsetXZ.y);
 
@@ -75,6 +112,7 @@ export default function VibeWalk3DCanvas({
       targetLookAt = new THREE.Vector3(rawTarget.x, anchor.y, rawTarget.z);
     }
 
+    engine.velocity.set(0, 0, 0);
     engine.rotVel.x = 0;
     engine.rotVel.y = 0;
     engine.glide = {
@@ -87,16 +125,45 @@ export default function VibeWalk3DCanvas({
     };
   };
 
+  const triggerResetGlide = () => {
+    const engine = engineRef.current;
+    const cfg = sceneConfigRef.current;
+    if (!engine || !cfg) return;
+    const startPos = toStartPos(cfg);
+    const startRotRad = toStartRotRad(cfg);
+    engine.velocity.set(0, 0, 0);
+    engine.rotVel = { x: 0, y: 0 };
+    engine.glide = {
+      active: true,
+      untilMs: performance.now() + 1200,
+      targetPos: new THREE.Vector3(startPos[0], startPos[1], startPos[2]),
+      targetLookAt: null,
+      targetRotQuat: new THREE.Quaternion().setFromEuler(
+        new THREE.Euler(startRotRad[0], startRotRad[1], startRotRad[2], 'XYZ')
+      ),
+      targetFov: 75
+    };
+  };
+
   // Mount Three.js + SparkRenderer once while modal 3D session is active
   useEffect(() => {
     const container = containerRef.current;
-    const canvas = canvasRef.current;
-    if (!container || !canvas) return undefined;
+    if (!container) return undefined;
 
+    const canvas = document.createElement('canvas');
+    canvas.style.display = 'block';
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    canvas.style.touchAction = 'none';
+    container.replaceChildren(canvas);
+
+    let isDisposing = false;
     let renderer;
     let spark;
     try {
-      const isMobile = typeof window !== 'undefined' && (window.innerWidth <= 768 || /Mobi|Android/i.test(navigator.userAgent));
+      const isMobile =
+        typeof window !== 'undefined' &&
+        (window.innerWidth <= 768 || /Mobi|Android/i.test(navigator.userAgent));
       renderer = new THREE.WebGLRenderer({
         canvas,
         antialias: false,
@@ -124,15 +191,29 @@ export default function VibeWalk3DCanvas({
       });
       scene.add(spark);
 
+      const initPos = toStartPos(sceneConfigRef.current);
       const engine = {
         renderer,
         scene,
         camera,
         spark,
         splatMesh: null,
+        anchorPos: new THREE.Vector3(initPos[0], initPos[1], initPos[2]),
+        velocity: new THREE.Vector3(0, 0, 0),
+        moveState: {
+          forward: false,
+          backward: false,
+          left: false,
+          right: false,
+          turnLeft: false,
+          turnRight: false,
+          intensity: 1.0
+        },
         isDragging: false,
         activePointerId: null,
         prevPointer: { x: 0, y: 0 },
+        dragDistance: 0,
+        orbitDispatched: false,
         rotVel: { x: 0, y: 0 },
         glide: {
           active: false,
@@ -142,33 +223,54 @@ export default function VibeWalk3DCanvas({
           targetRotQuat: null,
           targetFov: null
         },
+        lastTime: performance.now(),
         rafId: 0
       };
       engineRef.current = engine;
 
       const handleContextLost = (e) => {
         e.preventDefault();
+        if (isDisposing) return;
         onErrorRef.current?.('webgl_context_lost');
       };
 
       const handlePointerDown = (e) => {
+        if (disabledRef.current) return;
         if (e.button !== undefined && e.button !== 0) return;
-        if (e.target?.closest?.('button, a, input, select, textarea, .no-camera-drag')) return;
+        if (isInteractiveTarget(e.target)) return;
         engine.isDragging = true;
         engine.activePointerId = e.pointerId;
         engine.prevPointer = { x: e.clientX, y: e.clientY };
+        engine.dragDistance = 0;
+        engine.orbitDispatched = false;
         engine.rotVel = { x: 0, y: 0 };
         engine.glide.active = false;
+        container.style.cursor = 'grabbing';
+        window.dispatchEvent(
+          new CustomEvent('scene-orbit-active', { detail: { isOrbiting: true } })
+        );
         try {
           canvas.setPointerCapture(e.pointerId);
         } catch {}
       };
 
       const handlePointerMove = (e) => {
-        if (!engine.isDragging || (engine.activePointerId !== null && e.pointerId !== engine.activePointerId)) return;
+        if (
+          !engine.isDragging ||
+          disabledRef.current ||
+          (engine.activePointerId !== null && e.pointerId !== engine.activePointerId)
+        ) {
+          return;
+        }
         const dx = e.clientX - engine.prevPointer.x;
         const dy = e.clientY - engine.prevPointer.y;
         engine.prevPointer = { x: e.clientX, y: e.clientY };
+        engine.dragDistance += Math.hypot(dx, dy);
+
+        if (!engine.orbitDispatched && engine.dragDistance > 6) {
+          engine.orbitDispatched = true;
+          window.dispatchEvent(new CustomEvent('scene-orbit-start'));
+        }
 
         engine.rotVel.y = -dx * LOOK_SPEED * 1.4;
         engine.rotVel.x = -dy * LOOK_SPEED * 1.4;
@@ -184,6 +286,10 @@ export default function VibeWalk3DCanvas({
         if (engine.activePointerId !== null && e.pointerId === engine.activePointerId) {
           engine.isDragging = false;
           engine.activePointerId = null;
+          container.style.cursor = 'grab';
+          window.dispatchEvent(
+            new CustomEvent('scene-orbit-active', { detail: { isOrbiting: false } })
+          );
           try {
             canvas.releasePointerCapture(e.pointerId);
           } catch {}
@@ -191,14 +297,146 @@ export default function VibeWalk3DCanvas({
       };
 
       const handleWheel = (e) => {
-        if (e.target?.closest?.('.no-camera-drag, button, a')) return;
+        if (disabledRef.current || isInteractiveTarget(e.target)) return;
         e.preventDefault();
         engine.glide.active = false;
-        const nextFov = Math.max(50, Math.min(82, camera.fov + (e.deltaY > 0 ? 1.8 : -1.8)));
-        if (Math.abs(nextFov - camera.fov) > 0.01) {
-          camera.fov = nextFov;
-          camera.updateProjectionMatrix();
+
+        const camDir = new THREE.Vector3();
+        camera.getWorldDirection(camDir);
+        camDir.y = 0;
+        if (camDir.lengthSq() > 0.0001) {
+          camDir.normalize();
+        } else {
+          camDir.set(0, 0, -1);
         }
+
+        const scrollDir = e.deltaY < 0 ? 1 : -1;
+        const scrollSpeed = Math.min(Math.max(Math.abs(e.deltaY) * 0.015, 0.25), 1.2);
+        engine.velocity.addScaledVector(camDir, scrollDir * scrollSpeed * 6.0);
+        window.dispatchEvent(new CustomEvent('player-moved'));
+      };
+
+      const handleKeyDown = (e) => {
+        if (disabledRef.current) return;
+        if (e.metaKey || e.ctrlKey) return;
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName)) return;
+
+        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+          e.preventDefault();
+        }
+
+        let moved = false;
+        switch (e.code) {
+          case 'KeyW':
+          case 'ArrowUp':
+            engine.moveState.forward = true;
+            moved = true;
+            break;
+          case 'KeyS':
+          case 'ArrowDown':
+            engine.moveState.backward = true;
+            moved = true;
+            break;
+          case 'KeyA':
+            engine.moveState.left = true;
+            moved = true;
+            break;
+          case 'KeyD':
+            engine.moveState.right = true;
+            moved = true;
+            break;
+          case 'ArrowLeft':
+          case 'KeyQ':
+            engine.moveState.turnLeft = true;
+            moved = true;
+            break;
+          case 'ArrowRight':
+          case 'KeyE':
+            engine.moveState.turnRight = true;
+            moved = true;
+            break;
+          default:
+            break;
+        }
+
+        if (moved) {
+          engine.glide.active = false;
+          engine.moveState.intensity = 1.0;
+          window.dispatchEvent(new CustomEvent('player-moved'));
+        }
+      };
+
+      const handleKeyUp = (e) => {
+        switch (e.code) {
+          case 'KeyW':
+          case 'ArrowUp':
+            engine.moveState.forward = false;
+            break;
+          case 'KeyS':
+          case 'ArrowDown':
+            engine.moveState.backward = false;
+            break;
+          case 'KeyA':
+            engine.moveState.left = false;
+            break;
+          case 'KeyD':
+            engine.moveState.right = false;
+            break;
+          case 'ArrowLeft':
+          case 'KeyQ':
+            engine.moveState.turnLeft = false;
+            break;
+          case 'ArrowRight':
+          case 'KeyE':
+            engine.moveState.turnRight = false;
+            break;
+          default:
+            break;
+        }
+      };
+
+      const handleBlur = () => {
+        engine.moveState = {
+          forward: false,
+          backward: false,
+          left: false,
+          right: false,
+          turnLeft: false,
+          turnRight: false,
+          intensity: 1.0
+        };
+        if (engine.isDragging) {
+          engine.isDragging = false;
+          engine.activePointerId = null;
+          container.style.cursor = 'grab';
+          window.dispatchEvent(
+            new CustomEvent('scene-orbit-active', { detail: { isOrbiting: false } })
+          );
+        }
+      };
+
+      const handleJoystickMove = (e) => {
+        if (disabledRef.current) return;
+        const { x = 0, y = 0 } = e.detail || {};
+        engine.glide.active = false;
+        engine.moveState.forward = y < -0.1;
+        engine.moveState.backward = y > 0.1;
+        engine.moveState.left = x < -0.1;
+        engine.moveState.right = x > 0.1;
+        engine.moveState.intensity = Math.min(1.0, Math.hypot(x, y));
+        window.dispatchEvent(new CustomEvent('player-moved'));
+      };
+
+      const handleJoystickEnd = () => {
+        engine.moveState.forward = false;
+        engine.moveState.backward = false;
+        engine.moveState.left = false;
+        engine.moveState.right = false;
+        engine.moveState.intensity = 1.0;
+      };
+
+      const handleForceReset = () => {
+        triggerResetGlide();
       };
 
       canvas.addEventListener('webglcontextlost', handleContextLost, false);
@@ -207,6 +445,12 @@ export default function VibeWalk3DCanvas({
       window.addEventListener('pointerup', handlePointerUp);
       window.addEventListener('pointercancel', handlePointerUp);
       canvas.addEventListener('wheel', handleWheel, { passive: false });
+      window.addEventListener('keydown', handleKeyDown);
+      window.addEventListener('keyup', handleKeyUp);
+      window.addEventListener('blur', handleBlur);
+      window.addEventListener('joystick-move', handleJoystickMove);
+      window.addEventListener('joystick-end', handleJoystickEnd);
+      window.addEventListener('force-camera-reset', handleForceReset);
 
       const resizeObserver = new ResizeObserver((entries) => {
         const entry = entries[0];
@@ -221,41 +465,170 @@ export default function VibeWalk3DCanvas({
 
       const lookMatrix = new THREE.Matrix4();
       const targetQuat = new THREE.Quaternion();
+      const camDir = new THREE.Vector3();
+      const camUpFallback = new THREE.Vector3();
+      const strafeVec = new THREE.Vector3();
+      const inputVec = new THREE.Vector3();
+      const debugEuler = new THREE.Euler(0, 0, 0, 'YXZ');
 
       const animate = () => {
         engine.rafId = requestAnimationFrame(animate);
         const now = performance.now();
+        const delta = Math.min(0.05, Math.max(0.001, (now - engine.lastTime) / 1000));
+        engine.lastTime = now;
 
         if (!engine.isDragging && engine.glide.active) {
           if (now < engine.glide.untilMs) {
+            const glideAlpha = 1 - Math.exp(-5.5 * delta);
             if (engine.glide.targetPos) {
-              camera.position.lerp(engine.glide.targetPos, 0.08);
+              camera.position.lerp(engine.glide.targetPos, glideAlpha);
             }
             if (engine.glide.targetLookAt) {
               lookMatrix.lookAt(camera.position, engine.glide.targetLookAt, camera.up);
               targetQuat.setFromRotationMatrix(lookMatrix);
-              camera.quaternion.slerp(targetQuat, 0.08);
+              camera.quaternion.slerp(targetQuat, glideAlpha);
             } else if (engine.glide.targetRotQuat) {
-              camera.quaternion.slerp(engine.glide.targetRotQuat, 0.08);
+              camera.quaternion.slerp(engine.glide.targetRotQuat, glideAlpha);
             }
             if (engine.glide.targetFov && Math.abs(camera.fov - engine.glide.targetFov) > 0.05) {
-              camera.fov = THREE.MathUtils.lerp(camera.fov, engine.glide.targetFov, 0.08);
+              camera.fov = THREE.MathUtils.lerp(camera.fov, engine.glide.targetFov, glideAlpha);
               camera.updateProjectionMatrix();
             }
           } else {
+            if (engine.glide.targetPos) {
+              camera.position.copy(engine.glide.targetPos);
+            }
+            if (engine.glide.targetLookAt) {
+              lookMatrix.lookAt(camera.position, engine.glide.targetLookAt, camera.up);
+              targetQuat.setFromRotationMatrix(lookMatrix);
+              camera.quaternion.copy(targetQuat);
+            } else if (engine.glide.targetRotQuat) {
+              camera.quaternion.copy(engine.glide.targetRotQuat);
+            }
+            if (engine.glide.targetFov && Math.abs(camera.fov - engine.glide.targetFov) > 0.05) {
+              camera.fov = engine.glide.targetFov;
+              camera.updateProjectionMatrix();
+            }
             engine.glide.active = false;
           }
-        } else if (
-          !engine.isDragging &&
-          (Math.abs(engine.rotVel.x) > 0.0001 || Math.abs(engine.rotVel.y) > 0.0001)
-        ) {
-          const euler = new THREE.Euler(0, 0, 0, 'YXZ').setFromQuaternion(camera.quaternion);
-          euler.y += engine.rotVel.y;
-          euler.x = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, euler.x + engine.rotVel.x));
-          euler.z = 0;
-          camera.quaternion.setFromEuler(euler);
-          engine.rotVel.x *= 0.92;
-          engine.rotVel.y *= 0.92;
+        } else {
+          // 1. Rotational inertia after pointer drag
+          if (
+            !engine.isDragging &&
+            (Math.abs(engine.rotVel.x) > 0.0001 || Math.abs(engine.rotVel.y) > 0.0001)
+          ) {
+            const euler = new THREE.Euler(0, 0, 0, 'YXZ').setFromQuaternion(camera.quaternion);
+            euler.y += engine.rotVel.y;
+            euler.x = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, euler.x + engine.rotVel.x));
+            euler.z = 0;
+            camera.quaternion.setFromEuler(euler);
+            engine.rotVel.x *= 0.94;
+            engine.rotVel.y *= 0.94;
+          }
+
+          // 2. Smooth keyboard turning (ArrowLeft / ArrowRight / Q / E)
+          const { forward, backward, left, right, turnLeft, turnRight, intensity } = engine.moveState;
+          if (turnLeft || turnRight) {
+            const euler = new THREE.Euler(0, 0, 0, 'YXZ').setFromQuaternion(camera.quaternion);
+            if (turnLeft) euler.y += TURN_SPEED * delta;
+            if (turnRight) euler.y -= TURN_SPEED * delta;
+            euler.z = 0;
+            camera.quaternion.setFromEuler(euler);
+          }
+
+          // 3. First-person WASD / Arrows / Joystick / Wheel walking within Elastic Sweet-Spot Leash
+          if (forward || backward || left || right) {
+            camera.getWorldDirection(camDir);
+            camDir.y = 0;
+            if (camDir.lengthSq() > 0.0001) {
+              camDir.normalize();
+            } else {
+              camUpFallback.set(0, 1, 0).applyQuaternion(camera.quaternion);
+              camUpFallback.y = 0;
+              if (camUpFallback.lengthSq() > 0.0001) {
+                camDir.copy(camUpFallback).normalize();
+              } else {
+                camDir.set(0, 0, -1);
+              }
+            }
+
+            strafeVec.set(1, 0, 0).applyQuaternion(camera.quaternion);
+            strafeVec.y = 0;
+            if (strafeVec.lengthSq() > 0.0001) strafeVec.normalize();
+
+            inputVec.set(0, 0, 0);
+            if (forward) inputVec.add(camDir);
+            if (backward) inputVec.sub(camDir);
+            if (left) inputVec.sub(strafeVec);
+            if (right) inputVec.add(strafeVec);
+
+            if (inputVec.lengthSq() > 0) {
+              inputVec.normalize();
+              engine.velocity.addScaledVector(inputVec, ACCELERATION * (intensity || 1) * delta);
+            }
+          }
+
+          const damping = Math.exp(-FRICTION * delta);
+          engine.velocity.multiplyScalar(damping);
+          if (engine.velocity.length() > MAX_SPEED) {
+            engine.velocity.setLength(MAX_SPEED);
+          }
+          if (engine.velocity.lengthSq() < 0.001) {
+            engine.velocity.set(0, 0, 0);
+          }
+
+          if (engine.velocity.lengthSq() > 0) {
+            const moveStep = engine.velocity.clone().multiplyScalar(delta);
+            const candidatePos = camera.position.clone().add(moveStep);
+            const anchor = engine.anchorPos;
+            const dx = candidatePos.x - anchor.x;
+            const dz = candidatePos.z - anchor.z;
+            const distXZ = Math.hypot(dx, dz);
+
+            if (distXZ > MAX_LEASH_RADIUS) {
+              const angle = Math.atan2(dz, dx);
+              candidatePos.x = anchor.x + Math.cos(angle) * MAX_LEASH_RADIUS;
+              candidatePos.z = anchor.z + Math.sin(angle) * MAX_LEASH_RADIUS;
+              engine.velocity.multiplyScalar(0.35);
+              camera.position.copy(candidatePos);
+            } else if (distXZ > SWEET_SPOT_RADIUS) {
+              const resist =
+                1.0 -
+                Math.min(
+                  0.85,
+                  ((distXZ - SWEET_SPOT_RADIUS) / (MAX_LEASH_RADIUS - SWEET_SPOT_RADIUS)) * 0.85
+                );
+              camera.position.addScaledVector(moveStep, resist);
+            } else {
+              camera.position.add(moveStep);
+            }
+          }
+
+          // Hard safety clamp around splat core
+          const curDx = camera.position.x - engine.anchorPos.x;
+          const curDz = camera.position.z - engine.anchorPos.z;
+          const curDistXZ = Math.hypot(curDx, curDz);
+          if (curDistXZ > MAX_LEASH_RADIUS) {
+            const clampAngle = Math.atan2(curDz, curDx);
+            camera.position.x = engine.anchorPos.x + Math.cos(clampAngle) * MAX_LEASH_RADIUS;
+            camera.position.z = engine.anchorPos.z + Math.sin(clampAngle) * MAX_LEASH_RADIUS;
+          }
+        }
+
+        if (typeof window !== 'undefined') {
+          debugEuler.setFromQuaternion(camera.quaternion, 'YXZ');
+          window.__VIBE_WALK_CAMERA__ = {
+            sceneId: sceneConfigRef.current?.id || null,
+            pos: [
+              Number(camera.position.x.toFixed(4)),
+              Number(camera.position.y.toFixed(4)),
+              Number(camera.position.z.toFixed(4))
+            ],
+            yaw: Number(debugEuler.y.toFixed(4)),
+            pitch: Number(debugEuler.x.toFixed(4)),
+            fov: Number(camera.fov.toFixed(2)),
+            loaded: splatReadyRef.current
+          };
         }
 
         renderer.render(scene, camera);
@@ -264,6 +637,7 @@ export default function VibeWalk3DCanvas({
       engine.rafId = requestAnimationFrame(animate);
 
       return () => {
+        isDisposing = true;
         cancelAnimationFrame(engine.rafId);
         resizeObserver.disconnect();
         canvas.removeEventListener('webglcontextlost', handleContextLost);
@@ -272,6 +646,15 @@ export default function VibeWalk3DCanvas({
         window.removeEventListener('pointerup', handlePointerUp);
         window.removeEventListener('pointercancel', handlePointerUp);
         canvas.removeEventListener('wheel', handleWheel);
+        window.removeEventListener('keydown', handleKeyDown);
+        window.removeEventListener('keyup', handleKeyUp);
+        window.removeEventListener('blur', handleBlur);
+        window.removeEventListener('joystick-move', handleJoystickMove);
+        window.removeEventListener('joystick-end', handleJoystickEnd);
+        window.removeEventListener('force-camera-reset', handleForceReset);
+        if (typeof window !== 'undefined') {
+          delete window.__VIBE_WALK_CAMERA__;
+        }
 
         if (engine.splatMesh) {
           scene.remove(engine.splatMesh);
@@ -286,11 +669,16 @@ export default function VibeWalk3DCanvas({
         } catch {}
         try {
           renderer.dispose();
-          renderer.getContext()?.getExtension('WEBGL_lose_context')?.loseContext();
         } catch {}
+        if (canvas.parentNode === container) {
+          container.removeChild(canvas);
+        }
         engineRef.current = null;
       };
     } catch (err) {
+      if (canvas.parentNode === container) {
+        container.removeChild(canvas);
+      }
       onErrorRef.current?.(err?.message || 'webgl_init_failed');
       return undefined;
     }
@@ -306,6 +694,8 @@ export default function VibeWalk3DCanvas({
     const startPos = toStartPos(sceneConfig);
     const startRotRad = toStartRotRad(sceneConfig);
 
+    engine.anchorPos.set(startPos[0], startPos[1], startPos[2]);
+    engine.velocity.set(0, 0, 0);
     camera.position.set(startPos[0], startPos[1], startPos[2]);
     camera.rotation.order = 'XYZ';
     camera.rotation.set(startRotRad[0], startRotRad[1], startRotRad[2]);
@@ -410,7 +800,9 @@ export default function VibeWalk3DCanvas({
 
         if (abortController.signal.aborted || !engineRef.current) return;
 
-        const isMobile = typeof window !== 'undefined' && (window.innerWidth <= 768 || /Mobi|Android/i.test(navigator.userAgent));
+        const isMobile =
+          typeof window !== 'undefined' &&
+          (window.innerWidth <= 768 || /Mobi|Android/i.test(navigator.userAgent));
         mountedMesh = new SplatMesh({
           fileBytes: bytes,
           fileType: 'spz',
@@ -472,23 +864,10 @@ export default function VibeWalk3DCanvas({
     schedulePinGlide(activePin, sceneConfig);
   }, [activePin?.id, sceneConfig?.id]);
 
-  // Smooth camera re-centre when Reset View is tapped
+  // Smooth camera re-centre when Re-Centre / Reset View is tapped
   useEffect(() => {
     if (!resetNonce || !engineRef.current || !sceneConfig) return;
-    const engine = engineRef.current;
-    const startPos = toStartPos(sceneConfig);
-    const startRotRad = toStartRotRad(sceneConfig);
-    engine.rotVel = { x: 0, y: 0 };
-    engine.glide = {
-      active: true,
-      untilMs: performance.now() + 1500,
-      targetPos: new THREE.Vector3(startPos[0], startPos[1], startPos[2]),
-      targetLookAt: null,
-      targetRotQuat: new THREE.Quaternion().setFromEuler(
-        new THREE.Euler(startRotRad[0], startRotRad[1], startRotRad[2], 'XYZ')
-      ),
-      targetFov: 75
-    };
+    triggerResetGlide();
   }, [resetNonce, sceneConfig?.id]);
 
   return (
@@ -503,16 +882,6 @@ export default function VibeWalk3DCanvas({
         touchAction: 'none',
         cursor: 'grab'
       }}
-    >
-      <canvas
-        ref={canvasRef}
-        style={{
-          display: 'block',
-          width: '100%',
-          height: '100%',
-          touchAction: 'none'
-        }}
-      />
-    </div>
+    />
   );
 }

@@ -53,6 +53,7 @@ import { normalizeSoundtrackCityKey, resolveVibeSoundtrack, triggerVibeHaptic } 
 import { rankPhotosByVibe } from '../services/nuiteeLiveFeedService';
 import { trackCoreFunnelEvent } from '../services/vibeIntentTelemetry';
 import { writeAtmosvibeIntent } from '../services/atmosvibeIntentService';
+import { getScout3DForPlace, getScout3DForStay } from '../data/southBankScoutPins';
 import QuickAnswerFitStrip from './QuickAnswerFitStrip';
 import {
   ACOUSTIC_PREFERENCES,
@@ -115,7 +116,9 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'The Petersham Hotel',
       tag: 'Thames Panorama',
       note: 'Iconic dining room and sweeping balcony overlooking the exact bend of the Thames painted by Turner.',
-      photo: '/media/london/richmond.jpg'
+      photo: '/media/london/richmond.jpg',
+      sceneId: 'richmond-thames-towpath',
+      vibeWalkUrl: '/destinations/london/richmond/stays/the-petersham#step-inside-3d'
     },
     {
       id: 'richmond-hill-conservatory',
@@ -123,7 +126,9 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Richmond Hill Hotel',
       tag: 'Georgian Lounge',
       note: 'Warm fireside lounge, afternoon tea conservatory and craft cocktails steps from Richmond Park gates.',
-      photo: '/media/london/richmond/b1-right.jpg?v=2'
+      photo: '/media/london/richmond/b1-right.jpg?v=2',
+      sceneId: 'richmond-coach-and-horses',
+      vibeWalkUrl: '/destinations/london/richmond/stays/harbour-hotel-richmond#step-inside-3d'
     }
   ],
   'fulham-putney': [
@@ -495,9 +500,7 @@ export default function VibeConfirmationBoard({
           v.sceneId ||
           (/spa|agua/i.test(`${v.id || ''} ${v.name || ''}`)
             ? 'sea-containers-agua-spa'
-            : stay.id === 'sea-containers'
-              ? 'sea-containers-lobby'
-              : null);
+            : getScout3DForStay(slug, stay.id)?.primaryScene?.id || null);
         return {
           ...v,
           hotel: stay.name,
@@ -1610,21 +1613,28 @@ export default function VibeConfirmationBoard({
                   Best window: {stay.bestWindow}
                 </div>
               )}
-              {isDestinationDeck && onOpen3DScene && stay.id === 'sea-containers' && (
-                <div style={{ marginTop: '2px' }}>
-                  <button
-                    type="button"
-                    className="vcb-card-3d-btn"
-                    onClick={() => {
-                      triggerVibeHaptic('tap');
-                      onOpen3DScene('sea-containers-lobby');
-                    }}
-                  >
-                    <Sparkles size={11} />
-                    <span>Step Inside 3D · Lobby &amp; Spa</span>
-                  </button>
-                </div>
-              )}
+              {(() => {
+                const stay3D = isDestinationDeck && onOpen3DScene ? getScout3DForStay(slug, stay.id) : null;
+                const primary3DId = stay3D?.primaryScene?.id;
+                if (!primary3DId) return null;
+                return (
+                  <div style={{ marginTop: '2px' }}>
+                    <button
+                      type="button"
+                      className="vcb-card-3d-btn"
+                      onClick={() => {
+                        triggerVibeHaptic('tap');
+                        onOpen3DScene(primary3DId);
+                      }}
+                    >
+                      <Sparkles size={11} />
+                      <span>
+                        {stay.id === 'sea-containers' ? 'Step Inside 3D · Lobby & Spa' : 'Step Inside 3D · Walk Nearby'}
+                      </span>
+                    </button>
+                  </div>
+                );
+              })()}
             </div>
 
             <div>
@@ -2118,7 +2128,9 @@ export default function VibeConfirmationBoard({
                       : effectiveScene === 'insider' && idx === 0
                         ? '#1 Non-Touristy Base'
                         : null;
-                  const badgeLabel = s.id === 'sea-containers' ? '3D Walk' : (staysRankLabel || stayBadge?.label || s.stayFormat || 'Scout Pick');
+                  const stay3D = getScout3DForStay(slug, s.id);
+                  const stayPrimary3DId = stay3D?.primaryScene?.id || null;
+                  const badgeLabel = stayPrimary3DId ? '3D Walk' : (staysRankLabel || stayBadge?.label || s.stayFormat || 'Scout Pick');
 
                   return (
                     <article
@@ -2185,14 +2197,14 @@ export default function VibeConfirmationBoard({
                             <span style={{ color: '#6A6A6A' }}>night</span>
                           </span>
                           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
-                            {s.id === 'sea-containers' && onOpen3DScene && (
+                            {stayPrimary3DId && onOpen3DScene && (
                               <button
                                 type="button"
                                 className="abnb-inline-action"
                                 style={{ color: '#FF385C' }}
                                 onClick={() => {
                                   triggerVibeHaptic('tap');
-                                  onOpen3DScene('sea-containers-lobby');
+                                  onOpen3DScene(stayPrimary3DId);
                                 }}
                               >
                                 3D
@@ -2268,7 +2280,9 @@ export default function VibeConfirmationBoard({
                     const badge = getCardMatchBadge(gem, 'vibe_gem');
                     const packId = `gem:${slug}:${gemIdKey}`;
                     const isSaved = Boolean(tripBackpack?.isPacked(packId) || likedMap[`vibe_gem:${gemIdKey}`]);
-                    const has3DGem = gem.id === 'tate-modern-winter-light' || gem.id === 'leake-street';
+                    const gemScout3D = getScout3DForPlace(slug, gemIdKey);
+                    const gemPrimary3DId = gemScout3D?.primaryScene?.id || null;
+                    const has3DGem = Boolean(gemPrimary3DId);
                     const gemIsNonTouristy = isNonTouristyGem(gem, nonTouristySlugSet);
                     const gemIsFood = isLocalEatItem(gem);
                     const pillText = has3DGem
@@ -2339,7 +2353,7 @@ export default function VibeConfirmationBoard({
                                   style={{ color: '#FF385C' }}
                                   onClick={() => {
                                     triggerVibeHaptic('tap');
-                                    onOpen3DScene(gem.id === 'tate-modern-winter-light' ? 'tate-modern' : 'leake-street');
+                                    onOpen3DScene(gemPrimary3DId);
                                   }}
                                 >
                                   3D
@@ -3215,21 +3229,26 @@ export default function VibeConfirmationBoard({
                       Best window: {activeGem.bestWindow}
                     </div>
                   )}
-                  {isDestinationDeck && onOpen3DScene && (activeGem.id === 'tate-modern-winter-light' || activeGem.id === 'leake-street') && (
-                    <div style={{ marginTop: '2px' }}>
-                      <button
-                        type="button"
-                        className="vcb-card-3d-btn"
-                        onClick={() => {
-                          triggerVibeHaptic('tap');
-                          onOpen3DScene(activeGem.id === 'tate-modern-winter-light' ? 'tate-modern' : 'leake-street');
-                        }}
-                      >
-                        <Sparkles size={11} />
-                        <span>Step Inside 3D</span>
-                      </button>
-                    </div>
-                  )}
+                  {(() => {
+                    const activeGem3D = isDestinationDeck && onOpen3DScene ? getScout3DForPlace(slug, activeGem.id) : null;
+                    const activeGemSceneId = activeGem3D?.primaryScene?.id;
+                    if (!activeGemSceneId) return null;
+                    return (
+                      <div style={{ marginTop: '2px' }}>
+                        <button
+                          type="button"
+                          className="vcb-card-3d-btn"
+                          onClick={() => {
+                            triggerVibeHaptic('tap');
+                            onOpen3DScene(activeGemSceneId);
+                          }}
+                        >
+                          <Sparkles size={11} />
+                          <span>Step Inside 3D</span>
+                        </button>
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {isDestinationDeck && activeGem.id ? (

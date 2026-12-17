@@ -360,7 +360,7 @@ function renderScoutFieldNotesHtml(scout3D) {
         <ul>${(scene.pins || [])
           .map(
             (p) =>
-              `<li><strong>${esc(p.title)}</strong> (${esc(p.category)}): ${esc(p.summary)}</li>`
+              `<li><strong>[${esc(p.spotLabel || p.badge || p.category)}] ${esc(p.title)}</strong>: ${esc(p.summary)}${p.linkedPlaceHref ? ` <a href="${esc(p.linkedPlaceHref)}">${esc(p.linkedPlaceLabel || 'Explore paired local spot')}</a>` : ''}</li>`
           )
           .join('')}</ul>
       </article>`

@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Backpack, Box, Check, Eye, ShieldCheck, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Backpack, Box, Check, Eye, ShieldCheck, Sparkles } from 'lucide-react';
 import { useTripBackpack } from '../context/TripBackpackContext';
 import { trackStepInside3DEvent } from '../services/vibeIntentTelemetry';
+import { preloadSplatAsset } from '../utils/splatPreloader';
 import StepInside3DModal from './StepInside3DModal';
 
 export default function StepInside3DCard({
@@ -202,6 +204,8 @@ export default function StepInside3DCard({
               <button
                 type="button"
                 onClick={() => open3D(null, 'preview_card')}
+                onMouseEnter={() => preloadSplatAsset(activeScene.splatUrl)}
+                onFocus={() => preloadSplatAsset(activeScene.splatUrl)}
                 className="abnb-3d-pill"
                 style={{ minHeight: '42px', padding: '9px 18px', fontSize: '13px' }}
               >
@@ -236,8 +240,29 @@ export default function StepInside3DCard({
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                  <span style={{ fontSize: '11px', fontWeight: 700, color: '#6A6A6A' }}>
-                    {pin.emoji} {pin.category}
+                  <span
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      fontSize: '11px',
+                      fontWeight: 800,
+                      letterSpacing: '0.04em',
+                      textTransform: 'uppercase',
+                      color: '#222222'
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: '7px',
+                        height: '7px',
+                        borderRadius: '50%',
+                        background: pin.color || '#222222',
+                        display: 'inline-block',
+                        flexShrink: 0
+                      }}
+                    />
+                    <span>{pin.emoji} {pin.spotLabel || pin.category}</span>
                   </span>
                   <span style={{ fontSize: '11px', fontWeight: 500, color: '#6A6A6A' }}>
                     {activeScene.scoutHandle || '@AlexCulture'}
@@ -256,6 +281,8 @@ export default function StepInside3DCard({
                   <button
                     type="button"
                     onClick={() => open3D(pin.id, 'scout_chip')}
+                    onMouseEnter={() => preloadSplatAsset(activeScene.splatUrl)}
+                    onFocus={() => preloadSplatAsset(activeScene.splatUrl)}
                     style={{
                       minHeight: '34px',
                       padding: '5px 12px',
@@ -320,6 +347,29 @@ export default function StepInside3DCard({
                     {packed ? <Check size={12} /> : <Backpack size={12} />}
                     <span>{packed ? 'In My Backpack' : '+ Backpack'}</span>
                   </button>
+
+                  {pin.linkedPlaceHref && (
+                    <Link
+                      to={pin.linkedPlaceHref}
+                      style={{
+                        minHeight: '34px',
+                        padding: '5px 12px',
+                        borderRadius: '999px',
+                        background: '#FAF5FF',
+                        border: '1px solid #E9D5FF',
+                        color: '#6B21A8',
+                        fontSize: '11.5px',
+                        fontWeight: 700,
+                        textDecoration: 'none',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px'
+                      }}
+                    >
+                      <span>{pin.linkedPlaceLabel || 'Explore Local Gem'}</span>
+                      <ArrowRight size={11} />
+                    </Link>
+                  )}
                 </div>
               </article>
             );

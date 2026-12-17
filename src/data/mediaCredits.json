@@ -526,5 +526,13 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Richmond_Green,_Numbers_7_%26_8_The_Green.jpg",
     "area": "Richmond"
+  },
+  "/media/london/richmond/brewers-lane-tw9.jpg": {
+    "category": "photo",
+    "author": "Matt Brown",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brewers_Lane,_Richmond_2025-07-06.jpg",
+    "area": "Richmond"
   }
 }

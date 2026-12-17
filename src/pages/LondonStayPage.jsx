@@ -160,7 +160,7 @@ export default function LondonStayPage() {
   const supplementalPhotos = [
     { url: stay.image, caption: stay.name },
     ...(stay.onsiteVenues || []).map((v) => ({ url: v.photo, caption: `${v.name} · ${v.tag}` })),
-    ...(scout3D?.scenes || []).map((sc) => ({ url: sc.previewImage, caption: `${sc.name} · 3D Preview` }))
+    ...(scout3D?.scenes || []).filter((sc) => sc.isOnProperty).map((sc) => ({ url: sc.previewImage, caption: `${sc.name} · 3D Preview` }))
   ].filter((p) => Boolean(p?.url));
 
   const seenUrls = new Set();

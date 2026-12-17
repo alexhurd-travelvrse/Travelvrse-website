@@ -373,6 +373,12 @@
     <priority>0.80</priority>
   </url>
   <url>
+    <loc>https://www.travelvrse.com/destinations/london/south-bank/places/the-cut-roupell-street-se1</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
     <loc>https://www.travelvrse.com/destinations/london/richmond/places/tower-house-tw9</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
@@ -434,6 +440,18 @@
   </url>
   <url>
     <loc>https://www.travelvrse.com/destinations/london/fulham-putney/places/putney-bridge-sunset-towpath</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.travelvrse.com/destinations/london/fulham-putney/places/eight-bells-fulham-high-street</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.travelvrse.com/destinations/london/fulham-putney/places/star-and-garter-putney</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>

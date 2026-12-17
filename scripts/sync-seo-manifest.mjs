@@ -183,6 +183,7 @@ function syncSitemapXml(hoods, comparisons) {
 }
 
 function syncLlmsTxt(hoods, comparisons) {
+  const totalGems = hoods.reduce((acc, h) => acc + (h.gems?.length || 0), 0);
   const lines = [
     '# Travelvrse — The Vibe-First Travel Guide (Powered by Atmosvibe)',
     '',
@@ -222,7 +223,7 @@ function syncLlmsTxt(hoods, comparisons) {
       ),
       ''
     ]),
-    '## Dedicated Local Gems & Attractions (35 Verified Spots)',
+    `## Dedicated Local Gems & Attractions (${totalGems} Verified Spots)`,
     '',
     ...hoods.flatMap((h) => [
       `### ${h.fullTitle} (${h.postcode})`,

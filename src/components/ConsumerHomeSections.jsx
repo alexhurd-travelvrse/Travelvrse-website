@@ -15,12 +15,19 @@ import {
   RotateCcw,
   Sparkles,
   Users,
+  Utensils,
   X
 } from 'lucide-react';
 import '../pages/AirbnbEditorial.css';
 import { SOUTH_BANK_EXPLORE_SCENES } from '../data/southBankScoutPins';
-import { ALL_CANONICAL_MOODS, scoreAllMoodsForNeighbourhood } from '../data/atmosvibeMoodTaxonomy';
+import {
+  ALL_CANONICAL_MOODS,
+  SCENE_PREFERENCES,
+  scoreAllMoodsForNeighbourhood,
+  scoreNeighbourhoodForDiscovery
+} from '../data/atmosvibeMoodTaxonomy';
 import { getLondonNeighbourhoodBySlug } from '../data/buildDestinationJsonLd';
+import { getNonTouristyZonesBySlug } from '../data/londonNonTouristyZones';
 import { getDestinationTrendSignal } from '../data/atmosvibeTrendSignals';
 import StepInside3DModal from './StepInside3DModal';
 import { trackStepInside3DEvent } from '../services/vibeIntentTelemetry';
@@ -171,6 +178,8 @@ function getHomeMoodIcon(moodId) {
 
 export default function ConsumerHomeSections() {
   const [selectedVibeMoods, setSelectedVibeMoods] = useState([]);
+  const [homeScenePreference, setHomeScenePreference] = useState('balanced');
+  const [homeLocalEats, setHomeLocalEats] = useState(false);
   const [savedIds, setSavedIds] = useState(() => {
     if (typeof window === 'undefined') return [];
     try {
@@ -214,7 +223,24 @@ export default function ConsumerHomeSections() {
     return map;
   }, []);
 
-  const hasSelections = selectedVibeMoods.length > 0;
+  const discoveryMetaBySlug = useMemo(() => {
+    const map = {};
+    LONDON_DROPS.forEach((drop) => {
+      const hood = getLondonNeighbourhoodBySlug(drop.id);
+      const ntz = getNonTouristyZonesBySlug(drop.id);
+      const slugSet = new Set((ntz?.zones || []).map((z) => z.placeSlug).filter(Boolean));
+      map[drop.id] = scoreNeighbourhoodForDiscovery(hood, {
+        scenePreference: homeScenePreference,
+        localEatsOnly: homeLocalEats,
+        nonTouristySlugs: slugSet
+      });
+    });
+    return map;
+  }, [homeScenePreference, homeLocalEats]);
+
+  const hasMoodSelections = selectedVibeMoods.length > 0;
+  const hasDiscoveryFilter = homeScenePreference !== 'balanced' || homeLocalEats;
+  const hasSelections = hasMoodSelections || hasDiscoveryFilter;
 
   const toggleVibeMood = (moodId) => {
     setSelectedVibeMoods((prev) =>
@@ -224,6 +250,8 @@ export default function ConsumerHomeSections() {
 
   const resetDirectorySelections = () => {
     setSelectedVibeMoods([]);
+    setHomeScenePreference('balanced');
+    setHomeLocalEats(false);
   };
 
   const rankedDrops = useMemo(() => {
@@ -232,40 +260,75 @@ export default function ConsumerHomeSections() {
         drop,
         idx,
         rankScore: 0,
-        matchedMoodLabels: []
+        matchedMoodLabels: [],
+        discoveryChipLabel: null
       }));
     }
 
     return LONDON_DROPS.map((drop, idx) => {
       const dropScores = moodScoresBySlug[drop.id] || {};
       const matchedMoodEntries = [];
-      const moodSum = selectedVibeMoods.reduce((acc, mId) => {
-        const entry = dropScores[mId];
-        const val = entry ? entry.score + (entry.supported ? 0.08 : 0) : 0;
-        if (entry && (entry.supported || entry.score >= 0.6)) {
-          matchedMoodEntries.push({ id: mId, label: entry.label, val });
-        }
-        return acc + val;
-      }, 0);
-      const rankScore = moodSum / selectedVibeMoods.length;
-      matchedMoodEntries.sort((a, b) => b.val - a.val);
+      let moodScore = 0;
+      if (hasMoodSelections) {
+        const moodSum = selectedVibeMoods.reduce((acc, mId) => {
+          const entry = dropScores[mId];
+          const val = entry ? entry.score + (entry.supported ? 0.08 : 0) : 0;
+          if (entry && (entry.supported || entry.score >= 0.6)) {
+            matchedMoodEntries.push({ id: mId, label: entry.label, val });
+          }
+          return acc + val;
+        }, 0);
+        moodScore = moodSum / selectedVibeMoods.length;
+        matchedMoodEntries.sort((a, b) => b.val - a.val);
+      }
+
+      const disc = discoveryMetaBySlug[drop.id] || {
+        score: 0.5,
+        nonTouristyCount: 0,
+        localEatsCount: 0,
+        nonTouristyLocalEatsCount: 0
+      };
+
+      let rankScore = moodScore;
+      if (hasMoodSelections && hasDiscoveryFilter) {
+        rankScore = moodScore * 0.55 + disc.score * 0.45;
+      } else if (hasDiscoveryFilter) {
+        rankScore = disc.score;
+      }
+
+      let discoveryChipLabel = null;
+      if (homeLocalEats && homeScenePreference === 'insider') {
+        discoveryChipLabel = `${disc.nonTouristyLocalEatsCount} non-touristy local eats`;
+      } else if (homeLocalEats) {
+        discoveryChipLabel = `${disc.localEatsCount} local eats`;
+      } else if (homeScenePreference === 'insider') {
+        discoveryChipLabel = `${disc.nonTouristyCount} non-touristy spots`;
+      } else if (homeScenePreference === 'iconic') {
+        discoveryChipLabel = 'Landmark highlights';
+      }
 
       return {
         drop,
         idx,
         rankScore,
-        matchedMoodLabels: matchedMoodEntries.map((m) => m.label).slice(0, 3)
+        matchedMoodLabels: matchedMoodEntries.map((m) => m.label).slice(0, 3),
+        discoveryChipLabel
       };
     }).sort((a, b) => b.rankScore - a.rankScore || a.idx - b.idx);
-  }, [hasSelections, moodScoresBySlug, selectedVibeMoods]);
+  }, [hasSelections, hasMoodSelections, hasDiscoveryFilter, moodScoresBySlug, discoveryMetaBySlug, selectedVibeMoods, homeScenePreference, homeLocalEats]);
 
-  const activeSummaryParts = useMemo(
-    () =>
-      ALL_CANONICAL_MOODS
-        .filter((m) => selectedVibeMoods.includes(m.id))
-        .map((m) => m.label),
-    [selectedVibeMoods]
-  );
+  const activeSummaryParts = useMemo(() => {
+    const parts = ALL_CANONICAL_MOODS
+      .filter((m) => selectedVibeMoods.includes(m.id))
+      .map((m) => m.label);
+    if (homeScenePreference !== 'balanced' && SCENE_PREFERENCES[homeScenePreference]?.label) {
+      parts.push(SCENE_PREFERENCES[homeScenePreference].label);
+    }
+    if (homeLocalEats) {
+      parts.push('Where Locals Eat');
+    }
+    return parts;
+  }, [selectedVibeMoods, homeScenePreference, homeLocalEats]);
 
   const toggleSave = (id) => {
     setSavedIds((prev) => {
@@ -394,6 +457,38 @@ export default function ConsumerHomeSections() {
               );
             })}
           </div>
+
+          {/* HOME DIRECTORY CROWD + WHERE LOCALS EAT QUICK FILTER STRIP */}
+          <div className="abnb-discovery-strip" role="region" aria-label="Filter neighbourhoods by crowd level and local eats">
+            <div className="abnb-crowd-segment" role="group" aria-label="Touristy or non-touristy filter">
+              {Object.values(SCENE_PREFERENCES).map((sc) => {
+                const isActive = homeScenePreference === sc.id;
+                return (
+                  <button
+                    key={sc.id}
+                    type="button"
+                    data-home-crowd={sc.id}
+                    aria-pressed={isActive}
+                    className={`abnb-crowd-seg-btn ${isActive ? 'is-active' : ''}`}
+                    onClick={() => setHomeScenePreference(sc.id)}
+                  >
+                    {sc.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              data-home-eats="food_drink"
+              aria-pressed={homeLocalEats}
+              className={`abnb-eats-toggle ${homeLocalEats ? 'is-active' : ''}`}
+              onClick={() => setHomeLocalEats((prev) => !prev)}
+            >
+              <Utensils size={14} strokeWidth={2.1} />
+              <span>Where Locals Eat</span>
+            </button>
+          </div>
         </div>
 
         {/* 6 SLEEK EDITORIAL NEIGHBOURHOOD CARDS (UNOBSTRUCTED PHOTO + CLEAN LIGHT BODY) */}
@@ -405,11 +500,14 @@ export default function ConsumerHomeSections() {
           }}
         >
           {rankedDrops.map((entry, displayIdx) => {
-            const { drop, matchedMoodLabels } = entry;
+            const { drop, matchedMoodLabels, discoveryChipLabel } = entry;
             const isSaved = savedIds.includes(drop.id);
-            const guideHref = hasSelections
-              ? `${drop.guideUrl}?mood=${selectedVibeMoods.join(',')}`
-              : drop.guideUrl;
+            const carryParams = new URLSearchParams();
+            if (selectedVibeMoods.length > 0) carryParams.set('mood', selectedVibeMoods.join(','));
+            if (homeScenePreference !== 'balanced') carryParams.set('scene', homeScenePreference);
+            if (homeLocalEats) carryParams.set('interest', 'food_drink');
+            const carryQs = carryParams.toString();
+            const guideHref = carryQs ? `${drop.guideUrl}?${carryQs}` : drop.guideUrl;
             const rankBadgeLabel = displayIdx === 0
               ? '#1 Best Match'
               : displayIdx === 1
@@ -549,14 +647,34 @@ export default function ConsumerHomeSections() {
                       </span>
                     </div>
 
-                    {hasSelections && matchedMoodLabels.length > 0 && (
+                    {hasSelections && (matchedMoodLabels.length > 0 || discoveryChipLabel) && (
                       <div style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        alignItems: 'center',
+                        gap: '6px 10px',
                         fontSize: '11.5px',
                         fontWeight: 700,
                         color: displayIdx === 0 ? '#E11D74' : '#4F46E5',
                         marginBottom: '6px'
                       }}>
-                        Matches: {matchedMoodLabels.join(' · ')}
+                        {matchedMoodLabels.length > 0 && (
+                          <span>Matches: {matchedMoodLabels.join(' · ')}</span>
+                        )}
+                        {discoveryChipLabel && (
+                          <span style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            padding: '2px 8px',
+                            borderRadius: '999px',
+                            background: homeLocalEats ? '#FFF1F3' : '#F3F4F6',
+                            color: homeLocalEats ? '#D70466' : '#111318',
+                            fontSize: '11px',
+                            fontWeight: 700
+                          }}>
+                            {discoveryChipLabel}
+                          </span>
+                        )}
                       </div>
                     )}
 

@@ -158,26 +158,29 @@ export const CANONICAL_MOODS = {
 export const ALL_CANONICAL_MOODS = Object.values(CANONICAL_MOODS);
 
 export const SCENE_PREFERENCES = {
-  iconic: {
-    id: 'iconic',
-    label: 'Iconic',
-    description: 'Prioritise recognisable landmarks and signature highlights alongside local picks.',
-    iconicWeight: 0.75,
-    localWeight: 0.25
+  insider: {
+    id: 'insider',
+    label: 'Non-Touristy',
+    shortLabel: 'Non-Touristy',
+    description: 'Hide crowded tourist honey-pots — surface zero-chain streets, local pubs & hidden spots.',
+    iconicWeight: 0.15,
+    localWeight: 0.85
   },
   balanced: {
     id: 'balanced',
     label: 'Balanced',
+    shortLabel: 'Balanced',
     description: 'Combine signature landmarks with independent neighbourhood discoveries.',
     iconicWeight: 0.50,
     localWeight: 0.50
   },
-  insider: {
-    id: 'insider',
-    label: 'Insider',
-    description: 'Prioritise independent places, zero-chain lanes and lesser-known streets.',
-    iconicWeight: 0.25,
-    localWeight: 0.75
+  iconic: {
+    id: 'iconic',
+    label: 'Must-See Icons',
+    shortLabel: 'Must-See Icons',
+    description: 'Prioritise recognisable landmarks and signature highlights alongside local picks.',
+    iconicWeight: 0.85,
+    localWeight: 0.15
   }
 };
 
@@ -240,7 +243,8 @@ export const STAY_EXCLUSION_TRAITS = {
 export const DISCOVERY_INTERESTS = {
   food_drink: {
     id: 'food_drink',
-    label: 'Food & Drink'
+    label: 'Where Locals Eat',
+    shortLabel: 'Where Locals Eat'
   },
   art_culture: {
     id: 'art_culture',
@@ -653,6 +657,23 @@ export function getSurfacedMoodsForNeighbourhood(hood, trendSignal) {
   return sorted.slice(0, count);
 }
 
+export function isNonTouristyGem(gem, nonTouristySlugs = null) {
+  if (!gem) return false;
+  if (gem.nonTouristy === true) return true;
+  if (nonTouristySlugs && typeof nonTouristySlugs.has === 'function' && nonTouristySlugs.has(gem.id)) {
+    return true;
+  }
+  return (
+    typeof gem.localCharacterFit === 'number' &&
+    gem.localCharacterFit >= 91 &&
+    (typeof gem.iconicFit !== 'number' || gem.iconicFit <= 80)
+  );
+}
+
+export function isLocalEatItem(item) {
+  return Boolean(Array.isArray(item?.interestTags) && item.interestTags.includes('food_drink'));
+}
+
 /**
  * Score a single verified inventory item against the active V7 preference lenses:
  * Mood + Scene Preference + Interest Tag + Stay Aesthetic + Acoustic Preference + Soft "Not for me" exclusions.
@@ -723,7 +744,7 @@ export function scoreItemForMood(
     }
   }
 
-  // 2. Scene Preference (Iconic <-> Balanced <-> Insider), independent of DMO dispersion
+  // 2. Scene Preference (Non-Touristy <-> Balanced <-> Must-See Icons), independent of DMO dispersion
   let sceneScore = 0;
   if (scenePreference && scenePreference !== 'balanced' && SCENE_PREFERENCES[scenePreference]) {
     const weights = SCENE_PREFERENCES[scenePreference];
@@ -732,7 +753,7 @@ export function scoreItemForMood(
       typeof item?.localCharacterFit === 'number'
         ? item.localCharacterFit
         : (item?.sensoryScores?.localCharacter ?? 80);
-    sceneScore = ((iconicFit * weights.iconicWeight + localFit * weights.localWeight) / 100) * 18;
+    sceneScore = ((iconicFit * weights.iconicWeight + localFit * weights.localWeight) / 100) * 34;
   }
 
   // 3. Discovery Interest Tag (Food & Drink, Art & Culture, Indie & Vintage, Parks & River)
@@ -789,11 +810,34 @@ export function rankItemsForLens(
     stayAesthetic = null,
     acousticPreference = null,
     excludedTraits = [],
-    slotType = 'gem'
+    slotType = 'gem',
+    nonTouristySlugs = null,
+    hybridFilterGems = true
   } = {}
 ) {
   if (!Array.isArray(items) || items.length === 0) {
-    return { items: [], matchedCount: 0, flaggedIds: [] };
+    return { items: [], matchedCount: 0, flaggedIds: [], totalBeforeFilter: 0 };
+  }
+
+  let working = items;
+  if (slotType === 'gem' && hybridFilterGems) {
+    if (scenePreference === 'insider') {
+      const ntFiltered = working.filter((g) => isNonTouristyGem(g, nonTouristySlugs));
+      if (ntFiltered.length > 0) {
+        working = ntFiltered;
+      }
+    }
+    if (interestTag === 'food_drink') {
+      const eatFiltered = working.filter((g) => isLocalEatItem(g));
+      if (eatFiltered.length > 0) {
+        working = eatFiltered;
+      } else {
+        const anyEats = items.filter((g) => isLocalEatItem(g));
+        if (anyEats.length > 0) {
+          working = anyEats;
+        }
+      }
+    }
   }
 
   const resolveSingleMood = (m) =>
@@ -831,10 +875,10 @@ export function rankItemsForLens(
     (slotType === 'stay' && Array.isArray(excludedTraits) && excludedTraits.length > 0);
 
   if (!hasActiveFilter) {
-    return { items, matchedCount: 0, flaggedIds: [] };
+    return { items: working, matchedCount: 0, flaggedIds: [], totalBeforeFilter: items.length };
   }
 
-  const scored = items.map((item, origIdx) => {
+  const scored = working.map((item, origIdx) => {
     const trendHitCount = resolvedTrendIds.filter((id) => id === item?.id).length;
     const trendBoost = trendHitCount * 24;
 
@@ -887,6 +931,73 @@ export function rankItemsForLens(
   return {
     items: sorted.map((x) => x.item),
     matchedCount: resolvedMoods.length > 0 ? sorted.filter((x) => x.isMoodMatch).length : 0,
-    flaggedIds: sorted.filter((x) => x.isFlagged).map((x) => x.item?.id || x.item?.name)
+    flaggedIds: sorted.filter((x) => x.isFlagged).map((x) => x.item?.id || x.item?.name),
+    totalBeforeFilter: items.length
+  };
+}
+
+/**
+ * Score a London neighbourhood for homepage discovery filters
+ * (Non-Touristy / Balanced / Must-See Icons and Where Locals Eat).
+ */
+export function scoreNeighbourhoodForDiscovery(
+  hood,
+  { scenePreference = 'balanced', localEatsOnly = false, nonTouristySlugs = null } = {}
+) {
+  const stays = hood?.stays || [];
+  const gems = hood?.gems || [];
+  const sig = hood?.supplySignature || {};
+
+  const nonTouristyGems = gems.filter((g) => isNonTouristyGem(g, nonTouristySlugs));
+  const localEatGems = gems.filter((g) => isLocalEatItem(g));
+  const nonTouristyLocalEats = localEatGems.filter((g) => isNonTouristyGem(g, nonTouristySlugs));
+  const localEatStays = stays.filter((s) => isLocalEatItem(s));
+
+  const nonTouristyRatio = gems.length > 0 ? nonTouristyGems.length / gems.length : 0;
+  const avgStayLocal =
+    stays.length > 0
+      ? stays.reduce((acc, s) => acc + (s.localCharacterFit ?? 75), 0) / (stays.length * 100)
+      : 0.75;
+  const avgGemIconic =
+    gems.length > 0
+      ? gems.reduce((acc, g) => acc + (g.iconicFit ?? 70), 0) / (gems.length * 100)
+      : 0.7;
+  const avgStayIconic =
+    stays.length > 0
+      ? stays.reduce((acc, s) => acc + (s.iconicFit ?? 70), 0) / (stays.length * 100)
+      : 0.7;
+
+  let sceneFit = 0.5;
+  if (scenePreference === 'insider') {
+    const dispersionNorm = typeof sig.dispersion === 'number' ? sig.dispersion / 100 : 0.72;
+    sceneFit = dispersionNorm * 0.4 + nonTouristyRatio * 0.35 + avgStayLocal * 0.25;
+  } else if (scenePreference === 'iconic') {
+    const culturalNorm = typeof sig.culturalDepth === 'number' ? sig.culturalDepth / 100 : 0.78;
+    sceneFit = avgGemIconic * 0.42 + avgStayIconic * 0.38 + culturalNorm * 0.2;
+  }
+
+  let eatsFit = 0;
+  if (localEatsOnly) {
+    const gemEatShare = gems.length > 0 ? localEatGems.length / gems.length : 0;
+    const ntEatCountNorm = Math.min(1, nonTouristyLocalEats.length / 4);
+    const stayEatShare = stays.length > 0 ? localEatStays.length / stays.length : 0;
+    eatsFit = gemEatShare * 0.4 + ntEatCountNorm * 0.4 + stayEatShare * 0.2;
+  }
+
+  const hasScene = Boolean(scenePreference && scenePreference !== 'balanced');
+  let score = 0.5;
+  if (hasScene && localEatsOnly) {
+    score = sceneFit * 0.48 + eatsFit * 0.52;
+  } else if (hasScene) {
+    score = sceneFit;
+  } else if (localEatsOnly) {
+    score = eatsFit;
+  }
+
+  return {
+    score: Number(score.toFixed(4)),
+    nonTouristyCount: nonTouristyGems.length,
+    localEatsCount: localEatGems.length,
+    nonTouristyLocalEatsCount: nonTouristyLocalEats.length
   };
 }

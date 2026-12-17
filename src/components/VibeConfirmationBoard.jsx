@@ -44,7 +44,8 @@ import {
   Star,
   Sun,
   TrendingUp,
-  Users
+  Users,
+  Utensils
 } from 'lucide-react';
 import { useSpotifyPlayer } from '../context/SpotifyPlayerContext';
 import { extractCoordsFromEvent, useTripBackpack } from '../context/TripBackpackContext';
@@ -65,6 +66,8 @@ import {
   STAY_EXCLUSION_TRAITS,
   getAvailableStayExclusions,
   getMoodAccent,
+  isLocalEatItem,
+  isNonTouristyGem,
   normaliseMoodId,
   rankItemsForLens
 } from '../data/atmosvibeMoodTaxonomy';
@@ -571,6 +574,16 @@ export default function VibeConfirmationBoard({
     [stayItems]
   );
 
+  const nonTouristySlugSet = useMemo(
+    () =>
+      new Set(
+        (nonTouristyZones?.items || [])
+          .map((z) => z.href?.split('/').pop())
+          .filter(Boolean)
+      ),
+    [nonTouristyZones]
+  );
+
   // Deterministic lens-ranked inventory for Destination Deck & Classic Board
   const rankedGems = useMemo(
     () =>
@@ -579,9 +592,10 @@ export default function VibeConfirmationBoard({
         preferredTrendIds: selectedTrendObjs.map((t) => t.slotPreferences?.vibe_gem).filter(Boolean),
         scenePreference: effectiveScene,
         interestTag: effectiveInterest,
+        nonTouristySlugs: nonTouristySlugSet,
         slotType: 'gem'
       }),
-    [gemItems, selectedMoodObjs, selectedTrendObjs, effectiveScene, effectiveInterest]
+    [gemItems, selectedMoodObjs, selectedTrendObjs, effectiveScene, effectiveInterest, nonTouristySlugSet]
   );
 
   const rankedStays = useMemo(
@@ -592,6 +606,7 @@ export default function VibeConfirmationBoard({
           .flatMap((t) => [t.slotPreferences?.upgraded_stay, t.slotPreferences?.normal_stay])
           .filter(Boolean),
         scenePreference: effectiveScene,
+        interestTag: effectiveInterest,
         stayAesthetic: effectiveAesthetic,
         acousticPreference: effectiveAcoustic,
         excludedTraits: effectiveExcluded,
@@ -602,6 +617,7 @@ export default function VibeConfirmationBoard({
       selectedMoodObjs,
       selectedTrendObjs,
       effectiveScene,
+      effectiveInterest,
       effectiveAesthetic,
       effectiveAcoustic,
       effectiveExcluded
@@ -1070,7 +1086,7 @@ export default function VibeConfirmationBoard({
   };
 
   const drawerFilterCount =
-    (effectiveInterest ? 1 : 0) +
+    (effectiveInterest && effectiveInterest !== 'food_drink' ? 1 : 0) +
     (effectiveAesthetic ? 1 : 0) +
     (effectiveAcoustic ? 1 : 0) +
     effectiveExcluded.length;
@@ -1079,6 +1095,7 @@ export default function VibeConfirmationBoard({
     selectedMoodObjs.length > 0 ||
     (effectiveScene && effectiveScene !== 'balanced') ||
     selectedTrendObjs.length > 0 ||
+    effectiveInterest ||
     drawerFilterCount > 0
   );
 
@@ -1786,7 +1803,7 @@ export default function VibeConfirmationBoard({
           <div className="abnb-search-pill-wrap">
             <div className="abnb-search-pill" role="region" aria-label={`${cityName} trip preferences`}>
               <button type="button" className="abnb-search-seg" onClick={cycleScenePreference}>
-                <span className="abnb-search-seg-label">Vibe Lens</span>
+                <span className="abnb-search-seg-label">Crowd</span>
                 <span className="abnb-search-seg-val">
                   {SCENE_PREFERENCES[effectiveScene]?.label || 'Balanced'}
                 </span>
@@ -1808,6 +1825,38 @@ export default function VibeConfirmationBoard({
             </div>
           </div>
         </header>
+
+        {/* 1b. TOP-LEVEL NON-TOURISTY / BALANCED / MUST-SEE + WHERE LOCALS EAT FILTER STRIP */}
+        <div className="abnb-discovery-strip" role="region" aria-label={`${cityName} crowd and local eats filters`}>
+          <div className="abnb-crowd-segment" role="group" aria-label="Touristy or non-touristy filter">
+            {Object.values(SCENE_PREFERENCES).map((sc) => {
+              const isActive = effectiveScene === sc.id;
+              return (
+                <button
+                  key={sc.id}
+                  type="button"
+                  data-crowd-option={sc.id}
+                  aria-pressed={isActive}
+                  className={`abnb-crowd-seg-btn ${isActive ? 'is-active' : ''}`}
+                  onClick={() => handleSelectScene(sc.id)}
+                >
+                  {sc.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            data-eats-toggle="food_drink"
+            aria-pressed={effectiveInterest === 'food_drink'}
+            className={`abnb-eats-toggle ${effectiveInterest === 'food_drink' ? 'is-active' : ''}`}
+            onClick={() => handleSelectInterest('food_drink')}
+          >
+            <Utensils size={14} strokeWidth={2.1} />
+            <span>Where Locals Eat</span>
+          </button>
+        </div>
 
         {/* 2. BORDERLESS ANIMATED ICON-ONLY BAR: MOODS + TRENDING VIBES (ZERO PHOTOS, ZERO BOXES) */}
         <div role="region" aria-label={`${cityName} moods and trending filters`} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -1926,11 +1975,11 @@ export default function VibeConfirmationBoard({
           {(hasAnyActiveFilter || (hasMatched && secondaryModes.length > 0)) && (
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px', fontSize: '12.5px', color: '#6A6A6A' }}>
               <span>
-                {selectedTrendObjs.length === 1 && selectedMoodObjs.length === 0 && drawerFilterCount === 0 && effectiveScene === 'balanced' && selectedTrendObjs[0]?.whisper
+                {selectedTrendObjs.length === 1 && selectedMoodObjs.length === 0 && !effectiveInterest && drawerFilterCount === 0 && effectiveScene === 'balanced' && selectedTrendObjs[0]?.whisper
                   ? selectedTrendObjs[0].whisper
                   : (selectedMoodObjs.length > 0 || selectedTrendObjs.length > 0)
-                    ? `Ranked for ${[...selectedMoodObjs.map((m) => m.label), ...selectedTrendObjs.map((t) => t.tag?.label || t.tagId)].join(' + ')}${activeFilterDescriptors.length > selectedMoodObjs.length + selectedTrendObjs.length ? ` · ${drawerFilterCount} refined` : ''} — ${displayStayItems.length} stays · ${displayGemItems.length} spots`
-                    : `Filtered by ${activeFilterDescriptors.join(' · ')}`}
+                    ? `Ranked for ${activeFilterDescriptors.join(' + ')} — ${displayStayItems.length} stays · ${displayGemItems.length} spots`
+                    : `Filtered by ${activeFilterDescriptors.join(' · ')} — ${displayStayItems.length} stays · ${displayGemItems.length} spots`}
               </span>
               {selectedTrendObjs.length > 0 && selectedMoodObjs.length > 0 && (
                 <span style={{ fontWeight: 600, color: '#222222' }}>
@@ -2024,6 +2073,15 @@ export default function VibeConfirmationBoard({
                     <ChevronRight size={14} />
                   </span>
                 </a>
+                {effectiveInterest === 'food_drink' ? (
+                  <span style={{ fontSize: '12px', color: '#6A6A6A', fontWeight: 500, marginRight: 'auto', paddingLeft: '6px' }}>
+                    · Ranked closest to independent local eats
+                  </span>
+                ) : effectiveScene === 'insider' ? (
+                  <span style={{ fontSize: '12px', color: '#6A6A6A', fontWeight: 500, marginRight: 'auto', paddingLeft: '6px' }}>
+                    · Ranked for non-touristy local streets
+                  </span>
+                ) : null}
                 {displayStayItems.length > 1 && (
                   <div className="abnb-rail-arrows">
                     <button
@@ -2054,7 +2112,13 @@ export default function VibeConfirmationBoard({
                   const stayBadge = getCardMatchBadge(s, 'upgraded_stay');
                   const packId = `stay:${slug}:${s.id}`;
                   const isSaved = Boolean(tripBackpack?.isPacked(packId) || likedMap[`upgraded_stay:${s.id}`]);
-                  const badgeLabel = s.id === 'sea-containers' ? '3D Walk' : (stayBadge?.label || s.stayFormat || 'Scout Pick');
+                  const staysRankLabel =
+                    effectiveInterest === 'food_drink' && isLocalEatItem(stayItem) && idx === 0
+                      ? '#1 Local Eats Base'
+                      : effectiveScene === 'insider' && idx === 0
+                        ? '#1 Non-Touristy Base'
+                        : null;
+                  const badgeLabel = s.id === 'sea-containers' ? '3D Walk' : (staysRankLabel || stayBadge?.label || s.stayFormat || 'Scout Pick');
 
                   return (
                     <article
@@ -2155,132 +2219,152 @@ export default function VibeConfirmationBoard({
           )}
 
           {/* RAIL 2: INDEPENDENT LOCAL GEMS */}
-          {displayGemItems.length > 0 && (
-            <section id="local-gems-directory" className="abnb-rail-section" aria-label={`Independent Local Gems in ${cityName}`}>
-              <div className="abnb-rail-head">
-                <div className="abnb-rail-title-link">
-                  <h2 className="abnb-h2">Independent local gems</h2>
-                  <span className="abnb-rail-chev" aria-hidden="true">
-                    <ChevronRight size={14} />
-                  </span>
-                </div>
-                {displayGemItems.length > 1 && (
-                  <div className="abnb-rail-arrows">
-                    <button
-                      type="button"
-                      className="abnb-rail-arrow"
-                      aria-label={`Previous local gems in ${cityName}`}
-                      onClick={() => scrollRail(gemsRailRef, -1)}
-                    >
-                      <ChevronLeft size={15} />
-                    </button>
-                    <button
-                      type="button"
-                      className="abnb-rail-arrow"
-                      aria-label={`Next local gems in ${cityName}`}
-                      onClick={() => scrollRail(gemsRailRef, 1)}
-                    >
-                      <ChevronRight size={15} />
-                    </button>
+          {displayGemItems.length > 0 && (() => {
+            const isLocalEatsActive = effectiveInterest === 'food_drink';
+            const isNonTouristyActive = effectiveScene === 'insider';
+            const gemsHeadingText =
+              isNonTouristyActive && isLocalEatsActive
+                ? `Non-touristy local eats in ${cityName} (${displayGemItems.length})`
+                : isLocalEatsActive
+                  ? `Where locals eat in ${cityName} (${displayGemItems.length})`
+                  : isNonTouristyActive
+                    ? `Non-touristy ${cityName} spots (${displayGemItems.length})`
+                    : 'Independent local gems';
+            return (
+              <section id="local-gems-directory" className="abnb-rail-section" aria-label={gemsHeadingText}>
+                <div className="abnb-rail-head">
+                  <div className="abnb-rail-title-link">
+                    <h2 className="abnb-h2">{gemsHeadingText}</h2>
+                    <span className="abnb-rail-chev" aria-hidden="true">
+                      <ChevronRight size={14} />
+                    </span>
                   </div>
-                )}
-              </div>
+                  {displayGemItems.length > 1 && (
+                    <div className="abnb-rail-arrows">
+                      <button
+                        type="button"
+                        className="abnb-rail-arrow"
+                        aria-label={`Previous local gems in ${cityName}`}
+                        onClick={() => scrollRail(gemsRailRef, -1)}
+                      >
+                        <ChevronLeft size={15} />
+                      </button>
+                      <button
+                        type="button"
+                        className="abnb-rail-arrow"
+                        aria-label={`Next local gems in ${cityName}`}
+                        onClick={() => scrollRail(gemsRailRef, 1)}
+                      >
+                        <ChevronRight size={15} />
+                      </button>
+                    </div>
+                  )}
+                </div>
 
-              <div className="abnb-rail-track" ref={gemsRailRef}>
-                {displayGemItems.map((gem, idx) => {
-                  const gemIdKey = gem.id || gem.name;
-                  const gemHref = gem.id ? `/destinations/london/${slug}/places/${gem.id}` : `/destinations/london/${slug}`;
-                  const badge = getCardMatchBadge(gem, 'vibe_gem');
-                  const packId = `gem:${slug}:${gemIdKey}`;
-                  const isSaved = Boolean(tripBackpack?.isPacked(packId) || likedMap[`vibe_gem:${gemIdKey}`]);
-                  const has3DGem = gem.id === 'tate-modern-winter-light' || gem.id === 'leake-street';
-                  const pillText = has3DGem ? '3D Walk' : (badge?.label || gem.badge || 'Local Gem');
+                <div className="abnb-rail-track" ref={gemsRailRef}>
+                  {displayGemItems.map((gem, idx) => {
+                    const gemIdKey = gem.id || gem.name;
+                    const gemHref = gem.id ? `/destinations/london/${slug}/places/${gem.id}` : `/destinations/london/${slug}`;
+                    const badge = getCardMatchBadge(gem, 'vibe_gem');
+                    const packId = `gem:${slug}:${gemIdKey}`;
+                    const isSaved = Boolean(tripBackpack?.isPacked(packId) || likedMap[`vibe_gem:${gemIdKey}`]);
+                    const has3DGem = gem.id === 'tate-modern-winter-light' || gem.id === 'leake-street';
+                    const gemIsNonTouristy = isNonTouristyGem(gem, nonTouristySlugSet);
+                    const gemIsFood = isLocalEatItem(gem);
+                    const pillText = has3DGem
+                      ? '3D Walk'
+                      : isLocalEatsActive && gemIsFood
+                        ? (gemIsNonTouristy ? 'Zero-Chain Eat' : 'Local Eat')
+                        : isNonTouristyActive && gemIsNonTouristy
+                          ? 'Non-Touristy'
+                          : (badge?.label || gem.badge || 'Local Gem');
 
-                  return (
-                    <article
-                      key={gemIdKey}
-                      className="abnb-card"
-                      style={{ animationDelay: `${idx * 45}ms` }}
-                    >
-                      <div className="abnb-card-media">
-                        <Link to={gemHref} style={{ display: 'block', width: '100%', height: '100%' }}>
-                          <img
-                            src={gem.photo || gem.image || heroPhoto}
-                            alt={gem.name}
-                            loading="lazy"
-                          />
-                        </Link>
-                        <span className="abnb-badge">{pillText}</span>
-                        <button
-                          type="button"
-                          className={`abnb-heart-btn ${isSaved ? 'is-liked' : ''}`}
-                          aria-label={isSaved ? `Remove ${gem.name} from My Backpack` : `Save ${gem.name} to My Backpack`}
-                          onClick={(e) =>
-                            handleToggleLike('vibe_gem', gemIdKey, gem.name, e, {
-                              id: packId,
-                              type: 'gem',
-                              shortLabel: gem.name,
-                              title: gem.name,
-                              subtitle: gem.walkTime || gem.bestWindow || cityName,
-                              href: gemHref,
-                              emoji: '📍'
-                            })
-                          }
-                        >
-                          <Heart
-                            size={20}
-                            fill={isSaved ? '#FF385C' : 'rgba(0, 0, 0, 0.45)'}
-                            stroke="#FFFFFF"
-                            strokeWidth={2}
-                          />
-                        </button>
-                      </div>
-
-                      <div className="abnb-card-meta">
-                        <div className="abnb-card-row1">
-                          <Link to={gemHref} className="abnb-card-title">
-                            {gem.name}
+                    return (
+                      <article
+                        key={gemIdKey}
+                        className="abnb-card"
+                        style={{ animationDelay: `${idx * 45}ms` }}
+                      >
+                        <div className="abnb-card-media">
+                          <Link to={gemHref} style={{ display: 'block', width: '100%', height: '100%' }}>
+                            <img
+                              src={gem.photo || gem.image || heroPhoto}
+                              alt={gem.name}
+                              loading="lazy"
+                            />
                           </Link>
-                          {gem.walkTime && <span className="abnb-card-metric">{gem.walkTime}</span>}
+                          <span className="abnb-badge">{pillText}</span>
+                          <button
+                            type="button"
+                            className={`abnb-heart-btn ${isSaved ? 'is-liked' : ''}`}
+                            aria-label={isSaved ? `Remove ${gem.name} from My Backpack` : `Save ${gem.name} to My Backpack`}
+                            onClick={(e) =>
+                              handleToggleLike('vibe_gem', gemIdKey, gem.name, e, {
+                                id: packId,
+                                type: 'gem',
+                                shortLabel: gem.name,
+                                title: gem.name,
+                                subtitle: gem.walkTime || gem.bestWindow || cityName,
+                                href: gemHref,
+                                emoji: '📍'
+                              })
+                            }
+                          >
+                            <Heart
+                              size={20}
+                              fill={isSaved ? '#FF385C' : 'rgba(0, 0, 0, 0.45)'}
+                              stroke="#FFFFFF"
+                              strokeWidth={2}
+                            />
+                          </button>
                         </div>
-                        <div className="abnb-card-sub">{gem.bestWindow || gem.desc || gem.tagline}</div>
-                        <div className="abnb-card-row3">
-                          <Link to={gemHref} className="abnb-inline-action">
-                            Spot guide
-                          </Link>
-                          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
-                            {has3DGem && onOpen3DScene && (
+
+                        <div className="abnb-card-meta">
+                          <div className="abnb-card-row1">
+                            <Link to={gemHref} className="abnb-card-title">
+                              {gem.name}
+                            </Link>
+                            {gem.walkTime && <span className="abnb-card-metric">{gem.walkTime}</span>}
+                          </div>
+                          <div className="abnb-card-sub">{gem.bestWindow || gem.desc || gem.tagline}</div>
+                          <div className="abnb-card-row3">
+                            <Link to={gemHref} className="abnb-inline-action">
+                              Spot guide
+                            </Link>
+                            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
+                              {has3DGem && onOpen3DScene && (
+                                <button
+                                  type="button"
+                                  className="abnb-inline-action"
+                                  style={{ color: '#FF385C' }}
+                                  onClick={() => {
+                                    triggerVibeHaptic('tap');
+                                    onOpen3DScene(gem.id === 'tate-modern-winter-light' ? 'tate-modern' : 'leake-street');
+                                  }}
+                                >
+                                  3D
+                                </button>
+                              )}
                               <button
                                 type="button"
                                 className="abnb-inline-action"
-                                style={{ color: '#FF385C' }}
                                 onClick={() => {
                                   triggerVibeHaptic('tap');
-                                  onOpen3DScene(gem.id === 'tate-modern-winter-light' ? 'tate-modern' : 'leake-street');
+                                  setGemDrawer(gem);
                                 }}
                               >
-                                3D
+                                Quick look
                               </button>
-                            )}
-                            <button
-                              type="button"
-                              className="abnb-inline-action"
-                              onClick={() => {
-                                triggerVibeHaptic('tap');
-                                setGemDrawer(gem);
-                              }}
-                            >
-                              Quick look
-                            </button>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            </section>
-          )}
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })()}
 
           {/* STRIP 3: AIRBNB-STYLE COMPACT BOTTOM FEATURE STRIPS (WALK, SOUNDTRACK, CROWD) */}
           <div className="abnb-promo-grid is-three">

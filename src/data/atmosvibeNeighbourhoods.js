@@ -353,6 +353,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
         moodTags: ['curiosity', 'unwind', 'expressive', 'awe'],
         iconicFit: 74,
         localCharacterFit: 92,
+        interestTags: ['food_drink'],
         stayAesthetic: 'minimal_refined',
         nostalgiaStayFit: 40,
         exclusionTraits: [],
@@ -426,6 +427,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
         moodTags: ['connect', 'play', 'expressive', 'awe'],
         iconicFit: 78,
         localCharacterFit: 88,
+        interestTags: ['food_drink'],
         stayAesthetic: 'characterful_layered',
         nostalgiaStayFit: 42,
         exclusionTraits: ['compact_rooms', 'lively_street'],
@@ -503,6 +505,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
         moodTags: ['curiosity', 'unwind', 'play'],
         iconicFit: 72,
         localCharacterFit: 82,
+        interestTags: ['food_drink'],
         stayAesthetic: 'minimal_refined',
         nostalgiaStayFit: 25,
         exclusionTraits: ['compact_rooms'],
@@ -946,6 +949,58 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
           }
         ],
         image: '/media/southbank/tate-modern.jpg'
+      },
+      {
+        id: 'the-cut-roupell-street-se1',
+        name: 'The Cut & Roupell Street Indie Eats',
+        address: 'The Cut & Roupell St, Waterloo, London',
+        postcode: 'SE1 8LP',
+        schemaType: 'FoodEstablishment',
+        walkTime: '4 min inland from Queen’s Walk',
+        badge: 'Zero-Chain Dining',
+        moodTags: ['connect', 'curiosity', 'nostalgia', 'unwind'],
+        iconicFit: 56,
+        localCharacterFit: 97,
+        nonTouristy: true,
+        interestTags: ['food_drink', 'indie_shops'],
+        nostalgiaDiscoveryFit: 93,
+        desc: 'Independent gastropubs, tapas counters and artisanal bakeries along The Cut tucked right beside preserved 1820s brick artisan cottages on Roupell Street.',
+        whoYoullMeet: 'Old Vic & Young Vic theatre regulars, local architects, long-time SE1 residents and chefs grabbing lunch tables away from river crowds.',
+        bestWindow: '12:00–14:30 (Indie Lunch) or 18:00–21:30 (Tavern & Wine Calm)',
+        insiderTip: 'Turn north off The Cut down Roupell Street for two tranquil Georgian terraced blocks, pausing at independent gastropub The Anchor & Hope or historic corner pubs along the way.',
+        skipThisIf: 'You want fast riverfront souvenir kiosks or predictable hotel-strip chains.',
+        sensoryScores: { acousticCalm: 80, localCharacter: 97, designEdge: 82 },
+        soundAndAtmosphere: {
+          headline: 'Village-quiet Georgian brick cottages one block behind an animated theatre dining strip',
+          conversationEase: 'Relaxed neighbourhood table chatter along The Cut; whisper-calm residential footsteps down Roupell Street.',
+          acousticNote: 'Dramatically quieter than Queen’s Walk promenade and Waterloo Station concourse at every hour.'
+        },
+        designAndSetting: {
+          headline: '1820s Grade II brick weavers’ cottages meeting honest timber gastropubs & indie storefronts',
+          character: 'Authentic working Waterloo neighbourhood preserving two centuries of South London street grain.',
+          lightingMood: 'Soft afternoon brick glow down Roupell Street shifting to warm lamp-lit pub panes along The Cut at dusk.'
+        },
+        timeOfDayShift: {
+          morning: '08:30–11:00 · Morning bakeries opening along The Cut beside empty cobbled-vibe Georgian lanes.',
+          midday: '12:00–15:00 · Neighbourhood bistros and local lunch tables filling cleanly without tourist queues.',
+          evening: '17:30–22:30 · Pre- and post-theatre wine bars, independent pub kitchens and calm late strolls.'
+        },
+        hostVibe: {
+          welcomeStyle: 'Independent front-of-house owners, neighbourhood chefs & proper pub landlords',
+          warmthVerdict: 'Grounded, characterful & 100% free of chain scripts',
+          localTip: 'Arrive around 17:30 or weekday lunchtimes for walk-in counter seats before pre-theatre tables fill.'
+        },
+        faqs: [
+          {
+            q: 'Where can you eat like a local near South Bank without tourist crowds?',
+            a: 'Walk 4 minutes inland from Queen’s Walk to The Cut (SE1 8LP) for independent bistros and gastropubs like The Anchor & Hope, then wander parallel Georgian Roupell Street.'
+          },
+          {
+            q: 'How far is Roupell Street from Waterloo and South Bank?',
+            a: 'Roupell Street connects directly off Cornwall Road and The Cut — roughly 4 minutes (340 metres) inland from Gabriel’s Wharf and 3 minutes from Waterloo Station.'
+          }
+        ],
+        image: '/media/southbank/the-cut-roupell.jpg?v=2'
       }
     ],
 

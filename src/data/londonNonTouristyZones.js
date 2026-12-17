@@ -74,6 +74,16 @@ export const LONDON_NON_TOURISTY_ZONES = {
         whyItFeelsLocal: 'Sound-dampened private viewing booths inside BFI Southbank letting you watch 10,000+ archived British films completely free.',
         bestWindow: '12:00–17:30 · Tue–Sun',
         acousticCalmScore: 94
+      },
+      {
+        id: 'the-cut-roupell',
+        name: 'The Cut & Roupell Street Indie Eats',
+        walkFromPeak: '4 min inland (340m)',
+        placeSlug: 'the-cut-roupell-street-se1',
+        replacesWhat: 'Riverfront chain restaurants and Waterloo concourse franchises',
+        whyItFeelsLocal: 'Theatreland-adjacent dining street and preserved 1820s Georgian brick terrace filled with independent gastropubs, sourdough bakeries and zero chains.',
+        bestWindow: '12:00–15:00 & 18:00–22:00',
+        acousticCalmScore: 80
       }
     ],
     faqs: [

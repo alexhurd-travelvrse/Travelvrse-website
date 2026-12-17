@@ -75,12 +75,41 @@ export default function LondonNeighbourhoodPage() {
         : null,
     [hood, trendSignal]
   );
-  const [activeTrendTags, setActiveTrendTags] = useState([]);
-  const [activeMoods, setActiveMoods] = useState([]);
-  const [moodSource, setMoodSource] = useState(null); // 'user' | 'vibe_match' | null
-  const [scenePreference, setScenePreference] = useState('balanced');
-  const [discoveryInterest, setDiscoveryInterest] = useState(null);
-  const [stayAesthetic, setStayAesthetic] = useState(null);
+  const [activeTrendTags, setActiveTrendTags] = useState(() => {
+    const raw = searchParams.get('vibe') || '';
+    return Array.from(
+      new Set(
+        raw
+          .split(',')
+          .map((v) => v.trim())
+          .filter((v) => v && trendSignal?.topTrendingTags?.some((t) => t.tagId === v))
+      )
+    );
+  });
+  const [activeMoods, setActiveMoods] = useState(() => {
+    const raw = searchParams.get('mood') || '';
+    return Array.from(
+      new Set(
+        raw
+          .split(',')
+          .map((m) => normaliseMoodId(m))
+          .filter((m) => m && CANONICAL_MOODS[m])
+      )
+    );
+  });
+  const [moodSource, setMoodSource] = useState(() => (searchParams.get('mood') ? 'user' : null)); // 'user' | 'vibe_match' | null
+  const [scenePreference, setScenePreference] = useState(() => {
+    const urlScene = searchParams.get('scene');
+    return urlScene && SCENE_PREFERENCES[urlScene] ? urlScene : 'balanced';
+  });
+  const [discoveryInterest, setDiscoveryInterest] = useState(() => {
+    const urlInterest = searchParams.get('interest');
+    return urlInterest && DISCOVERY_INTERESTS[urlInterest] ? urlInterest : null;
+  });
+  const [stayAesthetic, setStayAesthetic] = useState(() => {
+    const urlAesthetic = searchParams.get('aesthetic');
+    return urlAesthetic && STAY_AESTHETICS[urlAesthetic] ? urlAesthetic : null;
+  });
   const [acousticPreference, setAcousticPreference] = useState(null);
   const [excludedTraits, setExcludedTraits] = useState([]);
   const [provisionalProfile, setProvisionalProfile] = useState(null);
@@ -115,6 +144,11 @@ export default function LondonNeighbourhoodPage() {
     [hood]
   );
 
+  const nonTouristySlugSet = useMemo(
+    () => new Set((nonTouristyZoneProfile?.zones || []).map((z) => z.placeSlug).filter(Boolean)),
+    [nonTouristyZoneProfile]
+  );
+
   const displayedGems = useMemo(
     () =>
       rankItemsForLens(hood?.gems || [], {
@@ -122,9 +156,10 @@ export default function LondonNeighbourhoodPage() {
         preferredTrendIds: activeTrendObjs.map((t) => t.slotPreferences?.vibe_gem).filter(Boolean),
         scenePreference,
         interestTag: discoveryInterest,
+        nonTouristySlugs: nonTouristySlugSet,
         slotType: 'gem'
       }).items,
-    [hood, activeMoodObjs, activeTrendObjs, scenePreference, discoveryInterest]
+    [hood, activeMoodObjs, activeTrendObjs, scenePreference, discoveryInterest, nonTouristySlugSet]
   );
 
   const rankedDirectoryStays = useMemo(
@@ -135,12 +170,13 @@ export default function LondonNeighbourhoodPage() {
           .flatMap((t) => [t.slotPreferences?.upgraded_stay, t.slotPreferences?.normal_stay])
           .filter(Boolean),
         scenePreference,
+        interestTag: discoveryInterest,
         stayAesthetic,
         acousticPreference,
         excludedTraits,
         slotType: 'stay'
       }),
-    [hood, activeMoodObjs, activeTrendObjs, scenePreference, stayAesthetic, acousticPreference, excludedTraits]
+    [hood, activeMoodObjs, activeTrendObjs, scenePreference, discoveryInterest, stayAesthetic, acousticPreference, excludedTraits]
   );
   const displayedStays = rankedDirectoryStays.items;
   const flaggedDirectoryStayIds = rankedDirectoryStays.flaggedIds;

@@ -239,6 +239,10 @@
       "destination": "/destinations/london/south-bank/places/tate-modern-winter-light/index.html"
     },
     {
+      "source": "/destinations/london/south-bank/places/the-cut-roupell-street-se1",
+      "destination": "/destinations/london/south-bank/places/the-cut-roupell-street-se1/index.html"
+    },
+    {
       "source": "/destinations/london/richmond/places/tower-house-tw9",
       "destination": "/destinations/london/richmond/places/tower-house-tw9/index.html"
     },
@@ -281,6 +285,14 @@
     {
       "source": "/destinations/london/fulham-putney/places/putney-bridge-sunset-towpath",
       "destination": "/destinations/london/fulham-putney/places/putney-bridge-sunset-towpath/index.html"
+    },
+    {
+      "source": "/destinations/london/fulham-putney/places/eight-bells-fulham-high-street",
+      "destination": "/destinations/london/fulham-putney/places/eight-bells-fulham-high-street/index.html"
+    },
+    {
+      "source": "/destinations/london/fulham-putney/places/star-and-garter-putney",
+      "destination": "/destinations/london/fulham-putney/places/star-and-garter-putney/index.html"
     },
     {
       "source": "/destinations/london/borough-bermondsey/places/maltby-street-ropewalk",

@@ -236,6 +236,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         moodTags: ['unwind', 'awe', 'nostalgia', 'connect'],
         iconicFit: 88,
         localCharacterFit: 84,
+        interestTags: ['food_drink'],
         stayAesthetic: 'characterful_layered',
         nostalgiaStayFit: 90,
         exclusionTraits: [],
@@ -374,6 +375,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         moodTags: ['connect', 'curiosity', 'nostalgia'],
         iconicFit: 58,
         localCharacterFit: 94,
+        interestTags: ['food_drink'],
         stayAesthetic: 'characterful_layered',
         nostalgiaStayFit: 86,
         exclusionTraits: ['lively_street'],
@@ -1187,6 +1189,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         moodTags: ['unwind', 'curiosity', 'connect'],
         iconicFit: 62,
         localCharacterFit: 90,
+        interestTags: ['food_drink'],
         stayAesthetic: 'characterful_layered',
         nostalgiaStayFit: 76,
         exclusionTraits: [],
@@ -1252,6 +1255,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         moodTags: ['unwind', 'curiosity'],
         iconicFit: 55,
         localCharacterFit: 92,
+        interestTags: ['food_drink'],
         stayAesthetic: 'minimal_refined',
         nostalgiaStayFit: 42,
         exclusionTraits: ['no_onsite_dining'],
@@ -1321,6 +1325,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         moodTags: ['connect', 'nostalgia', 'play', 'expressive'],
         iconicFit: 68,
         localCharacterFit: 94,
+        interestTags: ['food_drink'],
         stayAesthetic: 'characterful_layered',
         nostalgiaStayFit: 86,
         exclusionTraits: ['lively_street'],
@@ -1485,7 +1490,8 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         moodTags: ['curiosity', 'nostalgia', 'unwind', 'connect'],
         iconicFit: 72,
         localCharacterFit: 95,
-        interestTags: ['parks_water'],
+        nonTouristy: true,
+        interestTags: ['parks_water', 'food_drink'],
         nostalgiaDiscoveryFit: 91,
         desc: 'The starting line of the Oxford–Cambridge Boat Race — calmest at 8am with independent riverside coffee spots.',
         whoYoullMeet: 'Dawn rowing crews carrying cedarwood shells, coaches on bikes along the slipway and locals sipping flat whites on riverside benches.',
@@ -1659,6 +1665,110 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           }
         ],
         image: '/assets/vibe-match/fulham-pier-sunset.jpg'
+      },
+      {
+        id: 'eight-bells-fulham-high-street',
+        name: 'The Eight Bells & Fulham High St Locals',
+        address: '89 Fulham High Street, London',
+        postcode: 'SW6 3JS',
+        schemaType: 'FoodEstablishment',
+        walkTime: '2 min north of Putney Bridge',
+        badge: 'Local Pub & Bakeries',
+        moodTags: ['connect', 'nostalgia', 'unwind'],
+        iconicFit: 54,
+        localCharacterFit: 97,
+        nonTouristy: true,
+        interestTags: ['food_drink', 'indie_shops'],
+        nostalgiaDiscoveryFit: 93,
+        desc: 'Low-key 17th-century pub corner and independent Fulham High Street bakeries tucked steps from Putney Bridge Tube without riverside crowds.',
+        whoYoullMeet: 'Fulham locals grabbing sourdough loaves on weekday mornings, regulars at outdoor wooden picnic tables and weekend river walkers.',
+        bestWindow: '09:00–11:30 (Morning Bakeries) or 16:30–20:30 (Neighbourhood Pub Calm)',
+        insiderTip: 'Step 90 metres north up Fulham High Street away from the bridge approach for independent coffee counters and relaxed Sunday pub tables.',
+        skipThisIf: 'You want gleaming glass rooftop dining right above the river promenade.',
+        sensoryScores: { acousticCalm: 78, localCharacter: 97, designEdge: 80 },
+        soundAndAtmosphere: {
+          headline: 'Relaxed neighbourhood pub chatter and village-high-street footsteps',
+          conversationEase: 'Easygoing local tables inside low-beamed rooms or under green awnings outside.',
+          acousticNote: 'Calm residential village energy by weekday mornings and unhurried pub warmth by evening.'
+        },
+        designAndSetting: {
+          headline: 'Weathered London stock brick tavern framed by historic Fulham Parish lane edges',
+          character: 'Authentic SW6 neighbourhood corner anchored by independent kitchens and local regulars.',
+          lightingMood: 'Bright morning shopfront daylight shifting to snug emerald-awning tavern warmth after dark.'
+        },
+        timeOfDayShift: {
+          morning: '08:30–11:30 · Independent bakery counters and quiet coffee stops along Fulham High Street.',
+          midday: '12:00–15:30 · Unhurried pub lunches before strolling through adjacent Bishop’s Park.',
+          evening: '17:30–22:00 · Neighbourhood pints, comforting seasonal plates and friendly bar conversation.'
+        },
+        hostVibe: {
+          welcomeStyle: 'Long-serving local publicans & independent high-street bakers',
+          warmthVerdict: 'Grounded, unpretentious & genuinely neighbourhood-first',
+          localTip: 'Pair an afternoon walk around Fulham Palace gardens with early evening seats on the front picnic benches.'
+        },
+        faqs: [
+          {
+            q: 'Where do locals eat near Putney Bridge without riverfront crowds?',
+            a: 'Walk 2 minutes north onto Fulham High Street (SW6 3JS) around The Eight Bells for independent bakeries, local cafés and unhurried pub dining.'
+          },
+          {
+            q: 'How close is Fulham High Street to Bishop’s Park and Putney Bridge Station?',
+            a: 'It sits 1 minute west of Putney Bridge Underground Station and a 3-minute stroll from Bishop’s Park gates.'
+          }
+        ],
+        image: '/assets/vibe-match/fulham-pier-dining.jpg'
+      },
+      {
+        id: 'star-and-garter-putney',
+        name: 'The Star & Garter & Lower Richmond Rd Eats',
+        address: '4 Lower Richmond Road, Putney, London',
+        postcode: 'SW15 1JN',
+        schemaType: 'FoodEstablishment',
+        walkTime: '1 min west of Putney Bridge',
+        badge: 'Zero-Chain Riverside',
+        moodTags: ['connect', 'unwind', 'nostalgia'],
+        iconicFit: 58,
+        localCharacterFit: 96,
+        nonTouristy: true,
+        interestTags: ['food_drink', 'parks_water'],
+        nostalgiaDiscoveryFit: 91,
+        desc: 'Independent espresso bars, Italian delis and a landmark 19th-century Thames corner pub sitting right at the head of Lower Richmond Road.',
+        whoYoullMeet: 'Morning rowers refuelling after Thames outings, Putney bookshop browsers and friends meeting for long candlelit suppers.',
+        bestWindow: '08:30–11:00 (Indie Deli Coffee) or 17:30–21:30 (Thames-Edge Supper)',
+        insiderTip: 'Follow Lower Richmond Road two minutes west of the boathouses for independent neighbourhood restaurants and artisan grocers regulars keep to themselves.',
+        skipThisIf: 'You strictly want big-chain dining inside the Fulham Pier complex.',
+        sensoryScores: { acousticCalm: 74, localCharacter: 96, designEdge: 84 },
+        soundAndAtmosphere: {
+          headline: 'Soft river breeze meeting friendly neighbourhood bistro hum along SW15',
+          conversationEase: 'Warm timber dining tables with plenty of space for unhurried conversation.',
+          acousticNote: 'Calm morning towpath pacing; lively yet intimate dinner energy past 18:30.'
+        },
+        designAndSetting: {
+          headline: 'Grand glazed Victorian red-brick corner pub meeting leafy Lower Richmond Road',
+          character: 'Historic Putney waterman landmark feeding straight into independent residential dining blocks.',
+          lightingMood: 'Sunlit river mist mornings and tall arched-window amber glow along the Thames corner.'
+        },
+        timeOfDayShift: {
+          morning: '08:00–11:00 · Independent delis and pastry counters serving rowers off Putney Embankment.',
+          midday: '12:00–15:30 · Relaxed riverside lunches with direct views over university slipways.',
+          evening: '17:30–22:30 · Seasonal pub dining and neighbourhood Italian/bistro tables down Lower Richmond Road.'
+        },
+        hostVibe: {
+          welcomeStyle: 'Independent SW15 dining hosts & longtime riverside publicans',
+          warmthVerdict: 'Clubby without exclusivity — easy local rhythm day and night',
+          localTip: 'Grab an upstairs corner window table at dusk to watch illuminated rowers’ launches cross under Putney Bridge.'
+        },
+        faqs: [
+          {
+            q: 'Is Lower Richmond Road in Putney good for independent restaurants?',
+            a: 'Yes — stepping 2 minutes west off Putney High Street onto Lower Richmond Road surfaces independent cafés, delis and neighbourhood bistros far calmer than the station junction.'
+          },
+          {
+            q: 'How far is The Star & Garter from Putney Embankment boathouses?',
+            a: 'It anchors the eastern entrance to the boathouses — under a 1-minute walk from the University Boat Race Starting Stone.'
+          }
+        ],
+        image: '/media/london/fulham-putney/b4-right.jpg'
       }
     ],
     whoYoullMeetTribes: [
@@ -1983,6 +2093,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         moodTags: ['curiosity', 'connect', 'expressive', 'unwind'],
         iconicFit: 62,
         localCharacterFit: 94,
+        interestTags: ['food_drink'],
         stayAesthetic: 'minimal_refined',
         nostalgiaStayFit: 48,
         exclusionTraits: [],
@@ -2048,6 +2159,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         moodTags: ['expressive', 'nostalgia', 'connect', 'curiosity'],
         iconicFit: 86,
         localCharacterFit: 88,
+        interestTags: ['food_drink'],
         stayAesthetic: 'characterful_layered',
         nostalgiaStayFit: 91,
         exclusionTraits: ['lively_street'],
@@ -2113,6 +2225,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         moodTags: ['unwind', 'curiosity', 'nostalgia'],
         iconicFit: 68,
         localCharacterFit: 95,
+        interestTags: ['food_drink'],
         stayAesthetic: 'characterful_layered',
         nostalgiaStayFit: 80,
         exclusionTraits: ['no_onsite_dining'],
@@ -2859,6 +2972,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         moodTags: ['expressive', 'play', 'connect'],
         iconicFit: 86,
         localCharacterFit: 85,
+        interestTags: ['food_drink'],
         stayAesthetic: 'characterful_layered',
         nostalgiaStayFit: 54,
         exclusionTraits: ['lively_street'],
@@ -2936,6 +3050,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         moodTags: ['unwind', 'curiosity'],
         iconicFit: 58,
         localCharacterFit: 94,
+        interestTags: ['food_drink'],
         stayAesthetic: 'minimal_refined',
         nostalgiaStayFit: 45,
         exclusionTraits: ['no_onsite_dining'],
@@ -3001,6 +3116,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         moodTags: ['play', 'nostalgia', 'connect', 'curiosity'],
         iconicFit: 72,
         localCharacterFit: 92,
+        interestTags: ['food_drink'],
         stayAesthetic: 'characterful_layered',
         nostalgiaStayFit: 82,
         exclusionTraits: ['compact_rooms', 'lively_street'],
@@ -3091,7 +3207,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         moodTags: ['curiosity', 'nostalgia', 'play'],
         iconicFit: 70,
         localCharacterFit: 96,
-        interestTags: ['indie_shops', 'art_culture'],
+        interestTags: ['indie_shops', 'art_culture', 'food_drink'],
         nostalgiaDiscoveryFit: 94,
         desc: 'Sister Ray and Reckless Records still anchor London’s legendary vinyl strip right beside independent coffee bars.',
         whoYoullMeet: 'DJs crate-digging for rare pressings, indie musicians and West End locals grabbing flat whites between shoots.',
@@ -3680,6 +3796,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         moodTags: ['expressive', 'connect', 'curiosity'],
         iconicFit: 72,
         localCharacterFit: 94,
+        interestTags: ['food_drink'],
         stayAesthetic: 'characterful_layered',
         nostalgiaStayFit: 68,
         exclusionTraits: [],
@@ -3745,6 +3862,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         moodTags: ['expressive', 'curiosity', 'awe', 'nostalgia'],
         iconicFit: 78,
         localCharacterFit: 93,
+        interestTags: ['food_drink'],
         stayAesthetic: 'characterful_layered',
         nostalgiaStayFit: 79,
         exclusionTraits: [],
@@ -3810,6 +3928,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         moodTags: ['connect', 'play', 'expressive'],
         iconicFit: 82,
         localCharacterFit: 88,
+        interestTags: ['food_drink'],
         stayAesthetic: 'characterful_layered',
         nostalgiaStayFit: 52,
         exclusionTraits: ['lively_street'],
@@ -4150,6 +4269,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         moodTags: ['play', 'connect', 'nostalgia'],
         iconicFit: 88,
         localCharacterFit: 97,
+        nonTouristy: true,
         interestTags: ['food_drink', 'indie_shops'],
         nostalgiaDiscoveryFit: 92,
         desc: 'Non-stop East End culture: 24-hour boiled-and-baked salt-beef beigels at Beigel Bake (since 1974), vast basement vintage rails and late spice houses.',
@@ -4197,6 +4317,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         moodTags: ['curiosity', 'nostalgia', 'connect'],
         iconicFit: 82,
         localCharacterFit: 92,
+        nonTouristy: true,
         interestTags: ['indie_shops', 'food_drink'],
         nostalgiaDiscoveryFit: 89,
         desc: 'Covered Victorian market hall of independent London makers surrounded by perfectly preserved 1720s Georgian Huguenot silk-weaver townhouses on Fournier Street.',

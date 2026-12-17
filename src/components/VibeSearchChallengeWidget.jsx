@@ -2057,7 +2057,7 @@ export default function VibeSearchChallengeWidget({ initialLocation = 'london-so
               gems={location.gems || []}
               stays={location.stayAnchors || []}
               tours={location.tours || []}
-              heroPhoto="/media/southbank/southbank-hero-sunlit.jpg?v=2"
+              heroPhoto="/media/southbank/southbank-hero-sunlit.jpg?v=3"
               liveHotelsById={sbLiveHotels}
               tripContext={tripContext}
               loadingRates={false}

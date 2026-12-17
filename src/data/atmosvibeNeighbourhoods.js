@@ -71,7 +71,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
     seasonLabel: 'Winter 2026 Edition',
     lastFieldAudit: '2026-12-10',
     geo: { latitude: 51.5055, longitude: -0.1047 },
-    heroPhoto: '/media/southbank/southbank-hero-sunlit.jpg?v=2',
+    heroPhoto: '/media/southbank/southbank-hero-sunlit.jpg?v=3',
     tagline: 'Brutalist riverfront culture, independent maker courtyards, archival cinema and golden-hour terraces.',
     loveThisIf: 'You want world-class modern art (Tate Modern, BFI Southbank), Thames skyline walks and design-led riverfront hotels within 5 minutes of hidden maker courtyards like Gabriel’s Wharf.',
     skipThisIf: 'You want sleepy residential village streets at midday — Queen’s Walk gets busy between 12:00 and 18:00, especially on weekends and summer afternoons.',
@@ -472,7 +472,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
             tag: 'Neighbourhood Living Room',
             bestWindow: '08:30–11:30 · Coffee & Workspace',
             note: 'French-Italian Riviera inspired ground-floor hangout buzzing with Southwark locals all day.',
-            photo: '/media/southbank/southbank-hero-sunlit.jpg?v=2'
+            photo: '/media/southbank/southbank-hero-sunlit.jpg?v=3'
           }
         ],
         faqs: [

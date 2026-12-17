@@ -299,7 +299,7 @@ export default function VibeConfirmationBoard({
   gems = [],
   stays = [],
   tours = [],
-  heroPhoto = '/media/southbank/southbank-hero-sunlit.jpg?v=2',
+  heroPhoto = '/media/southbank/southbank-hero-sunlit.jpg?v=3',
   liveHotelsById = {},
   tripContext = { checkin: '', checkout: '', nights: 2, guests: 2 },
   loadingRates = false,

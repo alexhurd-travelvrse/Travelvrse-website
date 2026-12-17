@@ -826,7 +826,7 @@ const ROUTES = [
     title: 'London Guides, 20s Vibe Match & 3D Walks | Travelvrse',
     description: 'Explore Vibe Matches, interactive 3D Vibe Walks and Atmosvibe-verified local guides across London neighbourhoods, Copenhagen and beyond.',
     canonicalUrl: `${SITE_ORIGIN}/marketplace`,
-    ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg?v=2`,
+    ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg?v=3`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -874,7 +874,7 @@ const ROUTES = [
     title: 'Become a Verified Local Scout & Curator | Travelvrse',
     description: 'Turn your neighbourhood taste into live Vibe Matches on Travelvrse, curate local stays and independent gems, and earn as a Verified Scout.',
     canonicalUrl: `${SITE_ORIGIN}/creator`,
-    ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg?v=2`,
+    ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg?v=3`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -906,7 +906,7 @@ const ROUTES = [
     title: 'White-Label Discovery for Travel Brands & DMOs | Travelvrse',
     description: 'Lift mobile booking conversion, personalisation and AI search visibility (GEO) for hotels, cruise, tour brands & DMOs on a simple licence fee.',
     canonicalUrl: `${SITE_ORIGIN}/partner`,
-    ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg?v=2`,
+    ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg?v=3`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -989,7 +989,7 @@ const ROUTES = [
     title: 'About Travelvrse & Vibe Insights Journal | Travelvrse',
     description: 'Meet the team behind Travelvrse and Atmosvibe, and read our Vibe Insights journal on neighbourhood discovery and AI travel search.',
     canonicalUrl: `${SITE_ORIGIN}/about`,
-    ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg?v=2`,
+    ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg?v=3`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [

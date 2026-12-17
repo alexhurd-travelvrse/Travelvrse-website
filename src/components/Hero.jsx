@@ -319,7 +319,7 @@ const Hero = () => {
                                         style={{
                                             position: 'absolute',
                                             inset: 0,
-                                            backgroundImage: 'url(/media/southbank/southbank-hero-sunlit.jpg?v=2)',
+                                            backgroundImage: 'url(/media/southbank/southbank-hero-sunlit.jpg?v=3)',
                                             backgroundSize: 'cover',
                                             backgroundPosition: 'center'
                                         }}

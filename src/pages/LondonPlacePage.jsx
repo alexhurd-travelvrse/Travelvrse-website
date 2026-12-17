@@ -96,7 +96,7 @@ export default function LondonPlacePage() {
   const hubUrl = `/destinations/london/${hood.slug}`;
   const canonicalUrl = `${SITE_ORIGIN}${hubUrl}/places/${gem.id}`;
   const { title: pageTitle, description: pageDesc } = buildPlaceMeta(hood, gem);
-  const placeHeroPhoto = gem.photo || gem.image || hood.heroPhoto || '/media/southbank/southbank-hero-sunlit.jpg?v=2';
+  const placeHeroPhoto = gem.photo || gem.image || hood.heroPhoto || '/media/southbank/southbank-hero-sunlit.jpg?v=3';
   const ogImage = toAbsoluteImageUrl(placeHeroPhoto);
   const siblingGems = (hood.gems || []).filter((g) => g.id !== gem.id);
   const closestStays = hood.stays || [];

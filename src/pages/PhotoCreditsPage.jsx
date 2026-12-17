@@ -39,6 +39,8 @@ export default function PhotoCreditsPage() {
           name="description"
           content="Creative Commons photography credits, Unsplash and Nuitée partner hotel disclosures, and stylized 3D Vibe Walk preview information across Travelvrse."
         />
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+        <meta property="og:site_name" content="Travelvrse" />
         <link rel="canonical" href="https://www.travelvrse.com/credits" />
       </Helmet>
 

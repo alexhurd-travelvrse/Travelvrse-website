@@ -19,8 +19,9 @@ import {
 } from 'lucide-react';
 
 export default function ScoutProfilePage() {
-  const pageTitle = `${SCOUT_ALEX_HURD.name} (${SCOUT_ALEX_HURD.handle}) — Verified London South Bank Scout | Travelvrse`;
-  const pageDesc = SCOUT_ALEX_HURD.bio;
+  const pageTitle = 'Alex Hurd (@AlexCulture): London Vibe Scout | Travelvrse';
+  const pageDesc =
+    'Founder of Travelvrse auditing South Bank and London hotels on foot: quiet rooms, timed walks and independent local gems.';
   const jsonLd = buildScoutProfileJsonLd();
 
   return (
@@ -28,9 +29,10 @@ export default function ScoutProfilePage() {
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDesc} />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
         <link rel="canonical" href={CANONICAL_URLS.scoutAlexHurd} />
         <meta property="og:type" content="profile" />
+        <meta property="og:site_name" content="Travelvrse" />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDesc} />
         <meta property="og:url" content={CANONICAL_URLS.scoutAlexHurd} />

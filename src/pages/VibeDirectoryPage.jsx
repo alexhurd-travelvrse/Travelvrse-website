@@ -255,7 +255,7 @@ const VibeDirectoryPage = ({ isPrivateDemo = false }) => {
             <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
           </>
         ) : (
-          <meta name="robots" content="index, follow" />
+          <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
         )}
         <script type="application/ld+json">{JSON.stringify(buildSouthBankHubJsonLd())}</script>
       </Helmet>

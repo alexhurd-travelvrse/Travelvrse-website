@@ -10,7 +10,7 @@ export const LONDON_COMPARISONS = [
     stayAId: 'sea-containers',
     stayBId: 'bankside-hotel',
     headline: 'Sea Containers London vs. Bankside Hotel: Which South Bank Stay Fits Your Vibe?',
-    metaTitle: 'Sea Containers vs Bankside Hotel (SE1) Guide | Travelvrse',
+    metaTitle: 'Sea Containers vs Bankside Hotel (2026): Which to Book?',
     metaDescription:
       'Compare Sea Containers London vs Bankside Hotel: Thames sunset rooftop views vs quiet mews sleep, timed walks to Tate Modern & honest trade-offs.',
     subtitle:
@@ -42,7 +42,7 @@ export const LONDON_COMPARISONS = [
     stayAId: 'the-petersham',
     stayBId: 'harbour-hotel-richmond',
     headline: 'The Petersham Hotel vs. Harbour Hotel Richmond: Which Richmond Hill Stay Fits Your Vibe?',
-    metaTitle: 'The Petersham vs Harbour Hotel Richmond (TW10) | Travelvrse',
+    metaTitle: 'The Petersham vs Harbour Hotel Richmond (2026): Verdict',
     metaDescription:
       'Compare The Petersham Hotel vs Harbour Hotel Richmond: protected Thames bend meadows vs Richmond Park deer walks, HarSPA & acoustic sleep calm.',
     subtitle:
@@ -74,7 +74,7 @@ export const LONDON_COMPARISONS = [
     stayAId: 'chelsea-harbour-riverside',
     stayBId: 'the-lodge-putney',
     headline: 'Chelsea Harbour Hotel vs. The Lodge Putney: Which SW London Waterfront Base Fits Your Vibe?',
-    metaTitle: 'Chelsea Harbour vs The Lodge Putney Guide | Travelvrse',
+    metaTitle: 'Chelsea Harbour vs The Lodge Putney (2026): Which Stay?',
     metaDescription:
       'Compare Chelsea Harbour Hotel vs The Lodge Putney: all-suite marina & spa calm in SW10 vs boutique townhouse warmth near Putney Boathouse Row.',
     subtitle:
@@ -106,7 +106,7 @@ export const LONDON_COMPARISONS = [
     stayAId: 'bermondsey-square-hotel',
     stayBId: 'the-dixon-tower-bridge',
     headline: 'Bermondsey Square Hotel vs. The Dixon, Tower Bridge: Which SE1 Stay Fits Your Vibe?',
-    metaTitle: 'Bermondsey Square vs The Dixon Tower Bridge | Travelvrse',
+    metaTitle: 'Bermondsey Square vs The Dixon SE1 (2026): Which Stay?',
     metaDescription:
       'Compare Bermondsey Square Hotel vs The Dixon in SE1: relaxed indie gallery living beside White Cube vs 1906 courtroom heritage near Shad Thames.',
     subtitle:
@@ -138,7 +138,7 @@ export const LONDON_COMPARISONS = [
     stayAId: 'the-soho-hotel',
     stayBId: 'broadwick-soho',
     headline: 'The Soho Hotel vs. Broadwick Soho: Which W1 Design Stay Fits Your Vibe?',
-    metaTitle: 'The Soho Hotel vs Broadwick Soho (W1) Guide | Travelvrse',
+    metaTitle: 'The Soho Hotel vs Broadwick Soho (2026): Which to Book?',
     metaDescription:
       'Compare The Soho Hotel (Firmdale) vs Broadwick Soho in W1: quiet cobbled-mews sanctuary vs Martin Brudnizki maximalism & Flute rooftop cocktails.',
     subtitle:
@@ -170,7 +170,7 @@ export const LONDON_COMPARISONS = [
     stayAId: 'redchurch-townhouse',
     stayBId: 'boundary-shoreditch',
     headline: 'Redchurch Townhouse vs. Boundary Shoreditch: Which E1/E2 Design Stay Fits Your Vibe?',
-    metaTitle: 'Redchurch Townhouse vs Boundary Shoreditch | Travelvrse',
+    metaTitle: 'Redchurch Townhouse vs Boundary (2026): Which to Book?',
     metaDescription:
       'Compare Redchurch Townhouse vs Boundary Shoreditch in E2: Soho House townhouse warmth & Cecconi’s vs loft architecture & heated winter rooftop.',
     subtitle:

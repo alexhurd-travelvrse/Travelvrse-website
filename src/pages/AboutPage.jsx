@@ -9,11 +9,13 @@ const AboutPage = () => {
   return (
     <Layout>
       <Helmet>
-        <title>About Us &amp; Journal | Travelvrse — The Vibe-First Travel Guide</title>
+        <title>About Travelvrse &amp; Vibe Insights Journal | Travelvrse</title>
         <meta
           name="description"
-          content="Meet the team behind Travelvrse and Atmosvibe, and read our latest Vibe Insights journal on neighbourhood discovery, mobile travel conversion and AI search."
+          content="Meet the team behind Travelvrse and Atmosvibe, and read our Vibe Insights journal on neighbourhood discovery and AI travel search."
         />
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+        <meta property="og:site_name" content="Travelvrse" />
         <link rel="canonical" href="https://www.travelvrse.com/about" />
       </Helmet>
 

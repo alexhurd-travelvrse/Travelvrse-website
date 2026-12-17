@@ -45,7 +45,7 @@ const CookiePolicyPage = () => {
           name="description"
           content="Learn about how Travelvrse uses cookies, local storage, and anonymous telemetry to enhance your pre-trip discovery and protect your privacy."
         />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
       </Helmet>
 
       <section

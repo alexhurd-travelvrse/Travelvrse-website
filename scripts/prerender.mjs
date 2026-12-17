@@ -144,9 +144,10 @@ function injectIntoTemplate(
 
   const headInject = [
     `<meta data-rh="true" name="description" content="${esc(description)}" />`,
-    `<meta data-rh="true" name="robots" content="index, follow" />`,
+    `<meta data-rh="true" name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />`,
     `<link data-rh="true" rel="canonical" href="${esc(canonicalUrl)}" />`,
     `<meta data-rh="true" property="og:type" content="${esc(ogType)}" />`,
+    `<meta data-rh="true" property="og:site_name" content="Travelvrse" />`,
     `<meta data-rh="true" property="og:title" content="${esc(title)}" />`,
     `<meta data-rh="true" property="og:description" content="${esc(description)}" />`,
     `<meta data-rh="true" property="og:url" content="${esc(canonicalUrl)}" />`,
@@ -780,8 +781,8 @@ const ROUTES = [
   ...londonVibeMatchRoutes,
   {
     routePath: 'scouts/alex-hurd',
-    title: truncateMeta(`${SCOUT_ALEX_HURD.name} (${SCOUT_ALEX_HURD.handle}) — Verified London Scout | Travelvrse`, 68),
-    description: truncateMeta(SCOUT_ALEX_HURD.bio, 158),
+    title: 'Alex Hurd (@AlexCulture): London Vibe Scout | Travelvrse',
+    description: 'Founder of Travelvrse auditing South Bank and London hotels on foot: quiet rooms, timed walks and independent local gems.',
     canonicalUrl: `${SITE_ORIGIN}/scouts/alex-hurd`,
     jsonLd: withOrgNode(buildScoutProfileJsonLd()),
     bodyHtml: renderScoutProfileBody()
@@ -822,7 +823,7 @@ const ROUTES = [
   },
   {
     routePath: 'marketplace',
-    title: 'All London Guides & 3D Vibe Walks | Travelvrse',
+    title: 'London Guides, 20s Vibe Match & 3D Walks | Travelvrse',
     description: 'Explore Vibe Matches, interactive 3D Vibe Walks and Atmosvibe-verified local guides across London neighbourhoods, Copenhagen and beyond.',
     canonicalUrl: `${SITE_ORIGIN}/marketplace`,
     ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg?v=2`,
@@ -870,7 +871,7 @@ const ROUTES = [
   },
   {
     routePath: 'creator',
-    title: 'For Local Scouts & Creators | Travelvrse',
+    title: 'Become a Verified Local Scout & Curator | Travelvrse',
     description: 'Turn your neighbourhood taste into live Vibe Matches on Travelvrse, curate local stays and independent gems, and earn as a Verified Scout.',
     canonicalUrl: `${SITE_ORIGIN}/creator`,
     ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg?v=2`,
@@ -985,8 +986,8 @@ const ROUTES = [
   },
   {
     routePath: 'about',
-    title: 'About Us & Journal | Travelvrse',
-    description: 'Meet the team behind Travelvrse and Atmosvibe, and read our Vibe Insights journal on neighbourhood discovery and mobile travel conversion.',
+    title: 'About Travelvrse & Vibe Insights Journal | Travelvrse',
+    description: 'Meet the team behind Travelvrse and Atmosvibe, and read our Vibe Insights journal on neighbourhood discovery and AI travel search.',
     canonicalUrl: `${SITE_ORIGIN}/about`,
     ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg?v=2`,
     jsonLd: {

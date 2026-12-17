@@ -237,6 +237,8 @@ const PartnerPage = () => {
           name="description"
           content="Lift mobile booking conversion, personalisation and AI search visibility (GEO) for hotels, cruise, tour brands &amp; DMOs on a simple licence fee."
         />
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+        <meta property="og:site_name" content="Travelvrse" />
         <link rel="canonical" href="https://www.travelvrse.com/partner" />
         <script type="application/ld+json">{JSON.stringify(PARTNER_JSON_LD)}</script>
       </Helmet>

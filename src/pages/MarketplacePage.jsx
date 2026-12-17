@@ -184,8 +184,10 @@ const MarketplacePage = () => {
             }}>
                 <div className="container">
                     <Helmet>
-                        <title>All London Guides &amp; 3D Vibe Walks | Travelvrse</title>
-                        <meta name="description" content="Explore Vibe Matches, Vibe Walks and Atmosvibe-verified local guides across London, Copenhagen, Las Vegas, Barcelona, Seoul and Dubai." />
+                        <title>London Guides, 20s Vibe Match &amp; 3D Walks | Travelvrse</title>
+                        <meta name="description" content="Explore Vibe Matches, interactive 3D Vibe Walks and Atmosvibe-verified local guides across London neighbourhoods, Copenhagen and beyond." />
+                        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+                        <meta property="og:site_name" content="Travelvrse" />
                         <link rel="canonical" href="https://www.travelvrse.com/marketplace" />
                         <script type="application/ld+json">
                             {JSON.stringify({

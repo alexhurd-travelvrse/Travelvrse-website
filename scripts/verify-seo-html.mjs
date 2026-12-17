@@ -427,8 +427,8 @@ for (const target of TARGETS) {
 
   const titleMatch = html.match(/<title(?:\s+[^>]*)?>([\s\S]*?)<\/title>/i);
   const titleText = unescHtml(titleMatch?.[1] || '');
-  const descMatch = html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i);
-  const descText = unescHtml(descMatch?.[1] || '');
+  const descMatch = html.match(/<meta[^>]+name=["']description["'][^>]+content=(?:"([^"]*)"|'([^']*)')/i);
+  const descText = unescHtml(descMatch?.[1] ?? descMatch?.[2] ?? '');
 
   const titleCount = (html.match(/<title(?:\s+[^>]*)?>/gi) || []).length;
   const canonicalCount = (html.match(/<link\s+(?:data-rh=["']true["']\s+)?rel=["']canonical["']/gi) || []).length;
@@ -488,10 +488,12 @@ for (const target of TARGETS) {
   const checks = [
     ['HTTP 200', res.status === 200],
     ['No X-Robots-Tag noindex', !/noindex/i.test(xRobots)],
-    ['HTML robots index,follow', /<meta\s+(?:data-rh=["']true["']\s+)?name=["']robots["']\s+content=["']index,\s*follow["']/i.test(html)],
+    ['HTML robots index,follow + max-image-preview:large', /<meta\s+(?:data-rh=["']true["']\s+)?name=["']robots["']\s+content=["']index,\s*follow,\s*max-image-preview:large,\s*max-snippet:-1["']/i.test(html)],
+    ['og:site_name=Travelvrse', /<meta\s+(?:data-rh=["']true["']\s+)?property=["']og:site_name["']\s+content=["']Travelvrse["']/i.test(html)],
     ['Exactly 1 <title>', titleCount === 1],
-    [`Title < 70 chars (got ${titleText.length})`, titleText.length > 0 && titleText.length < 70],
-    [`Description <= 165 chars (got ${descText.length})`, descText.length > 0 && descText.length <= 165],
+    [`Title <= 64 chars (got ${titleText.length})`, titleText.length > 0 && titleText.length <= 64],
+    [`Description 100..158 chars (got ${descText.length})`, descText.length >= 100 && descText.length <= 158],
+    ['Description has no ellipsis truncation', !descText.endsWith('…') && !descText.endsWith('...')],
     ...(target.kind === 'hub'
       ? [
           ['Hub title contains Hotels & London', titleText.includes('Hotels') && titleText.includes('London')],

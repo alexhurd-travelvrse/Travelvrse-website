@@ -460,11 +460,141 @@
   transform: scale(1.035);
 }
 
+/* Photo-first & Frameless Mobile App Stages (.prtn-mobile-stage) */
+.prtn-mobile-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 422px;
+  padding: 54px 16px 22px;
+  box-sizing: border-box;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #F7F7F8 0%, #EFF1F4 100%);
+  border: 1px solid rgba(17, 19, 24, 0.06);
+  text-decoration: none;
+  color: inherit;
+}
+
+.prtn-stage-stack {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  max-width: 100%;
+}
+
+.prtn-stage-cta {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 6;
+  font-size: 11px;
+  font-weight: 700;
+  color: #222222;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(17, 19, 24, 0.08);
+  padding: 5px 12px;
+  border-radius: 999px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.prtn-journey:hover .prtn-stage-cta {
+  background: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.prtn-app-screen {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(17, 19, 24, 0.09);
+  box-shadow:
+    0 22px 46px -12px rgba(15, 23, 42, 0.24),
+    0 6px 16px -4px rgba(15, 23, 42, 0.10);
+  transition: box-shadow 0.3s ease;
+}
+
+.prtn-app-screen.is-primary {
+  width: 224px;
+  height: 344px;
+  z-index: 3;
+  background: #0B1220;
+}
+
+.prtn-journey:hover .prtn-app-screen.is-primary {
+  box-shadow:
+    0 28px 54px -12px rgba(15, 23, 42, 0.32),
+    0 10px 24px -4px rgba(15, 23, 42, 0.16);
+}
+
+.prtn-app-screen.is-secondary {
+  width: 192px;
+  height: 296px;
+  z-index: 2;
+  background: #FFFFFF;
+  margin-left: -46px;
+  margin-bottom: 6px;
+}
+
+.prtn-app-screen.is-secondary.is-dark {
+  background: #0B1220;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.prtn-app-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.prtn-app-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 13px 4px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.prtn-app-homebar {
+  width: 56px;
+  height: 3px;
+  border-radius: 999px;
+  margin: 5px auto 6px;
+  flex-shrink: 0;
+}
+
+.prtn-walk-joystick.is-mobile-ui {
+  width: 50px;
+  height: 50px;
+}
+
+.prtn-walk-joystick.is-mobile-ui .prtn-walk-joystick-knob {
+  width: 20px;
+  height: 20px;
+}
+
+.prtn-walk-joystick.is-mobile-ui .prtn-walk-joystick-chev {
+  font-size: 6px;
+}
+
 .prtn-frosted-pill {
   position: absolute;
   top: 14px;
   left: 14px;
-  z-index: 2;
+  z-index: 6;
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -679,7 +809,71 @@
   text-overflow: ellipsis;
 }
 
+@media (max-width: 1040px) and (min-width: 768px) {
+  .prtn-mobile-stage {
+    height: 374px;
+    padding: 50px 12px 18px;
+  }
+  .prtn-app-screen.is-primary {
+    width: 184px;
+    height: 290px;
+    border-radius: 20px;
+  }
+  .prtn-app-screen.is-secondary {
+    width: 156px;
+    height: 248px;
+    margin-left: -44px;
+    margin-bottom: 5px;
+    border-radius: 18px;
+  }
+  .prtn-walk-joystick.is-mobile-ui {
+    width: 42px;
+    height: 42px;
+  }
+  .prtn-walk-joystick.is-mobile-ui .prtn-walk-joystick-knob {
+    width: 17px;
+    height: 17px;
+  }
+}
+
 @media (max-width: 520px) {
+  .prtn-mobile-stage {
+    height: 376px;
+    padding: 48px 12px 18px;
+    border-radius: 20px;
+  }
+  .prtn-mobile-stage .prtn-frosted-pill {
+    top: 12px;
+    left: 12px;
+    font-size: 9.5px;
+    padding: 4px 10px;
+  }
+  .prtn-stage-cta {
+    top: 12px;
+    right: 12px;
+    font-size: 10px;
+    padding: 4px 10px;
+  }
+  .prtn-app-screen.is-primary {
+    width: 186px;
+    height: 294px;
+    border-radius: 20px;
+  }
+  .prtn-app-screen.is-secondary {
+    width: 154px;
+    height: 246px;
+    margin-left: -48px;
+    margin-bottom: 5px;
+    border-radius: 18px;
+  }
+  .prtn-walk-joystick.is-mobile-ui {
+    width: 42px;
+    height: 42px;
+  }
+  .prtn-walk-joystick.is-mobile-ui .prtn-walk-joystick-knob {
+    width: 17px;
+    height: 17px;
+  }
   .prtn-journey-media.is-walk-collage {
     aspect-ratio: 4 / 3;
   }

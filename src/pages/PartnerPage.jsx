@@ -780,97 +780,192 @@ const PartnerPage = () => {
               <article className="prtn-journey">
                 <Link
                   to="/vibe-match/copenhagen?autostart=1&ref=partner_card"
-                  className="prtn-journey-media"
-                  aria-label="Open live Copenhagen Vibe Match"
+                  className="prtn-mobile-stage"
+                  aria-label="Open live Copenhagen mobile Vibe Match"
                 >
-                  <div
-                    style={{
-                      position: 'relative',
-                      width: '100%',
-                      height: '100%',
-                      display: 'grid',
-                      gridTemplateRows: '1fr 1fr',
-                      gap: '2px',
-                      background: '#FFFFFF'
-                    }}
-                  >
-                    <div style={{ position: 'relative', overflow: 'hidden' }}>
-                      <img
-                        src="/media/copenhagen/nyhavn-dawn.jpg"
-                        alt="Vibe Match Option A: Copenhagen Nyhavn colourful waterfront"
-                      />
+                  <span className="prtn-frosted-pill">White-Label · 20s Match</span>
+
+                  <div className="prtn-stage-stack">
+                    {/* Primary Foreground Portrait Mobile Screen (Copenhagen VS Duel) */}
+                    <div className="prtn-app-screen is-primary">
+                      <div className="prtn-app-statusbar" style={{ color: '#FFFFFF' }}>
+                        <span>9:41</span>
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                          <span style={{ width: '10px', height: '4px', borderRadius: '999px', background: '#38BDF8' }} />
+                          <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: 'rgba(255,255,255,0.35)' }} />
+                          <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: 'rgba(255,255,255,0.35)' }} />
+                          <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: 'rgba(255,255,255,0.35)' }} />
+                        </div>
+                      </div>
+
+                      <div style={{ padding: '2px 11px 6px', fontSize: '10.5px', fontWeight: 700, color: '#FFFFFF', letterSpacing: '-0.01em', flexShrink: 0 }}>
+                        Copenhagen · Pick your pace
+                      </div>
+
                       <div
                         style={{
-                          position: 'absolute',
-                          inset: 0,
-                          background: 'linear-gradient(180deg, transparent 52%, rgba(17,19,24,0.62) 100%)'
-                        }}
-                      />
-                      <span className="prtn-frosted-pill">White-Label · 20s Match</span>
-                      <span
-                        style={{
-                          position: 'absolute',
-                          bottom: '12px',
-                          left: '16px',
-                          fontSize: '13px',
-                          fontWeight: 600,
-                          color: '#FFFFFF'
+                          position: 'relative',
+                          flex: 1,
+                          minHeight: 0,
+                          display: 'grid',
+                          gridTemplateRows: '1fr 1fr',
+                          gap: '4px',
+                          padding: '0 7px'
                         }}
                       >
-                        Colourful Waterfront
-                      </span>
+                        <div style={{ position: 'relative', borderRadius: '12px', overflow: 'hidden' }}>
+                          <img
+                            src="/media/copenhagen/nyhavn-dawn.jpg"
+                            alt="Vibe Match Option A: Copenhagen Nyhavn colourful waterfront"
+                            style={{ objectPosition: '50% 44%' }}
+                          />
+                          <div
+                            style={{
+                              position: 'absolute',
+                              inset: 0,
+                              background: 'linear-gradient(180deg, transparent 54%, rgba(5,11,20,0.68) 100%)'
+                            }}
+                          />
+                          <span
+                            style={{
+                              position: 'absolute',
+                              bottom: '8px',
+                              left: '10px',
+                              fontSize: '10.5px',
+                              fontWeight: 700,
+                              color: '#FFFFFF'
+                            }}
+                          >
+                            Colourful Waterfront
+                          </span>
+                        </div>
+
+                        <div style={{ position: 'relative', borderRadius: '12px', overflow: 'hidden' }}>
+                          <img
+                            src="/media/copenhagen/torvehallerne.jpg"
+                            alt="Vibe Match Option B: Copenhagen Torvehallerne artisan food halls and markets"
+                            style={{ objectPosition: '78% 42%' }}
+                          />
+                          <div
+                            style={{
+                              position: 'absolute',
+                              inset: 0,
+                              background: 'linear-gradient(180deg, transparent 54%, rgba(5,11,20,0.72) 100%)'
+                            }}
+                          />
+                          <span
+                            style={{
+                              position: 'absolute',
+                              bottom: '8px',
+                              left: '10px',
+                              fontSize: '10.5px',
+                              fontWeight: 700,
+                              color: '#FFFFFF'
+                            }}
+                          >
+                            Artisan Food Halls
+                          </span>
+                        </div>
+
+                        {/* Centered VS Circle */}
+                        <div
+                          style={{
+                            position: 'absolute',
+                            top: '50%',
+                            left: '50%',
+                            transform: 'translate(-50%, -50%)',
+                            width: '28px',
+                            height: '28px',
+                            borderRadius: '50%',
+                            background: '#FFFFFF',
+                            color: '#222222',
+                            fontSize: '9px',
+                            fontWeight: 800,
+                            letterSpacing: '0.04em',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.32)'
+                          }}
+                        >
+                          VS
+                        </div>
+                      </div>
+
+                      <div className="prtn-app-homebar" style={{ background: 'rgba(255, 255, 255, 0.36)' }} />
                     </div>
 
-                    <div style={{ position: 'relative', overflow: 'hidden' }}>
-                      <img
-                        src="/media/copenhagen/torvehallerne.jpg"
-                        alt="Vibe Match Option B: Copenhagen Torvehallerne artisan food halls and markets"
-                      />
-                      <div
-                        style={{
-                          position: 'absolute',
-                          inset: 0,
-                          background: 'linear-gradient(180deg, transparent 52%, rgba(17,19,24,0.66) 100%)'
-                        }}
-                      />
-                      <span
-                        style={{
-                          position: 'absolute',
-                          bottom: '12px',
-                          left: '16px',
-                          fontSize: '13px',
-                          fontWeight: 600,
-                          color: '#FFFFFF'
-                        }}
-                      >
-                        Artisan Food Halls &amp; Markets
-                      </span>
-                    </div>
+                    {/* Secondary Peeking Result Screen (Crisp White Matched Reveal) */}
+                    <div className="prtn-app-screen is-secondary" aria-hidden="true">
+                      <div className="prtn-app-statusbar" style={{ color: '#222222' }}>
+                        <span>9:41</span>
+                        <span
+                          style={{
+                            fontSize: '7.5px',
+                            fontWeight: 800,
+                            color: '#047857',
+                            background: '#ECFDF5',
+                            padding: '2px 6px',
+                            borderRadius: '999px'
+                          }}
+                        >
+                          Matched
+                        </span>
+                      </div>
 
-                    {/* Crisp White VS Circle */}
-                    <div
-                      style={{
-                        position: 'absolute',
-                        top: '50%',
-                        left: '50%',
-                        transform: 'translate(-50%, -50%)',
-                        width: '38px',
-                        height: '38px',
-                        borderRadius: '50%',
-                        background: '#FFFFFF',
-                        color: '#222222',
-                        fontSize: '11px',
-                        fontWeight: 800,
-                        letterSpacing: '0.06em',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        boxShadow: '0 4px 16px rgba(0, 0, 0, 0.22)'
-                      }}
-                    >
-                      VS
+                      <div style={{ padding: '4px 8px 8px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minHeight: 0 }}>
+                        <div style={{ position: 'relative', height: '112px', borderRadius: '12px', overflow: 'hidden' }}>
+                          <img
+                            src="/media/copenhagen/latin-quarter.jpg"
+                            alt="Matched Copenhagen boutique neighbourhood stay preview"
+                          />
+                          <span
+                            style={{
+                              position: 'absolute',
+                              top: '6px',
+                              right: '6px',
+                              fontSize: '8px',
+                              fontWeight: 800,
+                              color: '#FFFFFF',
+                              background: 'rgba(4, 120, 87, 0.92)',
+                              padding: '2px 6px',
+                              borderRadius: '999px'
+                            }}
+                          >
+                            97% Match
+                          </span>
+                        </div>
+
+                        <div style={{ padding: '4px 4px 4px 54px', textAlign: 'right' }}>
+                          <div style={{ fontSize: '10px', fontWeight: 700, color: '#222222', lineHeight: 1.2 }}>
+                            Indre By Stay
+                          </div>
+                          <div style={{ fontSize: '8px', color: '#6A6A6A', marginTop: '3px', lineHeight: 1.35 }}>
+                            Upsell · Local Gems
+                          </div>
+                        </div>
+
+                        <div
+                          style={{
+                            alignSelf: 'flex-end',
+                            background: '#222222',
+                            color: '#FFFFFF',
+                            fontSize: '9px',
+                            fontWeight: 700,
+                            padding: '6px 12px',
+                            borderRadius: '999px',
+                            textAlign: 'center'
+                          }}
+                        >
+                          Book Direct →
+                        </div>
+                      </div>
+
+                      <div className="prtn-app-homebar" style={{ background: 'rgba(17, 19, 24, 0.16)' }} />
                     </div>
                   </div>
+
+                  <span className="prtn-stage-cta">Try live ↗</span>
                 </Link>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -896,122 +991,263 @@ const PartnerPage = () => {
               <article className="prtn-journey">
                 <Link
                   to="/destinations/london/south-bank#step-inside-3d"
-                  className="prtn-journey-media is-walk-collage"
-                  aria-label="Open live South Bank 3D Vibe Walk preview"
+                  className="prtn-mobile-stage"
+                  aria-label="Open live South Bank 3D Vibe Walk mobile preview"
                 >
-                  {/* 2x2 Quad Mosaic of Live South Bank 3D Vibe Walk Stops */}
-                  <div
-                    style={{
-                      position: 'relative',
-                      width: '100%',
-                      height: '100%',
-                      display: 'grid',
-                      gridTemplateColumns: '1fr 1fr',
-                      gridTemplateRows: '1fr 1fr',
-                      gap: '3px',
-                      background: '#FFFFFF'
-                    }}
-                  >
-                    <div style={{ position: 'relative', overflow: 'hidden' }}>
-                      <img
-                        src="/media/southbank/teleport/sea-containers_experience_2_preview.jpg?v=2"
-                        alt="Interactive 3D Vibe Walk Stop 01: Sea Containers Nautical Lobby"
-                      />
-                      <span
-                        className="prtn-walk-tile-pill"
-                        style={{ bottom: '8px', left: '10px' }}
-                      >
-                        01 · Nautical Lobby
-                      </span>
-                    </div>
-
-                    <div style={{ position: 'relative', overflow: 'hidden' }}>
-                      <img
-                        src="/media/southbank/teleport/sea-containers_experience_4_preview.jpg?v=2"
-                        alt="Interactive 3D Vibe Walk Stop 02: Agua Spa subterranean sanctuary"
-                      />
-                      <span
-                        className="prtn-walk-tile-pill"
-                        style={{ top: '10px', right: '10px' }}
-                      >
-                        02 · Agua Spa
-                      </span>
-                    </div>
-
-                    <div style={{ position: 'relative', overflow: 'hidden' }}>
-                      <img
-                        src="/media/southbank/teleport/sea-containers_experience_3_preview.jpg?v=2"
-                        alt="Interactive 3D Vibe Walk Stop 03: Tate Modern Stylized 3D interior"
-                      />
-                      <span
-                        className="prtn-walk-tile-pill"
-                        style={{ top: '8px', left: '10px' }}
-                      >
-                        03 · Tate Modern
-                      </span>
-                    </div>
-
-                    <div style={{ position: 'relative', overflow: 'hidden' }}>
-                      <img
-                        src="/media/southbank/teleport/sea-containers_experience_5_preview.jpg?v=2"
-                        alt="Interactive 3D Vibe Walk Stop 04: Leake Street Arches 3D graffiti tunnel"
-                      />
-                      <span
-                        className="prtn-walk-tile-pill"
-                        style={{ top: '8px', right: '10px' }}
-                      >
-                        04 · Leake Street
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Centered Travelvrse 3D Movement Joystick & Walk HUD */}
-                  <div className="prtn-walk-center-hud">
-                    <div className="prtn-walk-joystick" aria-hidden="true">
-                      <span className="prtn-walk-joystick-chev is-n">▲</span>
-                      <span className="prtn-walk-joystick-chev is-s">▼</span>
-                      <span className="prtn-walk-joystick-chev is-w">◄</span>
-                      <span className="prtn-walk-joystick-chev is-e">►</span>
-                      <div className="prtn-walk-joystick-knob">
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#050b14" strokeWidth="2.6">
-                          <circle cx="12" cy="12" r="3" />
-                          <path d="M12 2v4M12 18v4M2 12h4M18 12h4" strokeLinecap="round" />
-                        </svg>
-                      </div>
-                    </div>
-                    <span className="prtn-walk-cue-pill">
-                      <span className="prtn-walk-cue-dot" aria-hidden="true" />
-                      <span>Walk in 3D</span>
-                    </span>
-                  </div>
-
                   <span className="prtn-frosted-pill">White-Label · 3D Vibe Walk</span>
 
-                  {/* Frosted Floating Stop Strip */}
-                  <div className="prtn-walk-stop-strip">
-                    <div style={{ minWidth: 0 }}>
-                      <div className="prtn-walk-stop-kicker">
-                        Multi-Stop · Hotel &amp; Street
+                  <div className="prtn-stage-stack">
+                    {/* Primary Foreground Portrait 3D Mobile Viewport */}
+                    <div className="prtn-app-screen is-primary">
+                      <img
+                        src="/media/southbank/teleport/sea-containers_experience_2_preview.jpg?v=2"
+                        alt="Mobile 3D Vibe Walk preview inside Sea Containers Nautical Lobby"
+                        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectPosition: '36% center' }}
+                      />
+                      <div
+                        style={{
+                          position: 'absolute',
+                          inset: 0,
+                          background: 'linear-gradient(180deg, rgba(5,11,20,0.48) 0%, transparent 24%, transparent 54%, rgba(5,11,20,0.86) 100%)',
+                          pointerEvents: 'none'
+                        }}
+                      />
+
+                      {/* Overlaid Mobile 3D Status Bar */}
+                      <div
+                        className="prtn-app-statusbar"
+                        style={{ position: 'relative', zIndex: 2, color: '#FFFFFF' }}
+                      >
+                        <span>9:41</span>
+                        <span
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '4px',
+                            fontSize: '7.5px',
+                            fontWeight: 800,
+                            color: '#FFFFFF',
+                            background: 'rgba(5, 11, 20, 0.72)',
+                            border: '1px solid rgba(0, 229, 255, 0.5)',
+                            padding: '2px 7px',
+                            borderRadius: '999px'
+                          }}
+                        >
+                          <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#00E5FF' }} />
+                          3D LIVE
+                        </span>
                       </div>
-                      <div className="prtn-walk-stop-title">
-                        Interactive 3D Vibe Walks
+
+                      {/* Floating Amber Hotspot Beacon */}
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: '26%',
+                          right: '8px',
+                          zIndex: 3,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '5px',
+                          padding: '3px 8px',
+                          borderRadius: '999px',
+                          background: 'rgba(5, 11, 20, 0.78)',
+                          border: '1px solid rgba(245, 158, 11, 0.7)',
+                          color: '#FFFFFF',
+                          fontSize: '8px',
+                          fontWeight: 700,
+                          letterSpacing: '0.06em',
+                          textTransform: 'uppercase',
+                          pointerEvents: 'none'
+                        }}
+                      >
+                        <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#f59e0b', boxShadow: '0 0 7px #f59e0b' }} />
+                        Real Vibe · Lobby
+                      </span>
+
+                      {/* Thumb-Zone Travelvrse 3D Movement Joystick */}
+                      <div
+                        style={{
+                          position: 'absolute',
+                          bottom: '64px',
+                          left: '10px',
+                          zIndex: 4,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                          pointerEvents: 'none'
+                        }}
+                      >
+                        <div className="prtn-walk-joystick is-mobile-ui" aria-hidden="true">
+                          <span className="prtn-walk-joystick-chev is-n">▲</span>
+                          <span className="prtn-walk-joystick-chev is-s">▼</span>
+                          <span className="prtn-walk-joystick-chev is-w">◄</span>
+                          <span className="prtn-walk-joystick-chev is-e">►</span>
+                          <div className="prtn-walk-joystick-knob">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#050b14" strokeWidth="2.6">
+                              <circle cx="12" cy="12" r="3" />
+                              <path d="M12 2v4M12 18v4M2 12h4M18 12h4" strokeLinecap="round" />
+                            </svg>
+                          </div>
+                        </div>
+                        <span
+                          className="prtn-walk-cue-pill"
+                          style={{ fontSize: '8.5px', padding: '4px 8px' }}
+                        >
+                          <span className="prtn-walk-cue-dot" aria-hidden="true" />
+                          <span>Walk in 3D</span>
+                        </span>
                       </div>
+
+                      {/* Bottom 4-Stop Mobile Thumbnail Switcher Strip */}
+                      <div
+                        style={{
+                          position: 'absolute',
+                          bottom: '14px',
+                          left: '8px',
+                          right: '8px',
+                          zIndex: 3,
+                          display: 'grid',
+                          gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+                          gap: '4px'
+                        }}
+                      >
+                        {[
+                          { label: '01 Lobby', img: '/media/southbank/teleport/sea-containers_experience_2_preview.jpg?v=2', active: true },
+                          { label: '02 Spa', img: '/media/southbank/teleport/sea-containers_experience_4_preview.jpg?v=2' },
+                          { label: '03 Tate', img: '/media/southbank/teleport/sea-containers_experience_3_preview.jpg?v=2' },
+                          { label: '04 Leake', img: '/media/southbank/teleport/sea-containers_experience_5_preview.jpg?v=2' }
+                        ].map((tile) => (
+                          <div
+                            key={tile.label}
+                            style={{
+                              position: 'relative',
+                              height: '38px',
+                              borderRadius: '7px',
+                              overflow: 'hidden',
+                              border: tile.active ? '1.5px solid #00E5FF' : '1px solid rgba(255,255,255,0.28)'
+                            }}
+                          >
+                            <img src={tile.img} alt={tile.label} />
+                            <span
+                              style={{
+                                position: 'absolute',
+                                inset: 'auto 0 0 0',
+                                background: 'linear-gradient(180deg, transparent 0%, rgba(5,11,20,0.86) 100%)',
+                                color: '#FFFFFF',
+                                fontSize: '7px',
+                                fontWeight: 700,
+                                padding: '5px 3px 2px',
+                                textAlign: 'center',
+                                whiteSpace: 'nowrap',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis'
+                              }}
+                            >
+                              {tile.label}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div
+                        className="prtn-app-homebar"
+                        style={{
+                          position: 'absolute',
+                          bottom: '5px',
+                          left: '50%',
+                          transform: 'translateX(-50%)',
+                          margin: 0,
+                          zIndex: 4,
+                          background: 'rgba(255, 255, 255, 0.36)'
+                        }}
+                      />
                     </div>
-                    <span
-                      style={{
-                        fontSize: '11.5px',
-                        fontWeight: 700,
-                        background: '#222222',
-                        color: '#FFFFFF',
-                        padding: '7px 13px',
-                        borderRadius: '999px',
-                        whiteSpace: 'nowrap',
-                        flexShrink: 0
-                      }}
-                    >
-                      Explore ↗
-                    </span>
+
+                    {/* Secondary Peeking Mobile Screen (Additional 3D Stops) */}
+                    <div className="prtn-app-screen is-secondary is-dark" aria-hidden="true">
+                      <div className="prtn-app-statusbar" style={{ color: '#FFFFFF' }}>
+                        <span>9:41</span>
+                        <span
+                          style={{
+                            fontSize: '7.5px',
+                            fontWeight: 700,
+                            color: '#67E8F9',
+                            background: 'rgba(0, 229, 255, 0.14)',
+                            border: '1px solid rgba(0, 229, 255, 0.36)',
+                            padding: '2px 6px',
+                            borderRadius: '999px'
+                          }}
+                        >
+                          Stop 04
+                        </span>
+                      </div>
+
+                      <div style={{ flex: 1, minHeight: 0, padding: '2px 7px 6px', display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                        <div style={{ position: 'relative', flex: 1, borderRadius: '10px', overflow: 'hidden' }}>
+                          <img
+                            src="/media/southbank/teleport/sea-containers_experience_5_preview.jpg?v=2"
+                            alt="Leake Street 3D tunnel mobile preview"
+                          />
+                          <span
+                            style={{
+                              position: 'absolute',
+                              bottom: '6px',
+                              right: '7px',
+                              fontSize: '8.5px',
+                              fontWeight: 700,
+                              color: '#FFFFFF',
+                              background: 'rgba(5, 11, 20, 0.78)',
+                              padding: '2px 7px',
+                              borderRadius: '999px'
+                            }}
+                          >
+                            Leake Street 3D
+                          </span>
+                        </div>
+
+                        <div style={{ position: 'relative', flex: 1, borderRadius: '10px', overflow: 'hidden' }}>
+                          <img
+                            src="/media/southbank/teleport/sea-containers_experience_4_preview.jpg?v=2"
+                            alt="Agua Spa 3D sanctuary mobile preview"
+                          />
+                          <span
+                            style={{
+                              position: 'absolute',
+                              bottom: '6px',
+                              right: '7px',
+                              fontSize: '8.5px',
+                              fontWeight: 700,
+                              color: '#FFFFFF',
+                              background: 'rgba(5, 11, 20, 0.78)',
+                              padding: '2px 7px',
+                              borderRadius: '999px'
+                            }}
+                          >
+                            Agua Spa 3D
+                          </span>
+                        </div>
+
+                        <div
+                          style={{
+                            background: 'rgba(255, 255, 255, 0.12)',
+                            color: '#FFFFFF',
+                            fontSize: '9px',
+                            fontWeight: 700,
+                            padding: '6px 10px 6px 46px',
+                            borderRadius: '999px',
+                            textAlign: 'center',
+                            border: '1px solid rgba(255, 255, 255, 0.18)'
+                          }}
+                        >
+                          Next Walk →
+                        </div>
+                      </div>
+
+                      <div className="prtn-app-homebar" style={{ background: 'rgba(255, 255, 255, 0.34)' }} />
+                    </div>
                   </div>
+
+                  <span className="prtn-stage-cta">Explore 3D ↗</span>
                 </Link>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -1115,7 +1351,7 @@ const PartnerPage = () => {
             {/* OPEN BORDERLESS BUSINESS INTELLIGENCE COLUMN */}
             <div>
               <div className="prtn-eyebrow" style={{ marginBottom: '10px' }}>
-                Atmosvibe Intelligence
+                Intelligence
               </div>
               <h2 className="prtn-h2" style={{ marginBottom: '26px' }}>
                 Actionable business intelligence from every match
@@ -1210,7 +1446,7 @@ const PartnerPage = () => {
                 {[
                   'White-label Vibe Match and Vibe Walk configured for your brand',
                   'Direct booking and room or excursion upsell links built in',
-                  'Atmosvibe intent and neighbourhood benchmarking dashboard'
+                  'Intent and neighbourhood benchmarking dashboard'
                 ].map((line) => (
                   <div key={line} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <Check size={16} strokeWidth={2.2} style={{ color: '#222222', flexShrink: 0 }} />

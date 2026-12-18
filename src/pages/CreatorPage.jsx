@@ -31,6 +31,37 @@ const CREATOR_PILLARS = [
   }
 ];
 
+const SUNLIT_SCOUT_DROPS = [
+  {
+    badge: 'South Bank · SE1',
+    title: 'Queen’s Walk & Riverfront',
+    subtitle: 'Curated by @AlexCulture · 20s Vibe Match',
+    image: '/media/southbank/southbank-hero-sunlit.jpg?v=3',
+    to: '/vibe-match/south-bank'
+  },
+  {
+    badge: 'Richmond · TW9',
+    title: 'Brewers Lane & Blossom Passage',
+    subtitle: 'Village boutiques & riverside calm',
+    image: '/media/london/richmond/brewers-lane-tw9.jpg',
+    to: '/destinations/london/richmond'
+  },
+  {
+    badge: 'Waterloo · SE1',
+    title: 'Lower Marsh Street Market',
+    subtitle: 'Zero-chain lunch spots & cafés',
+    image: '/media/southbank/pull-hidden-lanes.jpg?v=2',
+    to: '/destinations/london/south-bank/places/lower-marsh-se1'
+  },
+  {
+    badge: 'Copenhagen · Indre By',
+    title: 'Torvehallerne & Nyhavn',
+    subtitle: '20s international Vibe Match',
+    image: '/media/copenhagen/torvehallerne.jpg',
+    to: '/pull/copenhagen'
+  }
+];
+
 const CreatorPage = () => {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -77,10 +108,7 @@ const CreatorPage = () => {
       </Helmet>
 
       <div className="prtn-page">
-        <section
-          className="prtn-hero"
-          style={{ minHeight: '78vh', display: 'flex', alignItems: 'center' }}
-        >
+        <section className="prtn-hero">
           <div className="prtn-container prtn-signup-grid" style={{ alignItems: 'center' }}>
             {/* LEFT COLUMN: BORDERLESS HAIRLINE CREATOR PITCH */}
             <div>
@@ -239,6 +267,38 @@ const CreatorPage = () => {
                   </p>
                 </div>
               )}
+            </div>
+          </div>
+        </section>
+
+        {/* BORDERLESS SUNLIT SCOUT DROPS SHOWCASE */}
+        <section className="prtn-section" style={{ paddingBottom: 'clamp(4rem, 7vw, 5.75rem)' }}>
+          <div className="prtn-container">
+            <div style={{ maxWidth: '720px', marginBottom: '32px' }}>
+              <div className="prtn-eyebrow" style={{ marginBottom: '10px' }}>
+                Live Scout Drops
+              </div>
+              <h2 className="prtn-h2">
+                See what verified neighbourhood curation looks like
+              </h2>
+              <p className="prtn-lead">
+                Every scout drop pairs bright, on-the-ground local photography with timed recommendations and interactive Vibe Matches.
+              </p>
+            </div>
+
+            <div className="prtn-drops-grid">
+              {SUNLIT_SCOUT_DROPS.map((drop) => (
+                <Link key={drop.title} to={drop.to} className="prtn-drop-card">
+                  <div className="prtn-drop-media">
+                    <img src={drop.image} alt={`${drop.title} — ${drop.badge}`} />
+                    <span className="prtn-frosted-pill">{drop.badge}</span>
+                  </div>
+                  <div>
+                    <h3 className="prtn-drop-title">{drop.title}</h3>
+                    <p className="prtn-drop-sub">{drop.subtitle}</p>
+                  </div>
+                </Link>
+              ))}
             </div>
           </div>
         </section>

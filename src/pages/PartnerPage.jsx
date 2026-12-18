@@ -327,149 +327,357 @@ const PartnerPage = () => {
 
             {/* RIGHT COLUMN: BRUSHED TITANIUM MOBILE WHITE-LABEL PREVIEW */}
             <div style={{ display: 'flex', justifyContent: 'center', position: 'relative', padding: '4px 0' }}>
-              <div
-                aria-label="White-label mobile Vibe Match preview"
-                style={{
-                  position: 'relative',
-                  width: '100%',
-                  maxWidth: '286px',
-                  aspectRatio: '9 / 17.5',
-                  borderRadius: '38px',
-                  padding: '9px',
-                  background: 'linear-gradient(145deg, #3a3f4a 0%, #1c1f26 48%, #2e333d 100%)',
-                  boxShadow: '0 24px 54px rgba(17, 19, 24, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.25)'
-                }}
-              >
-                <div
-                  style={{
-                    position: 'relative',
-                    width: '100%',
-                    height: '100%',
-                    borderRadius: '30px',
-                    overflow: 'hidden',
-                    background: '#0b0d10',
-                    display: 'flex',
-                    flexDirection: 'column'
-                  }}
-                >
-                  {/* Dynamic Island + White-Label Brand Header */}
+              <div className="prtn-iphone-chassis" aria-label="White-label mobile Vibe Match preview">
+                <div className="prtn-iphone-screen">
+                  {/* Dynamic Island + White-Label Brand Status Pill */}
+                  <div className="prtn-iphone-island">
+                    <span
+                      style={{
+                        fontSize: '9.5px',
+                        fontWeight: 800,
+                        letterSpacing: '0.1em',
+                        color: '#f8fafc',
+                        textTransform: 'uppercase',
+                        whiteSpace: 'nowrap'
+                      }}
+                    >
+                      Your Brand
+                    </span>
+                    <span
+                      style={{
+                        fontSize: '8.5px',
+                        fontWeight: 800,
+                        letterSpacing: '0.06em',
+                        color: '#06120e',
+                        background: '#6ee7b7',
+                        padding: '2px 7px',
+                        borderRadius: '999px',
+                        textTransform: 'uppercase',
+                        whiteSpace: 'nowrap'
+                      }}
+                    >
+                      White-Label
+                    </span>
+                  </div>
+
+                  {/* OLED Content Container */}
                   <div
                     style={{
-                      padding: '10px 14px',
-                      background: '#0b0d10',
+                      flex: 1,
+                      padding: '48px 10px 20px 10px',
+                      boxSizing: 'border-box',
                       display: 'flex',
                       flexDirection: 'column',
-                      alignItems: 'center',
-                      gap: '8px',
-                      flexShrink: 0
+                      background: '#080d16',
+                      minHeight: 0
                     }}
                   >
-                    <div
-                      style={{
-                        width: '68px',
-                        height: '16px',
-                        borderRadius: '999px',
-                        background: '#000000',
-                        border: '1px solid rgba(255,255,255,0.08)'
-                      }}
-                    />
-                    <div style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.14em', color: '#f8f7f4', textTransform: 'uppercase' }}>
-                        Your Brand
-                      </span>
-                      <span
+                    {/* Header Strip + 4-Beat Progress */}
+                    <div style={{ flexShrink: 0, padding: '2px 4px 10px 4px' }}>
+                      <div
                         style={{
-                          fontSize: '9.5px',
-                          fontWeight: 700,
-                          letterSpacing: '0.06em',
-                          color: '#222222',
-                          background: '#FFFFFF',
-                          padding: '2px 8px',
-                          borderRadius: '999px',
-                          textTransform: 'uppercase'
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: '8px',
+                          marginBottom: '7px'
                         }}
                       >
-                        White-Label
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Mobile Split Duel Screen */}
-                  <div style={{ position: 'relative', flex: 1, display: 'grid', gridTemplateRows: '1fr 1fr', gap: '3px', padding: '0 8px' }}>
-                    <div style={{ position: 'relative', borderRadius: '14px', overflow: 'hidden' }}>
-                      <img
-                        src="/media/southbank/southbank-hero-sunlit.jpg?v=3"
-                        alt="White-label Vibe Match sunlit Queen's Walk option"
-                        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                      />
-                      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,13,16,0.08) 0%, rgba(11,13,16,0.74) 100%)' }} />
-                      <span style={{ position: 'absolute', bottom: '10px', left: '12px', fontSize: '12px', fontWeight: 600, color: '#ffffff' }}>
-                        Sunlit Riverfront Walk
-                      </span>
-                    </div>
-
-                    <div style={{ position: 'relative', borderRadius: '14px', overflow: 'hidden' }}>
-                      <img
-                        src="/media/southbank/pull-rooftop-buzz.jpg?v=2"
-                        alt="White-label Vibe Match evening rooftop option"
-                        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                      />
-                      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,13,16,0.10) 0%, rgba(11,13,16,0.78) 100%)' }} />
-                      <span style={{ position: 'absolute', bottom: '10px', left: '12px', fontSize: '12px', fontWeight: 600, color: '#ffffff' }}>
-                        Golden Hour Views
-                      </span>
-                    </div>
-
-                    {/* Crisp Neutral VS Pill */}
-                    <div
-                      style={{
-                        position: 'absolute',
-                        top: '50%',
-                        left: '50%',
-                        transform: 'translate(-50%, -50%)',
-                        width: '32px',
-                        height: '32px',
-                        borderRadius: '50%',
-                        background: '#FFFFFF',
-                        border: '1px solid rgba(17, 19, 24, 0.14)',
-                        color: '#222222',
-                        fontSize: '10px',
-                        fontWeight: 800,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.25)'
-                      }}
-                    >
-                      VS
-                    </div>
-                  </div>
-
-                  {/* Bottom Mobile Signal Bar */}
-                  <div style={{ padding: '10px 10px 14px 10px', background: '#0b0d10', flexShrink: 0 }}>
-                    <div
-                      style={{
-                        background: '#171b22',
-                        border: '1px solid rgba(255, 255, 255, 0.1)',
-                        borderRadius: '12px',
-                        padding: '8px 10px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: '8px'
-                      }}
-                    >
-                      <div>
-                        <div style={{ fontSize: '9px', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(248, 247, 244, 0.54)' }}>
-                          Atmosvibe Intent Captured
-                        </div>
-                        <div style={{ fontSize: '11px', fontWeight: 600, color: '#f8f7f4', marginTop: '1px' }}>
-                          Matched Stay · Upsell · Local Gem
+                        <span
+                          style={{
+                            fontSize: '10px',
+                            fontWeight: 700,
+                            letterSpacing: '0.07em',
+                            textTransform: 'uppercase',
+                            color: 'rgba(226, 232, 240, 0.8)'
+                          }}
+                        >
+                          Richmond · Beat 01
+                        </span>
+                        <div style={{ display: 'flex', alignItems: 'center', flex: 1, maxWidth: '126px' }}>
+                          {[1, 2, 3, 4].map((num, idx) => {
+                            const isActive = idx === 0;
+                            return (
+                              <React.Fragment key={num}>
+                                <div
+                                  style={{
+                                    width: isActive ? '18px' : '15px',
+                                    height: isActive ? '18px' : '15px',
+                                    borderRadius: '50%',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    fontSize: '9px',
+                                    fontWeight: 800,
+                                    background: isActive ? '#ffffff' : 'rgba(255, 255, 255, 0.08)',
+                                    color: isActive ? '#04101d' : 'rgba(255, 255, 255, 0.45)',
+                                    border: isActive
+                                      ? '1.5px solid rgba(56, 189, 248, 0.7)'
+                                      : '1px solid rgba(255, 255, 255, 0.16)'
+                                  }}
+                                >
+                                  {num}
+                                </div>
+                                {idx < 3 && (
+                                  <div
+                                    style={{
+                                      flex: 1,
+                                      height: '2px',
+                                      margin: '0 3px',
+                                      background: 'rgba(255, 255, 255, 0.16)'
+                                    }}
+                                  />
+                                )}
+                              </React.Fragment>
+                            );
+                          })}
                         </div>
                       </div>
-                      <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10B981', flexShrink: 0 }} />
+                      <div
+                        style={{
+                          fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                          fontSize: '14.5px',
+                          fontWeight: 700,
+                          color: '#ffffff',
+                          lineHeight: 1.25
+                        }}
+                      >
+                        Which pace of stay feels like you?
+                      </div>
+                    </div>
+
+                    {/* Interactive Crisp Visual Duel Plates */}
+                    <div
+                      className="prtn-iphone-duel"
+                      style={{
+                        position: 'relative',
+                        flex: 1,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '8px',
+                        minHeight: 0
+                      }}
+                    >
+                      <Link
+                        to="/vibe-match/richmond?autostart=1&ref=partner_phone"
+                        className="prtn-iphone-plate"
+                      >
+                        <img
+                          src="/media/london/richmond/b2-right.jpg"
+                          alt="White-label Vibe Match Richmond Hill and Thames golden meadows option"
+                          style={{ objectPosition: 'left center' }}
+                        />
+                        <div
+                          style={{
+                            position: 'absolute',
+                            inset: 0,
+                            background: 'linear-gradient(180deg, rgba(5,8,15,0.04) 0%, transparent 50%, rgba(5,8,15,0.72) 100%)'
+                          }}
+                        />
+                        <div
+                          style={{
+                            position: 'absolute',
+                            inset: '10px 12px 11px 12px',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'space-between',
+                            pointerEvents: 'none'
+                          }}
+                        >
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                            <span
+                              style={{
+                                fontSize: '9.5px',
+                                fontWeight: 700,
+                                color: '#ffffff',
+                                background: 'rgba(8, 12, 20, 0.52)',
+                                border: '1px solid rgba(255, 255, 255, 0.18)',
+                                padding: '3px 8px',
+                                borderRadius: '999px',
+                                backdropFilter: 'blur(8px)'
+                              }}
+                            >
+                              Iconic · Hilltop View
+                            </span>
+                            <span
+                              className="prtn-iphone-pick"
+                              style={{
+                                fontSize: '10px',
+                                fontWeight: 700,
+                                color: '#04101d',
+                                background: '#ffffff',
+                                padding: '2px 8px',
+                                borderRadius: '999px'
+                              }}
+                            >
+                              Try →
+                            </span>
+                          </div>
+                          <div>
+                            <div
+                              style={{
+                                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                                fontSize: '16px',
+                                fontWeight: 700,
+                                color: '#ffffff',
+                                lineHeight: 1.15
+                              }}
+                            >
+                              Richmond Hill &amp; Thames
+                            </div>
+                            <div style={{ fontSize: '11px', color: 'rgba(241, 245, 249, 0.92)', marginTop: '2px' }}>
+                              Golden meadows, river bends &amp; hilltop views
+                            </div>
+                          </div>
+                        </div>
+                      </Link>
+
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          position: 'absolute',
+                          top: '50%',
+                          left: '50%',
+                          transform: 'translate(-50%, -50%)',
+                          zIndex: 10,
+                          width: '32px',
+                          height: '32px',
+                          borderRadius: '50%',
+                          background: '#0b1322',
+                          border: '1.5px solid rgba(56, 189, 248, 0.52)',
+                          color: '#ffffff',
+                          fontSize: '10px',
+                          fontWeight: 800,
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          pointerEvents: 'none',
+                          boxShadow: '0 4px 14px rgba(0, 0, 0, 0.65)'
+                        }}
+                      >
+                        VS
+                      </span>
+
+                      <Link
+                        to="/vibe-match/richmond?autostart=1&ref=partner_phone"
+                        className="prtn-iphone-plate"
+                      >
+                        <img
+                          src="/media/london/richmond/brewers-lane-tw9.jpg"
+                          alt="White-label Vibe Match Richmond Georgian blossom lane option"
+                        />
+                        <div
+                          style={{
+                            position: 'absolute',
+                            inset: 0,
+                            background: 'linear-gradient(180deg, rgba(5,8,15,0.04) 0%, transparent 50%, rgba(5,8,15,0.72) 100%)'
+                          }}
+                        />
+                        <div
+                          style={{
+                            position: 'absolute',
+                            inset: '10px 12px 11px 12px',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'space-between',
+                            pointerEvents: 'none'
+                          }}
+                        >
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                            <span
+                              style={{
+                                fontSize: '9.5px',
+                                fontWeight: 700,
+                                color: '#ffffff',
+                                background: 'rgba(8, 12, 20, 0.52)',
+                                border: '1px solid rgba(255, 255, 255, 0.18)',
+                                padding: '3px 8px',
+                                borderRadius: '999px',
+                                backdropFilter: 'blur(8px)'
+                              }}
+                            >
+                              Insider · Village Lane
+                            </span>
+                            <span
+                              className="prtn-iphone-pick"
+                              style={{
+                                fontSize: '10px',
+                                fontWeight: 700,
+                                color: '#04101d',
+                                background: '#ffffff',
+                                padding: '2px 8px',
+                                borderRadius: '999px'
+                              }}
+                            >
+                              Try →
+                            </span>
+                          </div>
+                          <div>
+                            <div
+                              style={{
+                                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                                fontSize: '16px',
+                                fontWeight: 700,
+                                color: '#ffffff',
+                                lineHeight: 1.15
+                              }}
+                            >
+                              Georgian Blossom Lanes
+                            </div>
+                            <div style={{ fontSize: '11px', color: 'rgba(241, 245, 249, 0.92)', marginTop: '2px' }}>
+                              Brewers Lane boutiques &amp; independent cafés
+                            </div>
+                          </div>
+                        </div>
+                      </Link>
+                    </div>
+
+                    {/* Bottom Live Intent Signal Strip */}
+                    <div style={{ paddingTop: '9px', flexShrink: 0 }}>
+                      <div
+                        style={{
+                          background: '#111827',
+                          border: '1px solid rgba(255, 255, 255, 0.12)',
+                          borderRadius: '12px',
+                          padding: '8px 11px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: '8px'
+                        }}
+                      >
+                        <div>
+                          <div
+                            style={{
+                              fontSize: '8.5px',
+                              fontWeight: 700,
+                              letterSpacing: '0.1em',
+                              textTransform: 'uppercase',
+                              color: '#7dd3fc'
+                            }}
+                          >
+                            Intent Captured
+                          </div>
+                          <div style={{ fontSize: '11px', fontWeight: 700, color: '#ffffff', marginTop: '1px' }}>
+                            Matched Stay · Room Upsell · Local Gem
+                          </div>
+                        </div>
+                        <span
+                          style={{
+                            width: '8px',
+                            height: '8px',
+                            borderRadius: '50%',
+                            background: '#34d399',
+                            boxShadow: '0 0 8px rgba(52, 211, 153, 0.85)',
+                            flexShrink: 0
+                          }}
+                        />
+                      </div>
                     </div>
                   </div>
+
+                  {/* Bottom iOS Home Indicator */}
+                  <div className="prtn-iphone-home-bar" />
                 </div>
               </div>
             </div>
@@ -571,9 +779,9 @@ const PartnerPage = () => {
               {/* JOURNEY 01: VIBE MATCH */}
               <article className="prtn-journey">
                 <Link
-                  to="/vibe-match/south-bank?autostart=1&ref=partner_card"
+                  to="/vibe-match/copenhagen?autostart=1&ref=partner_card"
                   className="prtn-journey-media"
-                  aria-label="Open live South Bank Vibe Match"
+                  aria-label="Open live Copenhagen Vibe Match"
                 >
                   <div
                     style={{
@@ -588,14 +796,14 @@ const PartnerPage = () => {
                   >
                     <div style={{ position: 'relative', overflow: 'hidden' }}>
                       <img
-                        src="/media/southbank/pull-hidden-lanes.jpg?v=2"
-                        alt="Vibe Match Option A: Sunny independent local market"
+                        src="/media/copenhagen/nyhavn-dawn.jpg"
+                        alt="Vibe Match Option A: Copenhagen Nyhavn colourful waterfront"
                       />
                       <div
                         style={{
                           position: 'absolute',
                           inset: 0,
-                          background: 'linear-gradient(180deg, rgba(17,19,24,0.06) 0%, rgba(17,19,24,0.72) 100%)'
+                          background: 'linear-gradient(180deg, transparent 52%, rgba(17,19,24,0.62) 100%)'
                         }}
                       />
                       <span className="prtn-frosted-pill">White-Label · 20s Match</span>
@@ -609,20 +817,20 @@ const PartnerPage = () => {
                           color: '#FFFFFF'
                         }}
                       >
-                        Lower Marsh Local Market
+                        Colourful Waterfront
                       </span>
                     </div>
 
                     <div style={{ position: 'relative', overflow: 'hidden' }}>
                       <img
-                        src="/media/southbank/pull-rooftop-buzz.jpg?v=2"
-                        alt="Vibe Match Option B: Evening rooftop and St Paul's skyline"
+                        src="/media/copenhagen/torvehallerne.jpg"
+                        alt="Vibe Match Option B: Copenhagen Torvehallerne artisan food halls and markets"
                       />
                       <div
                         style={{
                           position: 'absolute',
                           inset: 0,
-                          background: 'linear-gradient(180deg, rgba(17,19,24,0.08) 0%, rgba(17,19,24,0.76) 100%)'
+                          background: 'linear-gradient(180deg, transparent 52%, rgba(17,19,24,0.66) 100%)'
                         }}
                       />
                       <span
@@ -635,7 +843,7 @@ const PartnerPage = () => {
                           color: '#FFFFFF'
                         }}
                       >
-                        Golden Hour Roof &amp; Views
+                        Artisan Food Halls &amp; Markets
                       </span>
                     </div>
 
@@ -675,7 +883,7 @@ const PartnerPage = () => {
                   </div>
 
                   <Link
-                    to="/vibe-match/south-bank?autostart=1&ref=partner_card"
+                    to="/vibe-match/copenhagen?autostart=1&ref=partner_card"
                     className="prtn-text-link"
                   >
                     <span>Experience Vibe Match live</span>
@@ -688,47 +896,105 @@ const PartnerPage = () => {
               <article className="prtn-journey">
                 <Link
                   to="/destinations/london/south-bank#step-inside-3d"
-                  className="prtn-journey-media"
-                  aria-label="Open live South Bank 3D Vibe Walk"
+                  className="prtn-journey-media is-walk-collage"
+                  aria-label="Open live South Bank 3D Vibe Walk preview"
                 >
-                  <img
-                    src="/media/southbank/southbank-hero-sunlit.jpg?v=3"
-                    alt="Sunlit South Bank riverfront terrace and Sea Containers Vibe Walk preview"
-                  />
+                  {/* 2x2 Quad Mosaic of Live South Bank 3D Vibe Walk Stops */}
                   <div
                     style={{
-                      position: 'absolute',
-                      inset: 0,
-                      background: 'linear-gradient(180deg, rgba(17,19,24,0.04) 0%, rgba(17,19,24,0.12) 48%, rgba(17,19,24,0.72) 100%)'
-                    }}
-                  />
-                  <span className="prtn-frosted-pill">White-Label · Interactive Walk</span>
-
-                  {/* Frosted Floating Stop Strip */}
-                  <div
-                    style={{
-                      position: 'absolute',
-                      bottom: '14px',
-                      left: '14px',
-                      right: '14px',
-                      display: 'flex',
-                      gap: '10px',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      background: 'rgba(255, 255, 255, 0.94)',
-                      borderRadius: '14px',
-                      padding: '10px 14px',
-                      backdropFilter: 'blur(10px)',
-                      WebkitBackdropFilter: 'blur(10px)',
-                      boxShadow: '0 4px 16px rgba(0, 0, 0, 0.14)'
+                      position: 'relative',
+                      width: '100%',
+                      height: '100%',
+                      display: 'grid',
+                      gridTemplateColumns: '1fr 1fr',
+                      gridTemplateRows: '1fr 1fr',
+                      gap: '3px',
+                      background: '#FFFFFF'
                     }}
                   >
-                    <div style={{ minWidth: 0 }}>
-                      <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.08em', color: '#6A6A6A', textTransform: 'uppercase' }}>
-                        4 Public Stops · Hotel &amp; Street
+                    <div style={{ position: 'relative', overflow: 'hidden' }}>
+                      <img
+                        src="/media/southbank/teleport/sea-containers_experience_2_preview.jpg?v=2"
+                        alt="Interactive 3D Vibe Walk Stop 01: Sea Containers Nautical Lobby"
+                      />
+                      <span
+                        className="prtn-walk-tile-pill"
+                        style={{ bottom: '8px', left: '10px' }}
+                      >
+                        01 · Nautical Lobby
+                      </span>
+                    </div>
+
+                    <div style={{ position: 'relative', overflow: 'hidden' }}>
+                      <img
+                        src="/media/southbank/teleport/sea-containers_experience_4_preview.jpg?v=2"
+                        alt="Interactive 3D Vibe Walk Stop 02: Agua Spa subterranean sanctuary"
+                      />
+                      <span
+                        className="prtn-walk-tile-pill"
+                        style={{ top: '10px', right: '10px' }}
+                      >
+                        02 · Agua Spa
+                      </span>
+                    </div>
+
+                    <div style={{ position: 'relative', overflow: 'hidden' }}>
+                      <img
+                        src="/media/southbank/teleport/sea-containers_experience_3_preview.jpg?v=2"
+                        alt="Interactive 3D Vibe Walk Stop 03: Tate Modern Stylized 3D interior"
+                      />
+                      <span
+                        className="prtn-walk-tile-pill"
+                        style={{ top: '8px', left: '10px' }}
+                      >
+                        03 · Tate Modern
+                      </span>
+                    </div>
+
+                    <div style={{ position: 'relative', overflow: 'hidden' }}>
+                      <img
+                        src="/media/southbank/teleport/sea-containers_experience_5_preview.jpg?v=2"
+                        alt="Interactive 3D Vibe Walk Stop 04: Leake Street Arches 3D graffiti tunnel"
+                      />
+                      <span
+                        className="prtn-walk-tile-pill"
+                        style={{ top: '8px', right: '10px' }}
+                      >
+                        04 · Leake Street
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Centered Travelvrse 3D Movement Joystick & Walk HUD */}
+                  <div className="prtn-walk-center-hud">
+                    <div className="prtn-walk-joystick" aria-hidden="true">
+                      <span className="prtn-walk-joystick-chev is-n">▲</span>
+                      <span className="prtn-walk-joystick-chev is-s">▼</span>
+                      <span className="prtn-walk-joystick-chev is-w">◄</span>
+                      <span className="prtn-walk-joystick-chev is-e">►</span>
+                      <div className="prtn-walk-joystick-knob">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#050b14" strokeWidth="2.6">
+                          <circle cx="12" cy="12" r="3" />
+                          <path d="M12 2v4M12 18v4M2 12h4M18 12h4" strokeLinecap="round" />
+                        </svg>
                       </div>
-                      <div style={{ fontSize: '13px', fontWeight: 700, color: '#222222', marginTop: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                        Sea Containers &amp; South Bank
+                    </div>
+                    <span className="prtn-walk-cue-pill">
+                      <span className="prtn-walk-cue-dot" aria-hidden="true" />
+                      <span>Walk in 3D</span>
+                    </span>
+                  </div>
+
+                  <span className="prtn-frosted-pill">White-Label · 3D Vibe Walk</span>
+
+                  {/* Frosted Floating Stop Strip */}
+                  <div className="prtn-walk-stop-strip">
+                    <div style={{ minWidth: 0 }}>
+                      <div className="prtn-walk-stop-kicker">
+                        Multi-Stop · Hotel &amp; Street
+                      </div>
+                      <div className="prtn-walk-stop-title">
+                        Interactive 3D Vibe Walks
                       </div>
                     </div>
                     <span
@@ -753,7 +1019,7 @@ const PartnerPage = () => {
                     <div className="prtn-journey-kicker">Journey 02</div>
                     <h3 className="prtn-journey-title">Vibe Walk</h3>
                     <p className="prtn-journey-desc">
-                      Let guests step inside your property, ship or surrounding neighbourhood before they book. Pair your standout rooms, lobbies and rooftops with real local stops to build pre-booking confidence.
+                      Let guests step inside your property, ship or surrounding neighbourhood before they book. Pair your lobbies, rooftop and standout experiences with real local stops to build pre-booking confidence.
                     </p>
                   </div>
 

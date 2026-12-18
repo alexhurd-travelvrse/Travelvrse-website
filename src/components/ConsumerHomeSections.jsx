@@ -844,15 +844,24 @@ export default function ConsumerHomeSections() {
               </div>
             </div>
 
-            <div
+            <button
+              type="button"
+              onClick={() => openHome3DScene('sea-containers-lobby', 'home_hero_frame')}
+              aria-label="Open interactive 3D South Bank Vibe Walk"
               style={{
                 position: 'relative',
+                width: '100%',
                 borderRadius: '18px',
                 overflow: 'hidden',
-                border: '1px solid rgba(17, 19, 24, 0.10)',
+                border: '1px solid rgba(17, 19, 24, 0.12)',
                 aspectRatio: '16 / 10',
                 background: '#E5E7EB',
-                boxShadow: '0 8px 24px rgba(17, 19, 24, 0.08)'
+                boxShadow: '0 8px 24px rgba(17, 19, 24, 0.08)',
+                padding: 0,
+                display: 'block',
+                textAlign: 'left',
+                cursor: 'pointer',
+                fontFamily: 'inherit'
               }}
             >
               <img
@@ -865,24 +874,156 @@ export default function ConsumerHomeSections() {
                   display: 'block'
                 }}
               />
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  background: 'linear-gradient(180deg, transparent 52%, rgba(5, 11, 20, 0.54) 100%)',
+                  pointerEvents: 'none'
+                }}
+              />
               <span
                 style={{
                   position: 'absolute',
-                  bottom: '12px',
+                  top: '12px',
                   left: '12px',
-                  background: '#FFFFFF',
+                  background: 'rgba(255, 255, 255, 0.94)',
                   color: '#111318',
                   border: '1px solid rgba(17, 19, 24, 0.10)',
                   borderRadius: '999px',
                   padding: '4px 11px',
                   fontSize: '11px',
                   fontWeight: 700,
+                  backdropFilter: 'blur(8px)',
+                  WebkitBackdropFilter: 'blur(8px)',
                   boxShadow: '0 4px 12px rgba(17, 19, 24, 0.12)'
                 }}
               >
                 Live SE1 · 4 Public 3D Stops
               </span>
-            </div>
+
+              <span
+                style={{
+                  position: 'absolute',
+                  top: '12px',
+                  right: '12px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '4px 10px',
+                  borderRadius: '999px',
+                  background: 'rgba(5, 11, 20, 0.78)',
+                  border: '1px solid rgba(245, 158, 11, 0.68)',
+                  backdropFilter: 'blur(8px)',
+                  WebkitBackdropFilter: 'blur(8px)',
+                  color: '#FFFFFF',
+                  fontSize: '10px',
+                  fontWeight: 700,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase'
+                }}
+              >
+                <span
+                  aria-hidden="true"
+                  style={{
+                    width: '6px',
+                    height: '6px',
+                    borderRadius: '50%',
+                    background: '#f59e0b',
+                    boxShadow: '0 0 8px rgba(245, 158, 11, 0.9)'
+                  }}
+                />
+                <span>Real Vibe · 360°</span>
+              </span>
+
+              {/* Overlaid Travelvrse 3D Movement Joystick + Interactive Walk HUD Cue */}
+              <div
+                style={{
+                  position: 'absolute',
+                  bottom: '14px',
+                  left: '14px',
+                  zIndex: 3,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  pointerEvents: 'none'
+                }}
+              >
+                <div
+                  aria-hidden="true"
+                  style={{
+                    width: '58px',
+                    height: '58px',
+                    borderRadius: '50%',
+                    position: 'relative',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    background: 'rgba(5, 11, 20, 0.78)',
+                    border: '1.5px solid rgba(0, 229, 255, 0.92)',
+                    boxShadow: '0 8px 22px rgba(0, 0, 0, 0.42), inset 0 0 12px rgba(0, 229, 255, 0.24)',
+                    backdropFilter: 'blur(8px)',
+                    WebkitBackdropFilter: 'blur(8px)',
+                    flexShrink: 0
+                  }}
+                >
+                  <span style={{ position: 'absolute', top: '4px', left: '50%', transform: 'translateX(-50%)', fontSize: '7px', lineHeight: 1, color: '#00e5ff' }}>▲</span>
+                  <span style={{ position: 'absolute', bottom: '4px', left: '50%', transform: 'translateX(-50%)', fontSize: '7px', lineHeight: 1, color: '#00e5ff' }}>▼</span>
+                  <span style={{ position: 'absolute', left: '5px', top: '50%', transform: 'translateY(-50%)', fontSize: '7px', lineHeight: 1, color: '#00e5ff' }}>◄</span>
+                  <span style={{ position: 'absolute', right: '5px', top: '50%', transform: 'translateY(-50%)', fontSize: '7px', lineHeight: 1, color: '#00e5ff' }}>►</span>
+                  <div
+                    style={{
+                      width: '24px',
+                      height: '24px',
+                      borderRadius: '50%',
+                      background: 'radial-gradient(circle at 35% 35%, #ffffff 0%, #00e5ff 74%)',
+                      boxShadow: '0 0 12px rgba(0, 229, 255, 0.85), 0 2px 6px rgba(0, 0, 0, 0.4)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center'
+                    }}
+                  >
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#050b14" strokeWidth="2.6">
+                      <circle cx="12" cy="12" r="3" />
+                      <path d="M12 2v4M12 18v4M2 12h4M18 12h4" strokeLinecap="round" />
+                    </svg>
+                  </div>
+                </div>
+                <span
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '6px 11px',
+                    borderRadius: '999px',
+                    background: 'rgba(5, 11, 20, 0.78)',
+                    border: '1px solid rgba(0, 229, 255, 0.45)',
+                    backdropFilter: 'blur(8px)',
+                    WebkitBackdropFilter: 'blur(8px)',
+                    color: '#FFFFFF',
+                    fontSize: '10.5px',
+                    fontWeight: 700,
+                    letterSpacing: '0.06em',
+                    textTransform: 'uppercase',
+                    whiteSpace: 'nowrap',
+                    boxShadow: '0 4px 14px rgba(0, 0, 0, 0.32)'
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: '6px',
+                      height: '6px',
+                      borderRadius: '50%',
+                      background: '#00e5ff',
+                      boxShadow: '0 0 8px rgba(0, 229, 255, 0.9)',
+                      flexShrink: 0
+                    }}
+                  />
+                  <span>Walk in 3D · Drag or Move</span>
+                </span>
+              </div>
+            </button>
           </div>
 
           {/* 4 CRISP WHITE EDITORIAL 3D STOP CARDS (NO HOTEL BEDROOMS, NO FUZZY BORDERS) */}
@@ -894,10 +1035,10 @@ export default function ConsumerHomeSections() {
             }}
           >
             {[
-              { num: '01', name: 'Nautical Lobby', note: 'Tom Dixon hull & bar', sceneKey: 'sea-containers-lobby', img: '/media/southbank/teleport/sea-containers_experience_2_preview.jpg' },
-              { num: '02', name: 'Agua Spa', note: 'Subterranean calm sanctuary', sceneKey: 'sea-containers-agua-spa', img: '/media/southbank/teleport/sea-containers_experience_4_preview.jpg' },
-              { num: '03', name: 'Tate Modern', note: 'Turbine Hall & river', sceneKey: 'tate-modern', img: '/media/southbank/tate-modern.jpg' },
-              { num: '04', name: 'Leake Street Arches', note: 'Legal street-art tunnel', sceneKey: 'leake-street', img: '/media/southbank/leake-street.jpg' }
+              { num: '01', name: 'Nautical Lobby', note: 'Tom Dixon hull & bar', sceneKey: 'sea-containers-lobby', img: '/media/southbank/teleport/sea-containers_experience_2_preview.jpg?v=2' },
+              { num: '02', name: 'Agua Spa', note: 'Subterranean calm sanctuary', sceneKey: 'sea-containers-agua-spa', img: '/media/southbank/teleport/sea-containers_experience_4_preview.jpg?v=2' },
+              { num: '03', name: 'Tate Modern', note: 'Turbine Hall & river', sceneKey: 'tate-modern', img: '/media/southbank/teleport/sea-containers_experience_3_preview.jpg?v=2' },
+              { num: '04', name: 'Leake Street Arches', note: 'Legal street-art tunnel', sceneKey: 'leake-street', img: '/media/southbank/teleport/sea-containers_experience_5_preview.jpg?v=2' }
             ].map((stop) => (
               <button
                 key={stop.num}
@@ -1037,7 +1178,7 @@ export default function ConsumerHomeSections() {
                 Turn local sensory discovery into direct bookings
               </h3>
               <p style={{ fontSize: '13.5px', color: '#374151', lineHeight: 1.6, margin: 0 }}>
-                Showcase your property with a Vibe Walk, capture verified Atmosvibe demand signals, and guide high-intent guests straight to your direct booking flow.
+                Showcase your property with a Vibe Walk, capture verified demand signals, and guide high-intent guests straight to your direct booking flow.
               </p>
             </div>
             <Link to="/partner" style={{ fontSize: '13px', fontWeight: 700, color: '#4F46E5', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>

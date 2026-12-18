@@ -49,7 +49,7 @@ function buildTargets() {
       expectIsBasedOn: false,
       mustContain: [
         '<h1',
-        'Step into the vibe before you book',
+        'Feel the neighbourhood before you book',
         '/destinations/london/south-bank#step-inside-3d',
         '/destinations/london/south-bank',
         '/destinations/london/richmond',

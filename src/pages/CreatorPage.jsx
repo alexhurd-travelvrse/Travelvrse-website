@@ -127,7 +127,7 @@ const CreatorPage = () => {
 
               <h1 className="prtn-hero-h1">
                 Turn your local taste into{' '}
-                <em style={{ fontStyle: 'italic', color: '#E11D74', fontWeight: 500 }}>
+                <em style={{ fontStyle: 'italic', color: '#E11D74', fontWeight: 600 }}>
                   interactive Vibe Matches
                 </em>
               </h1>

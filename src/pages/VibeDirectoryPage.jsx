@@ -285,11 +285,12 @@ const VibeDirectoryPage = ({ isPrivateDemo = false }) => {
               style={{
                 fontFamily: "'Playfair Display', Georgia, serif",
                 fontSize: 'clamp(26px, 3.4vw, 34px)',
-                fontWeight: 500,
-                letterSpacing: '-0.02em',
+                fontWeight: 700,
+                letterSpacing: '-0.025em',
                 lineHeight: 1.12,
                 margin: 0,
-                color: '#f8f7f4'
+                color: '#f8f7f4',
+                textWrap: 'balance'
               }}
             >
               South Bank, London

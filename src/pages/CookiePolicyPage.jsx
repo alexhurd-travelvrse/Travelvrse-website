@@ -97,7 +97,7 @@ const CookiePolicyPage = () => {
             >
               <Cookie size={15} /> Compliance &amp; Privacy Transparency
             </div>
-            <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '40px', fontWeight: 600, letterSpacing: '-0.02em', margin: '0 0 12px 0', color: '#111318' }}>
+            <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '40px', fontWeight: 700, letterSpacing: '-0.025em', margin: '0 0 12px 0', color: '#111318', textWrap: 'balance' }}>
               Travelvrse Cookie Policy
             </h1>
             <p style={{ color: '#6B7280', fontSize: '15px', margin: 0 }}>

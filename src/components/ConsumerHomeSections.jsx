@@ -366,13 +366,14 @@ export default function ConsumerHomeSections() {
             <h2 style={{
               fontFamily: "'Playfair Display', Georgia, serif",
               fontSize: 'clamp(28px, 3.6vw, 42px)',
-              fontWeight: 600,
+              fontWeight: 700,
               margin: '8px 0 0 0',
-              letterSpacing: '-0.02em',
+              letterSpacing: '-0.025em',
               lineHeight: 1.1,
-              color: '#111318'
+              color: '#111318',
+              textWrap: 'balance'
             }}>
-              Pick a neighbourhood. <em style={{ fontStyle: 'italic', color: '#E11D74' }}>Feel it in 20 seconds</em>
+              Pick a neighbourhood. <em style={{ fontStyle: 'italic', fontWeight: 600, color: '#E11D74' }}>Feel it in 20 seconds</em>
             </h2>
           </div>
 
@@ -787,14 +788,15 @@ export default function ConsumerHomeSections() {
                 style={{
                   fontFamily: "'Playfair Display', Georgia, serif",
                   fontSize: 'clamp(26px, 3.3vw, 38px)',
-                  fontWeight: 600,
+                  fontWeight: 700,
                   lineHeight: 1.12,
                   margin: '0 0 12px 0',
-                  letterSpacing: '-0.02em',
-                  color: '#111318'
+                  letterSpacing: '-0.025em',
+                  color: '#111318',
+                  textWrap: 'balance'
                 }}
               >
-                Don’t just scroll photos. <em style={{ fontStyle: 'italic', color: '#E11D74' }}>Walk the hotel &amp; street</em>
+                Don’t just scroll photos. <em style={{ fontStyle: 'italic', fontWeight: 600, color: '#E11D74' }}>Walk the hotel &amp; street</em>
               </h2>
 
               <p style={{ fontSize: '14.5px', color: '#4B5563', lineHeight: 1.6, margin: '0 0 20px 0', maxWidth: '560px' }}>
@@ -1146,7 +1148,7 @@ export default function ConsumerHomeSections() {
               <span style={{ fontSize: '11px', fontWeight: 700, color: '#E11D74', letterSpacing: '0.14em', textTransform: 'uppercase', display: 'inline-block' }}>
                 For Local Scouts &amp; Creators
               </span>
-              <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '24px', fontWeight: 600, margin: '10px 0 8px 0', color: '#111318', lineHeight: 1.2 }}>
+              <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '24px', fontWeight: 700, margin: '10px 0 8px 0', color: '#111318', letterSpacing: '-0.02em', lineHeight: 1.2 }}>
                 Turn your neighbourhood taste into a live Vibe Match
               </h3>
               <p style={{ fontSize: '13.5px', color: '#374151', lineHeight: 1.6, margin: 0 }}>
@@ -1174,7 +1176,7 @@ export default function ConsumerHomeSections() {
               <span style={{ fontSize: '11px', fontWeight: 700, color: '#4F46E5', letterSpacing: '0.14em', textTransform: 'uppercase', display: 'inline-block' }}>
                 For Travel Brands &amp; DMOs
               </span>
-              <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '24px', fontWeight: 600, margin: '10px 0 8px 0', color: '#111318', lineHeight: 1.2 }}>
+              <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '24px', fontWeight: 700, margin: '10px 0 8px 0', color: '#111318', letterSpacing: '-0.02em', lineHeight: 1.2 }}>
                 Turn local sensory discovery into direct bookings
               </h3>
               <p style={{ fontSize: '13.5px', color: '#374151', lineHeight: 1.6, margin: 0 }}>

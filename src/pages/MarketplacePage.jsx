@@ -225,13 +225,14 @@ const MarketplacePage = () => {
                         <h1 className="hero-title animate-fade-up delay-1" style={{ 
                             fontFamily: "var(--font-display)",
                             fontSize: 'clamp(2.6rem, 5.2vw, 4.1rem)', 
-                            fontWeight: 600,
-                            letterSpacing: '-0.02em',
+                            fontWeight: 700,
+                            letterSpacing: '-0.025em',
                             lineHeight: '1.08',
                             marginBottom: '18px',
-                            color: '#111318'
+                            color: '#111318',
+                            textWrap: 'balance'
                         }}>
-                            All Destinations &amp; <em style={{ fontStyle: 'italic', color: '#E11D74' }}>Vibe Walks</em>
+                            All Destinations &amp; <em style={{ fontStyle: 'italic', fontWeight: 600, color: '#E11D74' }}>Vibe Walks</em>
                         </h1>
 
                         <p className="animate-fade-up delay-2" style={{ 

@@ -143,10 +143,11 @@ export default function ScoutProfilePage() {
                 style={{
                   fontFamily: "'Playfair Display', Georgia, serif",
                   fontSize: 'clamp(28px, 3.4vw, 38px)',
-                  fontWeight: 600,
+                  fontWeight: 700,
                   margin: '0 0 8px 0',
                   color: '#222222',
-                  letterSpacing: '-0.02em'
+                  letterSpacing: '-0.025em',
+                  textWrap: 'balance'
                 }}
               >
                 {SCOUT_ALEX_HURD.name}{' '}

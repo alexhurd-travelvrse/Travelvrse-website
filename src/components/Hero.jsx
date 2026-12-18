@@ -86,7 +86,7 @@ const Hero = () => {
                     </div>
 
                     <h1 className="hero-headline">
-                        Step into the <em style={{ fontStyle: 'italic', fontWeight: 500, color: '#E11D74' }}>vibe</em> before you book
+                        Feel the <em style={{ fontStyle: 'italic', fontWeight: 600, color: '#E11D74' }}>neighbourhood</em> before you book
                     </h1>
 
                     <ul style={{

@@ -276,7 +276,7 @@ const PartnerPage = () => {
 
               <h1 className="prtn-hero-h1">
                 White-label mobile discovery{' '}
-                <em style={{ fontStyle: 'italic', color: '#E11D74', fontWeight: 500 }}>
+                <em style={{ fontStyle: 'italic', color: '#E11D74', fontWeight: 600 }}>
                   for travel brands &amp; DMOs
                 </em>
               </h1>

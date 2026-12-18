@@ -80,7 +80,7 @@ function renderHomeBody() {
   return `
     <main>
       <p><strong>Travelvrse</strong> &middot; The Vibe-First Travel Guide, powered by <a href="https://atmosvibe.io">Atmosvibe</a></p>
-      <h1>Step into the vibe before you book &mdash; The Vibe-First Travel Guide</h1>
+      <h1>Feel the neighbourhood before you book &mdash; The Vibe-First Travel Guide</h1>
       <p>The Vibe-First Travel Guide, powered by Atmosvibe. Match London neighbourhoods to your mood in 20 seconds, compare field-checked boutique hotels and explore interactive Vibe Walks before you book.</p>
       <section aria-label="London Neighbourhood Hotel Guides and Vibe Matches">
         <h2>London Neighbourhood Hotel Guides &amp; 20-Second Vibe Matches</h2>

@@ -109,11 +109,12 @@
 .prtn-hero-h1 {
   font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(2.3rem, 4.4vw, 3.65rem);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.07;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: #111318;
   margin: 0 0 24px 0;
+  text-wrap: balance;
 }
 
 .prtn-h2 {

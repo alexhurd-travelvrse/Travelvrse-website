@@ -1,4 +1,5 @@
 import { track } from '@vercel/analytics';
+import { tagClarity, trackClarityEvent } from './clarityService';
 
 const STORAGE_KEY = 'travelvrse_vibe_intent_telemetry_v1';
 
@@ -94,6 +95,8 @@ export function recordVibeFilterClick(filterId, city = 'london-south-bank') {
     } catch {
       // Ignore if analytics script not loaded
     }
+    tagClarity('vibe_filter', filterId);
+    trackClarityEvent('vibe_filter_selected');
   }
   return current;
 }
@@ -189,6 +192,8 @@ export function recordRadarChallengeCompletion(archetypeKey, answers = {}, city 
     } catch {
       // Ignore
     }
+    tagClarity('vibe_archetype', archetypeKey);
+    trackClarityEvent('vibe_radar_completed');
   }
   return current;
 }
@@ -249,6 +254,8 @@ export function trackAiSearchReferrer(pathname = '/') {
     } catch {
       // Ignore
     }
+    tagClarity('ai_referrer', aiEngine);
+    trackClarityEvent('ai_search_referral');
   }
   return aiEngine;
 }
@@ -266,6 +273,28 @@ export function trackCoreFunnelEvent(eventName, properties = {}) {
     track(eventName, properties);
   } catch {
     // Ignore if analytics script not loaded
+  }
+
+  trackClarityEvent(eventName);
+  if (eventName === 'step_inside_open') {
+    tagClarity('vibe_walk', 'opened');
+    const sceneLabel = properties.sceneName || properties.sceneId || properties.stayId;
+    if (sceneLabel) tagClarity('vibe_walk_scene', sceneLabel);
+  } else if (eventName === 'vibe_walk_ready') {
+    tagClarity('vibe_walk', 'ready');
+  } else if (eventName === 'backpack_pack') {
+    tagClarity('backpack_used', 'yes');
+  } else if (eventName === 'vibe_pull_launcher_clicked' || eventName === 'inline_vibe_match_pick') {
+    tagClarity('vibe_match', 'started');
+  } else if (eventName === 'vibe_pull_completed' || eventName === 'inline_vibe_match_complete') {
+    tagClarity('vibe_match', 'completed');
+    if (properties.archetype) tagClarity('vibe_archetype', properties.archetype);
+  } else if (
+    eventName === 'hotel_booking_clicked' ||
+    eventName === 'booking_cta_click' ||
+    eventName === 'stay_rate_sheet_opened'
+  ) {
+    tagClarity('booking_intent', properties.hotelId || properties.stayId || 'clicked');
   }
 }
 

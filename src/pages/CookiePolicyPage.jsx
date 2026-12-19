@@ -4,35 +4,29 @@ import Footer from '../components/Footer';
 import { Helmet } from 'react-helmet-async';
 import { Shield, Cookie, CheckCircle2, XCircle, Sliders, ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { syncClarityConsent } from '../services/clarityService';
 
 const CookiePolicyPage = () => {
-  const [consentStatus, setConsentStatus] = useState('accepted');
+  const [consentStatus, setConsentStatus] = useState('unset');
   const [toastMessage, setToastMessage] = useState('');
 
   useEffect(() => {
     const saved = localStorage.getItem('travelvrse_cookie_consent');
-    if (saved === 'rejected') {
-      setConsentStatus('rejected');
+    if (saved === 'accepted' || saved === 'rejected') {
+      setConsentStatus(saved);
     } else {
-      setConsentStatus('accepted');
+      setConsentStatus('unset');
     }
   }, []);
 
   const updateConsent = (status) => {
     localStorage.setItem('travelvrse_cookie_consent', status);
     setConsentStatus(status);
+    syncClarityConsent();
     if (status === 'rejected') {
-      if (typeof window.__setVercelAnalyticsIgnore === 'function') {
-        window.__setVercelAnalyticsIgnore(true);
-      }
-      setToastMessage('Non-essential analytics tracking disabled on this browser.');
+      setToastMessage('Vercel Analytics and Microsoft Clarity tracking disabled on this browser.');
     } else {
-      // Only re-enable analytics if this device is NOT an owner/admin device
-      const isOwner = localStorage.getItem('ignore_analytics') === 'true' || localStorage.getItem('is_owner') === 'true' || document.cookie.includes('ignore_analytics=true');
-      if (!isOwner && typeof window.__setVercelAnalyticsIgnore === 'function') {
-        window.__setVercelAnalyticsIgnore(false);
-      }
-      setToastMessage('Analytics cookies and performance telemetry enabled.');
+      setToastMessage('Analytics cookies (Vercel Analytics and Microsoft Clarity) enabled on this browser.');
     }
     setTimeout(() => setToastMessage(''), 4000);
   };
@@ -101,7 +95,7 @@ const CookiePolicyPage = () => {
               Travelvrse Cookie Policy
             </h1>
             <p style={{ color: '#6B7280', fontSize: '15px', margin: 0 }}>
-              Last updated: November 2026 &bull; Compliant with UK PECR, UK GDPR &amp; EU ePrivacy Directive
+              Last updated: December 2026 &bull; Compliant with UK PECR, UK GDPR &amp; EU ePrivacy Directive
             </p>
           </div>
 
@@ -168,8 +162,21 @@ const CookiePolicyPage = () => {
 
               <span style={{ fontSize: '13px', color: '#4B5563' }}>
                 Status:{' '}
-                <strong style={{ color: consentStatus === 'accepted' ? '#059669' : '#BE123C' }}>
-                  {consentStatus === 'accepted' ? 'All Cookies Accepted' : 'Essential Only (Analytics Blocked)'}
+                <strong
+                  style={{
+                    color:
+                      consentStatus === 'accepted'
+                        ? '#059669'
+                        : consentStatus === 'rejected'
+                          ? '#BE123C'
+                          : '#4F46E5'
+                  }}
+                >
+                  {consentStatus === 'accepted'
+                    ? 'All Analytics Accepted'
+                    : consentStatus === 'rejected'
+                      ? 'Essential Only (Analytics Blocked)'
+                      : 'Cookieless Mode Only (No Analytics Cookies Set)'}
                 </strong>
               </span>
             </div>
@@ -257,9 +264,19 @@ const CookiePolicyPage = () => {
                 </div>
                 <p style={{ margin: 0, fontSize: '14px', color: '#4B5563' }}>
                   We utilize lightweight performance telemetry provided by <strong style={{ color: '#111318' }}>Vercel Analytics</strong> to
-                  measure Core Web Vitals (speed, page load latency, layout stability) and aggregate page impressions. Vercel
-                  Analytics does not sell your data, does not track you across external sites, and anonymizes IP data. You can opt out
-                  at any time using the toggle above or the banner.
+                  measure Core Web Vitals (speed, page load latency, layout stability) and aggregate page impressions. We also use{' '}
+                  <strong style={{ color: '#111318' }}>Microsoft Clarity</strong> to capture anonymous behavioral signals (clicks, taps,
+                  scroll depth, viewport and device details, and pages visited) for site optimisation, UX heatmaps, session replay, and
+                  bot or security filtering. Sensitive form inputs are masked automatically by default. Advertising storage (<code style={{ color: '#4F46E5', background: '#EEF2FF', padding: '1px 5px', borderRadius: '4px' }}>ad_Storage</code>) is always disabled with no cross-site ad profiling. Using Microsoft Clarity Consent API v2, Clarity operates strictly in cookieless mode until you click <strong style={{ color: '#111318' }}>Accept All</strong>, and clicking <strong style={{ color: '#111318' }}>Essential Only</strong> blocks Clarity completely. See the{' '}
+                  <a
+                    href="https://privacy.microsoft.com/en-gb/privacystatement"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: '#4F46E5', fontWeight: 600, textDecoration: 'underline' }}
+                  >
+                    Microsoft Privacy Statement
+                  </a>{' '}
+                  for further details. You can opt out at any time using the toggle above or the banner.
                 </p>
               </div>
 
@@ -342,12 +359,26 @@ const CookiePolicyPage = () => {
                     <td style={{ padding: '14px 16px', color: '#4B5563' }}>Anonymous local storage recording vibe selections to tune local gem recommendations.</td>
                     <td style={{ padding: '14px 16px', color: '#374151' }}>Persistent (LocalStorage)</td>
                   </tr>
-                  <tr>
+                  <tr style={{ borderBottom: '1px solid rgba(17, 19, 24, 0.07)' }}>
                     <td style={{ padding: '14px 16px', fontFamily: 'monospace', color: '#4F46E5', fontWeight: 600 }}>_vercel_insights</td>
                     <td style={{ padding: '14px 16px', color: '#111318' }}>Vercel Inc.</td>
                     <td style={{ padding: '14px 16px', color: '#374151' }}>Analytics</td>
                     <td style={{ padding: '14px 16px', color: '#4B5563' }}>Aggregated page metrics and Core Web Vitals telemetry. No cross-site profiling.</td>
                     <td style={{ padding: '14px 16px', color: '#374151' }}>Per Session Beacon</td>
+                  </tr>
+                  <tr style={{ borderBottom: '1px solid rgba(17, 19, 24, 0.07)' }}>
+                    <td style={{ padding: '14px 16px', fontFamily: 'monospace', color: '#4F46E5', fontWeight: 600 }}>_clck</td>
+                    <td style={{ padding: '14px 16px', color: '#111318' }}>Microsoft Clarity</td>
+                    <td style={{ padding: '14px 16px', color: '#374151' }}>Analytics</td>
+                    <td style={{ padding: '14px 16px', color: '#4B5563' }}>Persists anonymous Clarity user ID for this site only when Analytics cookies are accepted.</td>
+                    <td style={{ padding: '14px 16px', color: '#374151' }}>1 Year (Cookie)</td>
+                  </tr>
+                  <tr>
+                    <td style={{ padding: '14px 16px', fontFamily: 'monospace', color: '#4F46E5', fontWeight: 600 }}>_clsk</td>
+                    <td style={{ padding: '14px 16px', color: '#111318' }}>Microsoft Clarity</td>
+                    <td style={{ padding: '14px 16px', color: '#374151' }}>Analytics</td>
+                    <td style={{ padding: '14px 16px', color: '#4B5563' }}>Connects multiple page views into a single Clarity session recording only when Analytics cookies are accepted.</td>
+                    <td style={{ padding: '14px 16px', color: '#374151' }}>1 Day (Cookie)</td>
                   </tr>
                 </tbody>
               </table>

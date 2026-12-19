@@ -23,6 +23,7 @@ import ScoutProfilePage from './pages/ScoutProfilePage';
 import BookingConfirmPage from './pages/BookingConfirmPage';
 import CookiePolicyPage from './pages/CookiePolicyPage';
 import { trackAiSearchReferrer } from './services/vibeIntentTelemetry';
+import { syncClarityConsent, tagClarityRoute } from './services/clarityService';
 import CookieConsentBanner from './components/CookieConsentBanner';
 import PersistentSpotifyDock from './components/PersistentSpotifyDock';
 import { SpotifyPlayerProvider } from './context/SpotifyPlayerContext';
@@ -89,6 +90,7 @@ const ScrollToTop = () => {
       window.scrollTo(0, 0);
     }
     trackAiSearchReferrer(pathname);
+    tagClarityRoute(pathname);
     const raf = window.requestAnimationFrame(() => dedupeHeadMetadata());
     const t = window.setTimeout(dedupeHeadMetadata, 100);
     return () => {
@@ -119,6 +121,7 @@ const OwnerModeBanner = () => {
         localStorage.setItem('ignore_analytics', 'true');
         document.cookie = 'ignore_analytics=true; path=/; max-age=315360000; SameSite=Lax';
       }
+      syncClarityConsent();
       setIsBlocked(true);
       setShowModal(true);
     } else if (params.get('ignore_analytics') === 'false') {
@@ -128,6 +131,7 @@ const OwnerModeBanner = () => {
         localStorage.removeItem('ignore_analytics');
         document.cookie = 'ignore_analytics=; path=/; max-age=0; SameSite=Lax';
       }
+      syncClarityConsent();
       setIsBlocked(false);
       setShowModal(true);
     }
@@ -144,8 +148,8 @@ const OwnerModeBanner = () => {
         </h2>
         <p style={{ fontSize: '14px', color: '#94a3b8', lineHeight: 1.6, marginBottom: '24px' }}>
           {isBlocked
-            ? 'This browser is now permanently excluded from Vercel Analytics across both root and www domains (via 10-year root-domain cookie + localStorage + network beacon interceptor).'
-            : 'This browser will now be counted in Vercel Analytics like a standard visitor.'}
+            ? 'This browser is now permanently excluded from Vercel Analytics and Microsoft Clarity across both root and www domains (via 10-year root-domain cookie + localStorage + network beacon interceptor).'
+            : 'This browser will now be counted in Vercel Analytics and Microsoft Clarity like a standard visitor.'}
         </p>
         <button
           onClick={() => setShowModal(false)}
@@ -260,6 +264,7 @@ const IgnoreAnalyticsPage = () => {
       localStorage.setItem('ignore_analytics', 'true');
       document.cookie = 'ignore_analytics=true; path=/; max-age=315360000; SameSite=Lax';
     }
+    syncClarityConsent();
     setIsBlocked(true);
   }, []);
 
@@ -273,6 +278,7 @@ const IgnoreAnalyticsPage = () => {
       localStorage.removeItem('ignore_analytics');
       document.cookie = 'ignore_analytics=; path=/; max-age=0; SameSite=Lax';
     }
+    syncClarityConsent();
     setIsBlocked(enable);
   };
 
@@ -285,8 +291,8 @@ const IgnoreAnalyticsPage = () => {
         </h1>
         <p style={{ fontSize: '14px', color: '#94a3b8', lineHeight: 1.6, marginBottom: '24px' }}>
           {isBlocked
-            ? 'This browser is now permanently excluded from Vercel Analytics across both root and www domains (via 10-year root-domain cookie + localStorage + network beacon interceptor).'
-            : 'This browser will now be counted in Vercel Analytics like a standard visitor.'}
+            ? 'This browser is now permanently excluded from Vercel Analytics and Microsoft Clarity across both root and www domains (via 10-year root-domain cookie + localStorage + network beacon interceptor).'
+            : 'This browser will now be counted in Vercel Analytics and Microsoft Clarity like a standard visitor.'}
         </p>
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
           <a href="/" style={{ padding: '10px 20px', borderRadius: '8px', background: '#10b981', color: '#052e16', fontWeight: 700, textDecoration: 'none', fontSize: '14px' }}>
@@ -315,6 +321,24 @@ const ConsumerHome = () => {
 };
 
 const App = () => {
+  React.useEffect(() => {
+    syncClarityConsent();
+    tagClarityRoute(window.location.pathname || '/');
+
+    const handleStorage = (event) => {
+      if (
+        !event.key ||
+        event.key === 'travelvrse_cookie_consent' ||
+        event.key === 'ignore_analytics' ||
+        event.key === 'is_owner'
+      ) {
+        syncClarityConsent();
+      }
+    };
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, []);
+
   return (
     <HelmetProvider>
       <TripBackpackProvider>
@@ -330,6 +354,8 @@ const App = () => {
             <Route path="/notrack" element={<IgnoreAnalyticsPage />} />
             <Route path="/cookies" element={<CookiePolicyPage />} />
             <Route path="/cookie-policy" element={<CookiePolicyPage />} />
+            <Route path="/privacy" element={<Navigate to="/cookies" replace />} />
+            <Route path="/privacy-policy" element={<Navigate to="/cookies" replace />} />
             <Route path="/credits" element={<PhotoCreditsPage />} />
             {/* Public Canonical SEO & GEO Destination Hubs, Comparisons & Verified Scouts */}
             {/* Canonical Public Destination Guides — Unified Richmond Template across ALL 6 London Neighbourhoods */}

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Cookie, X, Check, Shield } from 'lucide-react';
+import { syncClarityConsent } from '../services/clarityService';
 import './CookieConsentBanner.css';
 
 const CookieConsentBanner = () => {
@@ -30,14 +31,13 @@ const CookieConsentBanner = () => {
 
   const handleAcceptAll = () => {
     localStorage.setItem('travelvrse_cookie_consent', 'accepted');
+    syncClarityConsent();
     setIsVisible(false);
   };
 
   const handleDeclineNonEssential = () => {
     localStorage.setItem('travelvrse_cookie_consent', 'rejected');
-    if (typeof window.__setVercelAnalyticsIgnore === 'function') {
-      window.__setVercelAnalyticsIgnore(true);
-    }
+    syncClarityConsent();
     setIsVisible(false);
   };
 
@@ -64,7 +64,7 @@ const CookieConsentBanner = () => {
           </div>
 
           <p className="tv-cookie-copy">
-            We use essential cookies and anonymous analytics to personalise local guides — never cross-site ad trackers.{' '}
+            We use essential cookies and anonymous analytics (including UX heatmaps) to improve our guides, never cross-site ad trackers.{' '}
             <Link to="/cookies" style={{ color: '#4F46E5', textDecoration: 'underline', fontWeight: 600 }}>
               Cookie Policy
             </Link>

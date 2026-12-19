@@ -218,12 +218,23 @@
             return false;
           }
 
-          window.__shouldBlockVercelAnalytics = function () {
+          function isConsentRejected() {
+            try {
+              return localStorage.getItem('travelvrse_cookie_consent') === 'rejected';
+            } catch (e) {
+              return false;
+            }
+          }
+
+          window.__isOwnerOrBotBlocked = function () {
             return isDevOrTunnelHost() || isOwnerIgnored() || isAutomatedBot();
+          };
+          window.__shouldBlockVercelAnalytics = function () {
+            return window.__isOwnerOrBotBlocked() || isConsentRejected();
           };
           window.__setVercelAnalyticsIgnore = setIgnoreFlag;
 
-          window.__shouldBlockVercelAnalytics();
+          window.__isOwnerOrBotBlocked();
 
           // Pre-register beforeSend in Vercel Analytics queue BEFORE any script loads
           window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -239,7 +250,7 @@
             window.fetch = function (input, init) {
               try {
                 var url = typeof input === 'string' ? input : (input && input.url) || '';
-                if (url.indexOf('/_vercel/insights') !== -1 && window.__shouldBlockVercelAnalytics()) {
+                if ((url.indexOf('/_vercel/insights') !== -1 || url.indexOf('clarity.ms') !== -1) && window.__shouldBlockVercelAnalytics()) {
                   return Promise.resolve(new Response(null, { status: 204 }));
                 }
               } catch (e) {}
@@ -250,7 +261,7 @@
             var origBeacon = navigator.sendBeacon.bind(navigator);
             navigator.sendBeacon = function (url, data) {
               try {
-                if (typeof url === 'string' && url.indexOf('/_vercel/insights') !== -1 && window.__shouldBlockVercelAnalytics()) {
+                if (typeof url === 'string' && (url.indexOf('/_vercel/insights') !== -1 || url.indexOf('clarity.ms') !== -1) && window.__shouldBlockVercelAnalytics()) {
                   return true;
                 }
               } catch (e) {}

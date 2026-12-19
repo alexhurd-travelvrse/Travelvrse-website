@@ -566,6 +566,72 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           }
         ],
         vibeWalk: null
+      },
+      {
+        id: 'coach-and-horses-kew',
+        nuiteeHotelId: 'lp61609',
+        name: 'Coach & Horses Hotel, Kew Green',
+        address: '8 Kew Green, Kew, Richmond, London',
+        postcode: 'TW9 3BH',
+        officialUrl: 'https://www.coachhotelkew.co.uk/',
+        stayFormat: 'Pub with Rooms',
+        walkability: '2 min to Kew Gardens Elizabeth Gate • 5 min to Thames Path',
+        bestFor: 'Historic 1770s Coaching Inn Opposite Kew Green',
+        indicativeRate: 155,
+        vibeMatchBase: 91,
+        image: 'https://static.cupid.travel/hotels/175543259.jpg',
+        loveThisIf: 'You want a 1770s village coaching inn directly on leafy Kew Green, two minutes from Kew Gardens and an easy riverside walk into Richmond.',
+        avoidThisIf: 'You want a modern glass spa hotel — this is an authentic, warm Young’s pub with boutique rooms upstairs.',
+        moodTags: ['unwind', 'nostalgia', 'connect'],
+        iconicFit: 74,
+        localCharacterFit: 95,
+        interestTags: ['parks_water', 'food_drink'],
+        stayAesthetic: 'characterful_layered',
+        nostalgiaStayFit: 92,
+        exclusionTraits: [],
+        whoYoullMeet: 'Kew Gardens visitors, botanical walkers, Sunday-roast locals and dog walkers crossing Kew Green.',
+        bestWindow: '08:30–10:30 · Kew Green Morning Calm & Garden Walk',
+        sensoryScores: { acousticCalm: 86, localCharacter: 95, designEdge: 82 },
+        sixtyMetrePairing: 'Step out onto Kew Green → 2 minutes to Kew Gardens Elizabeth Gate or 5 minutes north to the flat Thames Path towards Richmond.',
+        sleepAndSound: {
+          headline: 'Quiet leafy village green with classic inn warmth',
+          bedroomQuiet: 'Refurbished upstairs bedrooms overlook Kew Green or the quiet rear courtyard.',
+          socialNoise: 'Cheerful pub garden hum on sunny weekend afternoons, settling into peaceful village calm by 22:30.',
+          roomTip: 'Request a Kew Green view room for soft morning light over the cricket pitch.'
+        },
+        designAndLight: {
+          headline: 'Georgian coaching inn proportions & warm heritage fabrics',
+          materials: 'Original timber beams, heritage patterned headboards, brass fittings and an inviting walled garden.',
+          lightingMood: 'Warm fireside tavern glow downstairs and sunlit village-green views upstairs.'
+        },
+        timeOfDayShift: {
+          morning: '08:30–10:00 · Coffee looking out over Kew Green before Kew Gardens opens its gates.',
+          goldenHour: '16:30–18:30 · Post-walk pints by the fire or in the sheltered rear pub garden.',
+          afterDark: '19:00–22:00 · Seasonal British pub supper before a peaceful village-green night.'
+        },
+        hostVibe: {
+          archetype: 'Warm West London pub hosts',
+          warmthVerdict: 'Friendly, relaxed & genuinely local',
+          servicePacing: 'Unhurried British pub hospitality from breakfast through evening pints.',
+          arrivalTip: 'Kew Bridge rail and Kew Gardens District Line are both an easy flat walk away.'
+        },
+        onsiteVenues: [
+          {
+            id: 'coach-kew-dining',
+            name: 'Coach & Horses Pub & Conservatory Garden',
+            tag: 'Historic Pub',
+            bestWindow: '17:00–21:00 · Fireside Supper & Ales',
+            note: '1770s coaching inn serving seasonal British plates and cask ales directly beside Kew Green.',
+            photo: 'https://static.cupid.travel/hotels/622633647.jpg'
+          }
+        ],
+        faqs: [
+          {
+            q: 'How far is Coach & Horses Hotel from Kew Gardens?',
+            a: 'Elizabeth Gate at Royal Botanic Gardens, Kew is a flat 2-minute walk across Kew Green.'
+          }
+        ],
+        vibeWalk: null
       }
     ],
     tours: [
@@ -2852,6 +2918,138 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           }
         ],
         vibeWalk: null
+      },
+      {
+        id: 'the-ned',
+        nuiteeHotelId: 'lpe4329',
+        name: 'The Ned',
+        address: '27 Poultry, City of London, London',
+        postcode: 'EC2R 8AJ',
+        officialUrl: 'https://www.thened.com/',
+        stayFormat: 'Design Hotel',
+        walkability: '8 min across London Bridge to Borough Market • Direct at Bank',
+        bestFor: '1920s Lutyens Banking Hall, Live Jazz & Soho House Glamour',
+        indicativeRate: 365,
+        vibeMatchBase: 95,
+        image: 'https://static.cupid.travel/hotels/471088543.jpg',
+        loveThisIf: 'You want 1920s Art Deco grandiosity, live bandstand jazz in a former Midland Bank vault, eight restaurants and an easy stroll across London Bridge to Borough Market.',
+        avoidThisIf: 'You want quiet boutique anonymity — The Ned’s ground-floor banking hall is grand, theatrical and buzzing.',
+        moodTags: ['awe', 'connect', 'play'],
+        iconicFit: 96,
+        localCharacterFit: 86,
+        interestTags: ['food_drink', 'art_culture', 'wellness'],
+        stayAesthetic: 'characterful_layered',
+        nostalgiaStayFit: 94,
+        exclusionTraits: [],
+        whoYoullMeet: 'Design travellers, City creatives, live-jazz diners and Soho House regulars.',
+        bestWindow: '18:00–22:00 · Live Bandstand Jazz & Banking Hall Cocktails',
+        sensoryScores: { acousticCalm: 82, localCharacter: 86, designEdge: 97 },
+        sixtyMetrePairing: 'Cross London Bridge on foot (8 minutes) straight into Borough Market, Southwark Cathedral and Bermondsey Street.',
+        sleepAndSound: {
+          headline: 'Grand 1920s acoustics downstairs, heavily insulated suites above',
+          bedroomQuiet: 'Thick Portland-stone walls and plush drapery keep upper bedrooms remarkably hushed.',
+          socialNoise: 'Vibrant live music and dining buzz on the ground floor from lunch through late evening.',
+          roomTip: 'Choose a Heritage Room overlooking the quiet inner lightwell for maximum sleep calm.'
+        },
+        designAndLight: {
+          headline: 'Sir Edwin Lutyens Grade I marble hall & 1920s walnut bedrooms',
+          materials: '92 green verdite marble columns, rich walnut panelling, vintage chandeliers and floral velvet.',
+          lightingMood: 'Dramatic warm amber chandelier glow across the banking hall and intimate bedside lamps above.'
+        },
+        timeOfDayShift: {
+          morning: '08:00–10:00 · Subterranean vault pool swim before walking over London Bridge to Borough Market.',
+          goldenHour: '17:30–19:30 · Pre-dinner martinis as the central bandstand lights up.',
+          afterDark: '20:00–23:30 · Live jazz sets surrounded by eight distinct dining rooms.'
+        },
+        hostVibe: {
+          archetype: 'Polished Soho House hospitality collective',
+          warmthVerdict: 'Glamorous, upbeat & effortless',
+          servicePacing: 'Attentive five-star energy with relaxed club warmth.',
+          arrivalTip: 'Bank station sits literally outside the door, connecting Heathrow and West End in minutes.'
+        },
+        onsiteVenues: [
+          {
+            id: 'the-ned-bandstand',
+            name: 'Nickel Bar & Central Banking Hall',
+            tag: 'Live Jazz & Dining',
+            bestWindow: '18:30–22:30 · Live Music',
+            note: 'Eight restaurants circling a live bandstand beneath Sir Edwin Lutyens’ 1924 marble ceiling.',
+            photo: 'https://static.cupid.travel/hotels/136323572.jpg'
+          }
+        ],
+        faqs: [
+          {
+            q: 'How far is The Ned from Borough Market?',
+            a: 'It is an easy 8-minute walk straight south across London Bridge directly to Borough Market.'
+          }
+        ],
+        vibeWalk: null
+      },
+      {
+        id: 'london-bridge-hotel',
+        nuiteeHotelId: 'lp655a5994',
+        name: 'London Bridge Hotel',
+        address: '8–18 London Bridge Street, Southwark, London',
+        postcode: 'SE1 9SG',
+        officialUrl: 'https://www.londonbridgehotel.com/',
+        stayFormat: 'Boutique Hotel',
+        walkability: '2 min to Borough Market • 5 min to Bermondsey Street',
+        bestFor: 'Independent SE1 Base Steps from Borough Market & The Shard',
+        indicativeRate: 195,
+        vibeMatchBase: 89,
+        image: 'https://static.cupid.travel/hotels/54136410.jpg',
+        loveThisIf: 'You want an independently owned boutique hotel literally two minutes from Borough Market and five minutes from Bermondsey Street without paying Shard-tower prices.',
+        avoidThisIf: 'You want a rooftop pool or resort spa — this is a sharp, well-located urban SE1 base.',
+        moodTags: ['connect', 'curiosity', 'unwind'],
+        iconicFit: 80,
+        localCharacterFit: 85,
+        interestTags: ['food_drink', 'art_culture'],
+        stayAesthetic: 'minimal_refined',
+        nostalgiaStayFit: 72,
+        exclusionTraits: [],
+        whoYoullMeet: 'Food-market explorers, theatregoers and independent business travellers basing themselves in SE1.',
+        bestWindow: '08:30–10:00 · First Coffee at Borough Market Before Crowds Arrive',
+        sensoryScores: { acousticCalm: 82, localCharacter: 85, designEdge: 84 },
+        sixtyMetrePairing: 'Step 2 minutes west into Borough Market & Southwark Cathedral, or 5 minutes east into Bermondsey Street galleries.',
+        sleepAndSound: {
+          headline: 'Quiet double-glazed comfort right beside London Bridge',
+          bedroomQuiet: 'Modern acoustic glazing blocks station and street hum cleanly.',
+          socialNoise: 'Relaxed Quarter Bar & Lounge on the ground floor without late-night club spill.',
+          roomTip: 'Ask for an upper-floor Executive room facing away from London Bridge Street.'
+        },
+        designAndLight: {
+          headline: 'Contemporary British boutique interiors with historic Roman ruins nearby',
+          materials: 'Warm timber finishes, crisp linens, bespoke artwork and marble-tiled bathrooms.',
+          lightingMood: 'Clean daylight corridors and cosy amber evening lighting in Quarter Bar.'
+        },
+        timeOfDayShift: {
+          morning: '08:15–09:30 · Walk two minutes to Monmouth Coffee before the Borough Market rush.',
+          goldenHour: '17:00–19:00 · Cocktails at Quarter Bar or dusk walk along Shad Thames.',
+          afterDark: '19:30–22:00 · Dinner along Bermondsey Street’s independent dining strip.'
+        },
+        hostVibe: {
+          archetype: 'Independent SE1 hoteliers',
+          warmthVerdict: 'Efficient, welcoming & locally switched-on',
+          servicePacing: 'Friendly independent service with deep neighbourhood dining knowledge.',
+          arrivalTip: 'London Bridge mainline and Jubilee/Northern lines sit 1 minute away.'
+        },
+        onsiteVenues: [
+          {
+            id: 'quarter-bar-se1',
+            name: 'Quarter Bar & Lounge',
+            tag: 'Neighbourhood Bar',
+            bestWindow: '17:30–21:00 · Pre-Dinner Drinks',
+            note: 'Laid-back SE1 cocktail lounge steps from Borough Market and The Shard.',
+            photo: 'https://static.cupid.travel/hotels/54136582.jpg'
+          }
+        ],
+        faqs: [
+          {
+            q: 'How close is London Bridge Hotel to Borough Market?',
+            a: 'Borough Market is a flat 2-minute walk west from the hotel entrance.'
+          }
+        ],
+        vibeWalk: null
       }
     ],
     tours: [
@@ -3950,6 +4148,138 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           {
             q: 'Is Chateau Denmark right beside Tottenham Court Road Elizabeth Line?',
             a: 'Yes — it is a 1-minute walk from Tottenham Court Road station, giving 30-minute direct access to Heathrow.'
+          }
+        ],
+        vibeWalk: null
+      },
+      {
+        id: 'the-london-edition',
+        nuiteeHotelId: 'lp1f940',
+        name: 'The London EDITION',
+        address: '10 Berners Street, Fitzrovia / North Soho, London',
+        postcode: 'W1T 3NP',
+        officialUrl: 'https://www.editionhotels.com/london/',
+        stayFormat: 'Design Hotel',
+        walkability: '2 min to Soho & Oxford St • 5 min to Berwick Street',
+        bestFor: 'Ian Schrager Lobby Bar, Berners Tavern & Oak-Panelled Calm',
+        indicativeRate: 445,
+        vibeMatchBase: 96,
+        image: 'https://static.cupid.travel/hotels/456041993.jpg',
+        loveThisIf: 'You want one of London’s most electric ground-floor social scenes (Berners Tavern + Punch Room) paired with hushed, oak-panelled minimalist sanctuaries upstairs.',
+        avoidThisIf: 'You want a sleepy residential B&B — Berners Tavern and the Lobby Bar hum with Soho and Fitzrovia creative energy.',
+        moodTags: ['awe', 'connect', 'play'],
+        iconicFit: 96,
+        localCharacterFit: 90,
+        interestTags: ['food_drink', 'art_culture', 'nightlife'],
+        stayAesthetic: 'minimal_refined',
+        nostalgiaStayFit: 82,
+        exclusionTraits: [],
+        whoYoullMeet: 'Fashion editors, music-industry regulars, design travellers and cocktail aficionados.',
+        bestWindow: '18:00–22:30 · Berners Tavern & Punch Room Speakeasy',
+        sensoryScores: { acousticCalm: 86, localCharacter: 90, designEdge: 98 },
+        sixtyMetrePairing: 'Step south across Oxford Street (2 minutes) straight into Berwick Street vinyl shops and Soho’s Frith Street jazz clubs.',
+        sleepAndSound: {
+          headline: 'High-energy social ground floor, yacht-cabin quiet upstairs',
+          bedroomQuiet: 'Wood-panelled walls and bespoke acoustic doors create deep stillness in upper bedrooms.',
+          socialNoise: 'Vibrant dining and cocktail buzz on the ground floor; completely separated from sleeping floors.',
+          roomTip: 'Book a Loft or upper-floor Berners Street room for crisp daylight and quiet evenings.'
+        },
+        designAndLight: {
+          headline: 'Historic Georgian stucco meets Ian Schrager walnut minimalism',
+          materials: 'Floor-to-ceiling framed oil paintings in Berners Tavern, pale oak cabins and faux-fur throws.',
+          lightingMood: 'Dramatic Ingo Maurer orb lighting downstairs and soft, warm wood reflections upstairs.'
+        },
+        timeOfDayShift: {
+          morning: '08:30–10:30 · Sunlit breakfast beneath Berners Tavern’s high stucco ceiling.',
+          goldenHour: '17:30–19:30 · Aperitivo by the Lobby Bar billiard table.',
+          afterDark: '20:00–00:30 · Intimate craft punches in the oak-panelled Punch Room speakeasy.'
+        },
+        hostVibe: {
+          archetype: 'Sharp modern luxury tastemakers',
+          warmthVerdict: 'Polished, charismatic & design-obsessed',
+          servicePacing: 'Seamless, intuitive luxury without stiff formality.',
+          arrivalTip: 'Reserve Punch Room in advance — it seats only ~30 guests for late-night vinyl and cocktails.'
+        },
+        onsiteVenues: [
+          {
+            id: 'berners-tavern-w1',
+            name: 'Berners Tavern & Punch Room',
+            tag: 'Iconic Dining & Speakeasy',
+            bestWindow: '19:00–22:30 · Dinner & Cocktails',
+            note: 'Jason Atherton’s dramatic chandelier-lit dining room paired with a hidden oak-panelled punch bar.',
+            photo: 'https://static.cupid.travel/hotels/554266405.jpg'
+          }
+        ],
+        faqs: [
+          {
+            q: 'How close is The London EDITION to Soho?',
+            a: 'It sits on Berners Street just 2 minutes north of Soho’s Wardour and Berwick Street corridors.'
+          }
+        ],
+        vibeWalk: null
+      },
+      {
+        id: 'karma-sanctum-soho',
+        nuiteeHotelId: 'lp4c287',
+        name: 'Karma Sanctum Soho',
+        address: '20 Warwick Street, Soho, London',
+        postcode: 'W1B 5NF',
+        officialUrl: 'https://karmagroup.com/find-destination/karma-escapes/karma-sanctum-soho/',
+        stayFormat: 'Boutique Hotel',
+        walkability: '2 min to Carnaby Street • 4 min to Ronnie Scott’s',
+        bestFor: 'Rock-and-Roll Rooftop Hot Tub, Cinema & Late-Night Soho Energy',
+        indicativeRate: 285,
+        vibeMatchBase: 92,
+        image: 'https://static.cupid.travel/hotels/100666284.jpg',
+        loveThisIf: 'You want unapologetic Soho rock-and-roll character — a 24-hour rooftop terrace with a hot tub, private screening room and Carnaby Street two minutes away.',
+        avoidThisIf: 'You prefer quiet minimalist wellness retreats — Karma Sanctum Soho leans into velvet late-night Soho glamour.',
+        moodTags: ['play', 'connect', 'expressive'],
+        iconicFit: 84,
+        localCharacterFit: 94,
+        interestTags: ['nightlife', 'art_culture', 'food_drink'],
+        stayAesthetic: 'characterful_layered',
+        nostalgiaStayFit: 88,
+        exclusionTraits: [],
+        whoYoullMeet: 'Music-industry guests, late-night Soho explorers and weekenders after rooftop cocktails.',
+        bestWindow: '18:00–23:30 · Rooftop Bar & Soho Nightlife',
+        sensoryScores: { acousticCalm: 68, localCharacter: 94, designEdge: 91 },
+        sixtyMetrePairing: 'Step 2 minutes north into Kingly Court and Carnaby Street, or 4 minutes east to Frith Street jazz clubs.',
+        sleepAndSound: {
+          headline: 'Velvet rock-and-roll townhouses in the thick of W1',
+          bedroomQuiet: 'Heavy drapes and two linked Georgian townhouses soften Warwick Street bustle.',
+          socialNoise: 'Lively rooftop and bar energy on Thursday–Saturday nights.',
+          roomTip: 'Choose a rear-facing suite if you want Soho proximity with quieter sleep.'
+        },
+        designAndLight: {
+          headline: 'Dark velvet, silver-leaf detailing & private 45-seat cinema',
+          materials: 'Plush velvet headboards, mirrored accents, rock photography and an all-weather rooftop lounge.',
+          lightingMood: 'Moody, low-lit Soho glamour designed for golden hour and after-dark drinks.'
+        },
+        timeOfDayShift: {
+          morning: '09:00–11:00 · Late coffee on Warwick Street before Carnaby boutiques fill.',
+          goldenHour: '17:30–19:30 · Rooftop cocktails overlooking Soho rooftops.',
+          afterDark: '20:30–01:00 · Late-night Soho bars and live music minutes from the front door.'
+        },
+        hostVibe: {
+          archetype: 'Playful Soho rock-and-roll hosts',
+          warmthVerdict: 'Bold, fun & well-connected',
+          servicePacing: 'Relaxed, nightlife-friendly concierge who know every W1 late bar.',
+          arrivalTip: 'Piccadilly Circus and Oxford Circus are both under 5 minutes on foot.'
+        },
+        onsiteVenues: [
+          {
+            id: 'sanctum-rooftop-w1',
+            name: 'Roof Terrace & Wild Heart Bar',
+            tag: 'Rooftop Lounge',
+            bestWindow: '18:00–23:00 · Cocktails & Hot Tub',
+            note: 'Heated Soho rooftop bar and late-night lounge tucked above Warwick Street.',
+            photo: 'https://static.cupid.travel/hotels/485428047.jpg'
+          }
+        ],
+        faqs: [
+          {
+            q: 'Does Karma Sanctum Soho have a rooftop bar?',
+            a: 'Yes — it features a heated rooftop terrace bar and hot tub tucked right above Warwick Street in Soho.'
           }
         ],
         vibeWalk: null
@@ -5107,6 +5437,204 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           {
             q: 'What makes a Virgin Hotels bedroom "Chamber" different?',
             a: 'Each Chamber divides the room into a dressing lounge and separate quiet sleeping compartment via sliding privacy doors.'
+          }
+        ],
+        vibeWalk: null
+      },
+      {
+        id: 'the-culpeper-bedrooms',
+        nuiteeHotelId: 'lp655623cc',
+        name: 'The Culpeper Bedrooms',
+        address: '40 Commercial Street, Spitalfields / Shoreditch, London',
+        postcode: 'E1 6LP',
+        officialUrl: 'https://www.theculpeper.com/',
+        stayFormat: 'Pub with Rooms',
+        walkability: '2 min to Spitalfields Market • 5 min to Brick Lane',
+        bestFor: '5 Boutique Pub Rooms Beneath a Rooftop Greenhouse & Kitchen',
+        indicativeRate: 185,
+        vibeMatchBase: 94,
+        image: 'https://static.cupid.travel/hotels/72223638.jpg',
+        loveThisIf: 'You want one of East London’s most loved independent pubs — just five tactile bedrooms tucked between a candlelit first-floor dining room and a rooftop vegetable greenhouse.',
+        avoidThisIf: 'You need a 24-hour corporate reception desk or lift — this is an intimate, walk-up historic East End pub with five rooms.',
+        moodTags: ['connect', 'curiosity', 'nostalgia'],
+        iconicFit: 80,
+        localCharacterFit: 98,
+        interestTags: ['food_drink', 'indie_shops', 'nightlife'],
+        stayAesthetic: 'characterful_layered',
+        nostalgiaStayFit: 90,
+        exclusionTraits: [],
+        whoYoullMeet: 'East London chefs, natural-wine drinkers, Spitalfields creatives and indie weekenders.',
+        bestWindow: '17:30–21:30 · Rooftop Greenhouse Drinks & First-Floor Supper',
+        sensoryScores: { acousticCalm: 74, localCharacter: 98, designEdge: 91 },
+        sixtyMetrePairing: 'Step 2 minutes north into Old Spitalfields Market, or 5 minutes east into Brick Lane and Redchurch Street studios.',
+        sleepAndSound: {
+          headline: 'Buzzing four-floor East End pub with intimate second-floor rooms',
+          bedroomQuiet: 'Double-glazed heritage windows soften Commercial Street traffic.',
+          socialNoise: 'Cheerful pub and dining-room warmth below until ~23:00 on weekends.',
+          roomTip: 'All five rooms are individually styled — book early as they sell out weeks ahead.'
+        },
+        designAndLight: {
+          headline: 'Exposed brick, reclaimed timber & rooftop glasshouse garden',
+          materials: 'Raw Victorian brick, cast-iron radiators, Welsh wool blankets and greenery grown on the roof.',
+          lightingMood: 'Candlelit tavern warmth and natural skylight brightness in the rooftop greenhouse.'
+        },
+        timeOfDayShift: {
+          morning: '08:30–10:30 · Slow East End coffee before Spitalfields stalls open.',
+          goldenHour: '17:00–19:00 · Spritzes on the rooftop garden overlooking the City skyline.',
+          afterDark: '19:30–22:30 · Wood-fired seasonal plates in the first-floor dining room.'
+        },
+        hostVibe: {
+          archetype: 'Independent East London hospitality crew',
+          warmthVerdict: 'Authentic, unpretentious & deeply local',
+          servicePacing: 'Relaxed neighbourhood pub energy with serious food and wine craft.',
+          arrivalTip: 'Aldgate East and Liverpool Street Elizabeth Line are both an easy 5–7 minute walk.'
+        },
+        onsiteVenues: [
+          {
+            id: 'culpeper-rooftop-e1',
+            name: 'The Culpeper Rooftop Greenhouse & Pub',
+            tag: 'Rooftop & Gastropub',
+            bestWindow: '17:00–21:00 · Sunset Drinks & Supper',
+            note: 'Working rooftop kitchen garden and wood-fired dining room above a classic 1880s corner pub.',
+            photo: 'https://static.cupid.travel/hotels/65036152.jpg'
+          }
+        ],
+        faqs: [
+          {
+            q: 'How many bedrooms does The Culpeper have?',
+            a: 'Just five individually designed boutique bedrooms on the second floor above the pub and restaurant.'
+          }
+        ],
+        vibeWalk: null
+      },
+      {
+        id: 'hart-shoreditch',
+        nuiteeHotelId: 'lp26aa62',
+        name: 'Hart Shoreditch Hotel',
+        address: '61–67 Great Eastern Street, Shoreditch, London',
+        postcode: 'EC2A 3HU',
+        officialUrl: 'https://www.hartshoreditch.com/',
+        stayFormat: 'Design Hotel',
+        walkability: '3 min to Redchurch St • 4 min to Shoreditch High St',
+        bestFor: 'Craft-Led Industrial Design & Copper Staircase Right in Shoreditch',
+        indicativeRate: 215,
+        vibeMatchBase: 91,
+        image: 'https://static.cupid.travel/hotels/483772064.jpg',
+        loveThisIf: 'You want tactile East London craftsmanship (hammered copper, saddlery leather, terrazzo) with reliable Curio-level comfort steps from Great Eastern Street and Redchurch Street.',
+        avoidThisIf: 'You want a rooftop pool club — Hart focuses on sharp interiors, ground-floor dining and quiet design rooms.',
+        moodTags: ['curiosity', 'connect', 'unwind'],
+        iconicFit: 80,
+        localCharacterFit: 88,
+        interestTags: ['art_culture', 'food_drink', 'indie_shops'],
+        stayAesthetic: 'minimal_refined',
+        nostalgiaStayFit: 74,
+        exclusionTraits: [],
+        whoYoullMeet: 'Tech founders, creative-agency travellers and design-led weekenders.',
+        bestWindow: '17:30–20:30 · Great Eastern St Aperitivo & Shoreditch Walk',
+        sensoryScores: { acousticCalm: 82, localCharacter: 88, designEdge: 93 },
+        sixtyMetrePairing: 'Walk 3 minutes east to Redchurch Street independent studios and 4 minutes north to Arnold Circus.',
+        sleepAndSound: {
+          headline: 'Quiet triple-glazed rooms right off Great Eastern Street',
+          bedroomQuiet: 'Strong modern soundproofing keeps Shoreditch nightlife outside.',
+          socialNoise: 'Measured lobby and bar buzz without late-night club overflow.',
+          roomTip: 'Ask for a higher-floor King room for crisp skyline light.'
+        },
+        designAndLight: {
+          headline: 'Sculptural copper staircase & Shoreditch maker craft',
+          materials: 'Hammered copper, dark terrazzo, leather pulls and industrial Crittall framing.',
+          lightingMood: 'Warm architectural spotlighting downstairs and calm, soft-lit bedrooms above.'
+        },
+        timeOfDayShift: {
+          morning: '08:30–10:00 · Specialty coffee before strolling Redchurch Street.',
+          goldenHour: '17:30–19:30 · Cocktails downstairs before exploring Shoreditch dining rooms.',
+          afterDark: '20:00–23:00 · Easy walk back from Curtain Road and Shoreditch bars.'
+        },
+        hostVibe: {
+          archetype: 'Polished East London design hosts',
+          warmthVerdict: 'Smart, welcoming & effortlessly modern',
+          servicePacing: 'Crisp boutique-hotel reliability with local neighbourhood tips.',
+          arrivalTip: 'Shoreditch High Street Overground and Old Street are both 4–6 minutes on foot.'
+        },
+        onsiteVenues: [
+          {
+            id: 'hart-bar-ec2',
+            name: 'Hart Shoreditch Bar & Dining',
+            tag: 'Design Bar',
+            bestWindow: '17:30–21:00 · Cocktails & Small Plates',
+            note: 'Craft-inspired ground-floor lounge anchored by Hart’s sculptural hammered-copper staircase.',
+            photo: 'https://static.cupid.travel/hotels/491883074.jpg'
+          }
+        ],
+        faqs: [
+          {
+            q: 'Is Hart Shoreditch walkable to Redchurch Street and Brick Lane?',
+            a: 'Yes — Redchurch Street is a 3-minute walk east and Brick Lane is 6 minutes on foot.'
+          }
+        ],
+        vibeWalk: null
+      },
+      {
+        id: 'sun-street-hotel',
+        nuiteeHotelId: 'lp65583fb0',
+        name: 'Sun Street Hotel Shoreditch',
+        address: '5–15 Sun Street, Shoreditch / Finsbury Square, London',
+        postcode: 'EC2A 2EP',
+        officialUrl: 'https://www.sunstreethotel.com/',
+        stayFormat: 'Boutique Hotel',
+        walkability: '4 min to Liverpool St • 5 min to Shoreditch & Spitalfields',
+        bestFor: 'Five-Star Georgian Terrace Sanctuary with Library & Orangery',
+        indicativeRate: 275,
+        vibeMatchBase: 93,
+        image: 'https://static.cupid.travel/hotels/402665614.jpg',
+        loveThisIf: 'You want five-star Georgian townhouse calm (6 linked 1800s houses, a quiet wood-panelled library and sunny orangery) right on the border of Shoreditch and the City.',
+        avoidThisIf: 'You want loud late-night pool-club energy — Sun Street is a refined, hushed sanctuary.',
+        moodTags: ['unwind', 'nostalgia', 'curiosity'],
+        iconicFit: 82,
+        localCharacterFit: 92,
+        interestTags: ['art_culture', 'food_drink', 'indie_shops'],
+        stayAesthetic: 'characterful_layered',
+        nostalgiaStayFit: 90,
+        exclusionTraits: [],
+        whoYoullMeet: 'Discerning luxury travellers, design lovers and executives escaping glass-tower City hotels.',
+        bestWindow: '16:00–19:00 · Orangery Afternoon Light & Library Drinks',
+        sensoryScores: { acousticCalm: 92, localCharacter: 92, designEdge: 93 },
+        sixtyMetrePairing: 'Walk 5 minutes east into Old Spitalfields Market and Redchurch Street, then retreat to Sun Street’s quiet Georgian courtyard.',
+        sleepAndSound: {
+          headline: 'Remarkably peaceful Georgian terrace tucked off Finsbury Square',
+          bedroomQuiet: 'Exceptionally quiet bedrooms with deep carpets and restored Georgian shutters.',
+          socialNoise: 'Hushed club-library calm throughout the evening.',
+          roomTip: 'Choose a Georgian Terrace room in the historic front townhouses for period character.'
+        },
+        designAndLight: {
+          headline: 'Six restored Georgian townhouses with modern British flair',
+          materials: 'Rich jewel-tone velvets, marble fireplaces, bespoke joinery and a sunlit glass orangery.',
+          lightingMood: 'Bright conservatory daylight in the Orangery and warm firelit library glow at night.'
+        },
+        timeOfDayShift: {
+          morning: '08:00–10:00 · Quiet breakfast in the sunlit glass Orangery.',
+          goldenHour: '17:00–19:00 · Cocktails in the wood-panelled Library or courtyard garden.',
+          afterDark: '19:30–22:00 · Seasonal modern British dining before a genuinely silent night’s sleep.'
+        },
+        hostVibe: {
+          archetype: 'Boutique five-star Bespoke Hoteliers',
+          warmthVerdict: 'Gracious, calm & quietly luxurious',
+          servicePacing: 'Warm, personalised five-star care without stiffness.',
+          arrivalTip: 'Liverpool Street Elizabeth Line is 4 minutes away — 35 minutes direct from Heathrow.'
+        },
+        onsiteVenues: [
+          {
+            id: 'sun-street-orangery',
+            name: 'The Orangery & Wood-Panelled Library',
+            tag: 'Conservatory Dining & Bar',
+            bestWindow: '17:00–21:00 · Drinks & Modern British Dining',
+            note: 'Glass-roofed conservatory and intimate Georgian library tucked behind Finsbury Square.',
+            photo: 'https://static.cupid.travel/hotels/399534845.jpg'
+          }
+        ],
+        faqs: [
+          {
+            q: 'Where is Sun Street Hotel located?',
+            a: 'On quiet Sun Street right between Shoreditch and Finsbury Square, 4 minutes on foot from Liverpool Street Elizabeth Line.'
           }
         ],
         vibeWalk: null

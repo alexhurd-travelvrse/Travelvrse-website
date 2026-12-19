@@ -63,7 +63,7 @@ const LONDON_DROPS = [
     moods: ['Riverside', 'Village & Green'],
     tagline: 'Deer-park dawn walks, towpath pubs, Georgian lanes & slow Sunday terraces.',
     scout: 'Atmosvibe Verified',
-    stats: '3 Curated Stays · 20s Match',
+    stats: '6 Curated Stays · 20s Match',
     matchUrl: '/vibe-match/richmond?autostart=1&ref=home_card',
     guideUrl: '/destinations/london/richmond',
     previewBeats: [
@@ -83,7 +83,7 @@ const LONDON_DROPS = [
     moods: ['Riverside', 'Food & Markets'],
     tagline: 'Rowing-club mornings, riverside dining piers, bridge sunsets & local wine bars.',
     scout: 'Atmosvibe Verified',
-    stats: '4 Curated Stays · 20s Match',
+    stats: '6 Curated Stays · 20s Match',
     matchUrl: '/vibe-match/fulham-putney?autostart=1&ref=home_card',
     guideUrl: '/destinations/london/fulham-putney',
     previewBeats: [
@@ -103,7 +103,7 @@ const LONDON_DROPS = [
     moods: ['Food & Markets', 'Culture & Art'],
     tagline: 'Railway-arch roasters, Borough Market buzz, Bermondsey Street galleries & craft beer mile.',
     scout: 'Atmosvibe Verified',
-    stats: '3 Curated Stays · 20s Match',
+    stats: '8 Curated Stays · 20s Match',
     matchUrl: '/vibe-match/borough-bermondsey?autostart=1&ref=home_card',
     guideUrl: '/destinations/london/borough-bermondsey',
     previewBeats: [
@@ -123,7 +123,7 @@ const LONDON_DROPS = [
     moods: ['Late Night', 'Culture & Art'],
     tagline: 'Vinyl basements, late-night jazz bars, tucked-away courtyards & West End theatre energy.',
     scout: 'Atmosvibe Verified',
-    stats: '4 Curated Stays · 20s Match',
+    stats: '9 Curated Stays · 20s Match',
     matchUrl: '/vibe-match/soho?autostart=1&ref=home_card',
     guideUrl: '/destinations/london/soho',
     previewBeats: [
@@ -143,7 +143,7 @@ const LONDON_DROPS = [
     moods: ['Culture & Art', 'Late Night', 'Food & Markets'],
     tagline: 'Street-art alleys, indie concept stores, rooftop decks & Brick Lane spice nights.',
     scout: 'Atmosvibe Verified',
-    stats: '4 Curated Stays · 20s Match',
+    stats: '11 Curated Stays · 20s Match',
     matchUrl: '/vibe-match/shoreditch?autostart=1&ref=home_card',
     guideUrl: '/destinations/london/shoreditch',
     previewBeats: [

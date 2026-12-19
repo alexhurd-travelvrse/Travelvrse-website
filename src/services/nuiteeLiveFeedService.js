@@ -12,6 +12,82 @@
 const LITEAPI_BASE_URL = 'https://api.liteapi.travel/v3.0';
 const LITEAPI_BOOK_URL = 'https://book.liteapi.travel/v3.0';
 const DEFAULT_SANDBOX_KEY = 'sand_71a1ef1d-0412-402f-9585-2e1d190eebb7';
+export const DEFAULT_NUITEE_STOREFRONT_URL = 'https://travelvrse.nuitee.link';
+export const PUBLIC_NUITEE_MARGIN_PCT = 10;
+
+export function getNuiteeStorefrontBaseUrl() {
+    try {
+        const raw =
+            typeof import.meta !== 'undefined' && import.meta && import.meta.env
+                ? import.meta.env.VITE_NUITEE_STOREFRONT_URL
+                : undefined;
+        if (raw && String(raw).trim()) {
+            return String(raw).trim().replace(/\/+$/, '');
+        }
+    } catch (_) {
+        // ignore
+    }
+    return DEFAULT_NUITEE_STOREFRONT_URL;
+}
+
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function addDaysUtc(isoDate, days) {
+    const [y, m, d] = isoDate.split('-').map(Number);
+    return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+}
+
+function encodeBase64Utf8(str) {
+    if (typeof btoa === 'function') {
+        return btoa(str);
+    }
+    if (typeof Buffer !== 'undefined') {
+        return Buffer.from(str, 'utf8').toString('base64');
+    }
+    return '';
+}
+
+export function buildNuiteeStorefrontUrl({
+    nuiteeHotelId,
+    checkin,
+    checkout,
+    nights = 2,
+    adults = 2,
+    currency = 'GBP',
+    language = 'en',
+    baseUrl
+} = {}) {
+    const base = String(baseUrl || getNuiteeStorefrontBaseUrl()).trim().replace(/\/+$/, '');
+    const safeNights = Math.max(1, Number(nights) || 2);
+    const todayUtc = new Date().toISOString().slice(0, 10);
+
+    const safeCheckin =
+        checkin && ISO_DATE_RE.test(String(checkin)) && String(checkin) >= todayUtc
+            ? String(checkin)
+            : getDefaultSouthBankDates(28, safeNights).checkin;
+
+    const safeCheckout =
+        checkout && ISO_DATE_RE.test(String(checkout)) && String(checkout) > safeCheckin
+            ? String(checkout)
+            : addDaysUtc(safeCheckin, safeNights);
+
+    const safeAdults = Math.max(1, Math.min(8, Number(adults) || 2));
+    const occupancies = encodeBase64Utf8(JSON.stringify([{ adults: safeAdults }]));
+
+    const params = new URLSearchParams({
+        checkin: safeCheckin,
+        checkout: safeCheckout,
+        occupancies,
+        currency: String(currency || 'GBP').toUpperCase(),
+        language: String(language || 'en').toLowerCase()
+    });
+
+    const cleanId = String(nuiteeHotelId || '').trim();
+    if (cleanId) {
+        return `${base}/hotels/${encodeURIComponent(cleanId)}?${params.toString()}`;
+    }
+    return `${base}/?${params.toString()}`;
+}
 
 export function getLiteApiKey() {
     try {
@@ -671,6 +747,7 @@ export async function fetchLiveLondonNuiteeFeeds(stays = [], { checkin, checkout
                     checkout: activeCheckout,
                     currency: 'GBP',
                     guestNationality: 'GB',
+                    margin: PUBLIC_NUITEE_MARGIN_PCT,
                     occupancies: [{ adults: Number(adults) || 2 }]
                 }
             }).catch(() => ({ ok: false, json: null }))

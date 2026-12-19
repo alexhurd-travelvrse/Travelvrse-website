@@ -426,6 +426,146 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           }
         ],
         vibeWalk: null
+      },
+      {
+        id: 'bingham-riverhouse',
+        nuiteeHotelId: 'lp57f4f',
+        name: 'Bingham Riverhouse',
+        address: '61–63 Petersham Road, Richmond, London',
+        postcode: 'TW10 6UT',
+        officialUrl: 'https://www.binghamriverhouse.com/',
+        stayFormat: 'Boutique Hotel',
+        walkability: 'Direct on Thames Towpath • 8 min to Richmond Bridge',
+        bestFor: 'Riverside Townhouse & Wellness Calm',
+        indicativeRate: 245,
+        vibeMatchBase: 96,
+        image: 'https://static.cupid.travel/hotels/14342682.jpg',
+        loveThisIf: 'You want an intimate Georgian riverside townhouse with copper roll-top baths, a garden terrace and direct towpath walks towards Petersham.',
+        avoidThisIf: 'You want a large full-service hotel with a basement swimming pool — Bingham feels more like a private riverside members’ house.',
+        moodTags: ['unwind', 'connect', 'nostalgia', 'awe'],
+        iconicFit: 78,
+        localCharacterFit: 94,
+        interestTags: ['food_drink', 'parks_water'],
+        stayAesthetic: 'characterful_layered',
+        nostalgiaStayFit: 82,
+        exclusionTraits: [],
+        whoYoullMeet: 'Wellness-minded couples, West London creatives and slow-morning guests lingering over garden breakfasts beside the Thames.',
+        bestWindow: '08:30–10:30 · Garden Coffee & Glassy River Bend',
+        sensoryScores: { acousticCalm: 90, localCharacter: 94, designEdge: 88 },
+        sixtyMetrePairing: 'Step straight out onto Petersham Road towpath → 12 min flat riverside walk to Petersham Meadows & Nurseries.',
+        sleepAndSound: {
+          headline: 'Tucked riverside townhouse calm above slow Thames water',
+          bedroomQuiet: 'River-facing bedrooms open to gentle water movement and morning birdsong rather than city traffic.',
+          socialNoise: 'Warm supper chatter in the ground-floor Riverhouse Restaurant settling smoothly before late evening.',
+          roomTip: 'Request a River View bedroom on an upper floor for private Thames terrace energy and morning light.'
+        },
+        designAndLight: {
+          headline: 'Bohemian Georgian townhouse with copper baths & garden deck',
+          materials: 'Natural linen upholstery, hand-forged copper bathtubs, reclaimed oak floors and soft botanical wallpapers.',
+          lightingMood: 'Warm southern daylight across the river terrace shifting to candlelit intimacy at dusk.'
+        },
+        timeOfDayShift: {
+          morning: '08:00–10:30 · Quiet riverside coffee and yoga before the towpath runners fade out.',
+          goldenHour: '16:00–18:00 · Aperitifs overlooking the swans and low autumn reflections along Petersham Reach.',
+          afterDark: '19:30–23:00 · Candlelit seasonal supper downstairs followed by tranquil townhouse sleep.'
+        },
+        hostVibe: {
+          archetype: 'Independent boutique riverhouse hosts with warm neighbourhood roots',
+          warmthVerdict: 'Personal, unpretentious & deeply restorative',
+          servicePacing: 'Relaxed townhouse hospitality that feels like staying at a stylish friend’s home.',
+          arrivalTip: 'Ask about seasonal riverhouse supper clubs and morning breathwork sessions in the garden studio.'
+        },
+        onsiteVenues: [
+          {
+            id: 'bingham-riverhouse-restaurant',
+            name: 'Riverhouse Restaurant & Thames Terrace',
+            tag: 'Thames Dining',
+            bestWindow: '16:00–18:30 · Riverfront Terrace Dusk',
+            note: 'Seasonal British dining room opening directly onto a leafy balcony hanging right above the Thames towpath.',
+            photo: 'https://static.cupid.travel/hotels/14342682.jpg'
+          }
+        ],
+        faqs: [
+          {
+            q: 'Is Bingham Riverhouse directly on the River Thames?',
+            a: 'Yes — its terraced garden backs straight onto the Richmond towpath between Richmond Bridge and Petersham Meadows.'
+          },
+          {
+            q: 'How far is Bingham Riverhouse from Richmond Station?',
+            a: 'It is roughly a 14-minute flat walk through Richmond town centre and along the riverfront.'
+          }
+        ],
+        vibeWalk: null
+      },
+      {
+        id: 'richmond-hill-hotel',
+        nuiteeHotelId: 'lp10dfdf',
+        name: 'Richmond Hill Hotel',
+        address: '144–150 Richmond Hill, Richmond, London',
+        postcode: 'TW10 6RW',
+        officialUrl: 'https://www.richmondhill.co.uk/',
+        stayFormat: 'Boutique Hotel',
+        walkability: '2 min to Richmond Park Gate • 4 min to Terrace Gardens',
+        bestFor: 'Georgian Hilltop Charm & Park Walks',
+        indicativeRate: 165,
+        vibeMatchBase: 92,
+        image: 'https://static.cupid.travel/hotels/178181010.jpg',
+        loveThisIf: 'You want classic Georgian hilltop architecture directly across from Richmond Park with smart refreshed Hill Collection bedrooms.',
+        avoidThisIf: 'You want to be right beside the Tube station — Richmond Hill is a brisk 15-minute uphill walk from the town centre.',
+        moodTags: ['unwind', 'connect', 'nostalgia'],
+        iconicFit: 80,
+        localCharacterFit: 85,
+        interestTags: ['parks_water', 'food_drink'],
+        stayAesthetic: 'minimal_refined',
+        nostalgiaStayFit: 68,
+        exclusionTraits: [],
+        whoYoullMeet: 'Weekend walkers, families visiting Kew and Richmond Park, and couples pairing hilltop pub lunches with park trails.',
+        bestWindow: '08:00–10:00 · Park Gate Mist & Morning Coffee',
+        sensoryScores: { acousticCalm: 89, localCharacter: 84, designEdge: 82 },
+        sixtyMetrePairing: 'Cross the road into Richmond Gate → loop Pembroke Lodge ridge → stroll down to Terrace Gardens for dusk.',
+        sleepAndSound: {
+          headline: 'Quiet Georgian terrace perched beside Richmond Park',
+          bedroomQuiet: 'Set well above town-centre nightlife right beside 2,500 acres of quiet Royal Park woodland.',
+          socialNoise: 'Easygoing weekend brunch buzz in 144 On The Hill restaurant; hushed bedroom corridors upstairs.',
+          roomTip: 'Book a Hill Collection room for lighter contemporary styling and quieter upper-floor acoustics.'
+        },
+        designAndLight: {
+          headline: '18th-century Georgian townhouse with contemporary wings',
+          materials: 'White stucco facades, heritage muted greens, herringbone timber floors and crisp minimalist textiles.',
+          lightingMood: 'Bright hilltop daylight sweeping across the bar lounge and serene warm sconces after sunset.'
+        },
+        timeOfDayShift: {
+          morning: '07:45–10:00 · Early red-deer walk through Richmond Gate before returning for breakfast.',
+          goldenHour: '15:30–17:15 · Short 4-minute walk to Turner’s protected Thames view at Terrace Gardens.',
+          afterDark: '19:00–22:30 · Relaxed supper at 144 On The Hill followed by quiet hillside sleep.'
+        },
+        hostVibe: {
+          archetype: 'Welcoming country-edge London hotel team',
+          warmthVerdict: 'Friendly, spacious & easygoing',
+          servicePacing: 'Comfortable full-service rhythm geared towards weekend walkers and families.',
+          arrivalTip: 'Ask reception for the loop map combining Richmond Gate, Isabella Plantation and Nightingale Lane.'
+        },
+        onsiteVenues: [
+          {
+            id: '144-on-the-hill',
+            name: '144 On The Hill Restaurant & Bar',
+            tag: 'Hilltop Bar',
+            bestWindow: '12:30–15:30 · Post-Park Lunch & Drinks',
+            note: 'Bright Georgian dining room and outdoor terrace just steps from Richmond Park’s main hilltop entrance.',
+            photo: 'https://static.cupid.travel/hotels/178181010.jpg'
+          }
+        ],
+        faqs: [
+          {
+            q: 'How close is Richmond Hill Hotel to Richmond Park?',
+            a: 'Richmond Gate is a 2-minute walk across the top of Richmond Hill, giving immediate access to deer trails.'
+          },
+          {
+            q: 'What is the difference between Hill Collection and Georgian rooms?',
+            a: 'Hill Collection rooms feature a sleeker modern redesign, while Georgian rooms preserve classic period proportions.'
+          }
+        ],
+        vibeWalk: null
       }
     ],
     tours: [
@@ -1193,6 +1333,76 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
     },
     stays: [
       {
+        id: 'fulham-pier-hotel',
+        nuiteeHotelId: 'lp6588ee85',
+        name: 'Fulham Pier Hotel',
+        address: 'Fulham Pier, Stevenage Road, Fulham, London',
+        postcode: 'SW6 6HH',
+        officialUrl: 'https://www.fulhampierhotel.co.uk/',
+        stayFormat: 'Boutique Hotel',
+        walkability: 'Direct on Thames Path • 2 min to Bishop’s Park',
+        bestFor: '13-Room Riverside Sanctuary & Balconies',
+        indicativeRate: 350,
+        vibeMatchBase: 97,
+        image: 'https://static.cupid.travel/hotels/764515708.jpg',
+        loveThisIf: 'You want one of West London’s rarest openings — 13 private-balcony river rooms built right over the Thames beside Bishop’s Park and Fulham Pier dining.',
+        avoidThisIf: 'You prefer quiet matchday-free isolation during home football fixtures — check the Craven Cottage fixture list if you want total calm.',
+        moodTags: ['awe', 'unwind', 'connect'],
+        iconicFit: 86,
+        localCharacterFit: 90,
+        interestTags: ['food_drink', 'parks_water'],
+        stayAesthetic: 'minimal_refined',
+        nostalgiaStayFit: 30,
+        exclusionTraits: [],
+        whoYoullMeet: 'Design-led London staycationers, foodies visiting Brasserie Constance and riverfront couples enjoying Lighthouse Social.',
+        bestWindow: '16:15–19:00 · Private Balcony Over Putney Reach',
+        sensoryScores: { acousticCalm: 88, localCharacter: 90, designEdge: 96 },
+        sixtyMetrePairing: 'Drop down to the Riverside Market deck → walk 2 min south through Bishop’s Park plane trees to Fulham Palace gardens.',
+        sleepAndSound: {
+          headline: 'Intimate 13-room river silence on non-match nights',
+          bedroomQuiet: 'Floor-to-ceiling acoustic glazing opens to calm Putney Reach water on non-matchday evenings.',
+          socialNoise: 'Vibrant dining energy on the lower pier decks; strictly guest-keyed quiet corridors upstairs.',
+          roomTip: 'Pick a River Room with a private balcony for direct Thames reflections and morning rowers passing below.'
+        },
+        designAndLight: {
+          headline: 'Architectural Thames-edge suites with earthy palettes',
+          materials: 'Natural stone, tailored timber millwork, Diptyque bath amenities, Toto washlets and rich mineral colour schemes.',
+          lightingMood: 'Flooded with sweeping west-facing river light through floor-to-ceiling glass from morning to dusk.'
+        },
+        timeOfDayShift: {
+          morning: '08:00–10:30 · Private balcony coffee watching rowing crews glide past Bishop’s Park.',
+          goldenHour: '16:15–18:30 · Sunset drinks overlooking the Thames at Lighthouse Social rooftop terrace.',
+          afterDark: '19:30–Late · Supper at Brasserie Constance followed by calm waterside sleep.'
+        },
+        hostVibe: {
+          archetype: 'Discreet luxury riverside residence & members’ club hosts',
+          warmthVerdict: 'Polished, calm & refreshingly low-key',
+          servicePacing: 'Private-residence attentiveness across just 13 rooms and suites.',
+          arrivalTip: 'Confirm Fulham FC fixture dates ahead if you want an extra-tranquil weekend rather than matchday buzz.'
+        },
+        onsiteVenues: [
+          {
+            id: 'lighthouse-social-brasserie',
+            name: 'Lighthouse Social & Brasserie Constance',
+            tag: 'Riverfront Club',
+            bestWindow: '16:30–20:30 · Sunset Terrace & Supper',
+            note: 'Guest-accessible riverfront dining and a sweeping 2,000 sq ft terrace overlooking the Thames at Fulham Pier.',
+            photo: 'https://static.cupid.travel/hotels/764515708.jpg'
+          }
+        ],
+        faqs: [
+          {
+            q: 'How many rooms does Fulham Pier Hotel have?',
+            a: 'Opened in October 2025, it has just 13 keys — nine River Rooms with private balconies, three Junior Suites and the Owner’s Penthouse.'
+          },
+          {
+            q: 'Does Fulham Pier Hotel feel like a football stadium hotel?',
+            a: 'Not at all — although integrated into Craven Cottage’s Riverside Stand, its interiors lean completely into calm, luxury riverside residence design.'
+          }
+        ],
+        vibeWalk: null
+      },
+      {
         id: 'chelsea-harbour-riverside',
         nuiteeHotelId: 'lp2152d',
         name: 'The Chelsea Harbour Hotel & Spa',
@@ -1459,6 +1669,76 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           {
             q: 'Is Aragon House right next to Parsons Green Tube?',
             a: 'Yes — Parsons Green Station (District Line) is a 2-minute walk across the green, and Fulham Pier is a 12-minute flat walk.'
+          }
+        ],
+        vibeWalk: null
+      },
+      {
+        id: 'the-alma-hotel',
+        nuiteeHotelId: 'lp58b36',
+        name: 'The Alma Hotel',
+        address: '499 Old York Road, Wandsworth, London',
+        postcode: 'SW18 1TF',
+        officialUrl: 'https://www.almawandsworth.com/',
+        stayFormat: 'Pub with Rooms',
+        walkability: '1 min to Wandsworth Town • 10 min to Putney River',
+        bestFor: 'Stylish Gastropub Rooms Near Putney',
+        indicativeRate: 174,
+        vibeMatchBase: 91,
+        image: 'https://static.cupid.travel/hotels/172784377.jpg',
+        loveThisIf: 'You love a buzzing, design-led South West London gastropub downstairs paired with bold boutique wallpapered bedrooms upstairs.',
+        avoidThisIf: 'You need ultra-quiet spa silence on Friday nights — Old York Road stays lively downstairs until close.',
+        moodTags: ['connect', 'nostalgia', 'play'],
+        iconicFit: 68,
+        localCharacterFit: 90,
+        interestTags: ['food_drink', 'indie_vintage'],
+        stayAesthetic: 'characterful_layered',
+        nostalgiaStayFit: 78,
+        exclusionTraits: [],
+        whoYoullMeet: 'Old York Road locals, weekend brunch regulars and travellers wanting proper neighbourhood pub warmth near Putney.',
+        bestWindow: '17:00–21:00 · Old York Road Terrace & Supper',
+        sensoryScores: { acousticCalm: 72, localCharacter: 90, designEdge: 82 },
+        sixtyMetrePairing: 'Grab morning coffee on Old York Road → short walk or bus west straight to Putney Embankment boathouses.',
+        sleepAndSound: {
+          headline: 'Lively Victorian gastropub below, cosy bedrooms above',
+          bedroomQuiet: 'Upper-floor boutique rooms feature plush soft furnishings and blackout comfort above the tavern.',
+          socialNoise: 'Expect cheerful neighbourhood pub hum on weekend evenings, easing after 23:00.',
+          roomTip: 'Pick a higher-floor rear room if you are a lighter sleeper on Friday or Saturday nights.'
+        },
+        designAndLight: {
+          headline: 'Individually styled pub rooms with bold prints',
+          materials: 'Statement botanical wallpapers, velvet headboards, brass fixtures and restored Victorian pub tiles.',
+          lightingMood: 'Amber tavern glow downstairs and warm layered bedside lamps above.'
+        },
+        timeOfDayShift: {
+          morning: '08:30–10:30 · Peaceful Old York Road bakeries and coffee before commuters return.',
+          goldenHour: '16:30–18:30 · Pints outside the tiled Victorian corner façade on pedestrian-friendly Old York Road.',
+          afterDark: '19:00–22:30 · Classic British gastropub supper downstairs before climbing straight upstairs to bed.'
+        },
+        hostVibe: {
+          archetype: 'Cheerful South West London publicans',
+          warmthVerdict: 'Sociable, hospitable & zero-pretence',
+          servicePacing: 'Fast, warm pub hospitality from morning coffee through Sunday roasts.',
+          arrivalTip: 'Wandsworth Town rail puts you straight into Waterloo in 15 minutes with zero Tube transfers.'
+        },
+        onsiteVenues: [
+          {
+            id: 'alma-tavern-dining',
+            name: 'The Alma Tavern & Dining Room',
+            tag: 'Gastropub',
+            bestWindow: '18:00–21:30 · Local Dinner & Ales',
+            note: 'Refurbished Victorian corner pub anchoring Old York Road’s independent shops and outdoor terrace.',
+            photo: 'https://static.cupid.travel/hotels/172784377.jpg'
+          }
+        ],
+        faqs: [
+          {
+            q: 'How close is The Alma Hotel to Fulham and Putney?',
+            a: 'It sits right beside Wandsworth Town station, roughly 10 minutes from Putney Embankment and a quick hop across the river to Fulham.'
+          },
+          {
+            q: 'Are the bedrooms at The Alma Hotel modern or traditional?',
+            a: 'Each room blends traditional Victorian bone structure with colourful designer wallpapers, plush beds and modern rain showers.'
           }
         ],
         vibeWalk: null
@@ -2362,6 +2642,216 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           }
         ],
         vibeWalk: null
+      },
+      {
+        id: 'bermonds-locke',
+        nuiteeHotelId: 'lp6555e8b5',
+        name: 'Bermonds Locke, Tower Bridge',
+        address: '157 Tower Bridge Road, Bermondsey, London',
+        postcode: 'SE1 3LW',
+        officialUrl: 'https://www.lockeliving.com/en/london/bermonds-locke',
+        stayFormat: 'Aparthotel',
+        walkability: '4 min to Bermondsey St • 6 min to Maltby St Market',
+        bestFor: 'Pastel Design Studios & Co-Work Bar',
+        indicativeRate: 145,
+        vibeMatchBase: 95,
+        image: 'https://static.cupid.travel/hotels/269510141.jpg',
+        loveThisIf: 'You want Scandi-California pastel studios with kitchens, fast Wi-Fi and a buzzing coffee-to-mezcal lobby steps from Bermondsey Street.',
+        avoidThisIf: 'You prefer traditional five-star concierge formality — Locke is relaxed, self-led aparthotel living.',
+        moodTags: ['play', 'connect', 'curiosity'],
+        iconicFit: 68,
+        localCharacterFit: 94,
+        interestTags: ['art_culture', 'food_drink'],
+        stayAesthetic: 'minimal_refined',
+        nostalgiaStayFit: 20,
+        exclusionTraits: [],
+        whoYoullMeet: 'Remote designers, gallery hoppers walking to White Cube and value-savvy city breakers exploring SE1.',
+        bestWindow: '08:30–11:00 · Lobby Espresso & Work Nook',
+        sensoryScores: { acousticCalm: 80, localCharacter: 92, designEdge: 91 },
+        sixtyMetrePairing: '4 min west onto Bermondsey Street for White Cube → loop back past Maltby Street arches on Saturday.',
+        sleepAndSound: {
+          headline: 'Quiet pastel upper studios above lively lobby lounge',
+          bedroomQuiet: 'Modern double glazing shields upper studio floors from Tower Bridge Road.',
+          socialNoise: 'Steady laptop-and-coffee energy downstairs by day, turning cocktail-bar social after dusk.',
+          roomTip: 'Request a high-floor courtyard-side studio for maximum quiet on weekend mornings.'
+        },
+        designAndLight: {
+          headline: 'Desert-pastel micro-apartments with exposed concrete',
+          materials: 'Eucalyptus greens, dusty pinks, matte terrazzo, birch joinery and poured concrete ceilings.',
+          lightingMood: 'Bright open-plan loft windows filling compact kitchens and velvet sofa corners.'
+        },
+        timeOfDayShift: {
+          morning: '08:00–10:30 · Flat whites alongside local creatives in the ground-floor co-working atrium.',
+          goldenHour: '16:30–18:30 · Stroll back from Maltby Street or White Cube to mezcal and tacos downstairs.',
+          afterDark: '19:30–23:00 · Sociable lobby bar downstairs and calm self-contained apartment sleep above.'
+        },
+        hostVibe: {
+          archetype: 'Easygoing design-hostel-meets-boutique hosts',
+          warmthVerdict: 'Independent, creative & flexible',
+          servicePacing: 'Self-paced check-in with friendly local hosts on hand in the lobby lounge.',
+          arrivalTip: 'Bring a tote bag for Saturday morning sourdough and cheese from nearby Maltby Street Market.'
+        },
+        onsiteVenues: [
+          {
+            id: 'bermonds-locke-bar',
+            name: 'Bermonds Locke Coffee & Co-Working Bar',
+            tag: 'Design Lobby',
+            bestWindow: '09:00–11:30 · Specialty Coffee & Laptops',
+            note: 'Open-plan concrete and pastel atrium blending specialty daytime coffee with evening small plates and cocktails.',
+            photo: 'https://static.cupid.travel/hotels/269510141.jpg'
+          }
+        ],
+        faqs: [
+          {
+            q: 'Do rooms at Bermonds Locke include kitchens?',
+            a: 'Yes — every studio features a compact kitchenette with hob, microwave, fridge and cookware.'
+          },
+          {
+            q: 'How far is Bermonds Locke from White Cube and Bermondsey Street?',
+            a: 'White Cube Bermondsey and the independent cafés on Bermondsey Street are just a 4-minute walk away.'
+          }
+        ],
+        vibeWalk: null
+      },
+      {
+        id: 'the-lalit-london',
+        nuiteeHotelId: 'lpa2a40',
+        name: 'The LaLiT London',
+        address: '181 Tooley Street, Bermondsey, London',
+        postcode: 'SE1 2JR',
+        officialUrl: 'https://www.thelalit.com/the-lalit-london',
+        stayFormat: 'Boutique Hotel',
+        walkability: '4 min to Shad Thames • 7 min to Tower Bridge',
+        bestFor: 'Heritage Grammar School & Great Hall',
+        indicativeRate: 267,
+        vibeMatchBase: 93,
+        image: 'https://static.cupid.travel/hotels/87979259.jpg',
+        loveThisIf: 'You want Grade II Victorian schoolhouse architecture dramatically transformed into a colourful luxury hotel beside Shad Thames and Tooley Street.',
+        avoidThisIf: 'You prefer pared-back Scandinavian minimalism — The LaLiT leans rich, ornate and theatrical.',
+        moodTags: ['awe', 'connect', 'nostalgia'],
+        iconicFit: 82,
+        localCharacterFit: 88,
+        interestTags: ['food_drink', 'art_culture'],
+        stayAesthetic: 'characterful_layered',
+        nostalgiaStayFit: 85,
+        exclusionTraits: [],
+        whoYoullMeet: 'Architecture enthusiasts, special-occasion diners booking Baluchi and couples strolling Tower Bridge at dusk.',
+        bestWindow: '18:30–21:30 · Great Hall Cocktails & Baluchi',
+        sensoryScores: { acousticCalm: 84, localCharacter: 88, designEdge: 91 },
+        sixtyMetrePairing: 'Step east into cobbled Shad Thames warehouses → cross back down to Bermondsey Beer Mile on Saturdays.',
+        sleepAndSound: {
+          headline: 'Thick Grade II brick walls quiet Tooley Street traffic',
+          bedroomQuiet: 'Historic 1896 Victorian school masonry and high ceilings keep bedrooms calm past evening.',
+          socialNoise: 'Buzzing evening dinners inside the vaulted Great Hall; tranquil upper-floor classroom suites.',
+          roomTip: 'Choose a former-headmaster or classroom suite with tall arched heritage windows overlooking the yard.'
+        },
+        designAndLight: {
+          headline: 'Restored 1896 Victorian grammar school meets bold craft',
+          materials: 'Original glazed brickwork, vaulted mahogany ceilings, hand-woven textiles and playful Indian-British art.',
+          lightingMood: 'Dramatic pendant glow across Baluchi Great Hall and intimate warm brass lighting inside bedrooms.'
+        },
+        timeOfDayShift: {
+          morning: '08:30–10:30 · Uncrowded coffee near Potters Fields Park before crossing towards Borough Market.',
+          goldenHour: '16:00–17:45 · Short walk to Tower Bridge reflections from quiet riverside Shad Thames.',
+          afterDark: '19:00–22:30 · Pan-Indian dining in the vaulted Great Hall followed by a nightcap in Teacher’s Room.'
+        },
+        hostVibe: {
+          archetype: 'Warm, expressive luxury heritage hoteliers',
+          warmthVerdict: 'Gracious, vibrant & memorable',
+          servicePacing: 'Thoughtful five-star hospitality infused with cultural warmth.',
+          arrivalTip: 'Book a table at Baluchi ahead on weekends to eat beneath the restored Victorian assembly hall chandeliers.'
+        },
+        onsiteVenues: [
+          {
+            id: 'baluchi-great-hall',
+            name: 'Baluchi Great Hall & Teacher’s Room Bar',
+            tag: 'Vaulted Dining',
+            bestWindow: '19:00–21:30 · Dinner Beneath Chandeliers',
+            note: 'Dramatic dining room housed in the former St Olave’s Grammar School assembly hall with an intimate craft bar.',
+            photo: 'https://static.cupid.travel/hotels/87979259.jpg'
+          }
+        ],
+        faqs: [
+          {
+            q: 'What building is The LaLiT London housed in?',
+            a: 'It occupies the restored Grade II listed 1896 St Olave’s Grammar School, preserving tiled halls and tall arched windows.'
+          },
+          {
+            q: 'How walkable is The LaLiT to Borough Market and Tower Bridge?',
+            a: 'Tower Bridge and Shad Thames are roughly 4–7 minutes away, and Borough Market is a 12-minute walk along Tooley Street.'
+          }
+        ],
+        vibeWalk: null
+      },
+      {
+        id: 'shangri-la-the-shard',
+        nuiteeHotelId: 'lp6f715',
+        name: 'Shangri-La The Shard, London',
+        address: '31 St Thomas Street, London Bridge, London',
+        postcode: 'SE1 9QU',
+        officialUrl: 'https://www.shangri-la.com/london/shangrilatheshard/',
+        stayFormat: 'Design Hotel',
+        walkability: '1 min to Borough Market • Direct at London Bridge',
+        bestFor: 'Floors 34–52 Sky Views & Infinity Pool',
+        indicativeRate: 524,
+        vibeMatchBase: 95,
+        image: 'https://static.cupid.travel/hotels/40691107.jpg',
+        loveThisIf: 'You want London’s most dramatic floor-to-ceiling skyline panoramas, Western Europe’s highest hotel infinity pool and Borough Market right downstairs.',
+        avoidThisIf: 'You want understated back-street boutique anonymity — this is soaring glass-tower icon energy.',
+        moodTags: ['awe', 'unwind', 'connect'],
+        iconicFit: 98,
+        localCharacterFit: 72,
+        interestTags: ['food_drink', 'art_culture'],
+        stayAesthetic: 'minimal_refined',
+        nostalgiaStayFit: 15,
+        exclusionTraits: [],
+        whoYoullMeet: 'Milestone-trip couples, skyline photographers and travellers pairing five-star sanctuary calm with London Bridge dining.',
+        bestWindow: '16:00–18:00 · Level 52 Pool & Skyline Dusk',
+        sensoryScores: { acousticCalm: 92, localCharacter: 72, designEdge: 96 },
+        sixtyMetrePairing: 'Drop straight down to Borough Market at 09:00 → escape the lunch crush in Southwark Cathedral’s quiet garden.',
+        sleepAndSound: {
+          headline: 'Sealed triple-glazed silence 34 to 52 floors up',
+          bedroomQuiet: 'Completely detached from street noise high inside Renzo Piano’s glass tower above London Bridge.',
+          socialNoise: 'Hushed sanctuary suites; lively skyline cocktail atmosphere reserved strictly for Level 52 GŎNG Bar.',
+          roomTip: 'Choose a north-facing room or suite for sweeping St Paul’s, Thames and City skyline views.'
+        },
+        designAndLight: {
+          headline: 'Soaring Renzo Piano glass walls & serene marble calm',
+          materials: 'Floor-to-ceiling glazing, warm dark woods, heated marble bath floors, Japanese Toto loos and soft silk accents.',
+          lightingMood: 'Ever-shifting sky theatre — crisp morning light above clouds fading into glowing city panoramas.'
+        },
+        timeOfDayShift: {
+          morning: '07:30–09:00 · Quiet Level 52 infinity swim before slipping down to Borough Market early.',
+          goldenHour: '16:00–18:00 · Golden dusk spreading right across St Paul’s and Tower Bridge from your window seat.',
+          afterDark: '20:00–Late · Skyline cocktails at GŎNG Bar followed by cloud-level quiet.'
+        },
+        hostVibe: {
+          archetype: 'Polished five-star Asian hospitality team',
+          warmthVerdict: 'Serene, attentive & effortlessly seamless',
+          servicePacing: 'Quiet luxury attention from ground-floor lift escorts to late-evening turn-down.',
+          arrivalTip: 'Reserve a morning Skypool slot early to experience the pool in calm daylight.'
+        },
+        onsiteVenues: [
+          {
+            id: 'gong-sky-bar-shard',
+            name: 'GŎNG Sky Bar & Level 52 Pool',
+            tag: 'Level 52 Sky',
+            bestWindow: '16:30–19:30 · High-Altitude Sunset',
+            note: 'Western Europe’s highest hotel bar and infinity sky pool with 360-degree glass views across London.',
+            photo: 'https://static.cupid.travel/hotels/40691107.jpg'
+          }
+        ],
+        faqs: [
+          {
+            q: 'Which floors does Shangri-La The Shard occupy?',
+            a: 'The hotel spans floors 34 to 52 of The Shard, meaning every bedroom sits above neighbouring rooftops.'
+          },
+          {
+            q: 'Can guests walk straight to Borough Market from the hotel?',
+            a: 'Yes — Borough Market sits less than a 2-minute walk across St Thomas Street from the ground-floor entrance.'
+          }
+        ],
+        vibeWalk: null
       }
     ],
     tours: [
@@ -3253,6 +3743,216 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           }
         ],
         vibeWalk: null
+      },
+      {
+        id: 'ham-yard-hotel',
+        nuiteeHotelId: 'lp6fc27',
+        name: 'Ham Yard Hotel',
+        address: '1 Ham Yard, Soho, London',
+        postcode: 'W1D 7DT',
+        officialUrl: 'https://www.firmdalehotels.com/hotels/london/ham-yard-hotel/',
+        stayFormat: 'Boutique Hotel',
+        walkability: '2 min to Piccadilly & Brewer St • 5 min to Carnaby',
+        bestFor: 'Leafy Soho Courtyard & Kit Kemp Design',
+        indicativeRate: 568,
+        vibeMatchBase: 96,
+        image: 'https://static.cupid.travel/hotels/ex_9c0503b9_z.jpg',
+        loveThisIf: 'You love colourful Firmdale British eclecticism wrapped around a rare traffic-free tree-lined Soho courtyard with its own rooftop garden and 1950s bowling alley.',
+        avoidThisIf: 'You want ultra-minimalist monochrome interiors — Kit Kemp’s signature layering is vibrant and richly patterned.',
+        moodTags: ['awe', 'connect', 'unwind', 'play'],
+        iconicFit: 88,
+        localCharacterFit: 90,
+        interestTags: ['art_culture', 'food_drink'],
+        stayAesthetic: 'characterful_layered',
+        nostalgiaStayFit: 72,
+        exclusionTraits: [],
+        whoYoullMeet: 'Creative directors, returning international regulars and couples seeking a serene village square in the heart of Soho.',
+        bestWindow: '15:30–18:00 · Courtyard Tea & Roof Garden',
+        sensoryScores: { acousticCalm: 88, localCharacter: 90, designEdge: 96 },
+        sixtyMetrePairing: 'Step north onto Brewer Street indie food counters → wander 4 min into Berwick Street’s vinyl record strip.',
+        sleepAndSound: {
+          headline: 'Traffic-free courtyard hush in the middle of Soho',
+          bedroomQuiet: 'Set inside a private cobbled pedestrian yard off Great Windmill Street — remarkably peaceful past midnight.',
+          socialNoise: 'Cheerful courtyard dining below; heavy double glazing keeps every bedroom whisper-quiet.',
+          roomTip: 'Pick a courtyard-facing room or terrace suite to look over the bronze sculpture and oak trees.'
+        },
+        designAndLight: {
+          headline: 'Signature Kit Kemp colour, textile craft & daylight',
+          materials: 'Bespoke woven linens, sculptural chandeliers, hand-painted headboards, oak floors and tall floor-to-ceiling windows.',
+          lightingMood: 'Bright botanical daylight pouring into the drawing room and warm jewel-box evening glow.'
+        },
+        timeOfDayShift: {
+          morning: '08:30–10:30 · Peaceful courtyard breakfast under oak trees while central W1 wakes up.',
+          goldenHour: '16:00–18:00 · Drinks in the guest-only fourth-floor kitchen garden overlooking Soho rooftops.',
+          afterDark: '20:00–23:30 · Retro Croc Bowling Alley downstairs or calm suite quiet overlooking the lit courtyard.'
+        },
+        hostVibe: {
+          archetype: 'Polished British independent luxury team',
+          warmthVerdict: 'Gracious, playful & deeply personal',
+          servicePacing: 'Thoughtful Firmdale service where staff remember regulars without feeling stiff.',
+          arrivalTip: 'Guests get exclusive access to the fourth-floor roof garden — ask reception for the quietest late-afternoon slot.'
+        },
+        onsiteVenues: [
+          {
+            id: 'ham-yard-courtyard-roof',
+            name: 'Ham Yard Courtyard & Roof Terrace',
+            tag: 'Private Oasis',
+            bestWindow: '15:30–18:30 · Garden Tea & Roof Drinks',
+            note: 'Pedestrian-only oak-shaded courtyard dining plus an intimate fourth-floor kitchen garden reserved for hotel guests.',
+            photo: 'https://static.cupid.travel/hotels/ex_9c0503b9_z.jpg'
+          }
+        ],
+        faqs: [
+          {
+            q: 'Is Ham Yard Hotel quiet despite being near Piccadilly Circus?',
+            a: 'Yes — the entire hotel wraps around a private, car-free courtyard tucked cleanly behind Great Windmill Street.'
+          },
+          {
+            q: 'Does Ham Yard Hotel have its own rooftop garden?',
+            a: 'Yes — its leafy fourth-floor roof garden offers peaceful views and drinks exclusively for residents.'
+          }
+        ],
+        vibeWalk: null
+      },
+      {
+        id: 'hazlitts-soho',
+        nuiteeHotelId: 'lp3083e',
+        name: "Hazlitt's",
+        address: '6 Frith Street, Soho, London',
+        postcode: 'W1D 3JA',
+        officialUrl: 'https://www.hazlittshotel.com/',
+        stayFormat: 'Boutique Hotel',
+        walkability: '1 min to Soho Square • 2 min to Ronnie Scott’s',
+        bestFor: '1718 Georgian Townhouse & Literary Calm',
+        indicativeRate: 345,
+        vibeMatchBase: 95,
+        image: 'https://static.cupid.travel/hotels/374691299.jpg',
+        loveThisIf: 'You dream of stepping back into 1718 Soho — creaking wood panels, antique four-poster beds, open fireplaces and an honesty library bar.',
+        avoidThisIf: 'You prefer sleek glass modern lifts, gyms and high-tech minimalist rooms — Hazlitt’s celebrates authentic historic patina.',
+        moodTags: ['nostalgia', 'curiosity', 'unwind'],
+        iconicFit: 74,
+        localCharacterFit: 97,
+        interestTags: ['indie_vintage', 'art_culture'],
+        stayAesthetic: 'characterful_layered',
+        nostalgiaStayFit: 98,
+        exclusionTraits: [],
+        whoYoullMeet: 'Authors, actors, publishers and lovers of classic literary London hiding from modern chain hotels.',
+        bestWindow: '17:00–20:00 · Fireside Library Honesty Bar',
+        sensoryScores: { acousticCalm: 80, localCharacter: 97, designEdge: 84 },
+        sixtyMetrePairing: 'Grab an 08:30 Bar Italia espresso across the road → sit on Soho Square benches → catch Ronnie Scott’s at night.',
+        sleepAndSound: {
+          headline: 'Three linked 1718 townhouses beside Soho Square',
+          bedroomQuiet: 'Tucked on the quieter northern edge of Frith Street near Soho Square with heavy period shutters.',
+          socialNoise: 'Gentle clink of evening drinks in the panelled library; no late-night ground-floor club.',
+          roomTip: 'Ask for an upper rear townhouse room if you love total quiet and sloping historic beams.'
+        },
+        designAndLight: {
+          headline: 'Authentic Georgian panelling, antiques & four-poster beds',
+          materials: 'Original dark oak wainscotting, claw-foot cast-iron tubs, oil portraits, velvet drapes and wood fires.',
+          lightingMood: 'Warm amber lamp glow and flickering fireplace intimacy across every sitting room.'
+        },
+        timeOfDayShift: {
+          morning: '08:30–10:00 · Croissants delivered right to your bed as Soho Square quietly wakes outside.',
+          goldenHour: '16:30–18:30 · Fireside reading and a poured drink from the library honesty bar.',
+          afterDark: '20:30–Late · Step two minutes down Frith Street for jazz at Ronnie Scott’s before returning to candlelit calm.'
+        },
+        hostVibe: {
+          archetype: 'Discreet, storied literary-townhouse caretakers',
+          warmthVerdict: 'Private, witty & timelessly welcoming',
+          servicePacing: 'Unhurried old-school London discretion loved by writers and filmmakers.',
+          arrivalTip: 'Don’t miss the resident cat or the stories behind the historical figures each bedroom is named after.'
+        },
+        onsiteVenues: [
+          {
+            id: 'hazlitts-library-honesty',
+            name: 'Hazlitt’s Panelled Library & Honesty Bar',
+            tag: '1718 Library',
+            bestWindow: '17:00–20:30 · Fireside Nightcap',
+            note: 'Wood-panelled Georgian sitting room packed with leather-bound books, an open fireplace and a classic honesty bar.',
+            photo: 'https://static.cupid.travel/hotels/374691299.jpg'
+          }
+        ],
+        faqs: [
+          {
+            q: "How old is Hazlitt's in Soho?",
+            a: 'It spans three Grade II listed Georgian townhouses dating back to 1718, named after essayist William Hazlitt who lived there.'
+          },
+          {
+            q: "Is Hazlitt's noisy on Frith Street?",
+            a: 'It sits on the calmer north end beside Soho Square, so rear and upper-floor bedrooms are noticeably peaceful.'
+          }
+        ],
+        vibeWalk: null
+      },
+      {
+        id: 'chateau-denmark',
+        nuiteeHotelId: 'lp6557735c',
+        name: 'Chateau Denmark',
+        address: 'Denmark Street, Soho, London',
+        postcode: 'WC2H 0LA',
+        officialUrl: 'https://www.chateaudenmark.com/',
+        stayFormat: 'Design Hotel',
+        walkability: 'Direct on Denmark St • 3 min to Soho Square',
+        bestFor: 'Rock-and-Roll Heritage & Bold Apartments',
+        indicativeRate: 495,
+        vibeMatchBase: 94,
+        image: 'https://static.cupid.travel/hotels/ex_30127aad_z.jpg',
+        loveThisIf: 'You want one-of-a-kind maximalist suites and apartments built inside Denmark Street’s historic recording studios and guitar shops.',
+        avoidThisIf: 'You want quiet minimalist neutrals — Chateau Denmark is unapologetically punk-gothic and theatrical.',
+        moodTags: ['play', 'awe', 'curiosity', 'nostalgia'],
+        iconicFit: 82,
+        localCharacterFit: 94,
+        interestTags: ['art_culture', 'indie_vintage'],
+        stayAesthetic: 'characterful_layered',
+        nostalgiaStayFit: 86,
+        exclusionTraits: [],
+        whoYoullMeet: 'Music lovers, fashion insiders and travellers chasing bold, unforgettable Soho storytelling.',
+        bestWindow: '19:00–Late · Thirteen Bar & Denmark Street',
+        sensoryScores: { acousticCalm: 74, localCharacter: 94, designEdge: 98 },
+        sixtyMetrePairing: 'Browse vintage guitar shops outside your door → walk 3 min west into Soho Square & Gerrard Street lanterns.',
+        sleepAndSound: {
+          headline: 'Soundproofed rock-heritage rooms on famed Denmark Street',
+          bedroomQuiet: 'Historic multi-building architecture fitted with acoustic glazing shields late-night West End buzz.',
+          socialNoise: 'Energetic cocktail crowd inside Thirteen Bar downstairs; private apartment-style entrances upstairs.',
+          roomTip: 'Choose a Session Room or Mews apartment away from Charing Cross Road if you prefer quieter sleep.'
+        },
+        designAndLight: {
+          headline: 'Dramatic velvet, brass, mural & music-studio suites',
+          materials: 'Deep crimson drapery, gothic timber, bespoke graffiti murals, sculptural bars and vintage studio accents.',
+          lightingMood: 'Low-slung moody theatrical lighting built for dusk cocktails and late-night vinyl.'
+        },
+        timeOfDayShift: {
+          morning: '09:00–11:00 · Quiet browse along historic Tin Pan Alley guitar windows before Soho crowds arrive.',
+          goldenHour: '16:30–18:30 · Pre-theatre drinks in the moody plushness of Thirteen Bar.',
+          afterDark: '20:00–Late · Explore nearby Chinatown lanterns or live gigs steps away before returning to your suite.'
+        },
+        hostVibe: {
+          archetype: 'Playful boutique rock-and-roll concierges',
+          warmthVerdict: 'Bold, charismatic & detail-obsessed',
+          servicePacing: 'Personalised butler-style host energy ("BTLR") tailored to late nights and creative requests.',
+          arrivalTip: 'Every suite tells a different London music story — ask at check-in which historic band once recorded on your site.'
+        },
+        onsiteVenues: [
+          {
+            id: 'thirteen-bar-denmark-st',
+            name: 'Thirteen Bar & Denmark Street Studios',
+            tag: 'Music Heritage',
+            bestWindow: '19:00–23:30 · Late-Night Cocktails',
+            note: 'Dramatic ground-floor cocktail bar celebrating London’s legendary Tin Pan Alley guitar and recording street.',
+            photo: 'https://static.cupid.travel/hotels/ex_30127aad_z.jpg'
+          }
+        ],
+        faqs: [
+          {
+            q: 'Where are Chateau Denmark rooms located?',
+            a: 'Rooms and apartments are spread across 16 historic listed buildings lining Denmark Street and its tucked-away mews.'
+          },
+          {
+            q: 'Is Chateau Denmark right beside Tottenham Court Road Elizabeth Line?',
+            a: 'Yes — it is a 1-minute walk from Tottenham Court Road station, giving 30-minute direct access to Heathrow.'
+          }
+        ],
+        vibeWalk: null
       }
     ],
     tours: [
@@ -4127,6 +4827,286 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           {
             q: 'Is citizenM Shoreditch quiet despite sitting near Curtain Road bars?',
             a: 'Yes — triple-glazed modular cabin windows and total-blackout shades block street sound noticeably well once you close the door.'
+          }
+        ],
+        vibeWalk: null
+      },
+      {
+        id: 'one-hundred-shoreditch',
+        nuiteeHotelId: 'lp35cf8',
+        name: 'One Hundred Shoreditch',
+        address: '100 Shoreditch High Street, London',
+        postcode: 'E1 6JQ',
+        officialUrl: 'https://www.onehundredshoreditch.com/',
+        stayFormat: 'Design Hotel',
+        walkability: '2 min to Redchurch St • 4 min to Arnold Circus',
+        bestFor: 'Minimalist Cool & Seed Library Cocktails',
+        indicativeRate: 195,
+        vibeMatchBase: 95,
+        image: 'https://static.cupid.travel/hotels/350702154.jpg',
+        loveThisIf: 'You want effortless East London design, tactile concrete rooms, rooftop skyline drinks and Ryan Chetiyawardana’s moody Seed Library bar downstairs.',
+        avoidThisIf: 'You want hushed country-house peace — Shoreditch High Street hums outside day and night.',
+        moodTags: ['play', 'connect', 'awe', 'curiosity'],
+        iconicFit: 80,
+        localCharacterFit: 92,
+        interestTags: ['art_culture', 'food_drink'],
+        stayAesthetic: 'minimal_refined',
+        nostalgiaStayFit: 25,
+        exclusionTraits: [],
+        whoYoullMeet: 'Independent creatives, cocktail aficionados chasing Seed Library and weekenders exploring Redchurch and Columbia Road.',
+        bestWindow: '18:00–23:00 · Rooftop Dusk Into Seed Library',
+        sensoryScores: { acousticCalm: 78, localCharacter: 92, designEdge: 95 },
+        sixtyMetrePairing: 'Step right across into Redchurch Street indie shops → walk 4 min north to Arnold Circus garden benches.',
+        sleepAndSound: {
+          headline: 'Calm minimalist concrete rooms above lively basement bar',
+          bedroomQuiet: 'Soundproofed neutral bedrooms reset the energy cleanly after bustling Shoreditch High Street.',
+          socialNoise: 'Buzzing basement cocktail den and lobby café; quiet lift-keyed sleeping floors above.',
+          roomTip: 'Book a higher-floor terrace room facing east towards quieter back streets and sunrise.'
+        },
+        designAndLight: {
+          headline: 'Tactile plaster walls, custom ceramics & East London art',
+          materials: 'Raw concrete, pale oak, handmade stoneware, crisp cotton linens and lush lobby greenery.',
+          lightingMood: 'Airy minimalist daylight upstairs contrasting with warm candlelit shadows in Seed Library.'
+        },
+        timeOfDayShift: {
+          morning: '08:30–10:30 · Flat white in the airy lobby before strolling to Columbia Road or Arnold Circus.',
+          goldenHour: '16:30–18:30 · Rooftop bar views stretching south over the City and East London rooftops.',
+          afterDark: '20:00–Late · Vinyl-backed experimental cocktails downstairs at Seed Library.'
+        },
+        hostVibe: {
+          archetype: 'Relaxed East London design-hotel hosts',
+          warmthVerdict: 'Cool, approachable & effortlessly plugged-in',
+          servicePacing: 'Smooth modern check-in with genuinely knowledgeable local bar tips.',
+          arrivalTip: 'Book Seed Library ahead for Friday or Saturday nights to guarantee a basement booth.'
+        },
+        onsiteVenues: [
+          {
+            id: 'seed-library-rooftop',
+            name: 'Seed Library Bar & Shoreditch Rooftop',
+            tag: 'Craft Cocktails',
+            bestWindow: '19:30–23:00 · Vinyl & Basement Drinks',
+            note: 'Critically acclaimed basement cocktail den paired with a breezy panoramic Shoreditch rooftop terrace.',
+            photo: 'https://static.cupid.travel/hotels/350702154.jpg'
+          }
+        ],
+        faqs: [
+          {
+            q: 'Is One Hundred Shoreditch on the site of the old Ace Hotel?',
+            a: 'Yes — it transformed the landmark Shoreditch High Street building into a lighter, independent East London design hotel.'
+          },
+          {
+            q: 'How far is One Hundred Shoreditch from Redchurch Street?',
+            a: 'Redchurch Street’s independent shops and dining start less than a 2-minute walk across Shoreditch High Street.'
+          }
+        ],
+        vibeWalk: null
+      },
+      {
+        id: 'batty-langleys',
+        nuiteeHotelId: 'lp8cbeb',
+        name: "Batty Langley's",
+        address: '12 Folgate Street, Spitalfields, London',
+        postcode: 'E1 6BX',
+        officialUrl: 'https://www.battylangleys.com/',
+        stayFormat: 'Boutique Hotel',
+        walkability: '2 min to Spitalfields Market • 5 min to Redchurch St',
+        bestFor: '1720s Silk-Weaver Townhouse & Hideaway',
+        indicativeRate: 262,
+        vibeMatchBase: 96,
+        image: 'https://static.cupid.travel/hotels/86719790.jpg',
+        loveThisIf: 'You crave extraordinary 18th-century romance, antique four-poster beds, silk-draped parlours and a candlelit honesty bar tucked off Spitalfields.',
+        avoidThisIf: 'You prefer bright modern glass towers or on-site gyms — Batty Langley’s is pure time-capsule intimacy.',
+        moodTags: ['nostalgia', 'unwind', 'curiosity'],
+        iconicFit: 72,
+        localCharacterFit: 98,
+        interestTags: ['indie_vintage', 'art_culture'],
+        stayAesthetic: 'characterful_layered',
+        nostalgiaStayFit: 98,
+        exclusionTraits: [],
+        whoYoullMeet: 'Boutique romantics, architecture collectors and repeat guests escaping central London glass chains.',
+        bestWindow: '17:00–20:00 · Tapestry Room & Honesty Bar',
+        sensoryScores: { acousticCalm: 92, localCharacter: 98, designEdge: 88 },
+        sixtyMetrePairing: 'Step into Old Spitalfields’ makers lanes → walk 5 min north up Elder Street to Redchurch Street.',
+        sleepAndSound: {
+          headline: 'Quiet cobbled Folgate Street stillness past dusk',
+          bedroomQuiet: 'Tucked on a preserved Huguenot townhouse street steps from Spitalfields with hushed evenings.',
+          socialNoise: 'Zero bustling lobby bar; only quiet guests pouring honest drinks in the wood-panelled Parlour.',
+          roomTip: 'Request a room overlooking the miniature courtyard garden for total silence and morning light.'
+        },
+        designAndLight: {
+          headline: 'Restored 1720s Georgian panelling & four-poster beds',
+          materials: 'Hand-carved fireplaces, silk damasks, antique marble washstands, heavy wool drapes and stone-paved yard.',
+          lightingMood: 'Soft brass sconces and flickering hearth light evoking 18th-century London merchant homes.'
+        },
+        timeOfDayShift: {
+          morning: '08:30–10:00 · Quiet pastries delivered to your bedroom before Spitalfields stalls open.',
+          goldenHour: '15:30–17:30 · Strolling preserved Georgian Elder Street just around the corner in soft winter sun.',
+          afterDark: '19:30–Late · Dinner off Redchurch Street followed by a quiet fireside drink in the Parlour.'
+        },
+        hostVibe: {
+          archetype: 'Discreet, storied townhouse hosts (sister to Hazlitt’s)',
+          warmthVerdict: 'Enchanting, intimate & deeply authentic',
+          servicePacing: 'Quiet old-world attentiveness where your room feels like a private Georgian pied-à-terre.',
+          arrivalTip: 'Ask about the historic Huguenot stories attached to each bedroom — none of the 29 rooms share the same layout.'
+        },
+        onsiteVenues: [
+          {
+            id: 'batty-langleys-parlour',
+            name: 'The Parlour & Tapestry Room Honesty Bar',
+            tag: 'Candlelit Hideaway',
+            bestWindow: '17:00–21:00 · Quiet Fireside Pour',
+            note: 'Intimate silk-and-oak Georgian drawing room with a crackling hearth and classic self-serve honesty bar.',
+            photo: 'https://static.cupid.travel/hotels/86719790.jpg'
+          }
+        ],
+        faqs: [
+          {
+            q: "Is Folgate Street quiet despite being near Liverpool Street and Shoreditch?",
+            a: "Yes — Folgate Street is a narrow historic side street of preserved Georgian townhouses tucked well away from main traffic."
+          },
+          {
+            q: "How far is Batty Langley's from Old Spitalfields Market?",
+            a: "It sits just a 2-minute walk west of Old Spitalfields Market and roughly 5 minutes from Brick Lane."
+          }
+        ],
+        vibeWalk: null
+      },
+      {
+        id: 'artotel-london-hoxton',
+        nuiteeHotelId: 'lp656d2910',
+        name: "art'otel London Hoxton",
+        address: '1–3 Rivington Street, Shoreditch, London',
+        postcode: 'EC2A 3DT',
+        officialUrl: 'https://www.artotel.com/hotels/united-kingdom/london/artotel-london-hoxton',
+        stayFormat: 'Design Hotel',
+        walkability: '1 min to Rivington St • 4 min to Old Street',
+        bestFor: 'Banksy Lobby Art, Pool & Level 25 Views',
+        indicativeRate: 190,
+        vibeMatchBase: 94,
+        image: 'https://static.cupid.travel/hotels/611416823.jpg',
+        loveThisIf: 'You want contemporary cylindrical skyline design with original Banksy works on site, a subterranean spa pool and panoramic Level 25 dining.',
+        avoidThisIf: 'You crave historic creaking-floorboards intimacy — art’otel Hoxton is sleek, gallery-modern and high-rise.',
+        moodTags: ['awe', 'play', 'connect'],
+        iconicFit: 84,
+        localCharacterFit: 86,
+        interestTags: ['art_culture', 'food_drink'],
+        stayAesthetic: 'minimal_refined',
+        nostalgiaStayFit: 15,
+        exclusionTraits: [],
+        whoYoullMeet: 'Design-savvy city breakers, contemporary art fans and guests chasing East London’s newest rooftop views.',
+        bestWindow: '16:30–19:00 · Level 25 Dusk & Indoor Pool',
+        sensoryScores: { acousticCalm: 84, localCharacter: 84, designEdge: 96 },
+        sixtyMetrePairing: 'Step straight down Rivington Street galleries → stroll 6 min east towards Brick Lane murals and bagels.',
+        sleepAndSound: {
+          headline: 'Elevated modern tower calm above Old Street roundabout',
+          bedroomQuiet: 'Curved acoustic triple-glazing and elevated bedroom floors insulate Rivington Street cleanly.',
+          socialNoise: 'Vibrant dining energy on Level 25 and ground-floor café; peaceful spa floor and guest corridors.',
+          roomTip: 'Ask for an upper-floor corner room for sweeping 270-degree views across Shoreditch and the City.'
+        },
+        designAndLight: {
+          headline: 'Cylindrical art-gallery tower by Squire & Partners',
+          materials: 'Curved glass panels, signature D*Face murals, brushed brass details, gallery stone and bold primary accents.',
+          lightingMood: 'Wrap-around natural daylight across curved windows transforming into glowing City skyline views at night.'
+        },
+        timeOfDayShift: {
+          morning: '08:00–10:00 · Quiet indoor spa swim before café espresso inside The Brush Grand Café.',
+          goldenHour: '16:00–18:00 · Golden sunset wrapping around the City skyline from Level 25.',
+          afterDark: '19:30–Late · Dinner above the lights followed by silent high-rise sleep.'
+        },
+        hostVibe: {
+          archetype: 'Upbeat contemporary art-hotel crew',
+          warmthVerdict: 'Creative, polished & energetic',
+          servicePacing: 'Smooth modern full-service hospitality with gallery-curator enthusiasm.',
+          arrivalTip: 'Take 10 minutes on the ground floor to inspect the preserved original Banksy street-art pieces.'
+        },
+        onsiteVenues: [
+          {
+            id: 'the-brush-level-25',
+            name: 'The Brush Grand Café & Level 25 Bar',
+            tag: 'Skyline Art',
+            bestWindow: '16:30–20:00 · Sunset Skyline Views',
+            note: 'European grand café downstairs paired with a dramatic 25th-floor panoramic restaurant and bar above Hoxton.',
+            photo: 'https://static.cupid.travel/hotels/611416823.jpg'
+          }
+        ],
+        faqs: [
+          {
+            q: "Does art'otel London Hoxton have a swimming pool?",
+            a: 'Yes — guests enjoy a sleek underground spa featuring an indoor heated swimming pool, sauna and steam room.'
+          },
+          {
+            q: "How close is art'otel London Hoxton to Old Street Tube?",
+            a: 'Old Street Station (Northern Line & rail) is just a 4-minute flat walk away.'
+          }
+        ],
+        vibeWalk: null
+      },
+      {
+        id: 'virgin-hotels-shoreditch',
+        nuiteeHotelId: 'lpa77e5',
+        name: 'Virgin Hotels London - Shoreditch',
+        address: '45 Curtain Road, Shoreditch, London',
+        postcode: 'EC2A 4PJ',
+        officialUrl: 'https://virginhotels.com/london-shoreditch/',
+        stayFormat: 'Design Hotel',
+        walkability: '1 min to Curtain Rd • 4 min to Shoreditch High St',
+        bestFor: 'Heated Rooftop Pool & Bold Energy',
+        indicativeRate: 199,
+        vibeMatchBase: 93,
+        image: 'https://static.cupid.travel/hotels/603194046.jpg',
+        loveThisIf: 'You want Curtain Road nightlife on your doorstep, a heated rooftop pool club and playful Spanish dining at Dani García’s BiBo.',
+        avoidThisIf: 'You are seeking a quiet library retreat on weekend nights — Virgin Hotels Shoreditch brings unapologetic social buzz.',
+        moodTags: ['play', 'connect', 'awe'],
+        iconicFit: 80,
+        localCharacterFit: 85,
+        interestTags: ['food_drink', 'art_culture'],
+        stayAesthetic: 'characterful_layered',
+        nostalgiaStayFit: 15,
+        exclusionTraits: [],
+        whoYoullMeet: 'Weekend groups, rooftop DJ crowds and travellers wanting full-throttle Shoreditch energy.',
+        bestWindow: '15:00–20:00 · Rooftop Pool & BiBo Dinner',
+        sensoryScores: { acousticCalm: 72, localCharacter: 84, designEdge: 93 },
+        sixtyMetrePairing: 'Step east across Shoreditch High Street into Redchurch makers → grab late bagels on Brick Lane.',
+        sleepAndSound: {
+          headline: 'Sociable rooftop energy, dark acoustic chambers below',
+          bedroomQuiet: 'Two-zone sleeping Chambers separate dressing lobbies from soundproofed bed areas cleanly.',
+          socialNoise: 'Expect lively rooftop pool music and Curtain Road bar crowds on weekends.',
+          roomTip: 'Pick a middle-floor interior-facing Chamber if you want nightlife downstairs without peak rooftop bass.'
+        },
+        designAndLight: {
+          headline: 'Playful red accents, two-room chambers & rooftop deck',
+          materials: 'Signature crimson velvet, warm parquet floors, curved mirrors, outdoor timber pool decking and graphic art.',
+          lightingMood: 'Sunlit rooftop lounging by day fading into vibrant warm neon and brass lighting after dark.'
+        },
+        timeOfDayShift: {
+          morning: '08:30–10:30 · Slow courtyard coffee before Curtain Road’s independent boutiques unlock.',
+          goldenHour: '15:30–18:30 · City views from the heated rooftop pool and poolside bar.',
+          afterDark: '20:00–Late · Bold Andalusian plates at BiBo before jumping into Curtain Road nightlife.'
+        },
+        hostVibe: {
+          archetype: 'Upbeat lifestyle-hotel & pool-club hosts',
+          warmthVerdict: 'High-energy, cheeky & welcoming',
+          servicePacing: 'Lively social hospitality suited to weekend breaks and celebrations.',
+          arrivalTip: 'Confirm Blue Marlin rooftop pool access hours on arrival — peak summer weekends fill up quickly.'
+        },
+        onsiteVenues: [
+          {
+            id: 'blue-marlin-bibo-shoreditch',
+            name: 'Blue Marlin Rooftop Pool & BiBo Shoreditch',
+            tag: 'Rooftop Pool',
+            bestWindow: '15:30–20:00 · Poolside Dusk & Tapas',
+            note: 'Heated rooftop pool club and courtyard tapas restaurant bringing playful Spanish-meets-East-London energy.',
+            photo: 'https://static.cupid.travel/hotels/603194046.jpg'
+          }
+        ],
+        faqs: [
+          {
+            q: 'Does Virgin Hotels London - Shoreditch have a rooftop pool?',
+            a: 'Yes — the heated rooftop pool is part of the Blue Marlin Ibiza London club deck overlooking Shoreditch.'
+          },
+          {
+            q: 'What makes a Virgin Hotels bedroom "Chamber" different?',
+            a: 'Each Chamber divides the room into a dressing lounge and separate quiet sleeping compartment via sliding privacy doors.'
           }
         ],
         vibeWalk: null

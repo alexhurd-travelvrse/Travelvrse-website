@@ -50,7 +50,7 @@ import {
 import { useSpotifyPlayer } from '../context/SpotifyPlayerContext';
 import { extractCoordsFromEvent, useTripBackpack } from '../context/TripBackpackContext';
 import { normalizeSoundtrackCityKey, resolveVibeSoundtrack, triggerVibeHaptic } from '../services/vibeSoundtrackService';
-import { rankPhotosByVibe } from '../services/nuiteeLiveFeedService';
+import { buildNuiteeStorefrontUrl, rankPhotosByVibe } from '../services/nuiteeLiveFeedService';
 import { trackCoreFunnelEvent } from '../services/vibeIntentTelemetry';
 import { writeAtmosvibeIntent } from '../services/atmosvibeIntentService';
 import { getScout3DForPlace, getScout3DForStay } from '../data/southBankScoutPins';
@@ -4385,9 +4385,21 @@ export default function VibeConfirmationBoard({
               >
                 Change Dates
               </button>
-              <Link
-                to={`/booking/confirm?hotel=${encodeURIComponent(drawerStay.id || drawerStay.name)}&tier=${hotelDrawer.tier}&checkin=${encodeURIComponent(tripContext.checkin || '')}&nights=${tripContext.nights || 2}&guests=${tripContext.guests || 2}&vibe=${encodeURIComponent(effectiveActiveTag || '')}&mood=${encodeURIComponent(normMoodId || '')}&scene=${encodeURIComponent(effectiveScene || 'balanced')}&aesthetic=${encodeURIComponent(effectiveAesthetic || '')}&hood=${encodeURIComponent(slug)}`}
+              <a
+                href={buildNuiteeStorefrontUrl({
+                  nuiteeHotelId: drawerStay.nuiteeHotelId,
+                  checkin: tripContext.checkin,
+                  nights: tripContext.nights || 2,
+                  adults: tripContext.guests || 2
+                })}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => {
+                  trackCoreFunnelEvent('hotel_booking_clicked', {
+                    hotelId: drawerStay.id || drawerStay.name,
+                    hotelName: drawerStay.name,
+                    city: slug
+                  });
                   try {
                     writeAtmosvibeIntent({
                       eventType: 'booking_click',
@@ -4427,7 +4439,7 @@ export default function VibeConfirmationBoard({
                 }}
               >
                 Continue to Book →
-              </Link>
+              </a>
             </div>
           </div>
         </div>

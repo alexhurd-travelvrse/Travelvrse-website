@@ -29,7 +29,7 @@ import { buildStayFaqsList, buildStayJsonLd, buildStayMeta, getStayBySlug, toAbs
 import { getComparisonForNeighbourhood } from '../data/londonComparisons';
 import { SITE_ORIGIN } from '../data/southBankCanonicalData';
 import { computeTripDates, getDefaultTripContext, savePortableTripContext } from '../services/vibeProfileStore';
-import { fetchLiveLondonNuiteeFeeds, rankPhotosByVibe } from '../services/nuiteeLiveFeedService';
+import { buildNuiteeStorefrontUrl, fetchLiveLondonNuiteeFeeds, rankPhotosByVibe } from '../services/nuiteeLiveFeedService';
 import './EditorialDetailPages.css';
 
 export default function LondonStayPage() {
@@ -183,7 +183,14 @@ export default function LondonStayPage() {
   const vibeWalkUrl = stay.vibeWalk?.url || '';
   const isExternalWalk = /^https?:\/\//i.test(vibeWalkUrl);
   const matchPath = `/vibe-match/${hood.matchSlug || hood.slug}`;
-  const bookingHref = `/booking/confirm?hotel=${encodeURIComponent(stay.id)}&tier=normal&checkin=${encodeURIComponent(tripContext.checkin)}&nights=${tripContext.nights}&guests=${tripContext.guests}&hood=${encodeURIComponent(hood.slug)}`;
+  const bookingHref = buildNuiteeStorefrontUrl({
+    nuiteeHotelId: stay.nuiteeHotelId,
+    checkin: tripContext.checkin,
+    nights: tripContext.nights || 2,
+    adults: tripContext.guests || 2,
+    currency: 'GBP',
+    language: 'en'
+  });
   const stayPackId = `stay:${hood.slug}:${stay.id}`;
   const stayPacked = Boolean(backpack?.isPacked(stayPackId));
 
@@ -662,10 +669,10 @@ export default function LondonStayPage() {
                 </div>
               </div>
 
-              <Link to={bookingHref} onClick={trackBookingClick} className="abnb-rose-btn">
+              <a href={bookingHref} target="_blank" rel="noopener noreferrer" onClick={trackBookingClick} className="abnb-rose-btn">
                 <span>Continue to Book</span>
                 <ArrowRight size={15} />
-              </Link>
+              </a>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13.5px', color: '#484848', borderTop: '1px solid #EBEBEB', paddingTop: '12px' }}>
                 <span>£{nightlyRate} × {tripContext.nights} nights</span>
@@ -991,10 +998,10 @@ export default function LondonStayPage() {
               <span>3D</span>
             </button>
           )}
-          <Link to={bookingHref} onClick={trackBookingClick} className="abnb-rose-btn" style={{ minHeight: '42px', padding: '0 18px', fontSize: '13.5px' }}>
+          <a href={bookingHref} target="_blank" rel="noopener noreferrer" onClick={trackBookingClick} className="abnb-rose-btn" style={{ minHeight: '42px', padding: '0 18px', fontSize: '13.5px' }}>
             <span>Book</span>
             <ArrowRight size={14} />
-          </Link>
+          </a>
         </div>
       </div>
 

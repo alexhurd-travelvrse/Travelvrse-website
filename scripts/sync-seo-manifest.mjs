@@ -107,7 +107,7 @@ function syncVercelJson(prerenderPaths) {
 }
 
 function syncSitemapXml(hoods, comparisons) {
-  const lastmod = '2026-12-13';
+  const lastmod = '2026-12-19';
   const urls = [
     { loc: `${SITE_ORIGIN}/`, lastmod, changefreq: 'weekly', priority: '1.0' },
     { loc: `${SITE_ORIGIN}/marketplace`, lastmod, changefreq: 'weekly', priority: '0.85' },
@@ -183,6 +183,7 @@ function syncSitemapXml(hoods, comparisons) {
 }
 
 function syncLlmsTxt(hoods, comparisons) {
+  const totalStays = hoods.reduce((acc, h) => acc + (h.stays?.length || 0), 0);
   const totalGems = hoods.reduce((acc, h) => acc + (h.gems?.length || 0), 0);
   const lines = [
     '# Travelvrse — The Vibe-First Travel Guide (Powered by Atmosvibe)',
@@ -213,7 +214,7 @@ function syncLlmsTxt(hoods, comparisons) {
     ...comparisons.map((c) => `- [${c.headline}](${SITE_ORIGIN}/compare/${c.slug}): ${c.verdictSummary}`),
     `- [Verified Local Scout — Alex Hurd (@AlexCulture)](${SITE_ORIGIN}/scouts/alex-hurd): Field audit methodology, zero-chain local gem standards and Atmosvibe verification notes.`,
     '',
-    '## Dedicated London Hotel Guides (22 Verified Stays)',
+    `## Dedicated London Hotel Guides (${totalStays} Verified Stays)`,
     '',
     ...hoods.flatMap((h) => [
       `### ${h.fullTitle} (${h.postcode})`,

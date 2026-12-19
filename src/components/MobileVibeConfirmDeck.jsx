@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 import { useSpotifyPlayer } from '../context/SpotifyPlayerContext';
 import { normalizeSoundtrackCityKey, resolveVibeSoundtrack, triggerVibeHaptic } from '../services/vibeSoundtrackService';
-import { rankPhotosByVibe } from '../services/nuiteeLiveFeedService';
+import { buildNuiteeStorefrontUrl, rankPhotosByVibe } from '../services/nuiteeLiveFeedService';
 import { trackCoreFunnelEvent } from '../services/vibeIntentTelemetry';
 import { writeAtmosvibeIntent } from '../services/atmosvibeIntentService';
 
@@ -1072,9 +1072,45 @@ export default function MobileVibeConfirmDeck({
                 ? 'Refreshing live Nuitée GBP rate…'
                 : `${stayLive.roomName || activeStay.bestFor || 'Boutique Room'} · £${stayRate}/night (~£${stayRate * (tripContext.nights || 2)} total)`}
             </div>
-            <button type="button" onClick={() => setShowRatesSheet(false)} style={{ ...primaryBtnStyle, width: '100%' }}>
-              Done
-            </button>
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <button
+                type="button"
+                onClick={() => setShowRatesSheet(false)}
+                style={{
+                  flex: 1,
+                  minHeight: '44px',
+                  borderRadius: '12px',
+                  background: 'rgba(255,255,255,0.08)',
+                  border: '1px solid rgba(255,255,255,0.16)',
+                  color: '#f8fafc',
+                  fontSize: '13px',
+                  fontWeight: 700,
+                  cursor: 'pointer'
+                }}
+              >
+                Close
+              </button>
+              <a
+                href={buildNuiteeStorefrontUrl({
+                  nuiteeHotelId: activeStay.nuiteeHotelId,
+                  checkin: tripContext.checkin,
+                  nights: tripContext.nights || 2,
+                  adults: tripContext.guests || 2
+                })}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackCoreFunnelEvent('hotel_booking_clicked', {
+                    hotelId: activeStay.id,
+                    hotelName: activeStay.name,
+                    city: slug
+                  })
+                }
+                style={{ ...primaryBtnStyle, flex: 1.5, textDecoration: 'none' }}
+              >
+                Continue to Book →
+              </a>
+            </div>
           </div>
         </div>
       )}

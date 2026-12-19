@@ -261,6 +261,7 @@ export default function PrivateBookPage() {
           checkout,
           currency,
           guestNationality,
+          margin: 0,
           occupancies: [{ adults: Number(adults) || 2 }],
           roomMapping: true,
           maxRatesPerHotel: 40
@@ -560,6 +561,25 @@ export default function PrivateBookPage() {
                   SANDBOX MODE (sand_) — TEST ONLY
                 </span>
               )}
+
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  fontSize: '11px',
+                  fontWeight: 800,
+                  letterSpacing: '0.6px',
+                  padding: '4px 10px',
+                  borderRadius: '999px',
+                  background: 'rgba(56, 189, 248, 0.14)',
+                  border: '1px solid rgba(56, 189, 248, 0.4)',
+                  color: '#38bdf8'
+                }}
+              >
+                <Tag size={12} />
+                0% NET MARGIN
+              </span>
             </div>
 
             <a

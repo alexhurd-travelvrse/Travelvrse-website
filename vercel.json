@@ -11,16 +11,6 @@
       "permanent": true
     },
     {
-      "source": "/pull/southbank",
-      "destination": "https://www.travelvrse.com/vibe-match/south-bank",
-      "permanent": true
-    },
-    {
-      "source": "/vibe-match/southbank",
-      "destination": "https://www.travelvrse.com/vibe-match/south-bank",
-      "permanent": true
-    },
-    {
       "source": "/contact",
       "destination": "https://www.travelvrse.com/partner#partner-signup",
       "permanent": true
@@ -28,6 +18,16 @@
     {
       "source": "/pricing",
       "destination": "https://www.travelvrse.com/partner",
+      "permanent": true
+    },
+    {
+      "source": "/pull/southbank",
+      "destination": "https://www.travelvrse.com/vibe-match/south-bank",
+      "permanent": true
+    },
+    {
+      "source": "/vibe-match/southbank",
+      "destination": "https://www.travelvrse.com/vibe-match/south-bank",
       "permanent": true
     }
   ],
@@ -165,6 +165,18 @@
       "destination": "/destinations/london/richmond/stays/the-orange-tree/index.html"
     },
     {
+      "source": "/destinations/london/richmond/stays/bingham-riverhouse",
+      "destination": "/destinations/london/richmond/stays/bingham-riverhouse/index.html"
+    },
+    {
+      "source": "/destinations/london/richmond/stays/richmond-hill-hotel",
+      "destination": "/destinations/london/richmond/stays/richmond-hill-hotel/index.html"
+    },
+    {
+      "source": "/destinations/london/fulham-putney/stays/fulham-pier-hotel",
+      "destination": "/destinations/london/fulham-putney/stays/fulham-pier-hotel/index.html"
+    },
+    {
       "source": "/destinations/london/fulham-putney/stays/chelsea-harbour-riverside",
       "destination": "/destinations/london/fulham-putney/stays/chelsea-harbour-riverside/index.html"
     },
@@ -181,6 +193,10 @@
       "destination": "/destinations/london/fulham-putney/stays/aragon-house-fulham/index.html"
     },
     {
+      "source": "/destinations/london/fulham-putney/stays/the-alma-hotel",
+      "destination": "/destinations/london/fulham-putney/stays/the-alma-hotel/index.html"
+    },
+    {
       "source": "/destinations/london/borough-bermondsey/stays/bermondsey-square-hotel",
       "destination": "/destinations/london/borough-bermondsey/stays/bermondsey-square-hotel/index.html"
     },
@@ -191,6 +207,18 @@
     {
       "source": "/destinations/london/borough-bermondsey/stays/native-bankside",
       "destination": "/destinations/london/borough-bermondsey/stays/native-bankside/index.html"
+    },
+    {
+      "source": "/destinations/london/borough-bermondsey/stays/bermonds-locke",
+      "destination": "/destinations/london/borough-bermondsey/stays/bermonds-locke/index.html"
+    },
+    {
+      "source": "/destinations/london/borough-bermondsey/stays/the-lalit-london",
+      "destination": "/destinations/london/borough-bermondsey/stays/the-lalit-london/index.html"
+    },
+    {
+      "source": "/destinations/london/borough-bermondsey/stays/shangri-la-the-shard",
+      "destination": "/destinations/london/borough-bermondsey/stays/shangri-la-the-shard/index.html"
     },
     {
       "source": "/destinations/london/soho/stays/the-soho-hotel",
@@ -209,6 +237,18 @@
       "destination": "/destinations/london/soho/stays/mimis-hotel-soho/index.html"
     },
     {
+      "source": "/destinations/london/soho/stays/ham-yard-hotel",
+      "destination": "/destinations/london/soho/stays/ham-yard-hotel/index.html"
+    },
+    {
+      "source": "/destinations/london/soho/stays/hazlitts-soho",
+      "destination": "/destinations/london/soho/stays/hazlitts-soho/index.html"
+    },
+    {
+      "source": "/destinations/london/soho/stays/chateau-denmark",
+      "destination": "/destinations/london/soho/stays/chateau-denmark/index.html"
+    },
+    {
       "source": "/destinations/london/shoreditch/stays/redchurch-townhouse",
       "destination": "/destinations/london/shoreditch/stays/redchurch-townhouse/index.html"
     },
@@ -223,6 +263,22 @@
     {
       "source": "/destinations/london/shoreditch/stays/citizenm-shoreditch",
       "destination": "/destinations/london/shoreditch/stays/citizenm-shoreditch/index.html"
+    },
+    {
+      "source": "/destinations/london/shoreditch/stays/one-hundred-shoreditch",
+      "destination": "/destinations/london/shoreditch/stays/one-hundred-shoreditch/index.html"
+    },
+    {
+      "source": "/destinations/london/shoreditch/stays/batty-langleys",
+      "destination": "/destinations/london/shoreditch/stays/batty-langleys/index.html"
+    },
+    {
+      "source": "/destinations/london/shoreditch/stays/artotel-london-hoxton",
+      "destination": "/destinations/london/shoreditch/stays/artotel-london-hoxton/index.html"
+    },
+    {
+      "source": "/destinations/london/shoreditch/stays/virgin-hotels-shoreditch",
+      "destination": "/destinations/london/shoreditch/stays/virgin-hotels-shoreditch/index.html"
     },
     {
       "source": "/destinations/london/south-bank/places/gabriels-wharf",

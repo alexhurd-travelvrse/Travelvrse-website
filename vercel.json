@@ -19,6 +19,16 @@
       "source": "/vibe-match/southbank",
       "destination": "https://www.travelvrse.com/vibe-match/south-bank",
       "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "https://www.travelvrse.com/partner#partner-signup",
+      "permanent": true
+    },
+    {
+      "source": "/pricing",
+      "destination": "https://www.travelvrse.com/partner",
+      "permanent": true
     }
   ],
   "headers": [

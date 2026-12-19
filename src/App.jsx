@@ -373,6 +373,9 @@ const App = () => {
             <Route path="/creator" element={<CreatorPage />} />
             <Route path="/creator-portal" element={<Navigate to="/" replace />} />
             <Route path="/barcelona" element={<BarcelonaPage />} />
+            <Route path="/contact" element={<Navigate to="/partner#partner-signup" replace />} />
+            <Route path="/pricing" element={<Navigate to="/partner" replace />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </MobileSimulatorWrapper>
         <PersistentSpotifyDock />

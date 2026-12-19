@@ -59,10 +59,10 @@ const Hero = () => {
     return (
         <section className="hero-section hero-theme-3">
             <Helmet>
-                <title>Travelvrse | Vibe-First Travel Guide — London Hotels &amp; Walks</title>
+                <title>Travelvrse — Honest London Hotels, Local Gems &amp; 3D Walks</title>
                 <meta
                     name="description"
-                    content="The Vibe-First Travel Guide, powered by Atmosvibe. Match London neighbourhoods to your mood in 20 seconds, compare verified hotels and explore Vibe Walks."
+                    content="Skip tourist traps in London. Compare field-checked boutique hotels, explore non-touristy local spots and preview spaces with interactive 3D Walks."
                 />
             </Helmet>
 

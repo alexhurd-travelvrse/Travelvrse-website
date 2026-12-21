@@ -151,38 +151,39 @@ function pickTitleCandidate(candidates = [], maxLen = 62) {
   if (fallback.length <= maxLen) return fallback;
   const slice = fallback.slice(0, maxLen);
   const lastSpace = slice.lastIndexOf(' ');
-  return (lastSpace > 24 ? slice.slice(0, lastSpace) : slice).replace(/[.,;:—–-\s]+$/, '');
+  return (lastSpace > 24 ? slice.slice(0, lastSpace) : slice).replace(/[.,;:—–\-|\s]+$/, '');
 }
 
 export function buildHubMeta(hood) {
   if (!hood) return { title: 'Travelvrse', description: '' };
-  const has3D = Boolean(getScout3DForHub(hood.slug));
-  const title = has3D
-    ? pickTitleCandidate([
-        `${hood.cityName} Hotels, London (2026) & 3D Walk | Travelvrse`,
-        `${hood.cityName} Hotels, London & 3D Walk | Travelvrse`,
-        `${hood.cityName} Hotels, London (2026) & 3D Walk`
-      ], 62)
-    : pickTitleCandidate([
-        `${hood.cityName} Hotels, London (2026): Guide | Travelvrse`,
-        `${hood.cityName} Hotels, London (2026) | Travelvrse`,
-        `${hood.cityName} Hotels, London: Local Guide`,
-        `${hood.cityName} Hotels, London (2026)`
-      ], 62);
+  const titleCity = hood.slug === 'fulham-putney' ? 'Fulham & Putney' : hood.cityName;
+  const title = pickTitleCandidate([
+    `${titleCity} Hotels, London: Search by Vibe | Travelvrse`,
+    `${titleCity} Hotels, London: Search by Vibe`,
+    `${titleCity} Hotels, London: By Vibe | Travelvrse`,
+    `${titleCity} Hotels, London: By Vibe`
+  ], 62);
 
   const stays = hood.stays || [];
-  const stayCount = stays.length;
   const rates = stays.map((s) => Number(s.indicativeRate)).filter((n) => Number.isFinite(n) && n > 0);
   const minRate = rates.length ? Math.min(...rates) : null;
   const rateClause = minRate ? ` from £${minRate}/nt` : '';
 
   let rawDescription = '';
   if (hood.slug === 'south-bank') {
-    rawDescription = `Compare ${stayCount} field-checked South Bank (Southbank) hotels${rateClause}. Honest noise rules, non-touristy gems & interactive 3D Vibe Walks.`;
+    rawDescription = `Find your South Bank (Southbank) hotel by vibe${rateClause}. Filter by quiet rooms, rooftop buzz, design & non-touristy local gems, then preview inside.`;
   } else if (hood.slug === 'richmond') {
-    rawDescription = `Compare ${stayCount} field-checked Richmond, London hotels${rateClause}. Honest noise checks, non-touristy pubs & lanes plus 5 interactive 3D Walks.`;
+    rawDescription = `Find your Richmond, London hotel by vibe${rateClause}. Filter by deer-park calm, riverside pubs, Georgian lanes & non-touristy gems, then preview inside.`;
+  } else if (hood.slug === 'fulham-putney') {
+    rawDescription = `Find your Fulham Pier & Putney hotel by vibe${rateClause}. Filter by riverside calm, boutique rooms, leafy towpaths & independent local gems.`;
+  } else if (hood.slug === 'borough-bermondsey') {
+    rawDescription = `Find your Borough & Bermondsey (SE1) hotel by vibe${rateClause}. Filter by quiet warehouses, design stays, food markets & independent local gems.`;
+  } else if (hood.slug === 'soho') {
+    rawDescription = `Find your Soho, London (W1) hotel by vibe${rateClause}. Filter by quiet mews rooms, rooftop bars, jazz basements & independent local gems.`;
+  } else if (hood.slug === 'shoreditch') {
+    rawDescription = `Find your Shoreditch (E1/E2) hotel by vibe${rateClause}. Filter by quiet design lofts, rooftop pools, street art & independent local gems.`;
   } else {
-    rawDescription = `Compare ${stayCount} field-checked ${hood.cityName} hotels in London (${hood.postcode})${rateClause}. Honest noise checks, local vibe & zero-chain gems.`;
+    rawDescription = `Find your ${hood.cityName}, London hotel by vibe${rateClause}. Filter by quiet rooms, design, local atmosphere & non-touristy independent gems.`;
   }
   const description = joinCompleteSentences([rawDescription], 156);
   return { title, description };
@@ -196,30 +197,22 @@ export function buildStayMeta(hood, stay) {
     .replace(/\s*Boutique Rooms/gi, '')
     .trim();
 
-  const title = has3D
-    ? pickTitleCandidate([
-        `${stay.name}: Honest Review & 3D Walk | Travelvrse`,
-        `${stay.name}: Review & 3D Walk | Travelvrse`,
-        `${shortStay}: Review & 3D Walk | Travelvrse`,
-        `${stay.name}: Review & 3D Walk`,
-        `${shortStay}: Review & 3D Walk`
-      ], 62)
-    : pickTitleCandidate([
-        `${stay.name}: Honest Vibe & Noise | Travelvrse`,
-        `${stay.name} Review: Vibe & Noise | Travelvrse`,
-        `${shortStay}: Vibe & Noise | Travelvrse`,
-        `${stay.name} Review | Travelvrse`,
-        `${shortStay} Review | Travelvrse`
-      ], 62);
+  const title = pickTitleCandidate([
+    `${stay.name}: Vibe, Noise & Local Guide | Travelvrse`,
+    `${shortStay}: Vibe, Noise & Local Guide | Travelvrse`,
+    `${stay.name}: Vibe & Noise Guide | Travelvrse`,
+    `${shortStay}: Vibe & Noise Guide | Travelvrse`,
+    `${shortStay}: Vibe & Noise | Travelvrse`,
+    `${shortStay} Review | Travelvrse`,
+    `${shortStay} | Travelvrse`
+  ], 62);
 
   const ratePart = stay.indicativeRate ? ` from £${stay.indicativeRate}/nt` : '';
   const lead = ensureSentence(`Honest ${hood.cityName} review${ratePart}: ${stay.bestFor}`);
   const soundClause = extractCleanClause(stay.sleepAndSound?.headline || stay.loveThisIf || '', 68);
   const closeClause = has3D
-    ? stay.id === 'sea-containers'
-      ? 'Preview lobby & Agua Spa in 3D.'
-      : 'Preview nearby streets in 3D.'
-    : 'Paired with zero-chain local gems.';
+    ? 'Preview spaces inside before you book.'
+    : 'Paired with independent local gems.';
 
   const description = joinCompleteSentences([lead, soundClause, closeClause], 156);
   return { title, description };
@@ -231,22 +224,18 @@ export function buildPlaceMeta(hood, gem) {
   const shortName = gem.name.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
   const compactName = shortName.split(/\s*[&:]\s*/)[0].trim();
 
-  const title = has3D
-    ? pickTitleCandidate([
-        `${gem.name}: Best Time & 3D Walk | Travelvrse`,
-        `${shortName}: Best Time & 3D Walk | Travelvrse`,
-        `${shortName}: Tips & 3D Walk | Travelvrse`,
-        `${shortName}: Best Time & 3D Walk`,
-        `${compactName}: Best Time & 3D Walk | Travelvrse`,
-        `${compactName}: 3D Walk & Tips`
-      ], 62)
-    : pickTitleCandidate([
-        `${gem.name}: Best Time & Local Tips | Travelvrse`,
-        `${shortName}: Best Time & Local Tips | Travelvrse`,
-        `${shortName}: Local Tips | Travelvrse`,
-        `${compactName}: Best Time & Tips | Travelvrse`,
-        `${compactName}: Local Tips | Travelvrse`
-      ], 62);
+  const title = pickTitleCandidate([
+    `${gem.name}: Local Vibe & Best Time | Travelvrse`,
+    `${shortName}: Local Vibe & Best Time | Travelvrse`,
+    `${shortName}: Vibe & Best Time | Travelvrse`,
+    `${shortName}: Local Tips | Travelvrse`,
+    `${compactName}: Local Vibe & Tips | Travelvrse`,
+    `${compactName}: Best Time & Tips | Travelvrse`,
+    `${compactName}: Local Tips | Travelvrse`,
+    `${shortName}: Local Vibe & Tips`,
+    `${shortName}: Local Tips`,
+    `${compactName}: Local Tips`
+  ], 62);
 
   const rawWin = String(gem.bestWindow || '').split('·')[0].trim();
   const winPart = rawWin && rawWin.length <= 36 ? rawWin : '';
@@ -260,7 +249,7 @@ export function buildPlaceMeta(hood, gem) {
     ? ensureSentence(stripAcousticJargon(gem.soundAndAtmosphere.headline))
     : '';
   const tailClause = has3D
-    ? 'Includes interactive 3D Vibe Walk.'
+    ? 'Preview inside before you go.'
     : gem.walkTime
       ? ensureSentence(`Verified ${gem.walkTime} on Travelvrse`)
       : 'Field-checked local spot on Travelvrse.';
@@ -269,8 +258,8 @@ export function buildPlaceMeta(hood, gem) {
   if (fullDesc && fullDesc.length >= 100 && fullDesc.length <= 156) {
     if (lead && `${fullDesc} ${lead}`.length <= 156) {
       description = `${fullDesc} ${lead}`;
-    } else if (has3D && `${fullDesc} Preview in 3D.`.length <= 156) {
-      description = `${fullDesc} Preview in 3D.`;
+    } else if (has3D && `${fullDesc} Step inside before you go.`.length <= 156) {
+      description = `${fullDesc} Step inside before you go.`;
     } else {
       description = fullDesc;
     }
@@ -315,10 +304,10 @@ export function buildNonTouristyZonesMeta(hood, zoneProfile) {
   let picked = allZoneNames.slice(0, 2).join(', ');
   for (let n = 3; n <= allZoneNames.length; n += 1) {
     const attempt = allZoneNames.slice(0, n).join(', ');
-    const cand = `Skip crowds in ${hood.cityName} (${hood.postcode}): explore ${attempt} (${zoneProfile.crowdEscapeStat}).`;
+    const cand = `Skip crowds in ${hood.cityName} (${hood.postcode}): explore ${attempt} — ${zoneProfile.crowdEscapeStat}.`;
     if (cand.length <= 156) picked = attempt;
   }
-  const primaryDesc = `Skip crowds in ${hood.cityName} (${hood.postcode}): explore ${picked} (${zoneProfile.crowdEscapeStat}).`;
+  const primaryDesc = `Skip crowds in ${hood.cityName} (${hood.postcode}): explore ${picked} — ${zoneProfile.crowdEscapeStat}.`;
   const extraTip = 'Honest timing and calm scores.';
   const description = joinCompleteSentences([primaryDesc, extraTip], 156);
   return { title, description };

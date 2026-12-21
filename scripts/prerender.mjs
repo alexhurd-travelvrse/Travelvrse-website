@@ -823,8 +823,8 @@ const ROUTES = [
   },
   {
     routePath: 'marketplace',
-    title: 'London Guides, 20s Vibe Match & 3D Walks | Travelvrse',
-    description: 'Explore Vibe Matches, interactive 3D Vibe Walks and Atmosvibe-verified local guides across London neighbourhoods, Copenhagen and beyond.',
+    title: 'Explore London Neighbourhoods by Vibe | Travelvrse',
+    description: 'Search London neighbourhoods by vibe, take a 20-second Vibe Match and preview boutique hotels and non-touristy local spots before you book.',
     canonicalUrl: `${SITE_ORIGIN}/marketplace`,
     ogImage: `${SITE_ORIGIN}/media/southbank/southbank-hero-sunlit.jpg?v=3`,
     jsonLd: {

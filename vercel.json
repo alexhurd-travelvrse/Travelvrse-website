@@ -173,6 +173,10 @@
       "destination": "/destinations/london/richmond/stays/richmond-hill-hotel/index.html"
     },
     {
+      "source": "/destinations/london/richmond/stays/coach-and-horses-kew",
+      "destination": "/destinations/london/richmond/stays/coach-and-horses-kew/index.html"
+    },
+    {
       "source": "/destinations/london/fulham-putney/stays/fulham-pier-hotel",
       "destination": "/destinations/london/fulham-putney/stays/fulham-pier-hotel/index.html"
     },
@@ -221,6 +225,14 @@
       "destination": "/destinations/london/borough-bermondsey/stays/shangri-la-the-shard/index.html"
     },
     {
+      "source": "/destinations/london/borough-bermondsey/stays/the-ned",
+      "destination": "/destinations/london/borough-bermondsey/stays/the-ned/index.html"
+    },
+    {
+      "source": "/destinations/london/borough-bermondsey/stays/london-bridge-hotel",
+      "destination": "/destinations/london/borough-bermondsey/stays/london-bridge-hotel/index.html"
+    },
+    {
       "source": "/destinations/london/soho/stays/the-soho-hotel",
       "destination": "/destinations/london/soho/stays/the-soho-hotel/index.html"
     },
@@ -247,6 +259,14 @@
     {
       "source": "/destinations/london/soho/stays/chateau-denmark",
       "destination": "/destinations/london/soho/stays/chateau-denmark/index.html"
+    },
+    {
+      "source": "/destinations/london/soho/stays/the-london-edition",
+      "destination": "/destinations/london/soho/stays/the-london-edition/index.html"
+    },
+    {
+      "source": "/destinations/london/soho/stays/karma-sanctum-soho",
+      "destination": "/destinations/london/soho/stays/karma-sanctum-soho/index.html"
     },
     {
       "source": "/destinations/london/shoreditch/stays/redchurch-townhouse",
@@ -279,6 +299,18 @@
     {
       "source": "/destinations/london/shoreditch/stays/virgin-hotels-shoreditch",
       "destination": "/destinations/london/shoreditch/stays/virgin-hotels-shoreditch/index.html"
+    },
+    {
+      "source": "/destinations/london/shoreditch/stays/the-culpeper-bedrooms",
+      "destination": "/destinations/london/shoreditch/stays/the-culpeper-bedrooms/index.html"
+    },
+    {
+      "source": "/destinations/london/shoreditch/stays/hart-shoreditch",
+      "destination": "/destinations/london/shoreditch/stays/hart-shoreditch/index.html"
+    },
+    {
+      "source": "/destinations/london/shoreditch/stays/sun-street-hotel",
+      "destination": "/destinations/london/shoreditch/stays/sun-street-hotel/index.html"
     },
     {
       "source": "/destinations/london/south-bank/places/gabriels-wharf",

@@ -144,6 +144,7 @@ export default function PrivateBookPage() {
   const [adults, setAdults] = useState(2);
   const [currency, setCurrency] = useState('GBP');
   const [guestNationality, setGuestNationality] = useState('GB');
+  const [deskMargin, setDeskMargin] = useState(3);
 
   // Universal search form
   const [countryCode, setCountryCode] = useState('ZA');
@@ -171,6 +172,7 @@ export default function PrivateBookPage() {
   const [guestEmail, setGuestEmail] = useState('');
   const [prebooking, setPrebooking] = useState(false);
   const [prebookError, setPrebookError] = useState('');
+  const [prebookPriceDrift, setPrebookPriceDrift] = useState(false);
   const [prebookSession, setPrebookSession] = useState(null);
   const [paymentSdkError, setPaymentSdkError] = useState('');
 
@@ -245,7 +247,8 @@ export default function PrivateBookPage() {
   };
 
   // Fetch live room rates for a specific Nuitée hotelId
-  const fetchRatesForHotel = async (hotelObj) => {
+  const fetchRatesForHotel = async (hotelObj, marginOverride = null) => {
+    const activeMargin = marginOverride !== null ? Number(marginOverride) : Number(deskMargin);
     setSelectedHotel(hotelObj);
     setLoadingRates(true);
     setRatesError('');
@@ -261,7 +264,7 @@ export default function PrivateBookPage() {
           checkout,
           currency,
           guestNationality,
-          margin: 0,
+          margin: activeMargin,
           occupancies: [{ adults: Number(adults) || 2 }],
           roomMapping: true,
           maxRatesPerHotel: 40
@@ -271,14 +274,18 @@ export default function PrivateBookPage() {
       const data = await res.json();
 
       if (!res.ok) {
-        setRatesError(data?.error?.message || data?.error || `Rates request failed (HTTP ${res.status}).`);
+        const msg = [data?.error?.message || (typeof data?.error === 'string' ? data.error : ''), data?.error?.description]
+          .filter(Boolean)
+          .join(' — ');
+        setRatesError(msg || `Rates request failed (HTTP ${res.status}).`);
         return;
       }
 
       const parsed = parseOffersFromRatesResponse(data, calcNights(checkin, checkout));
       if (parsed.length === 0) {
+        const detail = [data?.error?.message, data?.error?.description].filter(Boolean).join(' — ');
         setRatesError(
-          `No live rooms returned for ${hotelObj.name} (${checkin} → ${checkout}). Try adjusting dates or occupancy.`
+          `No live rooms returned for ${hotelObj.name} (${checkin} → ${checkout})${detail ? `: ${detail}` : ''}. Try adjusting dates, occupancy, or Desk Margin.`
         );
       }
       setOffers(parsed);
@@ -294,6 +301,7 @@ export default function PrivateBookPage() {
     setCheckoutOffer(offer);
     setCheckoutStep('guest');
     setPrebookError('');
+    setPrebookPriceDrift(false);
     setPrebookSession(null);
     setPaymentSdkError('');
   };
@@ -302,6 +310,7 @@ export default function PrivateBookPage() {
     setCheckoutOffer(null);
     setCheckoutStep('guest');
     setPrebookError('');
+    setPrebookPriceDrift(false);
     setPrebookSession(null);
     setPaymentSdkError('');
   };
@@ -317,6 +326,7 @@ export default function PrivateBookPage() {
 
     setPrebooking(true);
     setPrebookError('');
+    setPrebookPriceDrift(false);
 
     try {
       const res = await fetch('/api/nuitee?endpoint=rates/prebook', {
@@ -331,11 +341,20 @@ export default function PrivateBookPage() {
       const json = await res.json();
 
       if (!res.ok || !json?.data?.prebookId || !json?.data?.secretKey) {
-        setPrebookError(
-          json?.error?.message ||
-            json?.error ||
-            'Prebook failed — this rate may have expired. Refresh rates and try again.'
-        );
+        const errDesc = json?.error?.description || '';
+        const errMsg = json?.error?.message || (typeof json?.error === 'string' ? json.error : '');
+        const isPriceDrift = res.status === 409 || /exceeds locked selling price|price/i.test(errDesc);
+        setPrebookPriceDrift(isPriceDrift);
+        if (isPriceDrift) {
+          setPrebookError(
+            `Supplier rate ticked above the ${deskMargin}% locked selling price (${errDesc || errMsg}). Click below to re-fetch fresh rates with a slightly higher buffer.`
+          );
+        } else {
+          setPrebookError(
+            [errMsg, errDesc].filter(Boolean).join(' — ') ||
+              'Prebook failed — this rate may have expired. Refresh rates and try again.'
+          );
+        }
         return;
       }
 
@@ -563,6 +582,7 @@ export default function PrivateBookPage() {
               )}
 
               <span
+                title="3% is Nuitée's safe minimum buffer so supplier price ticks don't trigger HTTP 409 on Payment SDK prebooks. Surplus margin is credited back to your Nuitée account."
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -578,7 +598,7 @@ export default function PrivateBookPage() {
                 }}
               >
                 <Tag size={12} />
-                0% NET MARGIN
+                {deskMargin}% DESK MARGIN
               </span>
             </div>
 
@@ -735,6 +755,20 @@ export default function PrivateBookPage() {
                   <option value="US">US (United States)</option>
                   <option value="DE">DE (Germany)</option>
                   <option value="FR">FR (France)</option>
+                </select>
+              </div>
+              <div>
+                <label style={labelStyle}>Desk Margin</label>
+                <select
+                  aria-label="Desk Margin"
+                  value={deskMargin}
+                  onChange={(e) => setDeskMargin(Number(e.target.value))}
+                  style={inputStyle}
+                >
+                  <option value={3}>3% (Min Safe Prebook)</option>
+                  <option value={5}>5% (Extra Buffer)</option>
+                  <option value={10}>10% (Standard Retail)</option>
+                  <option value={1}>1% (Low Buffer — May 409)</option>
                 </select>
               </div>
             </div>
@@ -1428,7 +1462,31 @@ export default function PrivateBookPage() {
                         fontSize: '13px'
                       }}
                     >
-                      {prebookError}
+                      <div>{prebookError}</div>
+                      {prebookPriceDrift && selectedHotel && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const nextMargin = Math.min(10, Math.max(5, Number(deskMargin) + 2));
+                            setDeskMargin(nextMargin);
+                            closeCheckout();
+                            fetchRatesForHotel(selectedHotel, nextMargin);
+                          }}
+                          style={{
+                            marginTop: '8px',
+                            padding: '7px 12px',
+                            borderRadius: '8px',
+                            border: '1px solid rgba(56, 189, 248, 0.45)',
+                            background: 'rgba(56, 189, 248, 0.16)',
+                            color: '#7dd3fc',
+                            fontSize: '12px',
+                            fontWeight: 700,
+                            cursor: 'pointer'
+                          }}
+                        >
+                          Re-fetch Rates at {Math.min(10, Math.max(5, Number(deskMargin) + 2))}% Margin →
+                        </button>
+                      )}
                     </div>
                   )}
 

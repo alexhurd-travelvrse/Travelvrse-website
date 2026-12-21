@@ -259,6 +259,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.travelvrse.com/destinations/london/richmond/stays/coach-and-horses-kew</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.travelvrse.com/destinations/london/fulham-putney/stays/fulham-pier-hotel</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -331,6 +337,18 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.travelvrse.com/destinations/london/borough-bermondsey/stays/the-ned</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.travelvrse.com/destinations/london/borough-bermondsey/stays/london-bridge-hotel</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.travelvrse.com/destinations/london/soho/stays/the-soho-hotel</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -368,6 +386,18 @@
   </url>
   <url>
     <loc>https://www.travelvrse.com/destinations/london/soho/stays/chateau-denmark</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.travelvrse.com/destinations/london/soho/stays/the-london-edition</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.travelvrse.com/destinations/london/soho/stays/karma-sanctum-soho</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -416,6 +446,24 @@
   </url>
   <url>
     <loc>https://www.travelvrse.com/destinations/london/shoreditch/stays/virgin-hotels-shoreditch</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.travelvrse.com/destinations/london/shoreditch/stays/the-culpeper-bedrooms</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.travelvrse.com/destinations/london/shoreditch/stays/hart-shoreditch</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.travelvrse.com/destinations/london/shoreditch/stays/sun-street-hotel</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>

@@ -1276,7 +1276,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'INDIE DISCOVERY',
           subLabel: "Fulham Palace & Bishop's Park",
           whisper: '16th-century Tudor walled garden and shaded local plane-tree paths.',
-          photo: '/media/london/fulham-putney/b1-right.jpg?v=2',
+          photo: '/media/london/fulham-putney/b1-right.jpg?v=3',
           soundProfile: 'courtyard',
           crowdPct: 45,
           subCategory: 'zero_chain_courtyard',
@@ -2053,7 +2053,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'Yes — the flat, paved Thames Path runs continuously from Putney Bridge right through Bishop’s Park past Fulham Palace to Fulham Pier.'
           }
         ],
-        image: '/media/london/fulham-putney/b1-right.jpg?v=2'
+        image: '/media/london/fulham-putney/b1-right.jpg?v=3'
       },
       {
         id: 'putney-bridge-sunset-towpath',
@@ -2373,7 +2373,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'ICONIC HIGHLIGHT',
           subLabel: 'Borough Market & Bridge',
           whisper: '1,000-year cast-iron canopies, sizzling traders and Shard skyline backdrop.',
-          photo: '/media/london/borough-bermondsey/b1-left.jpg',
+          photo: '/media/london/borough-bermondsey/b1-left.jpg?v=2',
           soundProfile: 'crowd',
           crowdPct: 57,
           subCategory: 'seasonal_street_market',
@@ -3265,7 +3265,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'Arrive between 09:00 and 10:30 on Wednesday, Thursday or Friday — full traders are open without the midday Saturday crush.'
           }
         ],
-        image: '/media/london/borough-bermondsey/b1-left.jpg'
+        image: '/media/london/borough-bermondsey/b1-left.jpg?v=2'
       },
       {
         id: 'southwark-cathedral-garden',

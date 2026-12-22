@@ -338,7 +338,7 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: false,
         velocity: 'steady',
         confidence: 'high',
-        tilePhoto: '/media/london/fulham-putney/b1-right.jpg?v=2',
+        tilePhoto: '/media/london/fulham-putney/b1-right.jpg?v=3',
         photoKeywords: ['garden', 'park', 'view', 'exterior', 'terrace', 'river'],
         whisper:
           'Fulham Palace’s walled botanical garden and Bishops Park’s riverside plane trees offer one of West London’s calmest winter walks.',
@@ -435,7 +435,7 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         label: 'WALLED GARDENS',
         subLabel: 'Fulham Palace & Towpath',
         whisper: 'Quiet winter botanical gardens, frost on the lawn and a peaceful flat Thames stroll.',
-        photo: '/media/london/fulham-putney/b1-right.jpg?v=2',
+        photo: '/media/london/fulham-putney/b1-right.jpg?v=3',
         soundProfile: 'mist',
         crowdPct: 46,
         subCategory: 'seasonal_walks_views',

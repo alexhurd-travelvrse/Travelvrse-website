@@ -18,6 +18,7 @@ import { ALL_EXPLORE_SCENES } from '../src/data/southBankScoutPins.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+const MEDIA_CREDITS_PATH = path.join(ROOT_DIR, 'src', 'data', 'mediaCredits.json');
 const STRICT = process.argv.includes('--strict');
 const SITE_ORIGIN = 'https://www.travelvrse.com';
 
@@ -215,12 +216,38 @@ for (const ref of refs) {
   }
 }
 
+let mediaCredits = {};
+if (fs.existsSync(MEDIA_CREDITS_PATH)) {
+  mediaCredits = JSON.parse(fs.readFileSync(MEDIA_CREDITS_PATH, 'utf8'));
+}
+
+// Verify licence compliance & credit coverage across local /media/ and /assets/vibe-match/ assets
+let creditsChecked = 0;
+for (const [assetPath, meta] of Object.entries(mediaCredits)) {
+  const lic = String(meta?.license || '');
+  if (/\bNC\b|\bND\b|non-?commercial|no-?deriv/i.test(lic)) {
+    hardFails.push(`[LICENCE FAIL] ${assetPath} has non-commercial/no-deriv licence: ${lic}`);
+  }
+  creditsChecked++;
+}
+for (const localPath of localChecked.keys()) {
+  if (!localPath.startsWith('/media/') && !localPath.startsWith('/assets/vibe-match/')) continue;
+  if (localPath.includes('/teleport/')) continue;
+  const meta = mediaCredits[localPath];
+  if (!meta) {
+    warnings.push(`[MISSING CREDIT] ${localPath} has no entry in src/data/mediaCredits.json`);
+  } else if (!meta.author || !meta.license || !meta.licenseUrl || !meta.sourceUrl) {
+    warnings.push(`[INCOMPLETE CREDIT] ${localPath} is missing author/license/licenseUrl/sourceUrl in src/data/mediaCredits.json`);
+  }
+}
+
 let totalExtUnique = 0;
 for (const set of externalByHost.values()) totalExtUnique += set.size;
 
 console.log('=== Travelvrse Media Quality Audit ===');
 console.log(`Total image refs audited : ${refs.length}`);
 console.log(`Unique local assets ok   : ${localChecked.size}`);
+console.log(`Credit entries checked   : ${creditsChecked}`);
 console.log(`Unique external URLs     : ${totalExtUnique}`);
 console.log(`Hard failures            : ${hardFails.length}`);
 console.log(`Advisory warnings        : ${warnings.length}`);

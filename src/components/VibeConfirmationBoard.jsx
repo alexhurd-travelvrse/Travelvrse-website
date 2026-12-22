@@ -174,7 +174,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Soho Boutique Stays',
       tag: 'Vinyl & Cocktails',
       note: 'Warm wood acoustics, curated Berwick Street vinyl shelves and late-night aperitifs.',
-      photo: '/media/london/soho/b1-left.jpg?v=2'
+      photo: '/media/london/soho/b1-left.jpg?v=3'
     },
     {
       id: 'soho-courtyard-terrace',
@@ -192,7 +192,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Shoreditch Boutique Stays',
       tag: 'Skyline & Sundowners',
       note: 'Heated rooftop terrace with City skyline views, indie DJs and craft spritzes.',
-      photo: '/media/london/shoreditch/b2-right.jpg?v=2'
+      photo: '/media/london/shoreditch/b2-right.jpg?v=3'
     },
     {
       id: 'redchurch-design-lobby',

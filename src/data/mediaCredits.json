@@ -217,11 +217,13 @@
   },
   "/media/london/fulham-putney/b1-right.jpg": {
     "category": "photo",
-    "author": "Simon Burchell",
+    "author": "Tilman2007",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fulham_Palace_2023_02.jpg",
-    "area": "Fulham Pier & Putney"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1286903_I_FULHAM_PALACE,_from_W_Hammersmith_and_Fulham_London_20250609_0011.jpg",
+    "area": "Fulham Pier & Putney",
+    "modifications": "Resized and center-cropped to 1280×960",
+    "version": 4
   },
   "/media/london/fulham-putney/b2-left.jpg": {
     "category": "photo",
@@ -249,11 +251,13 @@
   },
   "/media/london/borough-bermondsey/b1-left.jpg": {
     "category": "photo",
-    "author": "Edward (Wikimedia Commons)",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stalls_at_Borough_Market_1.jpg",
-    "area": "Borough & Bermondsey"
+    "author": "Matt Brown",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Borough_Market_at_night_2026-03-25.jpg",
+    "area": "Borough & Bermondsey",
+    "modifications": "Resized to 1280×960",
+    "version": 3
   },
   "/media/london/borough-bermondsey/b1-right.jpg": {
     "category": "photo",
@@ -313,11 +317,13 @@
   },
   "/media/london/soho/b1-left.jpg": {
     "category": "photo",
-    "author": "Chris Whippet",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berwick_Street,_Soho_-_geograph.org.uk_-_4777204.jpg",
-    "area": "Soho"
+    "author": "DiscoA340",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berwick_Street,_London_(August_2023)_01.jpg",
+    "area": "Soho",
+    "modifications": "Resized and center-cropped to 1280×960",
+    "version": 3
   },
   "/media/london/soho/b1-right.jpg": {
     "category": "photo",
@@ -329,11 +335,13 @@
   },
   "/media/london/soho/b2-left.jpg": {
     "category": "photo",
-    "author": "Freepenguin",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:London_2775.JPG",
-    "area": "Soho"
+    "author": "Adrian Scottow",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benches_on_Soho_Square_2024-03-06.jpg",
+    "area": "Soho",
+    "modifications": "Cropped and resized to 1280×960",
+    "version": 3
   },
   "/media/london/soho/b2-right.jpg": {
     "category": "photo",
@@ -393,11 +401,13 @@
   },
   "/media/london/shoreditch/b2-right.jpg": {
     "category": "photo",
-    "author": "Toa Heftiba heftiba",
-    "license": "CC0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Streets_of_London_(Unsplash).jpg",
-    "area": "Shoreditch"
+    "author": "Reading Tom from Reading, UK",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:DSCN4052_(52400303128).jpg",
+    "area": "Shoreditch",
+    "modifications": "Resized to 1280×960",
+    "version": 3
   },
   "/media/london/shoreditch/b3-right.jpg": {
     "category": "photo",
@@ -465,11 +475,13 @@
   },
   "/assets/vibe-match/richmond-dusk-terraces.jpg": {
     "category": "photo",
-    "author": "Amandajm",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Richmond_124_Richmond_Bridge_at_dusk_May.JPG",
-    "area": "Richmond"
+    "author": "Matt Brown",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_from_Richmond_Bridge_at_sunset_2025-07-06.jpg",
+    "area": "Richmond",
+    "modifications": "Resized to 1280×960",
+    "version": 2
   },
   "/assets/vibe-match/richmond-market-tables.jpg": {
     "category": "photo",
@@ -489,11 +501,13 @@
   },
   "/assets/vibe-match/fulham-pier-dining.jpg": {
     "category": "photo",
-    "author": "Ewan Munro from London, UK",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eight_Bells,_Fulham,_SW6_(3361587534).jpg",
-    "area": "Fulham Pier & Putney"
+    "author": "Edwardx",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Duke%27s_Head,_Putney,_London_04.jpg",
+    "area": "Fulham Pier & Putney",
+    "modifications": "Resized to 1280×960",
+    "version": 2
   },
   "/assets/vibe-match/shoreditch-arnold-circus-calm.jpg": {
     "category": "photo",

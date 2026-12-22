@@ -131,7 +131,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'LIVELY & STIMULATING',
           subLabel: 'Bridge terraces & pub warmth',
           whisper: 'Vibrant riverside tables, buzzing village pubs and animated evening light.',
-          photo: '/assets/vibe-match/richmond-dusk-terraces.jpg',
+          photo: '/assets/vibe-match/richmond-dusk-terraces.jpg?v=2',
           soundProfile: 'golden',
           crowdPct: 54,
           subCategory: 'twilight_waterfront',
@@ -997,7 +997,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'Yes — both the upper Terrace Promenade and the sloping Terrace Gardens leading down to the Thames Path are free and open daily from dawn to dusk.'
           }
         ],
-        image: '/assets/vibe-match/richmond-dusk-terraces.jpg'
+        image: '/assets/vibe-match/richmond-dusk-terraces.jpg?v=2'
       },
       {
         id: 'richmond-green-tw9',
@@ -1276,7 +1276,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'INDIE DISCOVERY',
           subLabel: "Fulham Palace & Bishop's Park",
           whisper: '16th-century Tudor walled garden and shaded local plane-tree paths.',
-          photo: '/media/london/fulham-putney/b1-right.jpg?v=3',
+          photo: '/media/london/fulham-putney/b1-right.jpg?v=4',
           soundProfile: 'courtyard',
           crowdPct: 45,
           subCategory: 'zero_chain_courtyard',
@@ -1349,7 +1349,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'JOIN IN THE BUZZ',
           subLabel: 'Pier Kitchens & Boathouse Pubs',
           whisper: 'Open riverside food hall counters, lively pub gardens and water-level paddles.',
-          photo: '/assets/vibe-match/fulham-pier-dining.jpg',
+          photo: '/assets/vibe-match/fulham-pier-dining.jpg?v=2',
           soundProfile: 'crowd',
           crowdPct: 53,
           subCategory: 'seasonal_street_market',
@@ -2007,7 +2007,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'Yes — the riverfront boardwalk, restaurants and food hall at Fulham Pier are open daily to the public along the Thames Path.'
           }
         ],
-        image: '/assets/vibe-match/fulham-pier-dining.jpg'
+        image: '/assets/vibe-match/fulham-pier-dining.jpg?v=2'
       },
       {
         id: 'bishops-park-promenade',
@@ -2053,7 +2053,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'Yes — the flat, paved Thames Path runs continuously from Putney Bridge right through Bishop’s Park past Fulham Palace to Fulham Pier.'
           }
         ],
-        image: '/media/london/fulham-putney/b1-right.jpg?v=3'
+        image: '/media/london/fulham-putney/b1-right.jpg?v=4'
       },
       {
         id: 'putney-bridge-sunset-towpath',
@@ -2152,7 +2152,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'It sits 1 minute west of Putney Bridge Underground Station and a 3-minute stroll from Bishop’s Park gates.'
           }
         ],
-        image: '/assets/vibe-match/fulham-pier-dining.jpg'
+        image: '/assets/vibe-match/fulham-pier-dining.jpg?v=2'
       },
       {
         id: 'star-and-garter-putney',
@@ -2373,7 +2373,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'ICONIC HIGHLIGHT',
           subLabel: 'Borough Market & Bridge',
           whisper: '1,000-year cast-iron canopies, sizzling traders and Shard skyline backdrop.',
-          photo: '/media/london/borough-bermondsey/b1-left.jpg?v=2',
+          photo: '/media/london/borough-bermondsey/b1-left.jpg?v=3',
           soundProfile: 'crowd',
           crowdPct: 57,
           subCategory: 'seasonal_street_market',
@@ -3265,7 +3265,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'Arrive between 09:00 and 10:30 on Wednesday, Thursday or Friday — full traders are open without the midday Saturday crush.'
           }
         ],
-        image: '/media/london/borough-bermondsey/b1-left.jpg?v=2'
+        image: '/media/london/borough-bermondsey/b1-left.jpg?v=3'
       },
       {
         id: 'southwark-cathedral-garden',
@@ -3527,7 +3527,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'INDIE DISCOVERY',
           subLabel: 'Berwick St & Vinyl Alleys',
           whisper: 'Independent record crates since the 80s, cloth merchants and hidden courts.',
-          photo: '/media/london/soho/b1-left.jpg?v=2',
+          photo: '/media/london/soho/b1-left.jpg?v=3',
           soundProfile: 'courtyard',
           crowdPct: 52,
           subCategory: 'zero_chain_courtyard',
@@ -3564,7 +3564,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'STILL & SPACIOUS',
           subLabel: 'Soho Square 9am espresso calm',
           whisper: 'Tudor garden benches and classic Bar Italia espresso before the rush.',
-          photo: '/media/london/soho/b2-left.jpg?v=2',
+          photo: '/media/london/soho/b2-left.jpg?v=3',
           soundProfile: 'mist',
           crowdPct: 38,
           subCategory: 'morning_river_calm',
@@ -3717,7 +3717,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Film & Pewter Cocktail Bar',
             bestWindow: '18:00–21:30 · Pre-Screening Drinks & Dinner',
             note: 'Long vibrant pewter bar and two boutique private cinema screening rooms beneath the hotel.',
-            photo: '/media/london/soho/b2-left.jpg?v=2'
+            photo: '/media/london/soho/b2-left.jpg?v=3'
           }
         ],
         faqs: [
@@ -4311,7 +4311,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         },
         insiderTip: 'Book the late-afternoon departure so the walk ends right as Kingly Court and Frith Street bars light up.',
         skipThisIf: 'You prefer silent countryside paths over dense city backstreets.',
-        image: '/media/london/soho/b1-left.jpg?v=2',
+        image: '/media/london/soho/b1-left.jpg?v=3',
         whyShort: 'Threads through Berwick Street record shops, historic 1960s studio doorways and Ronnie Scott’s jazz heritage.'
       }
     ],
@@ -4361,7 +4361,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'Sister Ray (75 Berwick St) and Reckless Records (30 Berwick St) both anchor the street alongside specialist cloth merchants and independent cafés.'
           }
         ],
-        image: '/media/london/soho/b1-left.jpg?v=2'
+        image: '/media/london/soho/b1-left.jpg?v=3'
       },
       {
         id: 'kingly-court-w1',
@@ -4501,7 +4501,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'Yes — between 08:00 and 09:45 Soho Square feels like a quiet historic village before West End shops and lunchtime workers arrive.'
           }
         ],
-        image: '/media/london/soho/b2-left.jpg?v=2'
+        image: '/media/london/soho/b2-left.jpg?v=3'
       },
       {
         id: 'gerrard-street-chinatown',
@@ -4813,7 +4813,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'LIVELY & STIMULATING',
           subLabel: 'Rooftops & Neon Dusk',
           whisper: 'Heated glasshouse rooftops, cocktail buzz and East End energy.',
-          photo: '/media/london/shoreditch/b2-right.jpg?v=2',
+          photo: '/media/london/shoreditch/b2-right.jpg?v=3',
           soundProfile: 'golden',
           crowdPct: 44,
           subCategory: 'twilight_waterfront',
@@ -5019,7 +5019,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Heated Skyline Rooftop',
             bestWindow: '16:30–21:00 · Firepits & City Skyline',
             note: 'Glass-walled heated rooftop terrace framing panoramic East London & City skyline sunsets year-round.',
-            photo: '/media/london/shoreditch/b2-right.jpg?v=2'
+            photo: '/media/london/shoreditch/b2-right.jpg?v=3'
           }
         ],
         faqs: [
@@ -5085,7 +5085,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'All-Day Hangout & Firepits',
             bestWindow: '08:30–11:00 or 18:00–22:00',
             note: 'The iconic Great Eastern Street open-house lobby with roaring fire and courtyard dining.',
-            photo: '/media/london/shoreditch/b2-right.jpg?v=2'
+            photo: '/media/london/shoreditch/b2-right.jpg?v=3'
           }
         ],
         faqs: [
@@ -5150,7 +5150,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: '24/7 Creative Lounge',
             bestWindow: '08:30–11:30 · Coffee & Co-Working',
             note: 'Quiet elevated Vitra lounge tucked above Shoreditch High Street with curated art books.',
-            photo: '/media/london/shoreditch/b2-right.jpg?v=2'
+            photo: '/media/london/shoreditch/b2-right.jpg?v=3'
           }
         ],
         faqs: [

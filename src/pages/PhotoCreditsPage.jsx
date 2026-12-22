@@ -122,7 +122,7 @@ export default function PhotoCreditsPage() {
                       <tr key={imgPath} style={{ borderBottom: '1px solid rgba(17, 19, 24, 0.07)' }}>
                         <td style={{ padding: '9px 14px', width: '92px' }}>
                           <img
-                            src={imgPath.startsWith('/media/') ? `${imgPath}?v=2` : imgPath}
+                            src={meta.version ? `${imgPath}?v=${meta.version}` : imgPath.startsWith('/media/') ? `${imgPath}?v=2` : imgPath}
                             alt={`${meta.area || 'Neighbourhood'} credit preview`}
                             loading="lazy"
                             style={{
@@ -139,7 +139,12 @@ export default function PhotoCreditsPage() {
                         <td style={{ padding: '9px 14px', color: '#111318', fontWeight: 700, whiteSpace: 'nowrap' }}>
                           {(meta.area || '').replace(/-/g, ' ')}
                         </td>
-                        <td style={{ padding: '9px 14px', color: '#374151' }}>{meta.author}</td>
+                        <td style={{ padding: '9px 14px', color: '#374151' }}>
+                          <div>{meta.author}</div>
+                          {meta.modifications && (
+                            <div style={{ fontSize: '11px', color: '#6B7280', marginTop: '2px' }}>{meta.modifications}</div>
+                          )}
+                        </td>
                         <td style={{ padding: '9px 14px' }}>
                           {meta.licenseUrl ? (
                             <a

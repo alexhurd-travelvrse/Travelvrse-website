@@ -9,6 +9,8 @@
     "verify:seo": "node scripts/verify-seo-html.mjs",
     "audit:media": "node scripts/audit-media.mjs",
     "audit:contact-sheet": "node scripts/generate-media-contact-sheet.mjs",
+    "audit:vibe": "node scripts/audit-media-vibe.mjs",
+    "curate:photo": "node scripts/curate-best-real-photo.mjs",
     "seo:indexnow": "node scripts/ping-indexnow.mjs",
     "lint": "eslint .",
     "preview": "vite preview"

@@ -842,9 +842,6 @@ export default function ConsumerHomeSections() {
                 <span>Live London Pulse · {homePeriodLabel} · Powered by Atmosvibe</span>
               </div>
               <h2 className="abnb-home-pulse-heading">Trending across London right now</h2>
-              <p className="abnb-home-pulse-subtitle">
-                Real-time search, AI &amp; local demand signals — tap any moment to jump straight into matching stays, bars &amp; tours.
-              </p>
             </div>
 
             <div className="abnb-home-pulse-arrows" aria-label="Scroll trending moments">

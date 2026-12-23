@@ -907,14 +907,346 @@ export const ATMOSVIBE_TREND_SIGNALS = {
   }
 };
 
-export function getDestinationTrendSignal(slug) {
+// Travelvrse Pattern E Presentation Layer (decoupled from Atmosvibe canonical tagIds)
+// Keeps permanent canonical tagIds intact underneath for B2B cross-city benchmarking,
+// while providing experience-first local labels (<= 17 chars), local anchors,
+// automatic seasonal expiry (validFrom / validUntil + evergreen fallbacks),
+// and crawlable "Trending this week" links to verified /places/ leaf pages.
+const LOCAL_TREND_PRESENTATION = {
+  richmond: {
+    seasonal_walks_views: {
+      order: 0,
+      trendEntityId: 'christmas_at_kew',
+      isLiveNow: true,
+      validFrom: '2026-11-15',
+      validUntil: '2027-01-04',
+      localLabel: 'Kew Lights',
+      localAnchor: 'Christmas Lights · Kew Gardens (Through 3 Jan)',
+      fallbackLabel: 'Hilltop Views',
+      fallbackAnchor: 'Scenic Walks · Richmond Hill & Terrace Gardens',
+      fallbackWhisper: 'Winter dusk views from Richmond Hill Terrace Gardens and quiet riverside walks lead seasonal Richmond demand.'
+    },
+    festivals_local_markets: {
+      order: 1,
+      trendEntityId: 'heron_square_market',
+      isLiveNow: true,
+      validFrom: '2026-11-25',
+      validUntil: '2027-01-04',
+      localLabel: 'Heron Sq Market',
+      localAnchor: 'Artisan Market · Heron Square (Weekends)',
+      fallbackLabel: 'Weekend Markets',
+      fallbackAnchor: 'Local Markets · Heron Square & Duck Pond',
+      fallbackWhisper: 'Independent artisan stalls at Heron Square and riverside weekend makers anchor local Richmond browsing.'
+    },
+    parks_green_spaces: {
+      order: 2,
+      trendEntityId: 'richmond_park_deer',
+      isLiveNow: false,
+      localLabel: 'Parks & Deer',
+      localAnchor: 'Wildlife & Parks · Richmond Park & Petersham'
+    },
+    food_drink_finds: {
+      order: 3,
+      trendEntityId: 'richmond_riverside_dining',
+      isLiveNow: false,
+      localLabel: 'Riverside Dining',
+      localAnchor: 'Dining & Pubs · Tower House & Riverside'
+    },
+    hidden_gems: {
+      order: 4,
+      trendEntityId: 'paved_court_lanes',
+      isLiveNow: false,
+      localLabel: 'Hidden Lanes',
+      localAnchor: 'Hidden Alleys · Paved Court & Brewers Lane'
+    }
+  },
+  'south-bank': {
+    festivals_local_markets: {
+      order: 0,
+      trendEntityId: 'southbank_winter_market',
+      isLiveNow: true,
+      validFrom: '2026-11-10',
+      validUntil: '2027-01-05',
+      localLabel: 'Winter Market',
+      localAnchor: 'Winter Market · Queen’s Walk & Gabriel’s Wharf',
+      fallbackLabel: 'Book & Food Stalls',
+      fallbackAnchor: 'Riverside Markets · Waterloo Book Market & Lower Marsh',
+      fallbackWhisper: 'Open-air Waterloo Book Market stalls under the bridge and weekday Lower Marsh street food anchor SE1.'
+    },
+    seasonal_walks_views: {
+      order: 1,
+      trendEntityId: 'southbank_winter_light',
+      isLiveNow: true,
+      validFrom: '2026-11-10',
+      validUntil: '2027-02-01',
+      localLabel: 'Winter Light',
+      localAnchor: 'Light Trail · Southbank Centre Winter Light',
+      fallbackLabel: 'Riverfront Walks',
+      fallbackAnchor: 'Golden Hour · Queen’s Walk & St Paul’s Views',
+      fallbackWhisper: 'Golden-hour skyline views toward St Paul’s and calm early walks along Queen’s Walk lead South Bank demand.'
+    },
+    food_drink_finds: {
+      order: 2,
+      trendEntityId: 'lower_marsh_lyaness',
+      isLiveNow: false,
+      localLabel: 'Local Food & Bars',
+      localAnchor: 'Dining & Cocktails · Lower Marsh & Lyaness'
+    },
+    art_culture: {
+      order: 3,
+      trendEntityId: 'tate_bfi_culture',
+      isLiveNow: false,
+      localLabel: 'Tate & BFI Art',
+      localAnchor: 'Art & Cinema · Tate Modern & BFI Southbank'
+    },
+    hidden_gems: {
+      order: 4,
+      trendEntityId: 'leake_street_arches',
+      isLiveNow: false,
+      localLabel: 'Hidden Tunnels',
+      localAnchor: 'Hidden Culture · Leake Street & Gabriel’s Wharf'
+    }
+  },
+  'fulham-putney': {
+    food_drink_finds: {
+      order: 0,
+      trendEntityId: 'fulham_pier_dining',
+      isLiveNow: true,
+      localLabel: 'Fulham Pier',
+      localAnchor: 'New Waterfront Dining · Fulham Pier & Putney Pubs'
+    },
+    seasonal_walks_views: {
+      order: 1,
+      trendEntityId: 'putney_towpath_walks',
+      isLiveNow: true,
+      validFrom: '2026-11-15',
+      validUntil: '2027-02-28',
+      localLabel: 'Towpath Walks',
+      localAnchor: 'Thames Towpath · Putney Bridge to Hammersmith',
+      fallbackLabel: 'River Walks',
+      fallbackAnchor: 'Scenic Towpath · Bishop’s Park & Putney Bridge',
+      fallbackWhisper: 'Sunlit river walks connecting Bishop’s Park, Putney Bridge and Hammersmith draw calm West London footfall.'
+    },
+    parks_green_spaces: {
+      order: 2,
+      trendEntityId: 'fulham_palace_gardens',
+      isLiveNow: false,
+      localLabel: 'Fulham Palace',
+      localAnchor: 'Walled Gardens · Fulham Palace & Bishop’s Park'
+    },
+    great_coffee: {
+      order: 3,
+      trendEntityId: 'putney_embankment_coffee',
+      isLiveNow: false,
+      localLabel: 'Riverside Coffee',
+      localAnchor: 'Morning Espresso · Putney Embankment & SW6'
+    },
+    waterfront_riverside: {
+      order: 4,
+      trendEntityId: 'putney_rowing_river',
+      isLiveNow: false,
+      localLabel: 'Rowing & River',
+      localAnchor: 'Thames Waterfront · Rowing Clubs & Putney Pier'
+    }
+  },
+  'borough-bermondsey': {
+    festivals_local_markets: {
+      order: 0,
+      trendEntityId: 'borough_market_festive',
+      isLiveNow: true,
+      validFrom: '2026-11-20',
+      validUntil: '2027-01-05',
+      localLabel: 'Borough Market',
+      localAnchor: 'Food Market · Borough Market & Maltby Street',
+      fallbackLabel: 'Borough Market',
+      fallbackAnchor: 'Food Market · Borough Market Early Morning',
+      fallbackWhisper: 'Borough Market’s historic ironwork halls and Maltby Street’s weekend stalls anchor SE1’s food calendar.'
+    },
+    food_drink_finds: {
+      order: 1,
+      trendEntityId: 'bermondsey_beer_mile',
+      isLiveNow: true,
+      localLabel: 'Beer Mile',
+      localAnchor: 'Craft Beer & Tapas · Bermondsey Beer Mile & Bermondsey St'
+    },
+    great_coffee: {
+      order: 2,
+      trendEntityId: 'bermondsey_arch_roasteries',
+      isLiveNow: false,
+      localLabel: 'Arch Roasteries',
+      localAnchor: 'Speciality Coffee · WatchHouse & Monmouth SE1'
+    },
+    hidden_gems: {
+      order: 3,
+      trendEntityId: 'maltby_ropewalk_arches',
+      isLiveNow: false,
+      localLabel: 'Maltby Arches',
+      localAnchor: 'Hidden Arches · Maltby Ropewalk & Antiques'
+    },
+    art_culture: {
+      order: 4,
+      trendEntityId: 'white_cube_bermondsey',
+      isLiveNow: false,
+      localLabel: 'White Cube Art',
+      localAnchor: 'Galleries · White Cube & Bermondsey Street'
+    }
+  },
+  soho: {
+    seasonal_walks_views: {
+      order: 0,
+      trendEntityId: 'carnaby_christmas_lights',
+      isLiveNow: true,
+      validFrom: '2026-11-10',
+      validUntil: '2027-01-05',
+      localLabel: 'Carnaby Lights',
+      localAnchor: 'Festive Lights · Carnaby Street & Soho Lanes',
+      fallbackLabel: 'Soho Dusk Walks',
+      fallbackAnchor: 'Neon Streets · Carnaby & Old Compton Dusk',
+      fallbackWhisper: 'Glowing neon canopies along Carnaby, Old Compton and Frith Street define Soho’s evening walk.'
+    },
+    late_night_music: {
+      order: 1,
+      trendEntityId: 'ronnie_scotts_berwick_vinyl',
+      isLiveNow: true,
+      localLabel: 'Jazz & Vinyl',
+      localAnchor: 'Live Music · Ronnie Scott’s & Berwick St Vinyl'
+    },
+    food_drink_finds: {
+      order: 2,
+      trendEntityId: 'frith_street_chinatown',
+      isLiveNow: false,
+      localLabel: 'Frith St & Eats',
+      localAnchor: 'Counter Dining · Frith St, Dean St & Chinatown'
+    },
+    art_culture: {
+      order: 3,
+      trendEntityId: 'soho_indie_cinema_art',
+      isLiveNow: false,
+      localLabel: 'Indie Film & Art',
+      localAnchor: 'Film & Galleries · Photographers’ Gallery & Stage'
+    },
+    hidden_gems: {
+      order: 4,
+      trendEntityId: 'kingly_court_soho_sq',
+      isLiveNow: false,
+      localLabel: 'Hidden Courts',
+      localAnchor: 'Quiet Pockets · Kingly Court & Soho Square'
+    }
+  },
+  shoreditch: {
+    festivals_local_markets: {
+      order: 0,
+      trendEntityId: 'columbia_road_christmas',
+      isLiveNow: true,
+      validFrom: '2026-11-25',
+      validUntil: '2027-01-04',
+      localLabel: 'Columbia Rd',
+      localAnchor: 'Festive Market · Columbia Rd Weds & Spitalfields',
+      fallbackLabel: 'Flower Market',
+      fallbackAnchor: 'Sunday Market · Columbia Road & Spitalfields',
+      fallbackWhisper: 'Sunday blooms on Columbia Road and independent makers inside Old Spitalfields Market lead E1/E2 weekends.'
+    },
+    rooftop_sunset_views: {
+      order: 1,
+      trendEntityId: 'boundary_shoreditch_rooftop',
+      isLiveNow: true,
+      localLabel: 'Rooftop Decks',
+      localAnchor: 'Heated Rooftops · Boundary Orangery & E1 Decks'
+    },
+    food_drink_finds: {
+      order: 2,
+      trendEntityId: 'redchurch_brick_lane_eats',
+      isLiveNow: false,
+      localLabel: 'Redchurch Eats',
+      localAnchor: 'East End Dining · Redchurch St & Brick Lane'
+    },
+    indie_shops: {
+      order: 3,
+      trendEntityId: 'redchurch_indie_makers',
+      isLiveNow: false,
+      localLabel: 'Indie Makers',
+      localAnchor: 'Independent Design · Redchurch Studios & Vintage'
+    },
+    street_art_urban_culture: {
+      order: 4,
+      trendEntityId: 'rivington_hanbury_murals',
+      isLiveNow: false,
+      localLabel: 'Brick Ln Murals',
+      localAnchor: 'Street Art · Rivington, Hanbury & Brick Lane'
+    }
+  }
+};
+
+const TRENDING_THIS_WEEK_BY_HUB = {
+  richmond: [
+    { label: 'Tower House', placeSlug: 'tower-house-tw9', trendEntityId: 'richmond_riverside_dining', tagId: 'food_drink_finds' },
+    { label: 'Paved Court', placeSlug: 'paved-court-tw9', trendEntityId: 'paved_court_lanes', tagId: 'hidden_gems' },
+    { label: 'Petersham Meadows', placeSlug: 'petersham-meadows-tw9', trendEntityId: 'richmond_park_deer', tagId: 'parks_green_spaces' }
+  ],
+  'south-bank': [
+    { label: 'Tate & Winter Light', placeSlug: 'tate-modern-winter-light', trendEntityId: 'southbank_winter_light', tagId: 'seasonal_walks_views' },
+    { label: 'Lower Marsh', placeSlug: 'lower-marsh-se1', trendEntityId: 'lower_marsh_lyaness', tagId: 'food_drink_finds' },
+    { label: 'Leake St Arches', placeSlug: 'leake-street', trendEntityId: 'leake_street_arches', tagId: 'hidden_gems' }
+  ],
+  'fulham-putney': [
+    { label: 'Fulham Pier Deck', placeSlug: 'fulham-pier-deck', trendEntityId: 'fulham_pier_dining', tagId: 'food_drink_finds' },
+    { label: 'Fulham Palace', placeSlug: 'fulham-palace-gardens', trendEntityId: 'fulham_palace_gardens', tagId: 'parks_green_spaces' },
+    { label: 'Putney Boathouses', placeSlug: 'putney-boathouse-row', trendEntityId: 'putney_rowing_river', tagId: 'waterfront_riverside' }
+  ],
+  'borough-bermondsey': [
+    { label: 'Borough Market', placeSlug: 'borough-market-morning', trendEntityId: 'borough_market_festive', tagId: 'festivals_local_markets' },
+    { label: 'Beer Mile', placeSlug: 'bermondsey-beer-mile', trendEntityId: 'bermondsey_beer_mile', tagId: 'food_drink_finds' },
+    { label: 'White Cube', placeSlug: 'white-cube-bermondsey', trendEntityId: 'white_cube_bermondsey', tagId: 'art_culture' }
+  ],
+  soho: [
+    { label: "Ronnie Scott's", placeSlug: 'ronnie-scotts-frith-st', trendEntityId: 'ronnie_scotts_berwick_vinyl', tagId: 'late_night_music' },
+    { label: 'Bar Italia', placeSlug: 'soho-square-bar-italia', trendEntityId: 'frith_street_chinatown', tagId: 'food_drink_finds' },
+    { label: 'Kingly Court', placeSlug: 'kingly-court-w1', trendEntityId: 'kingly_court_soho_sq', tagId: 'hidden_gems' }
+  ],
+  shoreditch: [
+    { label: 'Columbia Rd', placeSlug: 'columbia-road-e2', trendEntityId: 'columbia_road_christmas', tagId: 'festivals_local_markets' },
+    { label: 'Redchurch Studios', placeSlug: 'redchurch-street-studios', trendEntityId: 'redchurch_indie_makers', tagId: 'indie_shops' },
+    { label: 'Hanbury Murals', placeSlug: 'hanbury-street-murals', trendEntityId: 'rivington_hanbury_murals', tagId: 'street_art_urban_culture' }
+  ]
+};
+
+export function getDestinationTrendSignal(slug, nowDate = new Date()) {
   const signal = ATMOSVIBE_TREND_SIGNALS[slug];
   if (!signal) return null;
+  const nowIso = nowDate instanceof Date && !Number.isNaN(nowDate.getTime())
+    ? nowDate.toISOString().slice(0, 10)
+    : new Date().toISOString().slice(0, 10);
+  const presMap = LOCAL_TREND_PRESENTATION[slug] || {};
+
+  const enriched = signal.topTrendingTags
+    .map((item, idx) => {
+      const pres = presMap[item.tagId] || {};
+      const isExpired = Boolean(pres.validUntil && nowIso > pres.validUntil);
+      const isBeforeStart = Boolean(pres.validFrom && nowIso < pres.validFrom);
+      const useFallback = isExpired || isBeforeStart;
+      const canonical = getCanonicalTagById(item.tagId);
+      const localLabel = pres.localLabel || canonical?.label || item.tagId;
+      const localAnchor = pres.localAnchor || canonical?.label || item.tagId;
+      return {
+        ...item,
+        order: pres.order ?? (10 + idx),
+        trendEntityId: pres.trendEntityId || `${slug}_${item.tagId}`,
+        validFrom: pres.validFrom || null,
+        validUntil: pres.validUntil || null,
+        isLiveNow: Boolean(pres.isLiveNow),
+        isActiveLive: Boolean(pres.isLiveNow && !useFallback),
+        isExpiredSeasonal: isExpired,
+        displayLabel: useFallback ? (pres.fallbackLabel || localLabel) : localLabel,
+        displayAnchor: useFallback ? (pres.fallbackAnchor || localAnchor) : localAnchor,
+        displayWhisper: useFallback ? (pres.fallbackWhisper || item.whisper) : item.whisper,
+        tag: canonical
+      };
+    })
+    .sort((a, b) => a.order - b.order);
+
   return {
     ...signal,
-    topTrendingTags: signal.topTrendingTags.map((item) => ({
-      ...item,
-      tag: getCanonicalTagById(item.tagId)
-    }))
+    topTrendingTags: enriched,
+    trendingThisWeek: TRENDING_THIS_WEEK_BY_HUB[slug] || []
   };
 }

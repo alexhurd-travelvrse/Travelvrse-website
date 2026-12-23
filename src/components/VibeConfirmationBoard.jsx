@@ -1072,6 +1072,7 @@ export default function VibeConfirmationBoard({
     if (isDestinationDeck) {
       const nextTag = tagId || null;
       const wasActive = Boolean(nextTag && selectedTrendIds.includes(nextTag));
+      const matchedTrend = nextTag ? trendSignal?.topTrendingTags?.find((t) => t.tagId === nextTag) || null : null;
       if (onToggleTrendTag) {
         onToggleTrendTag(nextTag);
       } else if (onSelectTrendTag) {
@@ -1085,6 +1086,9 @@ export default function VibeConfirmationBoard({
       trackCoreFunnelEvent('vcb_trend_pill_select', {
         neighbourhood: slug,
         trend_tag: nextTag || 'all',
+        trend_entity_id: matchedTrend?.trendEntityId || 'all',
+        local_label: matchedTrend?.displayLabel || 'all',
+        is_live_pulse: Boolean(matchedTrend?.isActiveLive),
         active_mood: activeMood || 'none',
         device: getDeviceBucket()
       });
@@ -1095,6 +1099,8 @@ export default function VibeConfirmationBoard({
             cityKey,
             neighbourhoodSlug: slug,
             activeTrendTag: nextTag,
+            trendEntityId: matchedTrend?.trendEntityId || null,
+            localLabel: matchedTrend?.displayLabel || null,
             activeMood: activeMood || null,
             moodSource: moodSource || null,
             slot: 'vibe_selector'
@@ -1107,10 +1113,14 @@ export default function VibeConfirmationBoard({
     }
 
     const nextTag = tagId || null;
+    const matchedTrend = nextTag ? trendSignal?.topTrendingTags?.find((t) => t.tagId === nextTag) || null : null;
     if (onSelectTrendTag) onSelectTrendTag(nextTag);
     trackCoreFunnelEvent('vcb_trend_pill_select', {
       neighbourhood: slug,
       trend_tag: nextTag || 'all',
+      trend_entity_id: matchedTrend?.trendEntityId || 'all',
+      local_label: matchedTrend?.displayLabel || 'all',
+      is_live_pulse: Boolean(matchedTrend?.isActiveLive),
       active_mood: activeMood || 'none',
       device: getDeviceBucket()
     });
@@ -1121,6 +1131,8 @@ export default function VibeConfirmationBoard({
           cityKey,
           neighbourhoodSlug: slug,
           activeTrendTag: nextTag,
+          trendEntityId: matchedTrend?.trendEntityId || null,
+          localLabel: matchedTrend?.displayLabel || null,
           activeMood: activeMood || null,
           moodSource: moodSource || null,
           slot: 'vibe_selector'
@@ -1819,7 +1831,7 @@ export default function VibeConfirmationBoard({
   if (effectiveScene && effectiveScene !== 'balanced') {
     activeFilterDescriptors.push(SCENE_PREFERENCES[effectiveScene]?.label || effectiveScene);
   }
-  selectedTrendObjs.forEach((t) => activeFilterDescriptors.push(t.tag?.label || t.tagId));
+  selectedTrendObjs.forEach((t) => activeFilterDescriptors.push(t.displayLabel || t.tag?.label || t.tagId));
   if (effectiveInterest) activeFilterDescriptors.push(DISCOVERY_INTERESTS[effectiveInterest]?.label || effectiveInterest);
   if (effectiveAesthetic) activeFilterDescriptors.push(`${STAY_AESTHETICS[effectiveAesthetic]?.shortLabel || effectiveAesthetic} stays`);
   if (effectiveAcoustic) activeFilterDescriptors.push(ACOUSTIC_PREFERENCES[effectiveAcoustic]?.label || effectiveAcoustic);
@@ -1979,8 +1991,9 @@ export default function VibeConfirmationBoard({
                       {trendSignal.topTrendingTags.map((item) => {
                         const isActive = selectedTrendIds.includes(item.tagId);
                         const TrendGlyph = getTrendIconComponent(item.tagId);
-                        const fullLabel = item.tag?.label || item.tagId;
+                        const fullLabel = item.displayAnchor || item.tag?.label || item.tagId;
                         const shortLabel =
+                          item.displayLabel ||
                           TREND_ICON_SHORT_LABELS[item.tagId] ||
                           item.tag?.shortLabel ||
                           fullLabel;
@@ -1992,12 +2005,14 @@ export default function VibeConfirmationBoard({
                             aria-selected={isActive}
                             aria-label={fullLabel}
                             title={fullLabel}
-                            className={`abnb-icon-tab ${isActive ? 'is-active' : ''}`}
+                            data-trend-entity={item.trendEntityId || item.tagId}
+                            className={`abnb-icon-tab ${item.isActiveLive ? 'is-live-pulse' : ''} ${isActive ? 'is-active' : ''}`}
                             onClick={() => handleSelectTrendPill(item.tagId)}
                           >
                             <span className="abnb-icon-tab-glyph">
                               <TrendGlyph size={20} strokeWidth={isActive ? 2.2 : 1.75} />
                               {isActive && <span className="abnb-icon-match-dot" aria-hidden="true" />}
+                              {!isActive && item.isActiveLive && <span className="abnb-icon-live-dot" aria-hidden="true" />}
                             </span>
                             <span className="abnb-icon-tab-label">
                               <span>{shortLabel}</span>
@@ -2038,18 +2053,50 @@ export default function VibeConfirmationBoard({
             </div>
           </div>
 
+          {trendSignal?.trendingThisWeek?.length > 0 && (
+            <nav className="abnb-trending-strip" aria-label={`Trending this week in ${cityName}`}>
+              <span className="abnb-trending-strip-eyebrow">
+                <span className="abnb-icon-pulse" aria-hidden="true" />
+                <span>Trending in {cityName}:</span>
+              </span>
+              {trendSignal.trendingThisWeek.map((ent) => (
+                <Link
+                  key={ent.placeSlug}
+                  to={`/destinations/london/${slug}/places/${ent.placeSlug}`}
+                  className="abnb-trending-link"
+                  onClick={() =>
+                    trackCoreFunnelEvent('vcb_trending_entity_click', {
+                      neighbourhood: slug,
+                      trend_entity_id: ent.trendEntityId,
+                      trend_tag: ent.tagId,
+                      place_slug: ent.placeSlug,
+                      device: getDeviceBucket()
+                    })
+                  }
+                >
+                  {ent.label}
+                </Link>
+              ))}
+            </nav>
+          )}
+
           {(hasAnyActiveFilter || (hasMatched && secondaryModes.length > 0)) && (
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px', fontSize: '12.5px', color: '#6A6A6A' }}>
               <span>
-                {selectedTrendObjs.length === 1 && selectedMoodObjs.length === 0 && !effectiveInterest && drawerFilterCount === 0 && effectiveScene === 'balanced' && selectedTrendObjs[0]?.whisper
-                  ? selectedTrendObjs[0].whisper
+                {selectedTrendObjs.length === 1 && selectedMoodObjs.length === 0 && !effectiveInterest && drawerFilterCount === 0 && effectiveScene === 'balanced' && (selectedTrendObjs[0]?.displayAnchor || selectedTrendObjs[0]?.displayWhisper)
+                  ? (
+                    <>
+                      <strong style={{ color: '#222222' }}>{selectedTrendObjs[0].displayAnchor || selectedTrendObjs[0].displayLabel}</strong>
+                      {(selectedTrendObjs[0].displayWhisper || selectedTrendObjs[0].whisper) ? ` — ${selectedTrendObjs[0].displayWhisper || selectedTrendObjs[0].whisper}` : ''}
+                    </>
+                  )
                   : (selectedMoodObjs.length > 0 || selectedTrendObjs.length > 0)
                     ? `Ranked for ${activeFilterDescriptors.join(' + ')} — ${displayStayItems.length} stays · ${displayGemItems.length} spots`
                     : `Filtered by ${activeFilterDescriptors.join(' · ')} — ${displayStayItems.length} stays · ${displayGemItems.length} spots`}
               </span>
               {selectedTrendObjs.length > 0 && selectedMoodObjs.length > 0 && (
                 <span style={{ fontWeight: 600, color: '#222222' }}>
-                  {selectedTrendObjs.map((t) => t.tag?.label || t.tagId).join(' + ')}
+                  {selectedTrendObjs.map((t) => t.displayLabel || t.tag?.label || t.tagId).join(' + ')}
                 </span>
               )}
             </div>
@@ -3125,13 +3172,13 @@ export default function VibeConfirmationBoard({
                         <Check size={10} strokeWidth={3} /> Active
                       </span>
                     )}
-                    {item.isPulse && (
+                    {item.isActiveLive && (
                       <span className="vcb-story-tile-pulse">
                         <span className="vcb-pulse-dot" aria-hidden="true" />
-                        <span>Pulse</span>
+                        <span>Live</span>
                       </span>
                     )}
-                    <span className="vcb-story-tile-label">{item.tag?.label || item.tagId}</span>
+                    <span className="vcb-story-tile-label">{item.displayLabel || item.tag?.label || item.tagId}</span>
                   </button>
                 );
               })}
@@ -3160,8 +3207,8 @@ export default function VibeConfirmationBoard({
                     onClick={() => handleSelectTrendPill(isActive ? null : item.tagId)}
                   >
                     {isActive && <Check size={12} strokeWidth={2.5} />}
-                    {!isActive && item.isPulse && <span className="vcb-pulse-dot" aria-hidden="true" />}
-                    <span>{item.tag?.label || item.tagId}</span>
+                    {!isActive && item.isActiveLive && <span className="vcb-pulse-dot" aria-hidden="true" />}
+                    <span>{item.displayLabel || item.tag?.label || item.tagId}</span>
                   </button>
                 );
               })}
@@ -3416,10 +3463,10 @@ export default function VibeConfirmationBoard({
                           key={tObj.tagId}
                           type="button"
                           className="vcb-active-chip"
-                          aria-label={`Remove Trend: ${tObj.tag?.label || tObj.tagId}`}
+                          aria-label={`Remove Trend: ${tObj.displayLabel || tObj.tag?.label || tObj.tagId}`}
                           onClick={() => handleSelectTrendPill(tObj.tagId)}
                         >
-                          <span>Trend: {tObj.tag?.label || tObj.tagId}</span>
+                          <span>Trend: {tObj.displayLabel || tObj.tag?.label || tObj.tagId}</span>
                           <X size={12} />
                         </button>
                       ))}

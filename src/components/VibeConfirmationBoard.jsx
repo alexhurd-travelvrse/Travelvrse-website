@@ -53,6 +53,17 @@ import { normalizeSoundtrackCityKey, resolveVibeSoundtrack, triggerVibeHaptic } 
 import { buildNuiteeStorefrontUrl, rankPhotosByVibe } from '../services/nuiteeLiveFeedService';
 import { trackCoreFunnelEvent } from '../services/vibeIntentTelemetry';
 import { writeAtmosvibeIntent } from '../services/atmosvibeIntentService';
+import {
+  buildNeighbourhoodDiningAndBars,
+  enrichToursWithBookingAndTrends,
+  getDiningProfileById
+} from '../data/londonExperiencesBookingRegistry';
+import {
+  buildDiningBookingUrl,
+  buildTourBookingUrl,
+  trackDiningBookingClick,
+  trackTourBookingClick
+} from '../services/experienceBookingService';
 import { getScout3DForPlace, getScout3DForStay } from '../data/southBankScoutPins';
 import QuickAnswerFitStrip from './QuickAnswerFitStrip';
 import {
@@ -116,7 +127,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'The Petersham Hotel',
       tag: 'Thames Panorama',
       note: 'Iconic dining room and sweeping balcony overlooking the exact bend of the Thames painted by Turner.',
-      photo: '/media/london/richmond.jpg',
+      photo: '/media/london/richmond.jpg?v=2',
       sceneId: 'richmond-thames-towpath',
       vibeWalkUrl: '/destinations/london/richmond/stays/the-petersham#step-inside-3d'
     },
@@ -126,7 +137,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Richmond Hill Hotel',
       tag: 'Georgian Lounge',
       note: 'Warm fireside lounge, afternoon tea conservatory and craft cocktails steps from Richmond Park gates.',
-      photo: '/media/london/richmond/b1-right.jpg?v=2',
+      photo: '/media/london/richmond/b1-right.jpg?v=3',
       sceneId: 'richmond-coach-and-horses',
       vibeWalkUrl: '/destinations/london/richmond/stays/harbour-hotel-richmond#step-inside-3d'
     }
@@ -138,7 +149,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Fulham Pier & SW6 Stays',
       tag: 'Waterfront Dining',
       note: 'Open-air Thameside dining terrace catching golden hour reflections across Putney Bridge.',
-      photo: '/media/london/fulham-putney.jpg'
+      photo: '/media/london/fulham-putney.jpg?v=2'
     },
     {
       id: 'putney-boathouse-bar',
@@ -146,7 +157,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Putney Riverside Stays',
       tag: 'Morning Espresso & Evening Wine',
       note: 'Early-morning rowers\' coffee window that shifts into a relaxed riverside wine bar at dusk.',
-      photo: '/media/london/fulham-putney/b1-left.jpg?v=2'
+      photo: '/media/london/fulham-putney/b1-left.jpg?v=3'
     }
   ],
   'borough-bermondsey': [
@@ -164,7 +175,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'London Bridge Stays',
       tag: 'Twilight Views',
       note: 'Intimate evening terrace framing The Shard and illuminated railway arches.',
-      photo: '/media/london/borough-bermondsey/b2-right.jpg?v=2'
+      photo: '/media/london/borough-bermondsey/b2-right.jpg?v=3'
     }
   ],
   soho: [
@@ -174,7 +185,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Soho Boutique Stays',
       tag: 'Vinyl & Cocktails',
       note: 'Warm wood acoustics, curated Berwick Street vinyl shelves and late-night aperitifs.',
-      photo: '/media/london/soho/b1-left.jpg?v=3'
+      photo: '/media/london/soho/b1-left.jpg?v=4'
     },
     {
       id: 'soho-courtyard-terrace',
@@ -182,7 +193,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Soho W1 Stays',
       tag: 'Hidden Oasis',
       note: 'Quiet lantern-lit courtyard sanctuary just off Old Compton Street.',
-      photo: '/media/london/soho.jpg'
+      photo: '/media/london/soho.jpg?v=2'
     }
   ],
   shoreditch: [
@@ -192,7 +203,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Shoreditch Boutique Stays',
       tag: 'Skyline & Sundowners',
       note: 'Heated rooftop terrace with City skyline views, indie DJs and craft spritzes.',
-      photo: '/media/london/shoreditch/b2-right.jpg?v=3'
+      photo: '/media/london/shoreditch/b2-right.jpg?v=4'
     },
     {
       id: 'redchurch-design-lobby',
@@ -467,6 +478,9 @@ export default function VibeConfirmationBoard({
   const touchStartRef = useRef({ x: 0, y: 0 });
   const staysRailRef = useRef(null);
   const gemsRailRef = useRef(null);
+  const diningRailRef = useRef(null);
+  const toursRailRef = useRef(null);
+  const [diningScopeFilter, setDiningScopeFilter] = useState('all');
 
   const scrollRail = (railRef, dir) => {
     const el = railRef?.current;
@@ -587,18 +601,39 @@ export default function VibeConfirmationBoard({
     [nonTouristyZones]
   );
 
+  const activeTrendTagIds = useMemo(
+    () => selectedTrendObjs.map((t) => t.tagId).filter(Boolean),
+    [selectedTrendObjs]
+  );
+
+  const diningItems = useMemo(
+    () => buildNeighbourhoodDiningAndBars({ slug, stays, gems, heroPhoto }),
+    [slug, stays, gems, heroPhoto]
+  );
+
+  const scopedDiningItems = useMemo(
+    () => (diningScopeFilter === 'all' ? diningItems : diningItems.filter((d) => d.venueScope === diningScopeFilter)),
+    [diningItems, diningScopeFilter]
+  );
+
+  const enrichedTourItems = useMemo(
+    () => enrichToursWithBookingAndTrends(tourItems),
+    [tourItems]
+  );
+
   // Deterministic lens-ranked inventory for Destination Deck & Classic Board
   const rankedGems = useMemo(
     () =>
       rankItemsForLens(gemItems, {
         moods: selectedMoodObjs,
         preferredTrendIds: selectedTrendObjs.map((t) => t.slotPreferences?.vibe_gem).filter(Boolean),
+        activeTrendTagIds,
         scenePreference: effectiveScene,
         interestTag: effectiveInterest,
         nonTouristySlugs: nonTouristySlugSet,
         slotType: 'gem'
       }),
-    [gemItems, selectedMoodObjs, selectedTrendObjs, effectiveScene, effectiveInterest, nonTouristySlugSet]
+    [gemItems, selectedMoodObjs, selectedTrendObjs, activeTrendTagIds, effectiveScene, effectiveInterest, nonTouristySlugSet]
   );
 
   const rankedStays = useMemo(
@@ -608,6 +643,7 @@ export default function VibeConfirmationBoard({
         preferredTrendIds: selectedTrendObjs
           .flatMap((t) => [t.slotPreferences?.upgraded_stay, t.slotPreferences?.normal_stay])
           .filter(Boolean),
+        activeTrendTagIds,
         scenePreference: effectiveScene,
         interestTag: effectiveInterest,
         stayAesthetic: effectiveAesthetic,
@@ -619,6 +655,7 @@ export default function VibeConfirmationBoard({
       stayItems,
       selectedMoodObjs,
       selectedTrendObjs,
+      activeTrendTagIds,
       effectiveScene,
       effectiveInterest,
       effectiveAesthetic,
@@ -627,16 +664,32 @@ export default function VibeConfirmationBoard({
     ]
   );
 
+  const rankedDining = useMemo(
+    () =>
+      rankItemsForLens(scopedDiningItems, {
+        moods: selectedMoodObjs,
+        preferredTrendIds: selectedTrendObjs
+          .flatMap((t) => [t.slotPreferences?.hotel_onsite, t.slotPreferences?.vibe_gem])
+          .filter(Boolean),
+        activeTrendTagIds,
+        scenePreference: effectiveScene,
+        interestTag: effectiveInterest,
+        slotType: 'dining'
+      }),
+    [scopedDiningItems, selectedMoodObjs, selectedTrendObjs, activeTrendTagIds, effectiveScene, effectiveInterest]
+  );
+
   const rankedTours = useMemo(
     () =>
-      rankItemsForLens(tourItems, {
+      rankItemsForLens(enrichedTourItems, {
         moods: selectedMoodObjs,
         preferredTrendIds: selectedTrendObjs.map((t) => t.slotPreferences?.tour).filter(Boolean),
+        activeTrendTagIds,
         scenePreference: effectiveScene,
         interestTag: effectiveInterest,
         slotType: 'tour'
       }),
-    [tourItems, selectedMoodObjs, selectedTrendObjs, effectiveScene, effectiveInterest]
+    [enrichedTourItems, selectedMoodObjs, selectedTrendObjs, activeTrendTagIds, effectiveScene, effectiveInterest]
   );
 
   const rankedMusicItems = useMemo(() => {
@@ -648,6 +701,7 @@ export default function VibeConfirmationBoard({
 
   const displayGemItems = rankedGems.items;
   const displayStayItems = rankedStays.items;
+  const displayDiningItems = rankedDining.items;
   const displayTourItems = rankedTours.items;
   const displayMusicItems = rankedMusicItems;
 
@@ -1238,7 +1292,9 @@ export default function VibeConfirmationBoard({
       ) || null;
     const matchedTrend =
       selectedTrendObjs.find(
-        (t) => t.slotPreferences?.[slotKey] === (slotKey === 'music' ? item.moodKey : item.id)
+        (t) =>
+          t.slotPreferences?.[slotKey] === (slotKey === 'music' ? item.moodKey : item.id) ||
+          (slotKey !== 'music' && Array.isArray(item.trendTags) && item.trendTags.includes(t.tagId))
       ) || null;
     if (matchedMood && matchedTrend) {
       return {
@@ -2380,33 +2436,328 @@ export default function VibeConfirmationBoard({
             );
           })()}
 
-          {/* STRIP 3: AIRBNB-STYLE COMPACT BOTTOM FEATURE STRIPS (WALK, SOUNDTRACK, CROWD) */}
-          <div className="abnb-promo-grid is-three">
-            {activeTour && (
-              <div className="abnb-promo-strip">
-                <div className="abnb-promo-left">
-                  <div className="abnb-promo-thumb">
-                    <img src={activeTour.photo || activeTour.image || heroPhoto} alt={activeTour.name || activeTour.title} />
+          {/* RAIL 3: BARS & RESTAURANTS (HOTEL + NON-HOTEL, RANKED BY VIBE & TRENDING) */}
+          {diningItems.length > 0 && (() => {
+            const hotelCount = diningItems.filter((d) => d.venueScope === 'hotel').length;
+            const localCount = diningItems.filter((d) => d.venueScope === 'local').length;
+            const diningHeading = activeMoodObj
+              ? `Bars & restaurants for ${activeMoodObj.label} in ${cityName}`
+              : `Bars & restaurants in ${cityName}`;
+            return (
+              <section id="dining-bars-directory" className="abnb-rail-section" aria-label={diningHeading}>
+                <div className="abnb-rail-head" style={{ flexWrap: 'wrap', gap: '10px' }}>
+                  <div className="abnb-rail-title-link">
+                    <h2 className="abnb-h2">{diningHeading}</h2>
+                    <span className="abnb-rail-chev" aria-hidden="true">
+                      <ChevronRight size={14} />
+                    </span>
                   </div>
-                  <div className="abnb-promo-text">
-                    <div className="abnb-promo-title">{activeTour.name || activeTour.title}</div>
-                    <div className="abnb-promo-sub">
-                      {activeTour.duration || 'Guided Walk'}{activeTour.price ? ` · £${activeTour.price}` : ''}
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginLeft: 'auto' }}>
+                    <div role="tablist" aria-label="Filter bars and restaurants by source" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                      {[
+                        { id: 'all', label: `All (${diningItems.length})` },
+                        { id: 'hotel', label: `Hotel (${hotelCount})` },
+                        ...(localCount > 0 ? [{ id: 'local', label: `Local (${localCount})` }] : [])
+                      ].map((tab) => {
+                        const isActive = diningScopeFilter === tab.id;
+                        return (
+                          <button
+                            key={tab.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isActive}
+                            onClick={() => {
+                              triggerVibeHaptic('tap');
+                              setDiningScopeFilter(tab.id);
+                              if (diningRailRef.current) diningRailRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+                            }}
+                            style={{
+                              minHeight: '30px',
+                              padding: '4px 11px',
+                              borderRadius: '999px',
+                              fontSize: '11.5px',
+                              fontWeight: 700,
+                              background: isActive ? '#222222' : '#FFFFFF',
+                              color: isActive ? '#FFFFFF' : '#222222',
+                              border: isActive ? '1px solid #222222' : '1px solid #DDDDDD',
+                              cursor: 'pointer'
+                            }}
+                          >
+                            {tab.label}
+                          </button>
+                        );
+                      })}
                     </div>
+                    {displayDiningItems.length > 1 && (
+                      <div className="abnb-rail-arrows">
+                        <button
+                          type="button"
+                          className="abnb-rail-arrow"
+                          aria-label={`Previous bars and restaurants in ${cityName}`}
+                          onClick={() => scrollRail(diningRailRef, -1)}
+                        >
+                          <ChevronLeft size={15} />
+                        </button>
+                        <button
+                          type="button"
+                          className="abnb-rail-arrow"
+                          aria-label={`Next bars and restaurants in ${cityName}`}
+                          onClick={() => scrollRail(diningRailRef, 1)}
+                        >
+                          <ChevronRight size={15} />
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
-                <button
-                  type="button"
-                  className="abnb-promo-btn"
-                  onClick={() => {
-                    triggerVibeHaptic('tap');
-                    setTourDrawer(activeTour);
-                  }}
-                >
-                  Preview
-                </button>
-              </div>
-            )}
+
+                <div className="abnb-rail-track" ref={diningRailRef}>
+                  {displayDiningItems.map((venue, idx) => {
+                    const badge = getCardMatchBadge(venue, 'hotel_onsite');
+                    const bookUrl = buildDiningBookingUrl(venue.booking, { hoodSlug: slug });
+                    const guideHref = venue.stayHref || venue.gemHref || `/destinations/london/${slug}`;
+                    const packId = `dining:${slug}:${venue.id}`;
+                    const isSaved = Boolean(tripBackpack?.isPacked(packId) || likedMap[`hotel_onsite:${venue.id}`]);
+                    const pillText = badge?.label || (venue.venueScope === 'hotel' ? 'Hotel Bar & Dining' : 'Local Spot');
+                    const isWalkin = venue.booking?.provider === 'walkin';
+
+                    return (
+                      <article
+                        key={venue.id}
+                        className="abnb-card"
+                        style={{ animationDelay: `${idx * 45}ms` }}
+                      >
+                        <div className="abnb-card-media">
+                          <Link to={guideHref} style={{ display: 'block', width: '100%', height: '100%' }}>
+                            <img
+                              src={venue.photo || heroPhoto}
+                              alt={venue.name}
+                              loading="lazy"
+                            />
+                          </Link>
+                          <span className="abnb-badge">{pillText}</span>
+                          <button
+                            type="button"
+                            className={`abnb-heart-btn ${isSaved ? 'is-liked' : ''}`}
+                            aria-label={isSaved ? `Remove ${venue.name} from My Backpack` : `Save ${venue.name} to My Backpack`}
+                            onClick={(e) =>
+                              handleToggleLike('hotel_onsite', venue.id, venue.name, e, {
+                                id: packId,
+                                type: 'gem',
+                                shortLabel: venue.name,
+                                title: venue.name,
+                                subtitle: venue.hotelName ? `${venue.hotelName} · ${venue.tag}` : venue.tag,
+                                href: guideHref,
+                                emoji: '🍸'
+                              })
+                            }
+                          >
+                            <Heart
+                              size={20}
+                              fill={isSaved ? '#FF385C' : 'rgba(0, 0, 0, 0.45)'}
+                              stroke="#FFFFFF"
+                              strokeWidth={2}
+                            />
+                          </button>
+                        </div>
+
+                        <div className="abnb-card-meta">
+                          <div className="abnb-card-row1">
+                            <Link to={guideHref} className="abnb-card-title">
+                              {venue.name}
+                            </Link>
+                            {(() => {
+                              const shortWin = String(venue.bestWindow || '').split('·')[0].split('(')[0].split(' or ')[0].trim();
+                              return shortWin && shortWin.length <= 13 ? (
+                                <span className="abnb-card-metric">{shortWin}</span>
+                              ) : null;
+                            })()}
+                          </div>
+                          <div className="abnb-card-sub">
+                            {venue.hotelName ? `${venue.hotelName} · ${venue.tag}` : venue.tag}
+                            {venue.note ? ` — ${venue.note}` : ''}
+                          </div>
+                          <div className="abnb-card-row3">
+                            <Link to={guideHref} className="abnb-inline-action">
+                              {venue.venueScope === 'hotel' ? 'Hotel guide' : 'Spot guide'}
+                            </Link>
+                            {bookUrl ? (
+                              <a
+                                href={bookUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="abnb-inline-action"
+                                style={{ color: isWalkin ? '#4B5563' : '#222222', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                                onClick={() =>
+                                  trackDiningBookingClick(venue, {
+                                    hoodSlug: slug,
+                                    activeMood: activeMoodObj?.id || null,
+                                    activeTrendTag: activeTrendTagIds[0] || null
+                                  })
+                                }
+                              >
+                                <span>{venue.booking?.ctaLabel || 'Book a Table'}</span>
+                                <ExternalLink size={11} />
+                              </a>
+                            ) : (
+                              <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#6A6A6A' }}>
+                                {venue.booking?.ctaLabel || 'Walk-in'}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })()}
+
+          {/* RAIL 4: GUIDED WALKS & TOURS (RANKED BY VIBE & TRENDING) */}
+          {displayTourItems.length > 0 && (() => {
+            const toursHeading = activeMoodObj
+              ? `Walks & tours for ${activeMoodObj.label} in ${cityName}`
+              : `Guided walks & tours in ${cityName}`;
+            return (
+              <section id="tours-experiences-directory" className="abnb-rail-section" aria-label={toursHeading}>
+                <div className="abnb-rail-head">
+                  <div className="abnb-rail-title-link">
+                    <h2 className="abnb-h2">{toursHeading}</h2>
+                    <span className="abnb-rail-chev" aria-hidden="true">
+                      <ChevronRight size={14} />
+                    </span>
+                  </div>
+                  {displayTourItems.length > 1 && (
+                    <div className="abnb-rail-arrows">
+                      <button
+                        type="button"
+                        className="abnb-rail-arrow"
+                        aria-label={`Previous tours in ${cityName}`}
+                        onClick={() => scrollRail(toursRailRef, -1)}
+                      >
+                        <ChevronLeft size={15} />
+                      </button>
+                      <button
+                        type="button"
+                        className="abnb-rail-arrow"
+                        aria-label={`Next tours in ${cityName}`}
+                        onClick={() => scrollRail(toursRailRef, 1)}
+                      >
+                        <ChevronRight size={15} />
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <div className="abnb-rail-track" ref={toursRailRef}>
+                  {displayTourItems.map((tour, idx) => {
+                    const tourKey = tour.id || tour.name;
+                    const badge = getCardMatchBadge(tour, 'tour');
+                    const tourBookUrl = buildTourBookingUrl(tour, { hoodSlug: slug });
+                    const packId = `tour:${slug}:${tourKey}`;
+                    const isSaved = Boolean(tripBackpack?.isPacked(packId) || likedMap[`tour:${tourKey}`]);
+                    const pillText = badge?.label || tour.category || 'Guided Experience';
+                    return (
+                      <article
+                        key={tourKey}
+                        className="abnb-card"
+                        style={{ animationDelay: `${idx * 45}ms` }}
+                      >
+                        <div className="abnb-card-media">
+                          <img
+                            src={tour.photo || tour.image || heroPhoto}
+                            alt={tour.name || tour.title}
+                            loading="lazy"
+                            style={{ cursor: 'pointer' }}
+                            onClick={() => {
+                              triggerVibeHaptic('tap');
+                              setTourDrawer(tour);
+                            }}
+                          />
+                          <span className="abnb-badge">{pillText}</span>
+                          <button
+                            type="button"
+                            className={`abnb-heart-btn ${isSaved ? 'is-liked' : ''}`}
+                            aria-label={isSaved ? `Remove ${tour.name} from My Backpack` : `Save ${tour.name} to My Backpack`}
+                            onClick={(e) =>
+                              handleToggleLike('tour', tourKey, tour.name, e, {
+                                id: packId,
+                                type: 'tour',
+                                shortLabel: tour.name,
+                                title: tour.name,
+                                subtitle: `${tour.duration || 'Guided Walk'}${tour.price ? ` · £${tour.price}` : ''}`,
+                                href: `/destinations/london/${slug}#tours-experiences-directory`,
+                                emoji: '🚶'
+                              })
+                            }
+                          >
+                            <Heart
+                              size={20}
+                              fill={isSaved ? '#FF385C' : 'rgba(0, 0, 0, 0.45)'}
+                              stroke="#FFFFFF"
+                              strokeWidth={2}
+                            />
+                          </button>
+                        </div>
+
+                        <div className="abnb-card-meta">
+                          <div className="abnb-card-row1">
+                            <span
+                              className="abnb-card-title"
+                              style={{ cursor: 'pointer' }}
+                              onClick={() => {
+                                triggerVibeHaptic('tap');
+                                setTourDrawer(tour);
+                              }}
+                            >
+                              {tour.name || tour.title}
+                            </span>
+                            {tour.price ? <span className="abnb-card-metric">£{tour.price}</span> : null}
+                          </div>
+                          <div className="abnb-card-sub">{tour.duration || 'Guided Walk'}</div>
+                          <div className="abnb-card-row3">
+                            <button
+                              type="button"
+                              className="abnb-inline-action"
+                              onClick={() => {
+                                triggerVibeHaptic('tap');
+                                setTourDrawer(tour);
+                              }}
+                            >
+                              Quick look
+                            </button>
+                            {tourBookUrl && (
+                              <a
+                                href={tourBookUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="abnb-inline-action"
+                                style={{ color: '#222222', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                                onClick={() =>
+                                  trackTourBookingClick(tour, {
+                                    hoodSlug: slug,
+                                    activeMood: activeMoodObj?.id || null,
+                                    activeTrendTag: activeTrendTagIds[0] || null
+                                  })
+                                }
+                              >
+                                <span>{tour.booking?.ctaLabel || 'Book Experience'}</span>
+                                <ExternalLink size={11} />
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })()}
+
+          {/* STRIP 3: AIRBNB-STYLE COMPACT BOTTOM FEATURE STRIPS (SOUNDTRACK & CROWD) */}
+          <div className="abnb-promo-grid">
 
             {activeMusic && (
               <div className="abnb-promo-strip">
@@ -3391,6 +3742,41 @@ export default function VibeConfirmationBoard({
               <p style={{ fontSize: '13px', color: '#1F2937', lineHeight: 1.55, margin: '0 0 12px 0' }}>
                 {activeOnsite.note}
               </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+              {(() => {
+                const prof = getDiningProfileById(activeOnsite.id);
+                const bookUrl = prof ? buildDiningBookingUrl(prof.booking, { hoodSlug: slug }) : null;
+                if (!bookUrl) return null;
+                return (
+                  <a
+                    href={bookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackDiningBookingClick(
+                        { id: activeOnsite.id, name: activeOnsite.name, venueScope: 'hotel', booking: prof.booking },
+                        { hoodSlug: slug, activeMood: activeMoodObj?.id || null, activeTrendTag: activeTrendTagIds[0] || null }
+                      )
+                    }
+                    style={{
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      color: '#FFFFFF',
+                      textDecoration: 'none',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      padding: '7px 13px',
+                      borderRadius: '999px',
+                      background: '#111318',
+                      border: '1px solid #111318'
+                    }}
+                  >
+                    <span>{prof.booking?.ctaLabel || 'Book a Table'}</span>
+                    <ExternalLink size={12} />
+                  </a>
+                );
+              })()}
               {onOpen3DScene && activeOnsite.sceneId ? (
                 <button
                   type="button"
@@ -3436,6 +3822,7 @@ export default function VibeConfirmationBoard({
                   </Link>
                 )
               )}
+              </div>
             </div>
           </div>
           {renderSwapBar('hotel_onsite', slotIdx.hotel_onsite, onsiteItems.length, 'Swap Onsite Spot')}
@@ -4710,23 +5097,61 @@ export default function VibeConfirmationBoard({
               )}
             </div>
 
-            <button
-              type="button"
-              onClick={() => setTourDrawer(null)}
-              style={{
-                width: '100%',
-                minHeight: '44px',
-                borderRadius: '999px',
-                background: '#111318',
-                border: 'none',
-                color: '#FFFFFF',
-                fontSize: '13.5px',
-                fontWeight: 700,
-                cursor: 'pointer'
-              }}
-            >
-              Back to {cityName} Deck
-            </button>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              {(() => {
+                const enrichedDrawerTour = enrichToursWithBookingAndTrends([tourDrawer])[0];
+                const drawerBookUrl = buildTourBookingUrl(enrichedDrawerTour, { hoodSlug: slug });
+                if (!drawerBookUrl) return null;
+                return (
+                  <a
+                    href={drawerBookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackTourBookingClick(enrichedDrawerTour, {
+                        hoodSlug: slug,
+                        activeMood: activeMoodObj?.id || null,
+                        activeTrendTag: activeTrendTagIds[0] || null
+                      })
+                    }
+                    style={{
+                      width: '100%',
+                      minHeight: '44px',
+                      borderRadius: '999px',
+                      background: '#FF385C',
+                      color: '#FFFFFF',
+                      fontSize: '13.5px',
+                      fontWeight: 700,
+                      textDecoration: 'none',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '7px'
+                    }}
+                  >
+                    <span>{enrichedDrawerTour?.booking?.ctaLabel || 'Check Availability & Book'}</span>
+                    <ExternalLink size={14} />
+                  </a>
+                );
+              })()}
+              <button
+                type="button"
+                onClick={() => setTourDrawer(null)}
+                style={{
+                  width: '100%',
+                  minHeight: '44px',
+                  borderRadius: '999px',
+                  background: '#111318',
+                  border: 'none',
+                  color: '#FFFFFF',
+                  fontSize: '13.5px',
+                  fontWeight: 700,
+                  cursor: 'pointer'
+                }}
+              >
+                Back to {cityName} Deck
+              </button>
+            </div>
           </div>
         </div>
       )}

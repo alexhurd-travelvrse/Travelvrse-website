@@ -30,6 +30,8 @@ import { getComparisonForNeighbourhood } from '../data/londonComparisons';
 import { SITE_ORIGIN } from '../data/southBankCanonicalData';
 import { computeTripDates, getDefaultTripContext, savePortableTripContext } from '../services/vibeProfileStore';
 import { buildNuiteeStorefrontUrl, fetchLiveLondonNuiteeFeeds, rankPhotosByVibe } from '../services/nuiteeLiveFeedService';
+import { getDiningProfileById } from '../data/londonExperiencesBookingRegistry';
+import { buildDiningBookingUrl, trackDiningBookingClick } from '../services/experienceBookingService';
 import './EditorialDetailPages.css';
 
 export default function LondonStayPage() {
@@ -720,21 +722,51 @@ export default function LondonStayPage() {
                 <h2 className="abnb-h2">Inside {stay.name}</h2>
               </div>
               <div className="abnb-rail-track">
-                {stay.onsiteVenues.map((v, idx) => (
-                  <article key={v.id} className="abnb-card" style={{ animationDelay: `${idx * 45}ms` }}>
-                    <div className="abnb-card-media">
-                      <img src={v.photo || stay.image} alt={v.name} loading="lazy" />
-                      <span className="abnb-badge">{v.tag}</span>
-                    </div>
-                    <div className="abnb-card-meta">
-                      <div className="abnb-card-row1">
-                        <span className="abnb-card-title">{v.name}</span>
-                        {v.bestWindow && <span className="abnb-card-metric">{v.bestWindow}</span>}
+                {stay.onsiteVenues.map((v, idx) => {
+                  const diningProfile = getDiningProfileById(v.id);
+                  const bookUrl = diningProfile ? buildDiningBookingUrl(diningProfile.booking, { hoodSlug: hood.slug }) : null;
+                  const ctaLabel = diningProfile?.booking?.ctaLabel || 'Book a Table';
+                  return (
+                    <article key={v.id} className="abnb-card" style={{ animationDelay: `${idx * 45}ms` }}>
+                      <div className="abnb-card-media">
+                        <img src={v.photo || stay.image} alt={v.name} loading="lazy" />
+                        <span className="abnb-badge">{v.tag}</span>
                       </div>
-                      <div className="abnb-card-sub">{v.note}</div>
-                    </div>
-                  </article>
-                ))}
+                      <div className="abnb-card-meta">
+                        <div className="abnb-card-row1">
+                          <span className="abnb-card-title">{v.name}</span>
+                          {(() => {
+                            const shortWin = String(v.bestWindow || '').split('·')[0].split('(')[0].split(' or ')[0].trim();
+                            return shortWin && shortWin.length <= 13 ? (
+                              <span className="abnb-card-metric">{shortWin}</span>
+                            ) : null;
+                          })()}
+                        </div>
+                        <div className="abnb-card-sub">{v.note}</div>
+                        {bookUrl && (
+                          <div className="abnb-card-row3" style={{ marginTop: '6px' }}>
+                            <a
+                              href={bookUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="abnb-inline-action"
+                              style={{ color: '#222222', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                              onClick={() =>
+                                trackDiningBookingClick(
+                                  { id: v.id, name: v.name, venueScope: 'hotel', booking: diningProfile.booking },
+                                  { hoodSlug: hood.slug }
+                                )
+                              }
+                            >
+                              <span>{ctaLabel}</span>
+                              <ArrowRight size={12} />
+                            </a>
+                          </div>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </section>
           )}

@@ -138,7 +138,7 @@ const AboutPage = () => {
                   aria-label="Explore Richmond, London TW9"
                 >
                   <img
-                    src="/media/london/richmond.jpg"
+                    src="/media/london/richmond.jpg?v=2"
                     alt="Richmond, London TW9"
                   />
                   <div

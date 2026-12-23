@@ -29,6 +29,8 @@ import { normalizeSoundtrackCityKey, resolveVibeSoundtrack, triggerVibeHaptic } 
 import { buildNuiteeStorefrontUrl, rankPhotosByVibe } from '../services/nuiteeLiveFeedService';
 import { trackCoreFunnelEvent } from '../services/vibeIntentTelemetry';
 import { writeAtmosvibeIntent } from '../services/atmosvibeIntentService';
+import { enrichToursWithBookingAndTrends } from '../data/londonExperiencesBookingRegistry';
+import { buildTourBookingUrl, trackTourBookingClick } from '../services/experienceBookingService';
 
 const DECK_TABS = [
   { idx: 0, label: '1. Vibe' },
@@ -1135,6 +1137,30 @@ export default function MobileVibeConfirmDeck({
             <div style={{ fontSize: '12.5px', color: '#94a3b8', marginBottom: '14px' }}>
               {activeTour.duration} · £{activeTour.price || 16} per person
             </div>
+            {(() => {
+              const enriched = enrichToursWithBookingAndTrends([activeTour])[0];
+              const tourUrl = buildTourBookingUrl(enriched, { hoodSlug: slug });
+              if (!tourUrl) return null;
+              return (
+                <a
+                  href={tourUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackTourBookingClick(enriched, { hoodSlug: slug })}
+                  style={{
+                    ...primaryBtnStyle,
+                    width: '100%',
+                    marginBottom: '10px',
+                    textDecoration: 'none',
+                    background: '#38BDF8',
+                    color: '#08101e'
+                  }}
+                >
+                  <span>{enriched?.booking?.ctaLabel || 'Check Availability & Book'}</span>
+                  <ExternalLink size={14} />
+                </a>
+              );
+            })()}
             <button
               type="button"
               onClick={() => {

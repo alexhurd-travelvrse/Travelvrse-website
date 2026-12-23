@@ -83,7 +83,7 @@ const CHALLENGE_DESTINATIONS = {
           trendingTag: 'CALM ENERGY · LOW AROUSAL',
           sensoryLine: 'Unhurried riverside benches, gallery calm and uncrowded spaces',
           whisper: 'Quiet light on the Thames with room to breathe.',
-          photo: '/media/southbank/pull-misty-morning.jpg?v=2',
+          photo: '/media/southbank/pull-misty-morning.jpg?v=3',
           creatorPhoto: null,
           soundProfile: 'mist',
           arousalPref: 'low',

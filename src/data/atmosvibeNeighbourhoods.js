@@ -163,7 +163,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
           label: 'STILL & SPACIOUS',
           subLabel: 'Quiet walks & room to breathe',
           whisper: 'Open riverside benches, calm archive spaces and unhurried pacing.',
-          photo: '/media/southbank/pull-misty-morning.jpg?v=2',
+          photo: '/media/southbank/pull-misty-morning.jpg?v=3',
           subCategory: 'morning_river_calm',
           dispersionType: 'temporal_dispersion',
           arousalPref: 'low',
@@ -464,7 +464,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
             tag: 'Skyline Seafood & Cocktails',
             bestWindow: '17:00–22:00 · Panorama & Oysters',
             note: 'Portuguese-Spanish seafood bar on the 14th floor with one of South London’s widest rooftop terraces.',
-            photo: '/media/southbank/pull-rooftop-buzz.jpg?v=2'
+            photo: '/media/southbank/seabird-rooftop-terrace.jpg?v=1'
           },
           {
             id: 'albie-lobby-bar',

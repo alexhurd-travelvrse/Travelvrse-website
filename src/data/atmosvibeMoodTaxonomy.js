@@ -805,6 +805,7 @@ export function rankItemsForLens(
     moods = null,
     preferredTrendId = null,
     preferredTrendIds = null,
+    activeTrendTagIds = [],
     scenePreference = 'balanced',
     interestTag = null,
     stayAesthetic = null,
@@ -865,9 +866,12 @@ export function rankItemsForLens(
     ])
   );
 
+  const resolvedTrendTagIds = Array.isArray(activeTrendTagIds) ? activeTrendTagIds.filter(Boolean) : [];
+
   const hasActiveFilter =
     resolvedMoods.length > 0 ||
     resolvedTrendIds.length > 0 ||
+    resolvedTrendTagIds.length > 0 ||
     (Boolean(scenePreference) && scenePreference !== 'balanced') ||
     Boolean(interestTag) ||
     Boolean(stayAesthetic && slotType === 'stay') ||
@@ -880,7 +884,10 @@ export function rankItemsForLens(
 
   const scored = working.map((item, origIdx) => {
     const trendHitCount = resolvedTrendIds.filter((id) => id === item?.id).length;
-    const trendBoost = trendHitCount * 24;
+    const trendTagHitCount = Array.isArray(item?.trendTags)
+      ? item.trendTags.filter((tag) => resolvedTrendTagIds.includes(tag)).length
+      : 0;
+    const trendBoost = trendHitCount * 24 + trendTagHitCount * 14;
 
     if (resolvedMoods.length <= 1) {
       const singleScore = scoreItemForMood(item, resolvedMoods[0] || null, {

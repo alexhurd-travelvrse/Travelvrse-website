@@ -261,11 +261,11 @@ const MarketplacePage = () => {
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '18px' }}>
                             {[
                                 { name: 'South Bank', postcode: 'SE1', photo: '/media/southbank/southbank-hero-sunlit.jpg?v=3', matchUrl: '/vibe-match/south-bank?autostart=1', guideUrl: '/destinations/london/south-bank' },
-                                { name: 'Richmond', postcode: 'TW9', photo: '/media/london/richmond.jpg', matchUrl: '/vibe-match/richmond?autostart=1', guideUrl: '/destinations/london/richmond' },
-                                { name: 'Fulham Pier & Putney', postcode: 'SW6 / SW15', photo: '/media/london/fulham-putney.jpg', matchUrl: '/vibe-match/fulham-putney?autostart=1', guideUrl: '/destinations/london/fulham-putney' },
-                                { name: 'Borough & Bermondsey', postcode: 'SE1', photo: '/media/london/borough-bermondsey.jpg', matchUrl: '/vibe-match/borough-bermondsey?autostart=1', guideUrl: '/destinations/london/borough-bermondsey' },
-                                { name: 'Soho', postcode: 'W1', photo: '/media/london/soho.jpg', matchUrl: '/vibe-match/soho?autostart=1', guideUrl: '/destinations/london/soho' },
-                                { name: 'Shoreditch', postcode: 'E1 / E2', photo: '/media/london/shoreditch.jpg', matchUrl: '/vibe-match/shoreditch?autostart=1', guideUrl: '/destinations/london/shoreditch' }
+                                { name: 'Richmond', postcode: 'TW9', photo: '/media/london/richmond.jpg?v=2', matchUrl: '/vibe-match/richmond?autostart=1', guideUrl: '/destinations/london/richmond' },
+                                { name: 'Fulham Pier & Putney', postcode: 'SW6 / SW15', photo: '/media/london/fulham-putney.jpg?v=2', matchUrl: '/vibe-match/fulham-putney?autostart=1', guideUrl: '/destinations/london/fulham-putney' },
+                                { name: 'Borough & Bermondsey', postcode: 'SE1', photo: '/media/london/borough-bermondsey.jpg?v=2', matchUrl: '/vibe-match/borough-bermondsey?autostart=1', guideUrl: '/destinations/london/borough-bermondsey' },
+                                { name: 'Soho', postcode: 'W1', photo: '/media/london/soho.jpg?v=2', matchUrl: '/vibe-match/soho?autostart=1', guideUrl: '/destinations/london/soho' },
+                                { name: 'Shoreditch', postcode: 'E1 / E2', photo: '/media/london/shoreditch.jpg?v=2', matchUrl: '/vibe-match/shoreditch?autostart=1', guideUrl: '/destinations/london/shoreditch' }
                             ].map((hood) => (
                                 <div
                                     key={hood.name}

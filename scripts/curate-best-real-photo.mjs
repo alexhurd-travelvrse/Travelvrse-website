@@ -72,6 +72,7 @@ if (!GEMINI_KEY) {
 }
 const UNSPLASH_KEY = process.env.UNSPLASH_ACCESS_KEY || '';
 const PEXELS_KEY = process.env.PEXELS_API_KEY || '';
+const PIXABAY_KEY = process.env.PIXABAY_API_KEY || '';
 
 function stripHtml(s = '') {
   return String(s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -89,7 +90,8 @@ function isCommercialAllowed(lic = '') {
     l.includes('by-sa') ||
     l === 'by' ||
     l.includes('unsplash') ||
-    l.includes('pexels')
+    l.includes('pexels') ||
+    l.includes('pixabay')
   );
 }
 
@@ -209,7 +211,7 @@ async function searchOpenverse(query, limit = 10) {
   return out;
 }
 
-async function searchUnsplash(query, limit = 6) {
+async function searchUnsplash(query, limit = 10) {
   if (!UNSPLASH_KEY) return [];
   const url =
     `https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}` +
@@ -217,19 +219,43 @@ async function searchUnsplash(query, limit = 6) {
   const res = await fetch(url, {
     headers: { Authorization: `Client-ID ${UNSPLASH_KEY}`, 'Accept-Version': 'v1' }
   });
-  if (!res.ok) return [];
+  const rem = res.headers.get('x-ratelimit-remaining');
+  const lim = res.headers.get('x-ratelimit-limit');
+  if (!res.ok) {
+    console.log(`  [Unsplash] "${query}" -> HTTP ${res.status} (remaining: ${rem}/${lim})`);
+    return [];
+  }
   const data = await res.json();
-  return (data?.results || []).map((p) => ({
-    source: 'unsplash',
-    title: p.alt_description || p.description || query,
-    author: p.user?.name || 'Unsplash contributor',
-    license: 'Unsplash License',
-    sourceUrl: p.links?.html || 'https://unsplash.com',
-    imageUrl: p.urls?.regular || p.urls?.full,
-    fullUrl: p.urls?.full || p.urls?.regular,
-    origWidth: p.width,
-    origHeight: p.height
-  }));
+  const rawResults = data?.results || [];
+  console.log(`  [Unsplash] "${query}" -> ${rawResults.length} hits (remaining: ${rem}/${lim})`);
+  return rawResults
+    .filter((p) => {
+      if (!p?.width || !p?.height) return false;
+      const ar = p.width / p.height;
+      return p.width >= 1200 && p.height >= 720 && ar >= 1.15 && ar <= 2.2;
+    })
+    .map((p) => ({
+      source: 'unsplash',
+      unsplashId: p.id,
+      title: p.alt_description || p.description || query,
+      author: p.user?.name || 'Unsplash contributor',
+      authorUsername: p.user?.username || '',
+      authorUrl: p.user?.username
+        ? `https://unsplash.com/@${p.user.username}?utm_source=travelvrse&utm_medium=referral`
+        : 'https://unsplash.com/?utm_source=travelvrse&utm_medium=referral',
+      license: 'Unsplash License',
+      licenseUrl: 'https://unsplash.com/license',
+      sourceUrl: p.links?.html
+        ? `${p.links.html}?utm_source=travelvrse&utm_medium=referral`
+        : 'https://unsplash.com/?utm_source=travelvrse&utm_medium=referral',
+      downloadLocation: p.links?.download_location || '',
+      imageUrl: p.urls?.regular || p.urls?.full,
+      fullUrl: p.urls?.raw
+        ? `${p.urls.raw}&w=1600&q=90&fm=jpg`
+        : (p.urls?.full || p.urls?.regular),
+      origWidth: p.width,
+      origHeight: p.height
+    }));
 }
 
 async function searchPexels(query, limit = 6) {
@@ -251,6 +277,49 @@ async function searchPexels(query, limit = 6) {
     origWidth: p.width,
     origHeight: p.height
   }));
+}
+
+async function searchPixabay(query, limit = 15) {
+  if (!PIXABAY_KEY) return [];
+  const url =
+    `https://pixabay.com/api/?key=${encodeURIComponent(PIXABAY_KEY)}` +
+    `&q=${encodeURIComponent(query)}` +
+    `&image_type=photo&orientation=horizontal&min_width=1200&min_height=720&safesearch=true&per_page=${limit}`;
+  const res = await fetch(url, { headers: { 'user-agent': UA } });
+  const rem = res.headers.get('x-ratelimit-remaining');
+  const lim = res.headers.get('x-ratelimit-limit');
+  if (!res.ok) {
+    console.log(`  [Pixabay] "${query}" -> HTTP ${res.status} (remaining: ${rem}/${lim})`);
+    return [];
+  }
+  const data = await res.json();
+  const rawHits = data?.hits || [];
+  console.log(`  [Pixabay] "${query}" -> ${rawHits.length} hits (remaining: ${rem}/${lim})`);
+  const aiTagRe = /\b(ai|ai generated|ai-generated|generated|digital art|illustration|3d|render|painting|drawing|cartoon|vector|fantasy|surreal)\b/i;
+  return rawHits
+    .filter((p) => {
+      if (!p?.imageWidth || !p?.imageHeight || !p?.largeImageURL) return false;
+      if (aiTagRe.test(String(p.tags || ''))) return false;
+      const ar = p.imageWidth / p.imageHeight;
+      return p.imageWidth >= 1200 && p.imageHeight >= 720 && ar >= 1.15 && ar <= 2.2;
+    })
+    .map((p) => ({
+      source: 'pixabay',
+      pixabayId: String(p.id),
+      title: p.tags || query,
+      author: p.user || 'Pixabay contributor',
+      authorUrl:
+        p.user && p.user_id
+          ? `https://pixabay.com/users/${encodeURIComponent(p.user)}-${p.user_id}/`
+          : 'https://pixabay.com/',
+      license: 'Pixabay Content License',
+      licenseUrl: 'https://pixabay.com/service/license-summary/',
+      sourceUrl: p.pageURL || 'https://pixabay.com/',
+      imageUrl: p.largeImageURL,
+      fullUrl: p.largeImageURL,
+      origWidth: p.imageWidth,
+      origHeight: p.imageHeight
+    }));
 }
 
 const RESPONSE_SCHEMA = {
@@ -281,7 +350,7 @@ Dimensions:
 1. lightAndSky (1-10): For daytime outdoor cards reward genuine blue sky, sunshine, dappled greenery, or golden hour; penalise (<=5) flat grey overcast skies or gloomy winter weather. For evening/rooftop/nightlife cards reward warm amber glow, sunset, or rich blue-hour dusk.
 2. entryIntoSomewhere (1-10): Reward inviting paths, archways, open riverbanks, terraces, or lively depth pulling the viewer in. Penalise flat dead-end walls, blocked views, or awkward crops.
 3. copyMatch (1-10): How faithfully does this real photo depict the exact London place/vibe described in subLabel, label, and whisper? Reject mismatched cities/venues sharply (<=3).
-4. editorialGrade (1-10): Modern sharpness, framing, colour harmony vs casual/dated 2000s snapshot, clutter, watermarks, or distracting crowds.
+4. editorialGrade (1-10): Modern sharpness, framing, colour harmony vs casual/dated 2000s snapshot, clutter, watermarks, or distracting crowds. Reject any AI-generated, overly glossy/synthetic, or stock-render appearance sharply (editorialGrade <= 3).
 Also return overall (= 0.35*L + 0.25*E + 0.20*C + 0.20*Ed), skyMood, redFlags (only clearly visible issues), and a crisp 1-sentence reason.`;
 
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${encodeURIComponent(GEMINI_KEY)}`;
@@ -344,37 +413,69 @@ async function downloadImage(url) {
   return { buf, mimeType: ct };
 }
 
-async function curateJob(job) {
-  const meta = lookupCardMeta(job.slot);
+async function curateJob(job, cliFlags = {}) {
+  const meta = job.customMeta
+    ? {
+        slot: job.slot,
+        safeId: job.slot.replace(/[/.]/g, '-'),
+        hoodSlug: job.customMeta.hoodSlug || '',
+        hoodName: job.customMeta.hoodName || '',
+        postcode: job.customMeta.postcode || '',
+        beatKey: job.customMeta.beatKey || 'custom',
+        side: job.customMeta.side || 'venue',
+        subLabel: job.customMeta.subLabel || '',
+        label: job.customMeta.label || '',
+        whisper: job.customMeta.whisper || '',
+        currentPhoto: job.customMeta.currentPhoto || ''
+      }
+    : lookupCardMeta(job.slot);
   const queries = job.queries || [meta.subLabel];
   const categories = job.categories || [];
   const maxScore = job.maxCandidates || 12;
-  console.log(`\n=== Curating ${meta.slot} ("${meta.subLabel}") ===`);
+  const unsplashOnly = Boolean(job.unsplashOnly || cliFlags.unsplashOnly);
+  const pixabayOnly = Boolean(job.pixabayOnly || cliFlags.pixabayOnly);
+  const modeTag = pixabayOnly ? ' [pixabay-only]' : unsplashOnly ? ' [unsplash-only]' : '';
+  console.log(`\n=== Curating ${meta.slot} ("${meta.subLabel}")${modeTag} ===`);
 
   const seenUrls = new Set();
+  const seenIds = new Set();
   const pool = [];
   const pushUnique = (list) => {
     for (const cand of list) {
       const k = cand.imageUrl.split('?')[0];
       if (seenUrls.has(k)) continue;
+      const cid = cand.unsplashId ? `u:${cand.unsplashId}` : cand.pixabayId ? `p:${cand.pixabayId}` : '';
+      if (cid && seenIds.has(cid)) continue;
       seenUrls.add(k);
+      if (cid) seenIds.add(cid);
       pool.push(cand);
     }
   };
 
-  for (const cat of categories) {
-    pushUnique(await fetchWikimediaCategory(cat, 50).catch(() => []));
-    await new Promise((r) => setTimeout(r, 200));
+  if (!unsplashOnly && !pixabayOnly) {
+    for (const cat of categories) {
+      pushUnique(await fetchWikimediaCategory(cat, 50).catch(() => []));
+      await new Promise((r) => setTimeout(r, 200));
+    }
   }
 
   for (const q of queries) {
-    const [wm, ov, un, px] = await Promise.all([
-      searchWikimedia(q, 8).catch(() => []),
-      job.skipOpenverse ? Promise.resolve([]) : searchOpenverse(q, 6).catch(() => []),
-      searchUnsplash(q, 5).catch(() => []),
-      searchPexels(q, 5).catch(() => [])
-    ]);
-    pushUnique([...un, ...px, ...wm, ...ov]);
+    if (pixabayOnly) {
+      const pb = await searchPixabay(q, 15).catch(() => []);
+      pushUnique(pb);
+    } else if (unsplashOnly) {
+      const un = await searchUnsplash(q, 10).catch(() => []);
+      pushUnique(un);
+    } else {
+      const [wm, ov, un, px, pb] = await Promise.all([
+        searchWikimedia(q, 8).catch(() => []),
+        job.skipOpenverse ? Promise.resolve([]) : searchOpenverse(q, 6).catch(() => []),
+        searchUnsplash(q, 10).catch(() => []),
+        searchPexels(q, 5).catch(() => []),
+        searchPixabay(q, 10).catch(() => [])
+      ]);
+      pushUnique([...un, ...pb, ...px, ...wm, ...ov]);
+    }
     await new Promise((r) => setTimeout(r, 250));
   }
 
@@ -444,6 +545,10 @@ async function main() {
   const slotsFileIdx = args.indexOf('--slots-file');
   const slotIdx = args.indexOf('--slot');
   const queriesIdx = args.indexOf('--queries');
+  const cliFlags = {
+    unsplashOnly: args.includes('--unsplash-only'),
+    pixabayOnly: args.includes('--pixabay-only')
+  };
 
   let jobs = [];
   if (slotsFileIdx !== -1 && args[slotsFileIdx + 1]) {
@@ -452,13 +557,13 @@ async function main() {
     const queries = queriesIdx !== -1 && args[queriesIdx + 1] ? args[queriesIdx + 1].split('|').map((s) => s.trim()).filter(Boolean) : undefined;
     jobs = [{ slot: args[slotIdx + 1], queries, maxCandidates: 12 }];
   } else {
-    console.error('Usage: node scripts/curate-best-real-photo.mjs --slot <hood/beat.side> --queries "q1|q2" OR --slots-file <json>');
+    console.error('Usage: node scripts/curate-best-real-photo.mjs --slot <hood/beat.side> --queries "q1|q2" [--unsplash-only|--pixabay-only] OR --slots-file <json>');
     process.exit(1);
   }
 
   const summaries = [];
   for (const job of jobs) {
-    const m = await curateJob(job);
+    const m = await curateJob(job, cliFlags);
     summaries.push(m);
   }
   fs.mkdirSync(REVIEW_CANDIDATES_DIR, { recursive: true });

@@ -82,7 +82,7 @@ export const LONDON_COMPARISONS = [
     anchorA: { label: 'Walk to River / Pier', valA: 'Direct on Chelsea Harbour Marina', valB: '8 min to Putney Embankment' },
     anchorB: { label: 'Rail / Tube / Boat Link', valA: '3 min Imperial Wharf + Uber Boat', valB: '5 min East Putney Tube' },
     auditedLabel: 'Dec 2026',
-    ogImage: 'https://www.travelvrse.com/media/london/fulham-putney.jpg',
+    ogImage: 'https://www.travelvrse.com/media/london/fulham-putney.jpg?v=2',
     verdictSummary:
       'Choose Chelsea Harbour Hotel for spacious all-suite waterfront balconies, indoor spa and Uber Boat rides; choose The Lodge Hotel Putney for boutique value, cosy neighbourhood warmth and dawn walks past Putney boathouses.',
     faqs: [

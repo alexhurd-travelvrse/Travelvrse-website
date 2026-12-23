@@ -69,7 +69,7 @@ export default function PhotoCreditsPage() {
             </h1>
 
             <p className="edp-lead" style={{ marginBottom: '4px' }}>
-              All neighbourhood and editorial photography across Travelvrse is real licensed photography (Wikimedia Commons under Creative Commons / public domain, Unsplash editorial, and Nuitée hotel partners), with interactive stylized 3D Vibe Walk previews clearly labelled as 3D walkthroughs.
+              All neighbourhood and editorial photography across Travelvrse is real licensed photography (Wikimedia Commons under Creative Commons / public domain, Unsplash &amp; Pixabay editorial, and Nuitée hotel partners), with interactive stylized 3D Vibe Walk previews clearly labelled as 3D walkthroughs.
             </p>
 
             <nav aria-label="Credits sections" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '4px' }}>
@@ -140,7 +140,46 @@ export default function PhotoCreditsPage() {
                           {(meta.area || '').replace(/-/g, ' ')}
                         </td>
                         <td style={{ padding: '9px 14px', color: '#374151' }}>
-                          <div>{meta.author}</div>
+                          <div>
+                            {meta.authorUrl ? (
+                              <a
+                                href={meta.authorUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{ color: '#111318', fontWeight: 600, textDecoration: 'underline' }}
+                              >
+                                {meta.author}
+                              </a>
+                            ) : (
+                              meta.author
+                            )}
+                            {meta.license === 'Unsplash License' && (
+                              <>
+                                {' on '}
+                                <a
+                                  href="https://unsplash.com/?utm_source=travelvrse&utm_medium=referral"
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  style={{ color: '#4F46E5', textDecoration: 'underline' }}
+                                >
+                                  Unsplash
+                                </a>
+                              </>
+                            )}
+                            {meta.license === 'Pixabay Content License' && (
+                              <>
+                                {' on '}
+                                <a
+                                  href="https://pixabay.com/"
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  style={{ color: '#4F46E5', textDecoration: 'underline' }}
+                                >
+                                  Pixabay
+                                </a>
+                              </>
+                            )}
+                          </div>
                           {meta.modifications && (
                             <div style={{ fontSize: '11px', color: '#6B7280', marginTop: '2px' }}>{meta.modifications}</div>
                           )}
@@ -260,14 +299,18 @@ export default function PhotoCreditsPage() {
 
               <div className="edp-sensory-item" style={{ borderLeftColor: '#D97706' }}>
                 <div style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.7px', textTransform: 'uppercase', color: '#B45309', marginBottom: '5px' }}>
-                  Unsplash &amp; Pexels Editorial Photography
+                  Unsplash, Pixabay &amp; Pexels Editorial Photography
                 </div>
                 <p style={{ margin: 0, fontSize: '13px', color: '#374151', lineHeight: 1.55 }}>
                   Selected mood-deck visuals are sourced under open editorial terms from{' '}
                   <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer" style={{ color: '#4F46E5', fontWeight: 700, textDecoration: 'underline' }}>
                     Unsplash License ↗
-                  </a>{' '}
-                  and{' '}
+                  </a>
+                  ,{' '}
+                  <a href="https://pixabay.com/service/license-summary/" target="_blank" rel="noopener noreferrer" style={{ color: '#4F46E5', fontWeight: 700, textDecoration: 'underline' }}>
+                    Pixabay Content License ↗
+                  </a>
+                  , and{' '}
                   <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer" style={{ color: '#4F46E5', fontWeight: 700, textDecoration: 'underline' }}>
                     Pexels License ↗
                   </a>

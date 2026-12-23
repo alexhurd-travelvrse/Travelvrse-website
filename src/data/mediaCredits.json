@@ -1,43 +1,56 @@
 {
   "/media/london/richmond.jpg": {
     "category": "photo",
-    "author": "Jim Linwood",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Richmond_Railway_Bridge_over_the_Thames..jpg",
-    "area": "Richmond"
+    "author": "Çağlar Canbay",
+    "authorUrl": "https://unsplash.com/@caglarcan?utm_source=travelvrse&utm_medium=referral",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceUrl": "https://unsplash.com/photos/a-group-of-people-walking-down-a-path-in-a-park-btSmRCqFX8I?utm_source=travelvrse&utm_medium=referral",
+    "area": "Richmond",
+    "modifications": "Aspect-cropped & resized to 1280×960 JPEG (no AI/relighting)",
+    "version": 2
   },
   "/media/london/fulham-putney.jpg": {
     "category": "photo",
-    "author": "Steve Daniels",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_River_Thames_by_Putney_Bridge_-_geograph.org.uk_-_2336461.jpg",
-    "area": "Fulham Pier & Putney"
+    "author": "Simon Burchell",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:London_Borough_of_Wandsworth_-_Putney_Bridge_-_20230926140458.jpg",
+    "area": "Fulham Pier & Putney",
+    "modifications": "Aspect-cropped & resized to 1280×960 JPEG (no AI/relighting)",
+    "version": 2
   },
   "/media/london/borough-bermondsey.jpg": {
     "category": "photo",
-    "author": "Jeremy Keith",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Borough_Market_(4701274756).jpg",
-    "area": "Borough & Bermondsey"
+    "author": "Dan Stephens",
+    "authorUrl": "https://unsplash.com/@danstephens?utm_source=travelvrse&utm_medium=referral",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceUrl": "https://unsplash.com/photos/borough-market-with-the-shard-in-background-AxkSp6GmJvk?utm_source=travelvrse&utm_medium=referral",
+    "area": "Borough & Bermondsey",
+    "modifications": "Aspect-cropped & resized to 1280×960 JPEG (no AI/relighting)",
+    "version": 2
   },
   "/media/london/soho.jpg": {
     "category": "photo",
-    "author": "Ewan Munro",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Admiral_Duncan,_Soho,_W1_(7295077022).jpg",
-    "area": "Soho"
+    "author": "Travel Off Script",
+    "authorUrl": "https://unsplash.com/@traveloffscript?utm_source=travelvrse&utm_medium=referral",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceUrl": "https://unsplash.com/photos/soho-neon-sign-in-london-3Eo9FmUPT7U?utm_source=travelvrse&utm_medium=referral",
+    "area": "Soho",
+    "modifications": "Aspect-cropped & resized to 1280×960 JPEG (no AI/relighting)",
+    "version": 2
   },
   "/media/london/shoreditch.jpg": {
     "category": "photo",
-    "author": "KylaBorg",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bird_(13784784194).jpg",
-    "area": "Shoreditch"
+    "author": "Doyle of London",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:122_to_112_Brick_Lane_(01).jpg",
+    "area": "Shoreditch",
+    "modifications": "Aspect-cropped & resized to 1280×960 JPEG (no AI/relighting)",
+    "version": 2
   },
   "/media/southbank/southbank-hero-sunlit.jpg": {
     "category": "photo",
@@ -121,11 +134,14 @@
   },
   "/media/southbank/pull-misty-morning.jpg": {
     "category": "photo",
-    "author": "Acabashi",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%27The_Shard%27_and_Millennium_Bridge.jpg",
-    "area": "South Bank"
+    "author": "V",
+    "authorUrl": "https://unsplash.com/@s3vr?utm_source=travelvrse&utm_medium=referral",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceUrl": "https://unsplash.com/photos/london-bridge-over-thames-at-golden-hour-rnxBDoi7t60?utm_source=travelvrse&utm_medium=referral",
+    "area": "South Bank",
+    "modifications": "Aspect-cropped & resized to 1280×960 JPEG (no AI/relighting)",
+    "version": 3
   },
   "/media/southbank/pull-river-buzz.jpg": {
     "category": "photo",
@@ -169,19 +185,25 @@
   },
   "/media/london/richmond/b1-right.jpg": {
     "category": "photo",
-    "author": "No Swan So Fine",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1_Richmond_Green,_Richmond,_June_2022.jpg",
-    "area": "Richmond"
+    "author": "Ruth Gledhill",
+    "authorUrl": "https://unsplash.com/@ruthiegledhill?utm_source=travelvrse&utm_medium=referral",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceUrl": "https://unsplash.com/photos/several-people-walking-on-road-in-city-tbkfCWEsfPU?utm_source=travelvrse&utm_medium=referral",
+    "area": "Richmond",
+    "modifications": "Aspect-cropped & resized to 1280×960 JPEG (no AI/relighting)",
+    "version": 3
   },
   "/media/london/richmond/b2-left.jpg": {
     "category": "photo",
-    "author": "Robert Lamb",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buildings_on_Richmond_Hill,_viewed_from_Petersham_Meadows_-_geograph.org.uk_-_2282361.jpg",
-    "area": "Richmond"
+    "author": "Camellia Yang",
+    "authorUrl": "https://unsplash.com/@camelliayang?utm_source=travelvrse&utm_medium=referral",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceUrl": "https://unsplash.com/photos/red-and-black-boat-on-river-under-bridge-during-daytime-zSXcYjfOhvw?utm_source=travelvrse&utm_medium=referral",
+    "area": "Richmond",
+    "modifications": "Aspect-cropped & resized to 1280×960 JPEG (no AI/relighting)",
+    "version": 3
   },
   "/media/london/richmond/b2-right.jpg": {
     "category": "photo",
@@ -209,11 +231,14 @@
   },
   "/media/london/fulham-putney/b1-left.jpg": {
     "category": "photo",
-    "author": "Gareth James",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beside_the_Thames_in_Putney_-_geograph.org.uk_-_4032884.jpg",
-    "area": "Fulham Pier & Putney"
+    "author": "Kasia Derenda",
+    "authorUrl": "https://unsplash.com/@kasiade?utm_source=travelvrse&utm_medium=referral",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceUrl": "https://unsplash.com/photos/rowing-teams-race-on-the-thames-under-a-bridge-gQ8nbVynvW0?utm_source=travelvrse&utm_medium=referral",
+    "area": "Fulham Pier & Putney",
+    "modifications": "Aspect-cropped & resized to 1280×960 JPEG (no AI/relighting)",
+    "version": 3
   },
   "/media/london/fulham-putney/b1-right.jpg": {
     "category": "photo",
@@ -277,11 +302,14 @@
   },
   "/media/london/borough-bermondsey/b2-right.jpg": {
     "category": "photo",
-    "author": "Acabashi",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glaziers_Hall,_The_News_Building,_The_Shard,_Guy%27s_Tower,_and_Minerva_House.jpg",
-    "area": "Borough & Bermondsey"
+    "author": "pierre9x6",
+    "authorUrl": "https://pixabay.com/users/pierre9x6-10217214/",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "sourceUrl": "https://pixabay.com/photos/london-sunset-england-architecture-5297395/",
+    "area": "Borough & Bermondsey",
+    "modifications": "Original 1280×720 landscape photo (no upscaling, no AI/relighting)",
+    "version": 3
   },
   "/media/london/borough-bermondsey/b3-left.jpg": {
     "category": "photo",
@@ -293,11 +321,14 @@
   },
   "/media/london/borough-bermondsey/b3-right.jpg": {
     "category": "photo",
-    "author": "Fred Romero from Paris, France",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:London_-_Borough_Market.jpg",
-    "area": "Borough & Bermondsey"
+    "author": "Bruno Martins",
+    "authorUrl": "https://unsplash.com/@brunus?utm_source=travelvrse&utm_medium=referral",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceUrl": "https://unsplash.com/photos/a-group-of-people-stand-outside-a-food-stand-dhe2qsXN_2o?utm_source=travelvrse&utm_medium=referral",
+    "area": "Borough & Bermondsey",
+    "modifications": "Aspect-cropped & resized to 1280×960 JPEG (no AI/relighting)",
+    "version": 2
   },
   "/media/london/borough-bermondsey/b4-left.jpg": {
     "category": "photo",
@@ -317,13 +348,14 @@
   },
   "/media/london/soho/b1-left.jpg": {
     "category": "photo",
-    "author": "DiscoA340",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berwick_Street,_London_(August_2023)_01.jpg",
+    "author": "SOHAM BANERJEE",
+    "authorUrl": "https://unsplash.com/@soham1991?utm_source=travelvrse&utm_medium=referral",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceUrl": "https://unsplash.com/photos/brick-buildings-and-yellow-storefront-london-kT4J6IRMJoI?utm_source=travelvrse&utm_medium=referral",
     "area": "Soho",
-    "modifications": "Resized and center-cropped to 1280×960",
-    "version": 3
+    "modifications": "Aspect-cropped & resized to 1280×960 JPEG (no AI/relighting)",
+    "version": 4
   },
   "/media/london/soho/b1-right.jpg": {
     "category": "photo",
@@ -335,13 +367,14 @@
   },
   "/media/london/soho/b2-left.jpg": {
     "category": "photo",
-    "author": "Adrian Scottow",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benches_on_Soho_Square_2024-03-06.jpg",
+    "author": "André Eusébio",
+    "authorUrl": "https://unsplash.com/@andreeusebio?utm_source=travelvrse&utm_medium=referral",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceUrl": "https://unsplash.com/photos/a-group-of-people-walking-down-a-street-next-to-tall-buildings-3qFRWeBGAdc?utm_source=travelvrse&utm_medium=referral",
     "area": "Soho",
-    "modifications": "Cropped and resized to 1280×960",
-    "version": 3
+    "modifications": "Aspect-cropped & resized to 1280×960 JPEG (no AI/relighting)",
+    "version": 4
   },
   "/media/london/soho/b2-right.jpg": {
     "category": "photo",
@@ -353,19 +386,25 @@
   },
   "/media/london/soho/b3-left.jpg": {
     "category": "photo",
-    "author": "Philafrenzy",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kingly_Court_Beak_Street_London.JPG",
-    "area": "Soho"
+    "author": "TheOtherKev",
+    "authorUrl": "https://pixabay.com/users/TheOtherKev-9436196/",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "sourceUrl": "https://pixabay.com/photos/carnaby-street-soho-london-urban-4809364/",
+    "area": "Soho",
+    "modifications": "Original 1280×724 landscape photo (no upscaling, no AI/relighting)",
+    "version": 2
   },
   "/media/london/soho/b3-right.jpg": {
     "category": "photo",
-    "author": "Wikimedia Commons Contributor",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Chinatown,_London",
-    "area": "Soho"
+    "author": "TheOtherKev",
+    "authorUrl": "https://pixabay.com/users/TheOtherKev-9436196/",
+    "license": "Pixabay Content License",
+    "licenseUrl": "https://pixabay.com/service/license-summary/",
+    "sourceUrl": "https://pixabay.com/photos/purple-lights-london-urban-5758893/",
+    "area": "Soho",
+    "modifications": "Original 1280×853 landscape photo (no upscaling, no AI/relighting)",
+    "version": 2
   },
   "/media/london/soho/b4-left.jpg": {
     "category": "photo",
@@ -401,13 +440,14 @@
   },
   "/media/london/shoreditch/b2-right.jpg": {
     "category": "photo",
-    "author": "Reading Tom from Reading, UK",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:DSCN4052_(52400303128).jpg",
+    "author": "Olivier Jouneau",
+    "authorUrl": "https://unsplash.com/@olivierjouneau?utm_source=travelvrse&utm_medium=referral",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceUrl": "https://unsplash.com/photos/crescent-moon-finial-on-london-skyline-v8J1Ap3LNy8?utm_source=travelvrse&utm_medium=referral",
     "area": "Shoreditch",
-    "modifications": "Resized to 1280×960",
-    "version": 3
+    "modifications": "Aspect-cropped & resized to 1280×960 JPEG (no AI/relighting)",
+    "version": 4
   },
   "/media/london/shoreditch/b3-right.jpg": {
     "category": "photo",
@@ -548,5 +588,16 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brewers_Lane,_Richmond_2025-07-06.jpg",
     "area": "Richmond"
+  },
+  "/media/southbank/seabird-rooftop-terrace.jpg": {
+    "category": "photo",
+    "author": "Oleg Gherlac",
+    "authorUrl": "https://unsplash.com/@olegovici?utm_source=travelvrse&utm_medium=referral",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceUrl": "https://unsplash.com/photos/a-view-of-a-city-skyline-at-sunset-SA_3e4D9wEs?utm_source=travelvrse&utm_medium=referral",
+    "area": "South Bank",
+    "modifications": "Aspect-cropped & resized to 1280×960 JPEG (no AI/relighting)",
+    "version": 1
   }
 }

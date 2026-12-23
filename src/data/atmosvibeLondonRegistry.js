@@ -26,7 +26,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
     seasonLabel: 'Winter 2026 Edition',
     lastFieldAudit: '2026-11-30',
     geo: { latitude: 51.4613, longitude: -0.3037 },
-    heroPhoto: '/media/london/richmond.jpg',
+    heroPhoto: '/media/london/richmond.jpg?v=2',
     tagline: 'Deer-park dawn walks, towpath pubs, Georgian lanes and slow Sunday terraces.',
     loveThisIf: 'You want red-deer dawn walks in Richmond Park, historic towpath pubs, independent Georgian lanes and quiet country-feeling sleep just 20 minutes from Waterloo.',
     skipThisIf: 'You want late-night bars, clubs or Zone 1 museums outside your hotel door — Richmond winds down peacefully after 23:00.',
@@ -93,7 +93,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'INDIE DISCOVERY',
           subLabel: 'Richmond Green & Lanes',
           whisper: '18th-century townhouses, quiet pub doorways and hidden zero-chain alleys.',
-          photo: '/media/london/richmond/b1-right.jpg?v=2',
+          photo: '/media/london/richmond/b1-right.jpg?v=3',
           soundProfile: 'courtyard',
           crowdPct: 42,
           subCategory: 'zero_chain_courtyard',
@@ -116,7 +116,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'STILL & SPACIOUS',
           subLabel: 'Quiet towpaths & riverside meadows',
           whisper: 'Room to breathe beside cattle pastures, rowers and calm waterside air.',
-          photo: '/media/london/richmond/b2-left.jpg?v=2',
+          photo: '/media/london/richmond/b2-left.jpg?v=3',
           soundProfile: 'mist',
           crowdPct: 46,
           subCategory: 'morning_river_calm',
@@ -273,7 +273,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Thames Panorama',
             bestWindow: '15:30–17:30 · Afternoon Dusk View',
             note: 'Glass-fronted dining room and sweeping balcony overlooking the legally protected bend of the Thames.',
-            photo: '/media/london/richmond.jpg'
+            photo: '/media/london/richmond.jpg?v=2'
           }
         ],
         faqs: [
@@ -342,7 +342,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Wellness & Fireplace Lounge',
             bestWindow: '15:30–18:00 · Post-Walk Sauna & Hydrotherapy',
             note: 'Indoor 20m pool, hydrotherapy spa, sauna and conservatory dining room steps from Richmond Park.',
-            photo: '/media/london/richmond/b1-right.jpg?v=2'
+            photo: '/media/london/richmond/b1-right.jpg?v=3'
           }
         ],
         faqs: [
@@ -810,7 +810,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'It sits just 60 metres across the exact same Georgian Green with proper cask ales, window tables facing the pitch and zero selfie-tour queue.'
           }
         ],
-        image: '/media/london/richmond/b1-right.jpg?v=2'
+        image: '/media/london/richmond/b1-right.jpg?v=3'
       },
       {
         id: 'paved-court-tw9',
@@ -950,7 +950,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'Yes — the flat Thames Path and Petersham Meadows walk between Richmond Bridge and Petersham Nurseries is completely public and free year-round.'
           }
         ],
-        image: '/media/london/richmond/b2-left.jpg?v=2'
+        image: '/media/london/richmond/b2-left.jpg?v=3'
       },
       {
         id: 'terrace-gardens-richmond-hill',
@@ -1209,7 +1209,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
     seasonLabel: 'Winter 2026 Edition',
     lastFieldAudit: '2026-11-30',
     geo: { latitude: 51.4694, longitude: -0.2143 },
-    heroPhoto: '/media/london/fulham-putney.jpg',
+    heroPhoto: '/media/london/fulham-putney.jpg?v=2',
     tagline: 'Rowing-club mornings, riverside dining piers, bridge sunsets and local wine bars.',
     loveThisIf: 'You want leafy Thames towpaths, rowing-club mornings on Putney Embankment, riverside dining at Fulham Pier and calmer West London sleep away from central crowds.',
     skipThisIf: 'You want late-night Soho energy, West End theatre walks or dense Zone 1 Tube interchanges right outside your door (allow 20–30 min on the District Line).',
@@ -1261,7 +1261,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'ICONIC HIGHLIGHT',
           subLabel: 'Putney Embankment & Pier',
           whisper: 'Oxford–Cambridge Boat Race start stone and sweeping Thames waterside.',
-          photo: '/media/london/fulham-putney/b1-left.jpg?v=2',
+          photo: '/media/london/fulham-putney/b1-left.jpg?v=3',
           soundProfile: 'mist',
           crowdPct: 55,
           subCategory: 'morning_river_calm',
@@ -1522,7 +1522,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Waterfront Lounge & Indoor Pool',
             bestWindow: '16:30–19:00 · Marina Sunset & Spa',
             note: 'Harbour-view cocktail terrace paired with a 17m heated indoor pool, sauna and steam rooms.',
-            photo: '/media/london/fulham-putney.jpg'
+            photo: '/media/london/fulham-putney.jpg?v=2'
           }
         ],
         faqs: [
@@ -1592,7 +1592,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Morning Espresso & Evening Wine',
             bestWindow: '08:30–11:00 or 18:00–21:00',
             note: 'Cosy botanical dining room and leafy terrace linking East Putney Tube to Putney Embankment.',
-            photo: '/media/london/fulham-putney/b1-left.jpg?v=2'
+            photo: '/media/london/fulham-putney/b1-left.jpg?v=3'
           }
         ],
         faqs: [
@@ -1836,7 +1836,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         },
         insiderTip: 'The entire towpath loop is flat and car-free — stop into Fulham Palace’s courtyard café halfway.',
         skipThisIf: 'You want fast-paced central London sightseeing landmarks.',
-        image: '/media/london/fulham-putney/b1-left.jpg?v=2',
+        image: '/media/london/fulham-putney/b1-left.jpg?v=3',
         whyShort: 'Crosses Putney Bridge linking historic Boat Race clubs, Bishop’s Park and Fulham Palace’s walled garden.'
       },
       {
@@ -1961,7 +1961,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'Right beside Putney Embankment’s historic boathouses — look for the granite Starting Stone just upstream of Putney Bridge.'
           }
         ],
-        image: '/media/london/fulham-putney/b1-left.jpg?v=2'
+        image: '/media/london/fulham-putney/b1-left.jpg?v=3'
       },
       {
         id: 'fulham-pier-deck',
@@ -2321,7 +2321,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
     seasonLabel: 'Winter 2026 Edition',
     lastFieldAudit: '2026-11-30',
     geo: { latitude: 51.5015, longitude: -0.0850 },
-    heroPhoto: '/media/london/borough-bermondsey.jpg',
+    heroPhoto: '/media/london/borough-bermondsey.jpg?v=2',
     tagline: 'Railway-arch roasters, Borough Market buzz, Bermondsey Street galleries and craft beer mile.',
     loveThisIf: 'You plan your London trip around independent food, railway-arch roasters, Maltby Street, White Cube galleries and Bermondsey Street’s village-like wine bars.',
     skipThisIf: 'You dislike dense weekend food-market queues — Borough Market peaks sharply on Friday and Saturday lunchtimes (arrive before 09:30 or slip east to Bermondsey Street).',
@@ -2425,7 +2425,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'LIVELY & STIMULATING',
           subLabel: 'Skyline buzz & arch counters',
           whisper: 'Animated food stalls, craft taprooms and clinking evening wine glasses.',
-          photo: '/media/london/borough-bermondsey/b2-right.jpg?v=2',
+          photo: '/media/london/borough-bermondsey/b2-right.jpg?v=3',
           soundProfile: 'golden',
           crowdPct: 51,
           subCategory: 'twilight_waterfront',
@@ -2461,7 +2461,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'JOIN IN THE BUZZ',
           subLabel: 'Maltby Arches & Food Stalls',
           whisper: 'Shared trestle tables, artisanal tastings and lively railway-arch taprooms.',
-          photo: '/media/london/borough-bermondsey/b3-right.jpg',
+          photo: '/media/london/borough-bermondsey/b3-right.jpg?v=2',
           soundProfile: 'crowd',
           crowdPct: 46,
           subCategory: 'seasonal_street_market',
@@ -2632,7 +2632,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Historic Architecture & Cocktails',
             bestWindow: '17:30–21:30 · Former Magistrates’ Court Bar',
             note: 'Authentic 1906 oak-panelled courtroom bar steps from Tower Bridge and Shad Thames.',
-            photo: '/media/london/borough-bermondsey/b2-right.jpg?v=2'
+            photo: '/media/london/borough-bermondsey/b2-right.jpg?v=3'
           }
         ],
         faqs: [
@@ -3475,7 +3475,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
     seasonLabel: 'Winter 2026 Edition',
     lastFieldAudit: '2026-11-30',
     geo: { latitude: 51.5136, longitude: -0.1365 },
-    heroPhoto: '/media/london/soho.jpg',
+    heroPhoto: '/media/london/soho.jpg?v=2',
     tagline: 'Vinyl basements, late-night jazz bars, tucked-away courtyards and West End theatre energy.',
     loveThisIf: 'You want walkable West End theatres, vinyl basements, late-night jazz at Ronnie Scott’s, Kingly Court independents and characterful boutique hotels right in London’s cultural centre.',
     skipThisIf: 'You are a very light sleeper wanting open park greenery or spacious quiet streets — Friday and Saturday nights stay lively until 01:00+ outside double-glazed rooms.',
@@ -3527,7 +3527,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'INDIE DISCOVERY',
           subLabel: 'Berwick St & Vinyl Alleys',
           whisper: 'Independent record crates since the 80s, cloth merchants and hidden courts.',
-          photo: '/media/london/soho/b1-left.jpg?v=3',
+          photo: '/media/london/soho/b1-left.jpg?v=4',
           soundProfile: 'courtyard',
           crowdPct: 52,
           subCategory: 'zero_chain_courtyard',
@@ -3564,7 +3564,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'STILL & SPACIOUS',
           subLabel: 'Soho Square 9am espresso calm',
           whisper: 'Tudor garden benches and classic Bar Italia espresso before the rush.',
-          photo: '/media/london/soho/b2-left.jpg?v=3',
+          photo: '/media/london/soho/b2-left.jpg?v=4',
           soundProfile: 'mist',
           crowdPct: 38,
           subCategory: 'morning_river_calm',
@@ -3599,7 +3599,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'EXPLORE AT YOUR PACE',
           subLabel: 'Kingly Court & Galleries',
           whisper: 'Tucked photography rooms, indie courtyards and quiet afternoon espresso terraces.',
-          photo: '/media/london/soho/b3-left.jpg',
+          photo: '/media/london/soho/b3-left.jpg?v=2',
           soundProfile: 'courtyard',
           crowdPct: 54,
           subCategory: 'zero_chain_courtyard',
@@ -3614,7 +3614,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'JOIN IN THE BUZZ',
           subLabel: 'Chinatown & Jazz Basements',
           whisper: 'Steaming dim sum tables, crimson lanterns and buzzing late-night rooms.',
-          photo: '/media/london/soho/b3-right.jpg',
+          photo: '/media/london/soho/b3-right.jpg?v=2',
           soundProfile: 'crowd',
           crowdPct: 46,
           subCategory: 'seasonal_street_market',
@@ -3717,7 +3717,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Film & Pewter Cocktail Bar',
             bestWindow: '18:00–21:30 · Pre-Screening Drinks & Dinner',
             note: 'Long vibrant pewter bar and two boutique private cinema screening rooms beneath the hotel.',
-            photo: '/media/london/soho/b2-left.jpg?v=3'
+            photo: '/media/london/soho/b2-left.jpg?v=4'
           }
         ],
         faqs: [
@@ -3795,7 +3795,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Subterranean Italian & Espresso',
             bestWindow: '08:30–11:00 (Bar Jackie) or 19:30–23:00 (Dear Jackie)',
             note: 'Street-level Italian espresso counter by morning and red-silk subterranean dining room at night.',
-            photo: '/media/london/soho.jpg'
+            photo: '/media/london/soho.jpg?v=2'
           }
         ],
         faqs: [
@@ -4311,7 +4311,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
         },
         insiderTip: 'Book the late-afternoon departure so the walk ends right as Kingly Court and Frith Street bars light up.',
         skipThisIf: 'You prefer silent countryside paths over dense city backstreets.',
-        image: '/media/london/soho/b1-left.jpg?v=3',
+        image: '/media/london/soho/b1-left.jpg?v=4',
         whyShort: 'Threads through Berwick Street record shops, historic 1960s studio doorways and Ronnie Scott’s jazz heritage.'
       }
     ],
@@ -4361,7 +4361,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'Sister Ray (75 Berwick St) and Reckless Records (30 Berwick St) both anchor the street alongside specialist cloth merchants and independent cafés.'
           }
         ],
-        image: '/media/london/soho/b1-left.jpg?v=3'
+        image: '/media/london/soho/b1-left.jpg?v=4'
       },
       {
         id: 'kingly-court-w1',
@@ -4407,7 +4407,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'The central open-air atrium has an architectural canopy cover in winter/rainy months, and every restaurant sits along sheltered covered balconies.'
           }
         ],
-        image: '/media/london/soho/b3-left.jpg'
+        image: '/media/london/soho/b3-left.jpg?v=2'
       },
       {
         id: 'ronnie-scotts-frith-st',
@@ -4501,7 +4501,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'Yes — between 08:00 and 09:45 Soho Square feels like a quiet historic village before West End shops and lunchtime workers arrive.'
           }
         ],
-        image: '/media/london/soho/b2-left.jpg?v=3'
+        image: '/media/london/soho/b2-left.jpg?v=4'
       },
       {
         id: 'gerrard-street-chinatown',
@@ -4547,7 +4547,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'Walk Gerrard Street just after dusk (around 17:00 onward in winter) when the overhead crimson lanterns reflect off the pedestrian paving.'
           }
         ],
-        image: '/media/london/soho/b3-right.jpg'
+        image: '/media/london/soho/b3-right.jpg?v=2'
       },
       {
         id: 'photographers-gallery-carnaby',
@@ -4710,7 +4710,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
     seasonLabel: 'Winter 2026 Edition',
     lastFieldAudit: '2026-11-30',
     geo: { latitude: 51.5246, longitude: -0.0754 },
-    heroPhoto: '/media/london/shoreditch.jpg',
+    heroPhoto: '/media/london/shoreditch.jpg?v=2',
     tagline: 'Street-art alleys, indie concept stores, rooftop pools and Brick Lane spice nights.',
     loveThisIf: 'You want East London design studios on Redchurch Street, street-art alleys, Spitalfields makers, Brick Lane vintage markets and rooftop hospitality with zero West End formality.',
     skipThisIf: 'You prefer traditional royal-park calm, classic Georgian formality or immediate walking access to Westminster and South Kensington landmarks.',
@@ -4813,7 +4813,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
           label: 'LIVELY & STIMULATING',
           subLabel: 'Rooftops & Neon Dusk',
           whisper: 'Heated glasshouse rooftops, cocktail buzz and East End energy.',
-          photo: '/media/london/shoreditch/b2-right.jpg?v=3',
+          photo: '/media/london/shoreditch/b2-right.jpg?v=4',
           soundProfile: 'golden',
           crowdPct: 44,
           subCategory: 'twilight_waterfront',
@@ -5019,7 +5019,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Heated Skyline Rooftop',
             bestWindow: '16:30–21:00 · Firepits & City Skyline',
             note: 'Glass-walled heated rooftop terrace framing panoramic East London & City skyline sunsets year-round.',
-            photo: '/media/london/shoreditch/b2-right.jpg?v=3'
+            photo: '/media/london/shoreditch/b2-right.jpg?v=4'
           }
         ],
         faqs: [
@@ -5085,7 +5085,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'All-Day Hangout & Firepits',
             bestWindow: '08:30–11:00 or 18:00–22:00',
             note: 'The iconic Great Eastern Street open-house lobby with roaring fire and courtyard dining.',
-            photo: '/media/london/shoreditch/b2-right.jpg?v=3'
+            photo: '/media/london/shoreditch/b2-right.jpg?v=4'
           }
         ],
         faqs: [
@@ -5150,7 +5150,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: '24/7 Creative Lounge',
             bestWindow: '08:30–11:30 · Coffee & Co-Working',
             note: 'Quiet elevated Vitra lounge tucked above Shoreditch High Street with curated art books.',
-            photo: '/media/london/shoreditch/b2-right.jpg?v=3'
+            photo: '/media/london/shoreditch/b2-right.jpg?v=4'
           }
         ],
         faqs: [

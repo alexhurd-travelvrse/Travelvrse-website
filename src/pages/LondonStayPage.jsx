@@ -161,9 +161,10 @@ export default function LondonStayPage() {
     : [{ url: stay.image, caption: stay.name }];
   const supplementalPhotos = [
     { url: stay.image, caption: stay.name },
-    ...(stay.onsiteVenues || []).map((v) => ({ url: v.photo, caption: `${v.name} · ${v.tag}` })),
-    ...(scout3D?.scenes || []).filter((sc) => sc.isOnProperty).map((sc) => ({ url: sc.previewImage, caption: `${sc.name} · 3D Preview` }))
-  ].filter((p) => Boolean(p?.url));
+    ...(stay.onsiteVenues || [])
+      .filter((v) => v?.photo && !String(v.photo).includes('/teleport/'))
+      .map((v) => ({ url: v.photo, caption: `${v.name} · ${v.tag}` }))
+  ].filter((p) => Boolean(p?.url) && !String(p.url).includes('/teleport/'));
 
   const seenUrls = new Set();
   const photos = [...rawLivePhotos, ...supplementalPhotos].filter((p) => {

@@ -300,7 +300,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
             tag: 'Rooftop & Views',
             bestWindow: '17:00–21:00 · Golden Hour & Vinyl',
             note: '12th-floor wrap-around Thames terrace with unobstructed St Paul’s views and late-evening vinyl sets.',
-            photo: '/media/southbank/pull-rooftop-buzz.jpg?v=2'
+            photo: 'https://static.cupid.travel/hotels/96912856.jpg'
           },
           {
             id: 'sea-containers-lobby-bar',
@@ -308,7 +308,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
             tag: 'Mixology & Film',
             bestWindow: '19:30–23:30 · Cocktail & Screening Night',
             note: 'World-acclaimed botanical cocktail bar beside a private 56-seat Curzon cinema inside the building.',
-            photo: '/media/southbank/teleport/sea-containers_experience_2_preview.jpg'
+            photo: 'https://static.cupid.travel/hotels/209696632.jpg'
           },
           {
             id: 'agua-spa-se1',
@@ -316,7 +316,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
             tag: 'Wellness & Calm',
             bestWindow: '10:00–15:00 · Quiet Midday Reset',
             note: 'Subterranean Tom Dixon spa with steam rooms and low-lit relaxation pods beneath the bustle.',
-            photo: '/media/southbank/teleport/sea-containers_experience_4_preview.jpg'
+            photo: 'https://static.cupid.travel/hotels/37483771.jpg'
           }
         ],
         faqs: [
@@ -390,7 +390,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
             tag: 'Art & Neighbourhood Dining',
             bestWindow: '09:00–11:30 or 18:00–21:30',
             note: 'Glass-walled neighbourhood kitchen displaying live work from Bankside’s artist-in-residence studio.',
-            photo: '/media/southbank/tate-modern.jpg'
+            photo: 'https://static.cupid.travel/hotels/560149734.jpg'
           }
         ],
         faqs: [
@@ -472,7 +472,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
             tag: 'Neighbourhood Living Room',
             bestWindow: '08:30–11:30 · Coffee & Workspace',
             note: 'French-Italian Riviera inspired ground-floor hangout buzzing with Southwark locals all day.',
-            photo: '/media/southbank/southbank-hero-sunlit.jpg?v=3'
+            photo: 'https://static.cupid.travel/hotels/217787300.jpg'
           }
         ],
         faqs: [
@@ -542,7 +542,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
             tag: 'Design Lounge & All-Hour Bar',
             bestWindow: '08:00–11:00 or 22:00–Late',
             note: 'Quiet interior courtyard lounge furnished with Vitra classics and floor-to-ceiling art books.',
-            photo: '/media/southbank/gabriels-wharf.jpg'
+            photo: 'https://static.cupid.travel/hotels/ex_3e7a827a_z.jpg'
           }
         ],
         faqs: [
@@ -897,7 +897,7 @@ export const ATMOSVIBE_NEIGHBOURHOODS = {
             a: 'It sits just a 5-minute walk (400m) inland behind Waterloo Station and steps from Leake Street Arches.'
           }
         ],
-        image: '/media/southbank/pull-hidden-lanes.jpg?v=2'
+        image: '/media/venues/lower-marsh-waterloo.jpg?v=1'
       },
       {
         id: 'tate-modern-winter-light',

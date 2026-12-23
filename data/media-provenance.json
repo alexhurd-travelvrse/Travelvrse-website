@@ -1,6 +1,6 @@
 {
   "policy": "100% Real Photography Only — zero AI generation, zero AI relighting. Resize/aspect crop only.",
-  "updatedAt": "2026-12-23T07:56:29.119Z",
+  "updatedAt": "2026-12-23T10:10:02.997Z",
   "assets": [
     {
       "slot": "fulham-putney/culture.right",
@@ -384,6 +384,70 @@
       "origWidth": 4248,
       "origHeight": 3170,
       "curatorVisionScore": 7,
+      "curatedAt": "2026-12-23"
+    },
+    {
+      "slot": "venue/ronnie-scotts-frith-st",
+      "localPath": "/media/venues/ronnie-scotts-soho.jpg?v=1",
+      "outputDimensions": "1280x960",
+      "processing": "center_crop_and_resize_only (zero AI/relight)",
+      "source": "wikimedia",
+      "wikimediaFile": "Ronnie Scotts Jazz Club sign.jpg",
+      "title": "Ronnie Scotts Jazz Club sign.jpg",
+      "author": "Tom Morris",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ronnie_Scotts_Jazz_Club_sign.jpg",
+      "origWidth": 3376,
+      "origHeight": 2250,
+      "curatedAt": "2026-12-23"
+    },
+    {
+      "slot": "venue/soho-square-bar-italia",
+      "localPath": "/media/venues/bar-italia-soho.jpg?v=1",
+      "outputDimensions": "1280x960",
+      "processing": "center_crop_and_resize_only (zero AI/relight)",
+      "source": "wikimedia",
+      "wikimediaFile": "Bar Italia 2025-01-27.jpg",
+      "title": "Bar Italia 2025-01-27.jpg",
+      "author": "Matt Brown",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bar_Italia_2025-01-27.jpg",
+      "origWidth": 4032,
+      "origHeight": 3024,
+      "curatedAt": "2026-12-23"
+    },
+    {
+      "slot": "venue/bermondsey-beer-mile",
+      "localPath": "/media/venues/bermondsey-beer-mile.jpg?v=1",
+      "outputDimensions": "1280x960",
+      "processing": "center_crop_and_resize_only (zero AI/relight)",
+      "source": "wikimedia",
+      "wikimediaFile": "Maltby Street Market on a sunny morning 2026-03-22.jpg",
+      "title": "Maltby Street Market on a sunny morning 2026-03-22.jpg",
+      "author": "Bex Walton",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maltby_Street_Market_on_a_sunny_morning_2026-03-22.jpg",
+      "origWidth": 8064,
+      "origHeight": 6048,
+      "curatedAt": "2026-12-23"
+    },
+    {
+      "slot": "venue/lower-marsh-se1",
+      "localPath": "/media/venues/lower-marsh-waterloo.jpg?v=1",
+      "outputDimensions": "1280x960",
+      "processing": "center_crop_and_resize_only (zero AI/relight)",
+      "source": "wikimedia",
+      "wikimediaFile": "Lower Marsh - geograph.org.uk - 7202997.jpg",
+      "title": "Lower Marsh - geograph.org.uk - 7202997.jpg",
+      "author": "Bill Boaden",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lower_Marsh_-_geograph.org.uk_-_7202997.jpg",
+      "origWidth": 6000,
+      "origHeight": 4000,
       "curatedAt": "2026-12-23"
     }
   ]

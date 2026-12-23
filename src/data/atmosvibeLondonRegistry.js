@@ -273,7 +273,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Thames Panorama',
             bestWindow: '15:30–17:30 · Afternoon Dusk View',
             note: 'Glass-fronted dining room and sweeping balcony overlooking the legally protected bend of the Thames.',
-            photo: '/media/london/richmond.jpg?v=2'
+            photo: 'https://static.cupid.travel/hotels/66613741.jpg'
           }
         ],
         faqs: [
@@ -342,7 +342,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Wellness & Fireplace Lounge',
             bestWindow: '15:30–18:00 · Post-Walk Sauna & Hydrotherapy',
             note: 'Indoor 20m pool, hydrotherapy spa, sauna and conservatory dining room steps from Richmond Park.',
-            photo: '/media/london/richmond/b1-right.jpg?v=3'
+            photo: 'https://static.cupid.travel/hotels/ex_28a4665d_z.jpg'
           }
         ],
         faqs: [
@@ -412,7 +412,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Historic Victorian Pub',
             bestWindow: '18:00–21:30 · Pre-Theatre Pints & Roasts',
             note: 'Classic 1890s Kew Road local steps from Richmond Station and opposite the Orange Tree Theatre.',
-            photo: '/media/london/richmond/b4-right.jpg'
+            photo: 'https://static.cupid.travel/hotels/156418614.jpg'
           }
         ],
         faqs: [
@@ -1522,7 +1522,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Waterfront Lounge & Indoor Pool',
             bestWindow: '16:30–19:00 · Marina Sunset & Spa',
             note: 'Harbour-view cocktail terrace paired with a 17m heated indoor pool, sauna and steam rooms.',
-            photo: '/media/london/fulham-putney.jpg?v=2'
+            photo: 'https://static.cupid.travel/hotels/612230895.jpg'
           }
         ],
         faqs: [
@@ -1592,7 +1592,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Morning Espresso & Evening Wine',
             bestWindow: '08:30–11:00 or 18:00–21:00',
             note: 'Cosy botanical dining room and leafy terrace linking East Putney Tube to Putney Embankment.',
-            photo: '/media/london/fulham-putney/b1-left.jpg?v=3'
+            photo: 'https://static.cupid.travel/hotels/103943041.jpg'
           }
         ],
         faqs: [
@@ -1658,7 +1658,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Neighbourhood Aparthotel Living',
             bestWindow: '08:30–11:00 · Local Bakeries & Park Walks',
             note: 'Full self-catering studios surrounded by independent Fulham bakers and 4 minutes from Fulham Pier.',
-            photo: '/media/london/fulham-putney/b2-left.jpg'
+            photo: 'https://static.cupid.travel/hotels/74830471.jpg'
           }
         ],
         faqs: [
@@ -1728,7 +1728,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Pub Garden & Fireside Lounge',
             bestWindow: '13:00–16:00 (Sunday Roast) or 18:00–22:00',
             note: 'Hidden walled garden behind New King’s Road and candlelit Georgian pub snug.',
-            photo: '/media/london/fulham-putney/b4-right.jpg'
+            photo: 'https://static.cupid.travel/hotels/204665544.jpg'
           }
         ],
         faqs: [
@@ -2566,7 +2566,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Craft Coffee & Natural Wine',
             bestWindow: '08:30–11:00 or 17:30–21:00',
             note: 'Open neighbourhood square lounge ideal for morning espresso before White Cube and evening drinks.',
-            photo: '/media/london/borough-bermondsey/b2-left.jpg?v=2'
+            photo: 'https://static.cupid.travel/hotels/ex_8ec35ff3_z.jpg'
           }
         ],
         faqs: [
@@ -2632,7 +2632,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Historic Architecture & Cocktails',
             bestWindow: '17:30–21:30 · Former Magistrates’ Court Bar',
             note: 'Authentic 1906 oak-panelled courtroom bar steps from Tower Bridge and Shad Thames.',
-            photo: '/media/london/borough-bermondsey/b2-right.jpg?v=3'
+            photo: 'https://static.cupid.travel/hotels/434734077.jpg'
           }
         ],
         faqs: [
@@ -2698,7 +2698,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Self-Catering Brick Lofts',
             bestWindow: '09:00–11:00 · Morning Borough Market Prep',
             note: 'Quiet interior brick atrium linking straight out into Bear Gardens and Borough Market.',
-            photo: '/media/london/borough-bermondsey/b4-left.jpg'
+            photo: 'https://static.cupid.travel/hotels/475665513.jpg'
           }
         ],
         faqs: [
@@ -3358,7 +3358,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'Saturdays from roughly midday to early evening have the fullest line-up open, though several Druid/Enid Street arches open Friday evenings and Sundays too.'
           }
         ],
-        image: '/media/london/borough-bermondsey/b4-right.jpg'
+        image: '/media/venues/bermondsey-beer-mile.jpg?v=1'
       }
     ],
     whoYoullMeetTribes: [
@@ -3717,7 +3717,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Film & Pewter Cocktail Bar',
             bestWindow: '18:00–21:30 · Pre-Screening Drinks & Dinner',
             note: 'Long vibrant pewter bar and two boutique private cinema screening rooms beneath the hotel.',
-            photo: '/media/london/soho/b2-left.jpg?v=4'
+            photo: 'https://static.cupid.travel/hotels/336767576.jpg'
           }
         ],
         faqs: [
@@ -3787,7 +3787,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Rooftop & Soho Skyline',
             bestWindow: '18:00–23:30 · Cocktails Over Soho Chimneys',
             note: '7th-floor Martin Brudnizki cocktail lounge with wrap-around Soho chimney terrace.',
-            photo: '/media/london/soho/b2-right.jpg'
+            photo: 'https://static.cupid.travel/hotels/533750705.jpg'
           },
           {
             id: 'dear-jackie-bar-jackie',
@@ -3795,7 +3795,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Subterranean Italian & Espresso',
             bestWindow: '08:30–11:00 (Bar Jackie) or 19:30–23:00 (Dear Jackie)',
             note: 'Street-level Italian espresso counter by morning and red-silk subterranean dining room at night.',
-            photo: '/media/london/soho.jpg?v=2'
+            photo: 'https://static.cupid.travel/hotels/533750604.jpg'
           }
         ],
         faqs: [
@@ -3865,7 +3865,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Independent Stay Value',
             bestWindow: '08:30–10:00 · Morning Soho Square Walk',
             note: 'Every room features a concealed mini-kitchen while putting 50+ Soho dining rooms within 3 minutes.',
-            photo: '/media/london/soho/b1-right.jpg'
+            photo: 'https://static.cupid.travel/hotels/264628794.jpg'
           }
         ],
         faqs: [
@@ -3931,7 +3931,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Velvet Cocktail Snug',
             bestWindow: '18:00–00:00 · Pre-Jazz & Late Cocktails',
             note: 'Intimate velvet-and-marble Frith Street cocktail bar tucked inside the Georgian townhouse.',
-            photo: '/media/london/soho/b4-left.jpg'
+            photo: 'https://static.cupid.travel/hotels/86248099.jpg'
           }
         ],
         faqs: [
@@ -4454,7 +4454,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: "Book the main room in advance when possible, or check Upstairs at Ronnie's and late-night midweek standby releases on the door."
           }
         ],
-        image: '/media/london/soho/b4-left.jpg'
+        image: '/media/venues/ronnie-scotts-soho.jpg?v=1'
       },
       {
         id: 'soho-square-bar-italia',
@@ -4501,7 +4501,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             a: 'Yes — between 08:00 and 09:45 Soho Square feels like a quiet historic village before West End shops and lunchtime workers arrive.'
           }
         ],
-        image: '/media/london/soho/b2-left.jpg?v=4'
+        image: '/media/venues/bar-italia-soho.jpg?v=1'
       },
       {
         id: 'gerrard-street-chinatown',
@@ -4953,7 +4953,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Italian Dining & Design Hangout',
             bestWindow: '18:00–22:30 · Handmade Pasta & Cocktails',
             note: 'Soho House’s warm ground-floor Italian kitchen anchoring Redchurch Street’s creative strip.',
-            photo: '/media/london/shoreditch/b1-right.jpg?v=2'
+            photo: 'https://static.cupid.travel/hotels/185052473.jpg'
           }
         ],
         faqs: [
@@ -5019,7 +5019,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'Heated Skyline Rooftop',
             bestWindow: '16:30–21:00 · Firepits & City Skyline',
             note: 'Glass-walled heated rooftop terrace framing panoramic East London & City skyline sunsets year-round.',
-            photo: '/media/london/shoreditch/b2-right.jpg?v=4'
+            photo: 'https://static.cupid.travel/hotels/218329304.jpg'
           }
         ],
         faqs: [
@@ -5085,7 +5085,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: 'All-Day Hangout & Firepits',
             bestWindow: '08:30–11:00 or 18:00–22:00',
             note: 'The iconic Great Eastern Street open-house lobby with roaring fire and courtyard dining.',
-            photo: '/media/london/shoreditch/b2-right.jpg?v=4'
+            photo: 'https://static.cupid.travel/hotels/39491472.jpg'
           }
         ],
         faqs: [
@@ -5150,7 +5150,7 @@ export const ATMOSVIBE_LONDON_EXPANSION = {
             tag: '24/7 Creative Lounge',
             bestWindow: '08:30–11:30 · Coffee & Co-Working',
             note: 'Quiet elevated Vitra lounge tucked above Shoreditch High Street with curated art books.',
-            photo: '/media/london/shoreditch/b2-right.jpg?v=4'
+            photo: 'https://static.cupid.travel/hotels/433628776.jpg'
           }
         ],
         faqs: [

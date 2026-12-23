@@ -599,5 +599,45 @@
     "area": "South Bank",
     "modifications": "Aspect-cropped & resized to 1280×960 JPEG (no AI/relighting)",
     "version": 1
+  },
+  "/media/venues/ronnie-scotts-soho.jpg": {
+    "category": "photo",
+    "author": "Tom Morris",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ronnie_Scotts_Jazz_Club_sign.jpg",
+    "area": "Soho",
+    "modifications": "Aspect-cropped & resized to 1280×960 JPEG (no AI/relighting)",
+    "version": 1
+  },
+  "/media/venues/bar-italia-soho.jpg": {
+    "category": "photo",
+    "author": "Matt Brown",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bar_Italia_2025-01-27.jpg",
+    "area": "Soho",
+    "modifications": "Aspect-cropped & resized to 1280×960 JPEG (no AI/relighting)",
+    "version": 1
+  },
+  "/media/venues/bermondsey-beer-mile.jpg": {
+    "category": "photo",
+    "author": "Bex Walton",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maltby_Street_Market_on_a_sunny_morning_2026-03-22.jpg",
+    "area": "Borough & Bermondsey",
+    "modifications": "Aspect-cropped & resized to 1280×960 JPEG (no AI/relighting)",
+    "version": 1
+  },
+  "/media/venues/lower-marsh-waterloo.jpg": {
+    "category": "photo",
+    "author": "Bill Boaden",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lower_Marsh_-_geograph.org.uk_-_7202997.jpg",
+    "area": "South Bank",
+    "modifications": "Aspect-cropped & resized to 1280×960 JPEG (no AI/relighting)",
+    "version": 1
   }
 }

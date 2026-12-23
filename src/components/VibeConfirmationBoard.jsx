@@ -95,7 +95,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Sea Containers London',
       tag: 'Rooftop & Views',
       note: 'Candlelit Thames skyline cocktails on the 12th floor with live vinyl sets and wrap-around river terrace.',
-      photo: '/media/southbank/pull-rooftop-buzz.jpg?v=2',
+      photo: 'https://static.cupid.travel/hotels/96912856.jpg',
       sceneId: 'sea-containers-lobby',
       vibeWalkUrl: '/destinations/london/south-bank/stays/sea-containers#step-inside-3d'
     },
@@ -105,7 +105,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Sea Containers London',
       tag: 'Wellness & Calm',
       note: 'Quiet subterranean Tom Dixon sanctuary with steam rooms, botanical treatments and serene relaxation pods.',
-      photo: '/media/southbank/teleport/sea-containers_experience_4_preview.jpg',
+      photo: 'https://static.cupid.travel/hotels/37483771.jpg',
       sceneId: 'sea-containers-agua-spa',
       vibeWalkUrl: '/destinations/london/south-bank/stays/sea-containers#step-inside-3d'
     },
@@ -115,7 +115,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Sea Containers London',
       tag: 'Design & Cocktails',
       note: 'Copper-hull lobby leading into Ryan Chetiyawardana\'s world-renowned riverfront cocktail bar.',
-      photo: '/media/southbank/teleport/sea-containers_experience_2_preview.jpg',
+      photo: 'https://static.cupid.travel/hotels/209696632.jpg',
       sceneId: 'sea-containers-lobby',
       vibeWalkUrl: '/destinations/london/south-bank/stays/sea-containers#step-inside-3d'
     }
@@ -127,7 +127,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'The Petersham Hotel',
       tag: 'Thames Panorama',
       note: 'Iconic dining room and sweeping balcony overlooking the exact bend of the Thames painted by Turner.',
-      photo: '/media/london/richmond.jpg?v=2',
+      photo: 'https://static.cupid.travel/hotels/66613741.jpg',
       sceneId: 'richmond-thames-towpath',
       vibeWalkUrl: '/destinations/london/richmond/stays/the-petersham#step-inside-3d'
     },
@@ -137,7 +137,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Richmond Hill Hotel',
       tag: 'Georgian Lounge',
       note: 'Warm fireside lounge, afternoon tea conservatory and craft cocktails steps from Richmond Park gates.',
-      photo: '/media/london/richmond/b1-right.jpg?v=3',
+      photo: 'https://static.cupid.travel/hotels/178181010.jpg',
       sceneId: 'richmond-coach-and-horses',
       vibeWalkUrl: '/destinations/london/richmond/stays/harbour-hotel-richmond#step-inside-3d'
     }
@@ -149,7 +149,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Fulham Pier & SW6 Stays',
       tag: 'Waterfront Dining',
       note: 'Open-air Thameside dining terrace catching golden hour reflections across Putney Bridge.',
-      photo: '/media/london/fulham-putney.jpg?v=2'
+      photo: 'https://static.cupid.travel/hotels/74830471.jpg'
     },
     {
       id: 'putney-boathouse-bar',
@@ -157,7 +157,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Putney Riverside Stays',
       tag: 'Morning Espresso & Evening Wine',
       note: 'Early-morning rowers\' coffee window that shifts into a relaxed riverside wine bar at dusk.',
-      photo: '/media/london/fulham-putney/b1-left.jpg?v=3'
+      photo: 'https://static.cupid.travel/hotels/103943041.jpg'
     }
   ],
   'borough-bermondsey': [
@@ -167,7 +167,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Bermondsey Boutique Stays',
       tag: 'Craft Coffee & Natural Wine',
       note: 'Small-batch coffee counter by morning and low-lit natural wine lounge once the market shutters drop.',
-      photo: '/media/london/borough-bermondsey/b2-left.jpg?v=2'
+      photo: 'https://static.cupid.travel/hotels/ex_8ec35ff3_z.jpg'
     },
     {
       id: 'shard-skyline-terrace',
@@ -175,7 +175,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'London Bridge Stays',
       tag: 'Twilight Views',
       note: 'Intimate evening terrace framing The Shard and illuminated railway arches.',
-      photo: '/media/london/borough-bermondsey/b2-right.jpg?v=3'
+      photo: 'https://static.cupid.travel/hotels/434734077.jpg'
     }
   ],
   soho: [
@@ -185,7 +185,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Soho Boutique Stays',
       tag: 'Vinyl & Cocktails',
       note: 'Warm wood acoustics, curated Berwick Street vinyl shelves and late-night aperitifs.',
-      photo: '/media/london/soho/b1-left.jpg?v=4'
+      photo: 'https://static.cupid.travel/hotels/86248099.jpg'
     },
     {
       id: 'soho-courtyard-terrace',
@@ -193,7 +193,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Soho W1 Stays',
       tag: 'Hidden Oasis',
       note: 'Quiet lantern-lit courtyard sanctuary just off Old Compton Street.',
-      photo: '/media/london/soho.jpg?v=2'
+      photo: 'https://static.cupid.travel/hotels/ex_9c0503b9_z.jpg'
     }
   ],
   shoreditch: [
@@ -203,7 +203,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Shoreditch Boutique Stays',
       tag: 'Skyline & Sundowners',
       note: 'Heated rooftop terrace with City skyline views, indie DJs and craft spritzes.',
-      photo: '/media/london/shoreditch/b2-right.jpg?v=4'
+      photo: 'https://static.cupid.travel/hotels/218329304.jpg'
     },
     {
       id: 'redchurch-design-lobby',
@@ -211,7 +211,7 @@ const HOTEL_ONSITE_BY_NEIGHBOURHOOD = {
       hotel: 'Redchurch Street Stays',
       tag: 'Creative Hangout',
       note: 'Design-led lobby bar filled with local studio creatives, espresso by day and negronis by night.',
-      photo: '/media/london/shoreditch/b1-right.jpg?v=2'
+      photo: 'https://static.cupid.travel/hotels/185052473.jpg'
     }
   ]
 };

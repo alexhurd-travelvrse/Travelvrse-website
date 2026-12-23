@@ -488,7 +488,7 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: false,
         velocity: 'rising',
         confidence: 'high',
-        tilePhoto: '/media/london/borough-bermondsey/b3-right.jpg?v=2',
+        tilePhoto: '/media/venues/bermondsey-beer-mile.jpg?v=1',
         photoKeywords: ['restaurant', 'dining', 'bar', 'wine', 'breakfast', 'lounge'],
         whisper:
           'Bermondsey Street’s independent tapas bars, natural wine counters and the Bermondsey Beer Mile give food lovers an authentic alternative to peak market queues.',
@@ -638,7 +638,7 @@ export const ATMOSVIBE_TREND_SIGNALS = {
         isPulse: false,
         velocity: 'rising',
         confidence: 'high',
-        tilePhoto: '/media/london/soho/b1-left.jpg?v=4',
+        tilePhoto: '/media/venues/ronnie-scotts-soho.jpg?v=1',
         photoKeywords: ['bar', 'lounge', 'evening', 'cocktail', 'night', 'rooftop', 'design'],
         whisper:
           'Ronnie Scott’s basement jazz, Berwick Street vinyl shops and subterranean listening bars score 100 across both Search and Gemini in Soho.',

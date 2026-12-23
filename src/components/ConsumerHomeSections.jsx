@@ -1,10 +1,12 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Box,
   Building2,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Compass,
   Eye,
   Flame,
@@ -29,8 +31,9 @@ import {
 import { getLondonNeighbourhoodBySlug } from '../data/buildDestinationJsonLd';
 import { getNonTouristyZonesBySlug } from '../data/londonNonTouristyZones';
 import { getDestinationTrendSignal } from '../data/atmosvibeTrendSignals';
+import { buildNeighbourhoodDiningAndBars } from '../data/londonExperiencesBookingRegistry';
 import StepInside3DModal from './StepInside3DModal';
-import { trackStepInside3DEvent } from '../services/vibeIntentTelemetry';
+import { trackCoreFunnelEvent, trackStepInside3DEvent } from '../services/vibeIntentTelemetry';
 
 const LONDON_DROPS = [
   {
@@ -192,6 +195,12 @@ export default function ConsumerHomeSections() {
   });
   const [previewDrop, setPreviewDrop] = useState(null);
   const [home3DModal, setHome3DModal] = useState({ isOpen: false, scene: null });
+  const trendRailRef = useRef(null);
+
+  const scrollTrendRail = (direction) => {
+    if (!trendRailRef.current) return;
+    trendRailRef.current.scrollBy({ left: direction * 304, behavior: 'smooth' });
+  };
 
   const openHome3DScene = (sceneKey, source) => {
     const scene = SOUTH_BANK_EXPLORE_SCENES[sceneKey];
@@ -237,6 +246,46 @@ export default function ConsumerHomeSections() {
     });
     return map;
   }, [homeScenePreference, homeLocalEats]);
+
+  const homeTrendMetaBySlug = useMemo(() => {
+    const map = {};
+    LONDON_DROPS.forEach((drop) => {
+      const hood = getLondonNeighbourhoodBySlug(drop.id);
+      const signal = getDestinationTrendSignal(drop.id);
+      const staysCount = (hood?.stays || []).length;
+      const diningCount = buildNeighbourhoodDiningAndBars({
+        slug: drop.id,
+        stays: hood?.stays || [],
+        gems: hood?.gems || [],
+        heroPhoto: drop.photo
+      }).length;
+      const topLivePulses = (signal?.topTrendingTags || []).slice(0, 2);
+      const leadTrend = topLivePulses[0] || null;
+      const periodLabel = signal?.periodLabel || 'LIVE';
+      const shortPostcode = drop.postcode.replace(/^London\s+/i, '').split('·')[0].trim();
+      map[drop.id] = {
+        staysCount,
+        diningCount,
+        topLivePulses,
+        leadTrend,
+        periodLabel,
+        shortPostcode
+      };
+    });
+    return map;
+  }, []);
+
+  const londonLivePulseCards = useMemo(() => {
+    return LONDON_DROPS.map((drop, idx) => ({
+      drop,
+      idx,
+      ...(homeTrendMetaBySlug[drop.id] || {})
+    }))
+      .filter((entry) => Boolean(entry.leadTrend))
+      .sort((a, b) => (b.leadTrend.casScore || 0) - (a.leadTrend.casScore || 0) || a.idx - b.idx);
+  }, [homeTrendMetaBySlug]);
+
+  const homePeriodLabel = londonLivePulseCards[0]?.periodLabel || 'LIVE';
 
   const hasMoodSelections = selectedVibeMoods.length > 0;
   const hasDiscoveryFilter = homeScenePreference !== 'balanced' || homeLocalEats;
@@ -338,12 +387,20 @@ export default function ConsumerHomeSections() {
     });
   };
 
+  const baseCarryParams = useMemo(() => {
+    const params = new URLSearchParams();
+    if (selectedVibeMoods.length > 0) params.set('mood', selectedVibeMoods.join(','));
+    if (homeScenePreference !== 'balanced') params.set('scene', homeScenePreference);
+    if (homeLocalEats) params.set('interest', 'food_drink');
+    return params;
+  }, [selectedVibeMoods, homeScenePreference, homeLocalEats]);
+
   return (
     <div style={{ background: '#FAF9F6', color: '#111318', fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" }}>
       {/* SECTION 1: EDITORIAL LONDON NEIGHBOURHOOD DROPS (ALL 6 LONDON CARDS) */}
       <section
         id="london-vibe-drops"
-        style={{ padding: '48px 20px 72px 20px', maxWidth: '1160px', margin: '0 auto' }}
+        style={{ padding: '48px 20px 40px 20px', maxWidth: '1160px', margin: '0 auto' }}
       >
         <div style={{
           display: 'flex',
@@ -503,10 +560,8 @@ export default function ConsumerHomeSections() {
           {rankedDrops.map((entry, displayIdx) => {
             const { drop, matchedMoodLabels, discoveryChipLabel } = entry;
             const isSaved = savedIds.includes(drop.id);
-            const carryParams = new URLSearchParams();
-            if (selectedVibeMoods.length > 0) carryParams.set('mood', selectedVibeMoods.join(','));
-            if (homeScenePreference !== 'balanced') carryParams.set('scene', homeScenePreference);
-            if (homeLocalEats) carryParams.set('interest', 'food_drink');
+            const trendMeta = homeTrendMetaBySlug[drop.id];
+            const carryParams = new URLSearchParams(baseCarryParams);
             const carryQs = carryParams.toString();
             const guideHref = carryQs ? `${drop.guideUrl}?${carryQs}` : drop.guideUrl;
             const rankBadgeLabel = displayIdx === 0
@@ -632,7 +687,7 @@ export default function ConsumerHomeSections() {
                   justifyContent: 'space-between'
                 }}>
                   <div>
-                    <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '8px', marginBottom: '6px' }}>
+                    <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', gap: '4px 8px', marginBottom: '6px' }}>
                       <h3 style={{
                         fontFamily: "'Playfair Display', Georgia, serif",
                         fontSize: '22px',
@@ -644,7 +699,7 @@ export default function ConsumerHomeSections() {
                         {drop.name}
                       </h3>
                       <span style={{ fontSize: '11px', fontWeight: 700, color: '#059669', whiteSpace: 'nowrap' }}>
-                        {drop.stats.split('·')[0].trim()}
+                        {trendMeta ? `${trendMeta.staysCount} Stays · ${trendMeta.diningCount} Bars & Dining` : drop.stats.split('·')[0].trim()}
                       </span>
                     </div>
 
@@ -683,10 +738,41 @@ export default function ConsumerHomeSections() {
                       fontSize: '13.5px',
                       color: '#4B5563',
                       lineHeight: 1.55,
-                      margin: '0 0 18px 0'
+                      margin: '0 0 12px 0'
                     }}>
                       {drop.tagline}
                     </p>
+
+                    {trendMeta?.topLivePulses?.length > 0 && (
+                      <div className="abnb-home-card-trends" aria-label={`Trending in ${drop.name}`}>
+                        <span className="abnb-home-card-trends-label">
+                          <span className="abnb-home-pulse-dot" aria-hidden="true" />
+                          <span>Trending</span>
+                        </span>
+                        {trendMeta.topLivePulses.map((t) => {
+                          const chipParams = new URLSearchParams(carryParams);
+                          chipParams.set('vibe', t.tagId);
+                          return (
+                            <Link
+                              key={t.tagId}
+                              to={`${drop.guideUrl}?${chipParams.toString()}`}
+                              className="abnb-home-card-trend-chip"
+                              onClick={() =>
+                                trackCoreFunnelEvent('home_trending_chip_click', {
+                                  neighbourhood: drop.id,
+                                  trend_tag: t.tagId,
+                                  trend_entity_id: t.trendEntityId,
+                                  local_label: t.displayLabel,
+                                  source: 'home_neighbourhood_card'
+                                })
+                              }
+                            >
+                              {t.displayLabel}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
 
                   {/* Clean Single Action Bar */}
@@ -741,6 +827,104 @@ export default function ConsumerHomeSections() {
           })}
         </div>
       </section>
+
+      {/* OPTION 2: DEDICATED TRENDING ACROSS LONDON RIGHT NOW VISUAL RAIL */}
+      {londonLivePulseCards.length > 0 && (
+        <section
+          id="london-live-trends"
+          aria-label="Trending Across London Right Now"
+          className="abnb-home-pulse-section"
+        >
+          <div className="abnb-home-pulse-header">
+            <div>
+              <div className="abnb-home-pulse-eyebrow">
+                <span className="abnb-home-pulse-dot" aria-hidden="true" />
+                <span>Live London Pulse · {homePeriodLabel} · Powered by Atmosvibe</span>
+              </div>
+              <h2 className="abnb-home-pulse-heading">Trending across London right now</h2>
+              <p className="abnb-home-pulse-subtitle">
+                Real-time search, AI &amp; local demand signals — tap any moment to jump straight into matching stays, bars &amp; tours.
+              </p>
+            </div>
+
+            <div className="abnb-home-pulse-arrows" aria-label="Scroll trending moments">
+              <button
+                type="button"
+                className="abnb-home-pulse-arrow-btn"
+                aria-label="Previous trending moments"
+                onClick={() => scrollTrendRail(-1)}
+              >
+                <ChevronLeft size={16} />
+              </button>
+              <button
+                type="button"
+                className="abnb-home-pulse-arrow-btn"
+                aria-label="Next trending moments"
+                onClick={() => scrollTrendRail(1)}
+              >
+                <ChevronRight size={16} />
+              </button>
+            </div>
+          </div>
+
+          <div ref={trendRailRef} className="abnb-home-trend-rail">
+            {londonLivePulseCards.map((card) => {
+              const cardParams = new URLSearchParams(baseCarryParams);
+              cardParams.set('vibe', card.leadTrend.tagId);
+              const badgeLabel = card.leadTrend.velocity === 'rising' ? 'RISING' : 'LIVE';
+              return (
+                <Link
+                  key={card.drop.id}
+                  to={`${card.drop.guideUrl}?${cardParams.toString()}`}
+                  className="abnb-home-trend-card"
+                  data-home-trend-hub={card.drop.id}
+                  data-home-trend-tag={card.leadTrend.tagId}
+                  onClick={() =>
+                    trackCoreFunnelEvent('home_trending_card_click', {
+                      neighbourhood: card.drop.id,
+                      trend_tag: card.leadTrend.tagId,
+                      trend_entity_id: card.leadTrend.trendEntityId,
+                      local_label: card.leadTrend.displayLabel,
+                      source: 'home_trending_rail'
+                    })
+                  }
+                >
+                  <div className="abnb-home-trend-card-media">
+                    <img
+                      src={card.leadTrend.tilePhoto || card.drop.photo}
+                      alt={`${card.leadTrend.displayLabel} — ${card.drop.name}`}
+                      loading="lazy"
+                    />
+                    <div className="abnb-home-trend-media-scrim" />
+                    <span className="abnb-home-trend-badge-left">
+                      <span className="abnb-home-pulse-dot" aria-hidden="true" />
+                      <span>{badgeLabel} · {card.shortPostcode}</span>
+                    </span>
+                    <span className="abnb-home-trend-badge-right">{card.drop.name}</span>
+                  </div>
+
+                  <div className="abnb-home-trend-card-body">
+                    <div>
+                      <h3 className="abnb-home-trend-card-title">{card.leadTrend.displayLabel}</h3>
+                      <p className="abnb-home-trend-card-anchor">{card.leadTrend.displayAnchor}</p>
+                    </div>
+
+                    <div className="abnb-home-trend-card-footer">
+                      <span className="abnb-home-trend-card-meta">
+                        {card.staysCount} stays · {card.diningCount} bars
+                      </span>
+                      <span className="abnb-home-trend-card-cta">
+                        <span>Explore vibe</span>
+                        <ArrowRight size={12} />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* SECTION 2: VIBE WALK SPOTLIGHT (BRIGHT EDITORIAL SHELL + CRISP PHOTO CARDS) */}
       <section aria-label="South Bank Vibe Walk Stylized 3D Spotlight" style={{ padding: '12px 20px 68px 20px', maxWidth: '1160px', margin: '0 auto' }}>

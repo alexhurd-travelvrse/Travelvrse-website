@@ -1599,3 +1599,327 @@
     font-size: 12px;
   }
 }
+
+/* ==========================================================================
+   HOME PAGE LIVE TRENDING INTEGRATION (OPTION 1 CHIPS + OPTION 2 VISUAL RAIL)
+   ========================================================================== */
+.abnb-home-card-trends {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px 0;
+}
+
+.abnb-home-card-trends-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6B7280;
+  margin-right: 2px;
+  white-space: nowrap;
+}
+
+.abnb-home-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #E11D74;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px rgba(225, 29, 116, 0.16);
+}
+
+.abnb-home-card-trend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #FFF5F7;
+  border: 1px solid rgba(225, 29, 116, 0.18);
+  color: #111318;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.abnb-home-card-trend-chip:hover {
+  border-color: #E11D74;
+  background: #FFE4EC;
+  color: #BE123C;
+  transform: translateY(-1px);
+}
+
+.abnb-home-pulse-section {
+  padding: 8px 20px 56px 20px;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.abnb-home-pulse-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.abnb-home-pulse-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #FFF1F3;
+  border: 1px solid rgba(225, 29, 116, 0.22);
+  color: #BE123C;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.abnb-home-pulse-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(24px, 3vw, 31px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: #111318;
+  margin: 0 0 6px 0;
+}
+
+.abnb-home-pulse-subtitle {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #4B5563;
+  margin: 0;
+  max-width: 640px;
+}
+
+.abnb-home-pulse-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.abnb-home-pulse-arrow-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(17, 19, 24, 0.14);
+  background: #FFFFFF;
+  color: #111318;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.abnb-home-pulse-arrow-btn:hover {
+  border-color: #111318;
+  background: #F9FAFB;
+  box-shadow: 0 4px 10px rgba(17, 19, 24, 0.08);
+}
+
+.abnb-home-trend-rail {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 2px 10px 2px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.abnb-home-trend-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.abnb-home-trend-card {
+  flex: 0 0 284px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid rgba(17, 19, 24, 0.08);
+  box-shadow: 0 8px 24px rgba(17, 19, 24, 0.05);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.abnb-home-trend-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(225, 29, 116, 0.34);
+  box-shadow: 0 14px 32px rgba(17, 19, 24, 0.10);
+}
+
+.abnb-home-trend-card-media {
+  position: relative;
+  height: 174px;
+  background: #E5E7EB;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.abnb-home-trend-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.abnb-home-trend-card:hover .abnb-home-trend-card-media img {
+  transform: scale(1.04);
+}
+
+.abnb-home-trend-media-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(17, 19, 24, 0.24) 0%, rgba(17, 19, 24, 0) 48%, rgba(17, 19, 24, 0.12) 100%);
+  pointer-events: none;
+}
+
+.abnb-home-trend-badge-left {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(17, 19, 24, 0.08);
+  color: #111318;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.abnb-home-trend-badge-right {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  max-width: 138px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(17, 19, 24, 0.78);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.abnb-home-trend-card-body {
+  padding: 14px 15px 14px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: 10px;
+}
+
+.abnb-home-trend-card-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #111318;
+  margin: 0 0 4px 0;
+}
+
+.abnb-home-trend-card-anchor {
+  font-size: 12.5px;
+  color: #4B5563;
+  line-height: 1.45;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.abnb-home-trend-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(17, 19, 24, 0.07);
+  font-size: 11.5px;
+}
+
+.abnb-home-trend-card-meta {
+  color: #059669;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.abnb-home-trend-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #4F46E5;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .abnb-home-pulse-section {
+    padding: 4px 16px 44px 16px;
+  }
+  .abnb-home-pulse-arrows {
+    display: none;
+  }
+  .abnb-home-trend-card {
+    flex: 0 0 256px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abnb-home-card-trend-chip,
+  .abnb-home-pulse-arrow-btn,
+  .abnb-home-trend-card,
+  .abnb-home-trend-card-media img {
+    transition: none !important;
+  }
+  .abnb-home-card-trend-chip:hover,
+  .abnb-home-trend-card:hover,
+  .abnb-home-trend-card:hover .abnb-home-trend-card-media img {
+    transform: none !important;
+  }
+}

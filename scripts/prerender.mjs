@@ -13,6 +13,7 @@ import { ATMOSVIBE_CHECKLIST_POOLS } from '../src/data/atmosvibeChecklists.js';
 import { getDestinationTrendSignal } from '../src/data/atmosvibeTrendSignals.js';
 import { LONDON_COMPARISONS, getComparisonForNeighbourhood } from '../src/data/londonComparisons.js';
 import { getNonTouristyZonesBySlug } from '../src/data/londonNonTouristyZones.js';
+import { buildNeighbourhoodDiningAndBars } from '../src/data/londonExperiencesBookingRegistry.js';
 import { getScout3DForHub, getScout3DForPlace, getScout3DForStay } from '../src/data/southBankScoutPins.js';
 import {
   ATMOSVIBE_SCHEMA_VERSION,
@@ -431,6 +432,14 @@ function renderLondonPlaceBody(hood, gem) {
   const placeFaqs = buildPlaceFaqsList(hood, gem);
   const matchPath = `/vibe-match/${hood.matchSlug || hood.slug}`;
   const placeScout3DHtml = renderScoutFieldNotesHtml(getScout3DForPlace(hood.slug, gem.id));
+  const nearbyBars = buildNeighbourhoodDiningAndBars({
+    slug: hood.slug,
+    stays: hood.stays || [],
+    gems: hood.gems || [],
+    heroPhoto: hood.heroPhoto
+  })
+    .filter((v) => v.id !== gem.id)
+    .slice(0, 6);
 
   return `
     <main>
@@ -460,6 +469,14 @@ function renderLondonPlaceBody(hood, gem) {
         <h2>Closest Verified Stays Near ${esc(gem.name)}</h2>
         <ul>${(hood.stays || []).map((s) => `<li><a href="${hubPath}/stays/${esc(s.id)}"><strong>${esc(s.name)}</strong></a> (from &pound;${s.indicativeRate}/nt) &mdash; ${esc(s.walkability)}</li>`).join('')}</ul>
       </section>
+
+      ${nearbyBars.length ? `<section><h2>Bookable Bars &amp; Dining Near ${esc(gem.name)}</h2><ul>${nearbyBars.map((v) => {
+        const href = v.stayHref || v.gemHref || hubPath;
+        const where = v.hotelName ? `${v.hotelName}` : `${hood.cityName}`;
+        const win = v.bestWindow ? ` &middot; ${esc(v.bestWindow)}` : '';
+        const note = v.note ? `: ${esc(v.note)}` : '';
+        return `<li><a href="${esc(href)}"><strong>${esc(v.name)}</strong></a> (${esc(where)}${win})${note}</li>`;
+      }).join('')}</ul></section>` : ''}
 
       ${siblingGems.length ? `<section><h2>More Independent ${esc(hood.cityName)} Local Gems</h2><ul>${siblingGems.map((o) => `<li><a href="${hubPath}/places/${esc(o.id)}">${esc(o.name)}</a> (${esc(o.walkTime)})</li>`).join('')}</ul></section>` : ''}
 

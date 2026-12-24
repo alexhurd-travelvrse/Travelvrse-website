@@ -5,11 +5,13 @@ import {
   ArrowLeft,
   ChevronDown,
   Clock,
+  ExternalLink,
   Heart,
   Sparkles,
   Star,
   Sun,
   Users,
+  Utensils,
   Volume2
 } from 'lucide-react';
 import Layout from '../components/Layout';
@@ -18,10 +20,14 @@ import FieldVerificationPanel from '../components/FieldVerificationPanel';
 import StepInside3DCard from '../components/StepInside3DCard';
 import { useTripBackpack } from '../context/TripBackpackContext';
 import { getScout3DForPlace } from '../data/southBankScoutPins';
+import { getDestinationTrendSignal } from '../data/atmosvibeTrendSignals';
+import { buildNeighbourhoodDiningAndBars, getDiningProfileById } from '../data/londonExperiencesBookingRegistry';
 import { buildPlaceFaqsList, buildPlaceJsonLd, buildPlaceLoveThisIf, buildPlaceMeta, getPlaceBySlug, toAbsoluteImageUrl } from '../data/buildDestinationJsonLd';
 import { SITE_ORIGIN } from '../data/southBankCanonicalData';
 import { getDefaultTripContext } from '../services/vibeProfileStore';
-import { fetchLiveLondonNuiteeFeeds } from '../services/nuiteeLiveFeedService';
+import { buildNuiteeStorefrontUrl, fetchLiveLondonNuiteeFeeds } from '../services/nuiteeLiveFeedService';
+import { buildDiningBookingUrl, trackDiningBookingClick } from '../services/experienceBookingService';
+import { trackStepInside3DEvent } from '../services/vibeIntentTelemetry';
 import './EditorialDetailPages.css';
 
 export default function LondonPlacePage() {
@@ -29,8 +35,38 @@ export default function LondonPlacePage() {
   const backpack = useTripBackpack();
   const [open3DTrigger, setOpen3DTrigger] = useState(null);
   const [liveHotelsById, setLiveHotelsById] = useState({});
+  const tripContext = useMemo(() => getDefaultTripContext(), []);
   const { hood, gem } = useMemo(() => getPlaceBySlug(slug, gemId), [slug, gemId]);
   const scout3D = useMemo(() => getScout3DForPlace(hood?.slug, gem?.id), [hood?.slug, gem?.id]);
+  const trendSignal = useMemo(() => (hood ? getDestinationTrendSignal(hood.slug) : null), [hood]);
+  const matchedTrend = useMemo(() => {
+    if (!trendSignal || !gem) return null;
+    const weeklyHit = (trendSignal.trendingThisWeek || []).find((e) => e.placeSlug === gem.id);
+    if (weeklyHit) {
+      const byTag = (trendSignal.topTrendingTags || []).find((t) => t.tagId === weeklyHit.tagId);
+      if (byTag) return byTag;
+    }
+    return (trendSignal.topTrendingTags || []).find((t) => t.slotPreferences?.vibe_gem === gem.id) || null;
+  }, [trendSignal, gem]);
+  const gemDiningProfile = useMemo(() => (gem ? getDiningProfileById(gem.id) : null), [gem]);
+  const gemDirectBookUrl = useMemo(
+    () => (gemDiningProfile && hood ? buildDiningBookingUrl(gemDiningProfile.booking, { hoodSlug: hood.slug }) : null),
+    [gemDiningProfile, hood]
+  );
+  const nearbyDiningAndBars = useMemo(
+    () =>
+      hood && gem
+        ? buildNeighbourhoodDiningAndBars({
+            slug: hood.slug,
+            stays: hood.stays || [],
+            gems: hood.gems || [],
+            heroPhoto: hood.heroPhoto
+          })
+            .filter((v) => v.id !== gem.id)
+            .slice(0, 8)
+        : [],
+    [hood, gem]
+  );
   const placeFaqs = useMemo(() => buildPlaceFaqsList(hood, gem), [hood, gem]);
   const jsonLd = useMemo(() => (hood && gem ? buildPlaceJsonLd(hood, gem) : null), [hood, gem]);
 
@@ -45,11 +81,10 @@ export default function LondonPlacePage() {
     }
     let cancelled = false;
     setLiveHotelsById({});
-    const trip = getDefaultTripContext();
     fetchLiveLondonNuiteeFeeds(hood.stays, {
-      checkin: trip.checkin,
-      checkout: trip.checkout,
-      adults: trip.guests || 2,
+      checkin: tripContext.checkin,
+      checkout: tripContext.checkout,
+      adults: tripContext.guests || 2,
       onPreliminary: (partial) => {
         if (!cancelled && partial?.hotelsById) {
           setLiveHotelsById(partial.hotelsById);
@@ -65,7 +100,7 @@ export default function LondonPlacePage() {
     return () => {
       cancelled = true;
     };
-  }, [hood]);
+  }, [hood, tripContext]);
 
   if (!hood || !gem) {
     return (
@@ -100,6 +135,13 @@ export default function LondonPlacePage() {
   const ogImage = toAbsoluteImageUrl(placeHeroPhoto);
   const siblingGems = (hood.gems || []).filter((g) => g.id !== gem.id);
   const closestStays = hood.stays || [];
+  const stayRates = closestStays
+    .map((s) => {
+      const live = liveHotelsById[s.id];
+      return Number(live?.liveRate || live?.retailRate || s.indicativeRate);
+    })
+    .filter((n) => Number.isFinite(n) && n > 0);
+  const minStayRate = stayRates.length ? Math.min(...stayRates) : null;
   const matchPath = `/vibe-match/${hood.matchSlug || hood.slug}`;
   const placePackId = `gem:${hood.slug}:${gem.id}`;
   const placePacked = Boolean(backpack?.isPacked(placePackId));
@@ -198,6 +240,37 @@ export default function LondonPlacePage() {
               {gem.walkTime && <span>{gem.walkTime}</span>}
               <span>·</span>
               <span>{gem.address || hood.cityName}, {gem.postcode || hood.postcode}</span>
+              {matchedTrend && (
+                <Link
+                  to={`${hubUrl}?vibe=${matchedTrend.tagId}`}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '3px 10px',
+                    borderRadius: '999px',
+                    background: '#FFF1F3',
+                    border: '1px solid rgba(225, 29, 116, 0.24)',
+                    color: '#BE123C',
+                    fontSize: '12px',
+                    fontWeight: 700,
+                    textDecoration: 'none',
+                    marginLeft: '4px'
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: '6px',
+                      height: '6px',
+                      borderRadius: '50%',
+                      background: '#E11D74',
+                      boxShadow: '0 0 0 2px rgba(225, 29, 116, 0.16)'
+                    }}
+                  />
+                  <span>Trending in {hood.cityName}: {matchedTrend.displayLabel} →</span>
+                </Link>
+              )}
             </div>
           </header>
 
@@ -472,7 +545,41 @@ export default function LondonPlacePage() {
                 )}
               </div>
 
-              {scout3D && primary3DSceneId ? (
+              {gemDirectBookUrl ? (
+                <>
+                  <a
+                    href={gemDirectBookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="abnb-rose-btn"
+                    onClick={() =>
+                      trackDiningBookingClick(
+                        { id: gem.id, name: gem.name, venueScope: 'local', booking: gemDiningProfile.booking },
+                        { hoodSlug: hood.slug, activeTrendTag: matchedTrend?.tagId || null }
+                      )
+                    }
+                  >
+                    <Utensils size={14} />
+                    <span>{gemDiningProfile.booking?.ctaLabel || 'Book a Table'}</span>
+                    <ExternalLink size={13} />
+                  </a>
+                  {scout3D && primary3DSceneId ? (
+                    <button
+                      type="button"
+                      onClick={() => setOpen3DTrigger({ ts: Date.now(), sceneId: primary3DSceneId })}
+                      className="abnb-outline-btn"
+                    >
+                      <Sparkles size={15} />
+                      <span>Step Inside 3D</span>
+                    </button>
+                  ) : (
+                    <Link to={matchPath} className="abnb-outline-btn">
+                      <Sparkles size={15} />
+                      <span>Take {hood.cityName} Vibe Match</span>
+                    </Link>
+                  )}
+                </>
+              ) : scout3D && primary3DSceneId ? (
                 <button
                   type="button"
                   onClick={() => setOpen3DTrigger({ ts: Date.now(), sceneId: primary3DSceneId })}
@@ -498,6 +605,23 @@ export default function LondonPlacePage() {
                 <span>{placePacked ? 'Saved in My Backpack' : 'Save to My Backpack'}</span>
               </button>
 
+              {(closestStays.length > 0 || nearbyDiningAndBars.length > 0) && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '7px', borderTop: '1px solid #EBEBEB', paddingTop: '12px', fontSize: '12.5px' }}>
+                  {closestStays.length > 0 && (
+                    <a href="#nearby-stays" style={{ color: '#222222', fontWeight: 700, textDecoration: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <span>Hotels nearby{minStayRate ? ` (from £${minStayRate})` : ''}</span>
+                      <span style={{ color: '#E11D74' }}>↓</span>
+                    </a>
+                  )}
+                  {nearbyDiningAndBars.length > 0 && (
+                    <a href="#nearby-bars" style={{ color: '#222222', fontWeight: 700, textDecoration: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <span>Bookable bars ({nearbyDiningAndBars.length})</span>
+                      <span style={{ color: '#E11D74' }}>↓</span>
+                    </a>
+                  )}
+                </div>
+              )}
+
               <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', borderTop: '1px solid #EBEBEB', paddingTop: '12px', fontSize: '12.5px' }}>
                 <Link to={hubUrl} style={{ color: '#222222', fontWeight: 600, textDecoration: 'underline' }}>
                   ← {hood.cityName} Hub
@@ -511,7 +635,7 @@ export default function LondonPlacePage() {
 
           {/* BORDERLESS PHOTO RAIL 1: CLOSEST VERIFIED STAYS */}
           {closestStays.length > 0 && (
-            <section className="abnb-rail-section" style={{ borderTop: '1px solid #EBEBEB', paddingTop: '28px' }}>
+            <section id="nearby-stays" className="abnb-rail-section" style={{ borderTop: '1px solid #EBEBEB', paddingTop: '28px', scrollMarginTop: '84px' }}>
               <div className="abnb-rail-head">
                 <h2 className="abnb-h2">Closest verified stays near {gem.name}</h2>
               </div>
@@ -523,6 +647,14 @@ export default function LondonPlacePage() {
                   const live = liveHotelsById[stay.id];
                   const stayPhoto = live?.photos?.[0]?.url || stay.image || hood.heroPhoto;
                   const stayRate = live?.liveRate || live?.retailRate || stay.indicativeRate;
+                  const stayBookUrl = buildNuiteeStorefrontUrl({
+                    nuiteeHotelId: stay.nuiteeHotelId,
+                    checkin: tripContext.checkin,
+                    nights: tripContext.nights || 2,
+                    adults: tripContext.guests || 2,
+                    currency: 'GBP',
+                    language: 'en'
+                  });
                   return (
                     <article key={stay.id} className="abnb-card" style={{ animationDelay: `${idx * 45}ms` }}>
                       <div className="abnb-card-media">
@@ -578,8 +710,127 @@ export default function LondonPlacePage() {
                           </span>
                         </div>
                         <div className="abnb-card-sub">{stay.bestFor || stay.walkability}</div>
-                        <div className="abnb-card-row3">
+                        <div className="abnb-card-row3" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
                           <span><strong>£{stayRate}</strong> <span style={{ color: '#6A6A6A' }}>night</span></span>
+                          {stayBookUrl && (
+                            <a
+                              href={stayBookUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={() =>
+                                trackStepInside3DEvent('booking_cta_click', {
+                                  hoodSlug: hood.slug,
+                                  stayId: stay.id,
+                                  rate: stayRate,
+                                  source: 'place_nearby_stays'
+                                })
+                              }
+                              style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '3px',
+                                fontSize: '12px',
+                                fontWeight: 700,
+                                color: '#222222',
+                                textDecoration: 'underline',
+                                textUnderlineOffset: '2px',
+                                whiteSpace: 'nowrap'
+                              }}
+                            >
+                              <span>Check rates</span>
+                              <ExternalLink size={11} />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          {/* BORDERLESS PHOTO RAIL 2: BOOKABLE BARS & DINING NEARBY */}
+          {nearbyDiningAndBars.length > 0 && (
+            <section id="nearby-bars" className="abnb-rail-section" style={{ borderTop: '1px solid #EBEBEB', paddingTop: '28px', scrollMarginTop: '84px' }}>
+              <div className="abnb-rail-head">
+                <h2 className="abnb-h2">Bookable bars &amp; dining near {gem.name}</h2>
+              </div>
+              <div className="abnb-rail-track">
+                {nearbyDiningAndBars.map((venue, idx) => {
+                  const internalHref = venue.stayHref || venue.gemHref || hubUrl;
+                  const internalLabel = venue.stayHref ? 'Hotel guide' : 'Local guide';
+                  const bookUrl = buildDiningBookingUrl(venue.booking, { hoodSlug: hood.slug });
+                  const ctaLabel = venue.booking?.ctaLabel || 'Book a Table';
+                  const badgeLabel = venue.venueScope === 'hotel' ? 'Hotel Bar & Dining' : 'Local Bar & Eats';
+                  const shortWindow = venue.bestWindow ? String(venue.bestWindow).split('·')[0].trim() : '';
+                  return (
+                    <article key={venue.id} className="abnb-card" style={{ animationDelay: `${idx * 45}ms` }}>
+                      <div className="abnb-card-media">
+                        <Link to={internalHref} style={{ display: 'block', width: '100%', height: '100%' }}>
+                          <img
+                            src={venue.photo || hood.heroPhoto}
+                            alt={venue.name}
+                            loading="lazy"
+                            onError={(e) => {
+                              if (!e.currentTarget.dataset.fb) {
+                                e.currentTarget.dataset.fb = '1';
+                                e.currentTarget.src = hood.heroPhoto;
+                              }
+                            }}
+                          />
+                        </Link>
+                        <span className="abnb-badge">{badgeLabel}</span>
+                      </div>
+                      <div className="abnb-card-meta">
+                        <div className="abnb-card-row1">
+                          <Link to={internalHref} className="abnb-card-title" style={{ minWidth: 0, flex: 1 }}>{venue.name}</Link>
+                          {shortWindow && (
+                            <span
+                              className="abnb-card-metric"
+                              style={{ flexShrink: 0, maxWidth: '108px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontSize: '11.5px', color: '#6A6A6A' }}
+                            >
+                              {shortWindow}
+                            </span>
+                          )}
+                        </div>
+                        <div className="abnb-card-sub">
+                          {venue.hotelName || hood.cityName} · {venue.tag}
+                        </div>
+                        <div className="abnb-card-row3" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                          <Link
+                            to={internalHref}
+                            style={{ fontSize: '12px', color: '#6A6A6A', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '2px' }}
+                          >
+                            {internalLabel}
+                          </Link>
+                          {bookUrl && (
+                            <a
+                              href={bookUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={() =>
+                                trackDiningBookingClick(venue, {
+                                  hoodSlug: hood.slug,
+                                  activeTrendTag: matchedTrend?.tagId || null
+                                })
+                              }
+                              style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '3px',
+                                fontSize: '12px',
+                                fontWeight: 700,
+                                color: '#222222',
+                                textDecoration: 'underline',
+                                textUnderlineOffset: '2px',
+                                whiteSpace: 'nowrap'
+                              }}
+                            >
+                              <span>{ctaLabel}</span>
+                              <ExternalLink size={11} />
+                            </a>
+                          )}
                         </div>
                       </div>
                     </article>

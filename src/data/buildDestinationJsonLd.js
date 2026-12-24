@@ -12,6 +12,7 @@ import { ATMOSVIBE_NEIGHBOURHOODS, ATMOSVIBE_SCHEMA_VERSION } from './atmosvibeN
 import { ATMOSVIBE_CHECKLIST_POOLS } from './atmosvibeChecklists.js';
 import { getDestinationTrendSignal } from './atmosvibeTrendSignals.js';
 import { getNonTouristyZonesBySlug } from './londonNonTouristyZones.js';
+import { buildNeighbourhoodDiningAndBars } from './londonExperiencesBookingRegistry.js';
 import { SCOUT_ALEX_HURD, SITE_ORIGIN, ATMOSVIBE_ORIGIN } from './southBankCanonicalData.js';
 import { getScout3DForHub, getScout3DForPlace, getScout3DForStay } from './southBankScoutPins.js';
 
@@ -218,24 +219,50 @@ export function buildStayMeta(hood, stay) {
   return { title, description };
 }
 
+const PLACE_SEO_TITLE_OVERRIDES = {
+  'borough-market-morning': 'Borough Market London: Best Time & Nearby Hotels | Travelvrse',
+  'bermondsey-beer-mile': 'Bermondsey Beer Mile: Taprooms, Bars & Hotels | Travelvrse',
+  'maltby-street-ropewalk': 'Maltby Street Market SE1: Best Time & Stays | Travelvrse',
+  'columbia-road-e2': 'Columbia Road Flower Market: Best Time & Hotels | Travelvrse',
+  'redchurch-street-studios': 'Redchurch Street Shoreditch: Shops, Bars & Stays | Travelvrse',
+  'arnold-circus-e2': 'Arnold Circus Shoreditch: Calm Guide & Hotels | Travelvrse',
+  'hanbury-street-murals': 'Hanbury & Rivington Street Art: Shoreditch Guide | Travelvrse',
+  'fulham-pier-deck': 'Fulham Pier London: Waterfront Dining & Hotels | Travelvrse',
+  'star-and-garter-putney': 'The Star & Garter Putney: Riverside Guide & Stays | Travelvrse',
+  'tate-modern-winter-light': 'Tate Modern & Winter Light: Best Time & Hotels | Travelvrse',
+  'lower-marsh-se1': 'Lower Marsh Market Waterloo: Food, Bars & Stays | Travelvrse',
+  'waterloo-bookmarket': 'Southbank Book Market: Best Time & Hotels Nearby | Travelvrse',
+  'ronnie-scotts-frith-st': "Ronnie Scott's Soho: Jazz Tips, Bars & Hotels | Travelvrse",
+  'soho-square-bar-italia': 'Soho Square & Bar Italia: Local Guide & Hotels | Travelvrse',
+  'berwick-street-records': 'Berwick Street Records Soho: Shops, Bars & Stays | Travelvrse',
+  'paved-court-tw9': 'Paved Court Richmond: Indie Shops, Pubs & Stays | Travelvrse',
+  'petersham-meadows-tw9': 'Petersham Meadows Richmond: Walk & Nearby Stays | Travelvrse',
+  'heron-square-market-tw9': 'Heron Square Market Richmond: Guide & Hotels | Travelvrse'
+};
+
 export function buildPlaceMeta(hood, gem) {
   if (!hood || !gem) return { title: 'Travelvrse', description: '' };
   const has3D = Boolean(getScout3DForPlace(hood.slug, gem.id));
   const shortName = gem.name.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
-  const compactName = shortName.split(/\s*[&:]\s*/)[0].trim();
+  const compactName = shortName.split(/\s*[:—–]\s*/)[0].trim();
+  const overrideTitle = PLACE_SEO_TITLE_OVERRIDES[gem.id];
 
   const title = pickTitleCandidate([
-    `${gem.name}: Local Vibe & Best Time | Travelvrse`,
-    `${shortName}: Local Vibe & Best Time | Travelvrse`,
-    `${shortName}: Vibe & Best Time | Travelvrse`,
-    `${shortName}: Local Tips | Travelvrse`,
-    `${compactName}: Local Vibe & Tips | Travelvrse`,
-    `${compactName}: Best Time & Tips | Travelvrse`,
-    `${compactName}: Local Tips | Travelvrse`,
-    `${shortName}: Local Vibe & Tips`,
-    `${shortName}: Local Tips`,
-    `${compactName}: Local Tips`
-  ], 62);
+    overrideTitle,
+    `${shortName} ${hood.cityName}: Best Time & Hotels | Travelvrse`,
+    `${shortName}: ${hood.cityName} Guide & Hotels | Travelvrse`,
+    `${shortName}: Best Time & Nearby Hotels | Travelvrse`,
+    `${shortName}: Vibe, Bars & Hotels | Travelvrse`,
+    `${shortName}: Guide & Nearby Stays | Travelvrse`,
+    `${compactName} ${hood.cityName}: Guide & Hotels | Travelvrse`,
+    `${compactName}: Best Time & Hotels | Travelvrse`,
+    `${shortName}: Local Guide & Hotels`,
+    `${compactName}: Local Guide & Hotels`
+  ].filter(Boolean), 62);
+
+  const rates = (hood.stays || []).map((s) => Number(s.indicativeRate)).filter((n) => Number.isFinite(n) && n > 0);
+  const minRate = rates.length ? Math.min(...rates) : null;
+  const rateNote = minRate ? `Nearby stays from £${minRate}/nt.` : '';
 
   const rawWin = String(gem.bestWindow || '').split('·')[0].trim();
   const winPart = rawWin && rawWin.length <= 36 ? rawWin : '';
@@ -256,7 +283,9 @@ export function buildPlaceMeta(hood, gem) {
 
   let description = '';
   if (fullDesc && fullDesc.length >= 100 && fullDesc.length <= 156) {
-    if (lead && `${fullDesc} ${lead}`.length <= 156) {
+    if (rateNote && `${fullDesc} ${rateNote}`.length <= 156) {
+      description = `${fullDesc} ${rateNote}`;
+    } else if (lead && `${fullDesc} ${lead}`.length <= 156) {
       description = `${fullDesc} ${lead}`;
     } else if (has3D && `${fullDesc} Step inside before you go.`.length <= 156) {
       description = `${fullDesc} Step inside before you go.`;
@@ -265,7 +294,10 @@ export function buildPlaceMeta(hood, gem) {
     }
   } else {
     const fallbackLead = lead || ensureSentence(gem.walkTime ? `Location: ${gem.walkTime}` : gem.badge || hood.cityName);
-    description = joinCompleteSentences([fallbackLead, soundClause || extractCleanClause(gem.desc || '', 88), tailClause], 156);
+    description = joinCompleteSentences([fallbackLead, soundClause || extractCleanClause(gem.desc || '', 88), rateNote || tailClause], 156);
+    if (description.length < 100 && rateNote && tailClause) {
+      description = joinCompleteSentences([fallbackLead, soundClause || extractCleanClause(gem.desc || '', 88), tailClause, rateNote], 156);
+    }
   }
   return { title, description };
 }
@@ -407,6 +439,33 @@ export function buildStayFaqsList(hood, stay) {
   return faqs;
 }
 
+const PLACE_TREND_FAQS = {
+  'borough-market-morning': {
+    q: 'How do you beat the crowds at Borough Market?',
+    a: 'Arrive between 08:00 and 09:30 on weekdays or Saturdays before tourist footfall builds under the Victorian ironwork arches. When peak queues form after 11:00, walk 8 minutes east to Maltby Street Ropewalk or Bermondsey Street for independent traders and wine counters.'
+  },
+  'bermondsey-beer-mile': {
+    q: 'When are Bermondsey Beer Mile taprooms open?',
+    a: 'Most railway-arch breweries open Friday late afternoon and peak on Saturdays from midday through early evening, with quieter Sunday hours at select arches. Start near Maltby Street and walk east along Druid Street and Enid Street toward South Bermondsey.'
+  },
+  'columbia-road-e2': {
+    q: 'What is the best time to visit Columbia Road Flower Market?',
+    a: 'For calm browsing of independent shops and fresh blooms, arrive on Sunday between 08:00 and 09:30 — or visit in December during Columbia Road Christmas Wednesdays when shops stay open late with carols. After 11:00 on Sundays the street becomes tightly packed.'
+  },
+  'fulham-pier-deck': {
+    q: 'What is at Fulham Pier on the Thames?',
+    a: 'Fulham Pier brings riverside dining terraces, bars, cafés and public boardwalk seating directly onto the Thames towpath beside Craven Cottage. It is busiest on matchdays and sunny Friday–Sunday evenings; mid-week dusk is calmest.'
+  },
+  'ronnie-scotts-frith-st': {
+    q: "Do you need to book ahead for Ronnie Scott's in Soho?",
+    a: "Yes — main basement jazz sets regularly sell out weeks in advance, especially Thursday through Saturday. Late-late sets and the upstairs bar are easier to plan at short notice; pair it with nearby Frith Street dining and Soho Square stays."
+  },
+  'paved-court-tw9': {
+    q: 'What makes Paved Court different from Richmond High Street?',
+    a: 'Paved Court is a pedestrianised Georgian passage lined entirely with independent cafés, boutiques and bookshops just off Richmond Green — zero national high-street chains. Pair it with nearby Brewers Lane and Petersham Meadows for a calm TW9 loop.'
+  }
+};
+
 export function buildPlaceFaqsList(hood, gem) {
   if (!hood || !gem) return [];
   const faqs = [...(gem.faqs || [])];
@@ -438,6 +497,43 @@ export function buildPlaceFaqsList(hood, gem) {
     if (!seen.has(key)) {
       seen.add(key);
       faqs.push(tf);
+    }
+  }
+
+  const trendFaq = PLACE_TREND_FAQS[gem.id];
+  if (trendFaq && !seen.has(trendFaq.q.trim().toLowerCase())) {
+    seen.add(trendFaq.q.trim().toLowerCase());
+    faqs.push(trendFaq);
+  }
+
+  const hasHotelsBarsFaq = faqs.some((f) => /hotels? and bars|where to stay/i.test(f.q));
+  if (!hasHotelsBarsFaq && (hood.stays || []).length > 0) {
+    const staySummaries = [...(hood.stays || [])]
+      .sort((a, b) => (b.vibeMatchBase || 0) - (a.vibeMatchBase || 0))
+      .slice(0, 3)
+      .map((s) => `${s.name} (from £${s.indicativeRate}/nt)`);
+    const nearbyBars = buildNeighbourhoodDiningAndBars({
+      slug: hood.slug,
+      stays: hood.stays || [],
+      gems: hood.gems || [],
+      heroPhoto: hood.heroPhoto
+    })
+      .filter((v) => v.id !== gem.id)
+      .slice(0, 3)
+      .map((v) => v.name);
+    const stayText = staySummaries.length > 1
+      ? `${staySummaries.slice(0, -1).join(', ')} and ${staySummaries[staySummaries.length - 1]}`
+      : staySummaries[0];
+    const barText = nearbyBars.length
+      ? ` Nearby bookable bars and dining include ${nearbyBars.length > 1 ? `${nearbyBars.slice(0, -1).join(', ')} and ${nearbyBars[nearbyBars.length - 1]}` : nearbyBars[0]}.`
+      : '';
+    const hotelsFaq = {
+      q: `What are the best hotels and bars near ${gem.name} in ${hood.cityName}?`,
+      a: `Top verified stays nearby include ${stayText}.${barText} All sit within easy walking distance across ${hood.postcode}.`
+    };
+    if (!seen.has(hotelsFaq.q.trim().toLowerCase())) {
+      seen.add(hotelsFaq.q.trim().toLowerCase());
+      faqs.push(hotelsFaq);
     }
   }
 
